@@ -2,18 +2,18 @@
   "generated": "2026-12-01",
   "note": "Index only. Task text lives in the source files listed on each record.",
   "stats": {
-    "total": 2204,
+    "total": 2360,
     "byCourse": {
-      "IGCSE": 691,
-      "AS": 791,
-      "A2": 722
+      "IGCSE": 818,
+      "AS": 802,
+      "A2": 740
     },
     "byType": {
-      "pp": 274,
-      "fixed": 1086,
-      "generator": 844
+      "pp": 291,
+      "fixed": 1181,
+      "generator": 888
     },
-    "mergedDuplicates": 9,
+    "mergedDuplicates": 6,
     "igcseP4SelfContained": 23,
     "igcseP4ByChapter": {
       "IGCSE-18": 5,
@@ -31,12 +31,12 @@
     "IGCSE-15.9-QC3-gen": "IGCSE-15.9-QC1-gen",
     "IGCSE-16.1-QC3-gen": "IGCSE-16.1-QC2-gen",
     "P23-3.5-QC2-gen": "P23-3.5-QC1-gen",
-    "IGCSE-18.5-q3": "IGCSE-18.5-we2",
-    "P1-1.8-q2": "P1-1.8-we2",
-    "S2-4.2-q4": "S2-4.2-we3",
+    "IGCSE-6.2-PP-0580-21-MJ12-Q3": "0580/21/M/J/12 Q3",
+    "IGCSE-6.1-PP-0580-21-MJ14-Q3": "0580/21/M/J/14 Q3",
     "IGCSE-24.2-PP-0580-21-MJ16-Q19": "0580/21/M/J/16 Q19",
     "IGCSE-21.4-PP-0580-21-MJ18-Q17": "0580/21/M/J/18 Q17",
     "IGCSE-24.4-PP-0580-21-MJ18-Q20": "0580/21/M/J/18 Q20",
+    "IGCSE-5.3-PP-0580-21-MJ19-Q1": "0580/21/M/J/19 Q1",
     "IGCSE-21.6-PP-0580-21-MJ20-Q16": "0580/21/M/J/20 Q16",
     "IGCSE-1.3-PP-0580-21-MJ22-Q6": "0580/21/M/J/22 Q6",
     "IGCSE-22.1-PP-0580-21-MJ25-Q18": "0580/21/M/J/25 Q18",
@@ -45,18 +45,27 @@
     "IGCSE-23.2-PP-0580-21-ON17-Q16": "0580/21/O/N/17 Q16",
     "IGCSE-22.3-PP-0580-21-ON19-Q24": "0580/21/O/N/19 Q24",
     "IGCSE-3.4-PP-0580-21-ON20-Q12": "0580/21/O/N/20 Q12",
+    "IGCSE-5.2-PP-0580-21-ON21-Q7": "0580/21/O/N/21 Q7",
     "IGCSE-23.1-PP-0580-21-ON25-Q5": "0580/21/O/N/25 Q5",
     "IGCSE-2.4-PP-0580-22-FM17-Q1": "0580/22/F/M/17 Q1",
     "IGCSE-1.7-PP-0580-22-FM17-Q3": "0580/22/F/M/17 Q3",
+    "IGCSE-5.4-PP-0580-22-FM18-Q2": "0580/22/F/M/18 Q2",
     "IGCSE-13.3-PP-0580-22-FM20-Q18": "0580/22/F/M/20 Q18",
     "IGCSE-21.1-PP-0580-22-FM21-Q2": "0580/22/F/M/21 Q2",
     "IGCSE-22.1-PP-0580-22-FM22-Q18": "0580/22/F/M/22 Q18",
     "IGCSE-21.3-PP-0580-22-FM24-Q14": "0580/22/F/M/24 Q14",
+    "IGCSE-6.2-PP-0580-22-MJ13-Q2": "0580/22/M/J/13 Q2",
     "IGCSE-21.2-PP-0580-22-MJ16-Q7": "0580/22/M/J/16 Q7",
+    "IGCSE-5.2-PP-0580-22-MJ18-Q6": "0580/22/M/J/18 Q6",
+    "IGCSE-8.1-PP-0580-22-MJ21-Q1": "0580/22/M/J/21 Q1",
     "IGCSE-4.3-PP-0580-22-MJ22-Q2": "0580/22/M/J/22 Q2",
+    "IGCSE-7.3-PP-0580-22-MJ22-Q5": "0580/22/M/J/22 Q5",
+    "IGCSE-5.3-PP-0580-22-MJ22-Q7": "0580/22/M/J/22 Q7",
     "IGCSE-23.3-PP-0580-22-MJ23-Q9": "0580/22/M/J/23 Q9",
     "IGCSE-1.4-PP-0580-22-MJ24-Q1": "0580/22/M/J/24 Q1",
     "IGCSE-24.4-PP-0580-22-MJ24-Q23": "0580/22/M/J/24 Q23",
+    "IGCSE-7.1-PP-0580-22-ON13-Q3": "0580/22/O/N/13 Q3",
+    "IGCSE-7.3-PP-0580-22-ON13-Q8": "0580/22/O/N/13 Q8",
     "IGCSE-24.4-PP-0580-22-ON16-Q15": "0580/22/O/N/16 Q15",
     "IGCSE-4.3-PP-0580-22-ON19-Q6": "0580/22/O/N/19 Q6",
     "IGCSE-15.2-PP-0580-22-ON19-Q8": "0580/22/O/N/19 Q8",
@@ -66,12 +75,17 @@
     "IGCSE-21.6-PP-0580-22-ON23-Q22": "0580/22/O/N/23 Q22",
     "IGCSE-3.2-PP-0580-22-ON24-Q2": "0580/22/O/N/24 Q2",
     "IGCSE-1.1-PP-0580-22-ON24-Q3": "0580/22/O/N/24 Q3",
+    "IGCSE-5.3-PP-0580-23-MJ10-Q5": "0580/23/M/J/10 Q5",
+    "IGCSE-5.4-PP-0580-23-MJ13-Q9": "0580/23/M/J/13 Q9",
     "IGCSE-22.3-PP-0580-23-MJ17-Q12": "0580/23/M/J/17 Q12",
+    "IGCSE-8.3-PP-0580-23-MJ17-Q6": "0580/23/M/J/17 Q6",
+    "IGCSE-8.1-PP-0580-23-MJ18-Q7": "0580/23/M/J/18 Q7",
     "IGCSE-23.2-PP-0580-23-MJ21-Q10": "0580/23/M/J/21 Q10",
     "IGCSE-21.4-PP-0580-23-MJ21-Q18": "0580/23/M/J/21 Q18",
     "IGCSE-23.1-PP-0580-23-MJ23-Q8": "0580/23/M/J/23 Q8",
     "IGCSE-1.3-PP-0580-23-MJ25-Q8": "0580/23/M/J/25 Q8",
     "IGCSE-21.5-PP-0580-23-ON12-Q3": "0580/23/O/N/12 Q3",
+    "IGCSE-6.1-PP-0580-23-ON14-Q6": "0580/23/O/N/14 Q6",
     "IGCSE-18.4-PP-0580-23-ON21-Q22": "0580/23/O/N/21 Q22",
     "IGCSE-15.6-PP-0580-23-ON21-Q24": "0580/23/O/N/21 Q24",
     "IGCSE-13.5-PP-0580-23-ON21-Q5": "0580/23/O/N/21 Q5",
@@ -368,6 +382,11 @@
     "17.3-QC3-gen": "IGCSE-17.3-QC3-gen",
     "17.3-QC4-gen": "IGCSE-17.3-QC4-gen",
     "WE4": "S2-4.1-we4",
+    "IGCSE-6-0": "IGCSE-7.3-g0",
+    "IGCSE-6-1": "IGCSE-7.3-g1",
+    "IGCSE-6-2": "IGCSE-7.3-g2",
+    "IGCSE-6-3": "IGCSE-7.3-g3",
+    "IGCSE-6-4": "IGCSE-7.3-g4",
     "S1-3.2-PP-9709-61-MJ14-Q7iii": "Least possible interquartile range from a grouped table",
     "S1-3.3-PP-9709-63-MJ11-Q1": "Mean and standard deviation of two combined data sets",
     "S2-3.1-PP-9709-73-ON19-Q1ii": "Mean and variance of 4X-3",
@@ -468,6 +487,56 @@
   },
   "records": [
     {
+      "id": "0580/21/M/J/12 Q3",
+      "aliases": [
+        "IGCSE-6.2-PP-0580-21-MJ12-Q3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-6.2"
+      ],
+      "topic": "Equations, factors and formulae",
+      "chapter": "IGCSE-6",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "pp",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-6.2-PP-0580-21-MJ12::factorise completely np n npt",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-6-2.json",
+        "locator": "IGCSE-6.2-PP-0580-21-MJ12-Q3",
+        "paper": "0580/21/M/J/12 Q3"
+      }
+    },
+    {
+      "id": "0580/21/M/J/14 Q3",
+      "aliases": [
+        "IGCSE-6.1-PP-0580-21-MJ14-Q3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-6.1"
+      ],
+      "topic": "Equations, factors and formulae",
+      "chapter": "IGCSE-6",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "pp",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-6.1-PP-0580-21-MJ14::solve the equation n n n n",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-6-1.json",
+        "locator": "IGCSE-6.1-PP-0580-21-MJ14-Q3",
+        "paper": "0580/21/M/J/14 Q3"
+      }
+    },
+    {
       "id": "0580/21/M/J/16 Q19",
       "aliases": [
         "IGCSE-24.2-PP-0580-21-MJ16-Q19"
@@ -540,6 +609,31 @@
         "path": "data/tasks-IGCSE-24-4.json",
         "locator": "IGCSE-24.4-PP-0580-21-MJ18-Q20",
         "paper": "0580/21/M/J/18 Q20"
+      }
+    },
+    {
+      "id": "0580/21/M/J/19 Q1",
+      "aliases": [
+        "IGCSE-5.3-PP-0580-21-MJ19-Q1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-5.3"
+      ],
+      "topic": "Fractions, percentages and standard form",
+      "chapter": "IGCSE-5",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "pp",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-5.3-PP-0580-21-MJ19::work out n n as a percentage of n",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-5-3.json",
+        "locator": "IGCSE-5.3-PP-0580-21-MJ19-Q1",
+        "paper": "0580/21/M/J/19 Q1"
       }
     },
     {
@@ -743,6 +837,31 @@
       }
     },
     {
+      "id": "0580/21/O/N/21 Q7",
+      "aliases": [
+        "IGCSE-5.2-PP-0580-21-ON21-Q7"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-5.2"
+      ],
+      "topic": "Fractions, percentages and standard form",
+      "chapter": "IGCSE-5",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "pp",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-5.2-PP-0580-21-ON21::without using a calculator work out n n n n n you must show all your working and",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-5-2.json",
+        "locator": "IGCSE-5.2-PP-0580-21-ON21-Q7",
+        "paper": "0580/21/O/N/21 Q7"
+      }
+    },
+    {
       "id": "0580/21/O/N/25 Q5",
       "aliases": [
         "IGCSE-23.1-PP-0580-21-ON25-Q5"
@@ -815,6 +934,31 @@
         "path": "data/tasks-IGCSE-1-7.json",
         "locator": "IGCSE-1.7-PP-0580-22-FM17-Q3",
         "paper": "0580/22/F/M/17 Q3"
+      }
+    },
+    {
+      "id": "0580/22/F/M/18 Q2",
+      "aliases": [
+        "IGCSE-5.4-PP-0580-22-FM18-Q2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-5.4"
+      ],
+      "topic": "Fractions, percentages and standard form",
+      "chapter": "IGCSE-5",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "pp",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-5.4-PP-0580-22-FM18::write n n n n in standard form",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-5-4.json",
+        "locator": "IGCSE-5.4-PP-0580-22-FM18-Q2",
+        "paper": "0580/22/F/M/18 Q2"
       }
     },
     {
@@ -918,6 +1062,31 @@
       }
     },
     {
+      "id": "0580/22/M/J/13 Q2",
+      "aliases": [
+        "IGCSE-6.2-PP-0580-22-MJ13-Q2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-6.2"
+      ],
+      "topic": "Equations, factors and formulae",
+      "chapter": "IGCSE-6",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "pp",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-6.2-PP-0580-22-MJ13::factorise completely kp nk mp nm",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-6-2.json",
+        "locator": "IGCSE-6.2-PP-0580-22-MJ13-Q2",
+        "paper": "0580/22/M/J/13 Q2"
+      }
+    },
+    {
       "id": "0580/22/M/J/16 Q7",
       "aliases": [
         "IGCSE-21.2-PP-0580-22-MJ16-Q7"
@@ -943,6 +1112,56 @@
       }
     },
     {
+      "id": "0580/22/M/J/18 Q6",
+      "aliases": [
+        "IGCSE-5.2-PP-0580-22-MJ18-Q6"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-5.2"
+      ],
+      "topic": "Fractions, percentages and standard form",
+      "chapter": "IGCSE-5",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "pp",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-5.2-PP-0580-22-MJ18::without using your calculator work out n n n n you must show all your working an",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-5-2.json",
+        "locator": "IGCSE-5.2-PP-0580-22-MJ18-Q6",
+        "paper": "0580/22/M/J/18 Q6"
+      }
+    },
+    {
+      "id": "0580/22/M/J/21 Q1",
+      "aliases": [
+        "IGCSE-8.1-PP-0580-22-MJ21-Q1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-8.1"
+      ],
+      "topic": "Introduction to probability",
+      "chapter": "IGCSE-8",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "pp",
+      "has_markscheme": true,
+      "structured": true,
+      "family": "IGCSE-8.1-PP-0580-22-MJ21::the probability that jane wins a game is n n a find the probability that jane do",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-8-1.json",
+        "locator": "IGCSE-8.1-PP-0580-22-MJ21-Q1",
+        "paper": "0580/22/M/J/21 Q1"
+      }
+    },
+    {
       "id": "0580/22/M/J/22 Q2",
       "aliases": [
         "IGCSE-4.3-PP-0580-22-MJ22-Q2"
@@ -965,6 +1184,56 @@
         "path": "data/tasks-IGCSE-4-3.json",
         "locator": "IGCSE-4.3-PP-0580-22-MJ22-Q2",
         "paper": "0580/22/M/J/22 Q2"
+      }
+    },
+    {
+      "id": "0580/22/M/J/22 Q5",
+      "aliases": [
+        "IGCSE-7.3-PP-0580-22-MJ22-Q5"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-7.3"
+      ],
+      "topic": "Perimeter, area and volume",
+      "chapter": "IGCSE-7",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "pp",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-7.3-PP-0580-22-MJ22::find the total surface area of a cuboid with length n cm width n cm and height n",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-7-3.json",
+        "locator": "IGCSE-7.3-PP-0580-22-MJ22-Q5",
+        "paper": "0580/22/M/J/22 Q5"
+      }
+    },
+    {
+      "id": "0580/22/M/J/22 Q7",
+      "aliases": [
+        "IGCSE-5.3-PP-0580-22-MJ22-Q7"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-5.3"
+      ],
+      "topic": "Fractions, percentages and standard form",
+      "chapter": "IGCSE-5",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "pp",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-5.3-PP-0580-22-MJ22::the price of a coat is n in a sale this price is reduced by n find the sale pric",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-5-3.json",
+        "locator": "IGCSE-5.3-PP-0580-22-MJ22-Q7",
+        "paper": "0580/22/M/J/22 Q7"
       }
     },
     {
@@ -1040,6 +1309,56 @@
         "path": "data/tasks-IGCSE-24-4.json",
         "locator": "IGCSE-24.4-PP-0580-22-MJ24-Q23",
         "paper": "0580/22/M/J/24 Q23"
+      }
+    },
+    {
+      "id": "0580/22/O/N/13 Q3",
+      "aliases": [
+        "IGCSE-7.1-PP-0580-22-ON13-Q3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-7.1"
+      ],
+      "topic": "Perimeter, area and volume",
+      "chapter": "IGCSE-7",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "pp",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-7.1-PP-0580-22-ON13::find the circumference of a circle of radius n n cm",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-7-1.json",
+        "locator": "IGCSE-7.1-PP-0580-22-ON13-Q3",
+        "paper": "0580/22/O/N/13 Q3"
+      }
+    },
+    {
+      "id": "0580/22/O/N/13 Q8",
+      "aliases": [
+        "IGCSE-7.3-PP-0580-22-ON13-Q8"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-7.3"
+      ],
+      "topic": "Perimeter, area and volume",
+      "chapter": "IGCSE-7",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "pp",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-7.3-PP-0580-22-ON13::a hemisphere has a radius of n cm hemisphere a hemisphere with its radius labell",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-7-3.json",
+        "locator": "IGCSE-7.3-PP-0580-22-ON13-Q8",
+        "paper": "0580/22/O/N/13 Q8"
       }
     },
     {
@@ -1268,6 +1587,56 @@
       }
     },
     {
+      "id": "0580/23/M/J/10 Q5",
+      "aliases": [
+        "IGCSE-5.3-PP-0580-23-MJ10-Q5"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-5.3"
+      ],
+      "topic": "Fractions, percentages and standard form",
+      "chapter": "IGCSE-5",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "pp",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-5.3-PP-0580-23-MJ10::amalie makes a profit of n when she sells a shirt for n n calculate how much ama",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-5-3.json",
+        "locator": "IGCSE-5.3-PP-0580-23-MJ10-Q5",
+        "paper": "0580/23/M/J/10 Q5"
+      }
+    },
+    {
+      "id": "0580/23/M/J/13 Q9",
+      "aliases": [
+        "IGCSE-5.4-PP-0580-23-MJ13-Q9"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-5.4"
+      ],
+      "topic": "Fractions, percentages and standard form",
+      "chapter": "IGCSE-5",
+      "marks": 4,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "pp",
+      "has_markscheme": true,
+      "structured": true,
+      "family": "IGCSE-5.4-PP-0580-23-MJ13::calculate giving your answers in standard form a n n n n n b n n n n n n n",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-5-4.json",
+        "locator": "IGCSE-5.4-PP-0580-23-MJ13-Q9",
+        "paper": "0580/23/M/J/13 Q9"
+      }
+    },
+    {
       "id": "0580/23/M/J/17 Q12",
       "aliases": [
         "IGCSE-22.3-PP-0580-23-MJ17-Q12"
@@ -1290,6 +1659,56 @@
         "path": "data/tasks-IGCSE-22-3.json",
         "locator": "IGCSE-22.3-PP-0580-23-MJ17-Q12",
         "paper": "0580/23/M/J/17 Q12"
+      }
+    },
+    {
+      "id": "0580/23/M/J/17 Q6",
+      "aliases": [
+        "IGCSE-8.3-PP-0580-23-MJ17-Q6"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-8.3"
+      ],
+      "topic": "Introduction to probability",
+      "chapter": "IGCSE-8",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "pp",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-8.3-PP-0580-23-MJ17::the probability that pedro scores a goal in any match is n n calculate the proba",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-8-3.json",
+        "locator": "IGCSE-8.3-PP-0580-23-MJ17-Q6",
+        "paper": "0580/23/M/J/17 Q6"
+      }
+    },
+    {
+      "id": "0580/23/M/J/18 Q7",
+      "aliases": [
+        "IGCSE-8.1-PP-0580-23-MJ18-Q7"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-8.1"
+      ],
+      "topic": "Introduction to probability",
+      "chapter": "IGCSE-8",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "pp",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-8.1-PP-0580-23-MJ18::the probability that kim wins a game is n n in one year kim will play n games wo",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-8-1.json",
+        "locator": "IGCSE-8.1-PP-0580-23-MJ18-Q7",
+        "paper": "0580/23/M/J/18 Q7"
       }
     },
     {
@@ -1415,6 +1834,31 @@
         "path": "data/tasks-IGCSE-21-5.json",
         "locator": "IGCSE-21.5-PP-0580-23-ON12-Q3",
         "paper": "0580/23/O/N/12 Q3"
+      }
+    },
+    {
+      "id": "0580/23/O/N/14 Q6",
+      "aliases": [
+        "IGCSE-6.1-PP-0580-23-ON14-Q6"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-6.1"
+      ],
+      "topic": "Equations, factors and formulae",
+      "chapter": "IGCSE-6",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "pp",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-6.1-PP-0580-23-ON14::solve the equation nx n n n",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-6-1.json",
+        "locator": "IGCSE-6.1-PP-0580-23-ON14-Q6",
+        "paper": "0580/23/O/N/14 Q6"
       }
     },
     {
@@ -12273,6 +12717,54 @@
       }
     },
     {
+      "id": "IGCSE-15.9-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-15.9"
+      ],
+      "topic": "Scale drawings, bearings and trigonometry",
+      "chapter": "IGCSE-15",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE1::a cuboid measures n cm by n cm by n cm find the length of a space diagonal",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-15.9.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "IGCSE-15.9-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-15.9"
+      ],
+      "topic": "Scale drawings, bearings and trigonometry",
+      "chapter": "IGCSE-15",
+      "marks": 4,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::abcdefgh is a cuboid with base abcd ab n cm bc n cm and the vertical edge cg n c",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-15.9.html",
+        "locator": "WE2"
+      }
+    },
+    {
       "id": "IGCSE-16.1-g0",
       "aliases": [
         "IGCSE-8-0"
@@ -14365,6 +14857,30 @@
       }
     },
     {
+      "id": "IGCSE-18.5-q3",
+      "aliases": [
+        "QC3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-18.5"
+      ],
+      "topic": "Curved graphs",
+      "chapter": "IGCSE-18",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC3::find the value of y x n x when x n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-18.5.html",
+        "locator": "QC3"
+      }
+    },
+    {
       "id": "IGCSE-18.5-QC1-gen",
       "aliases": [],
       "course": "IGCSE",
@@ -14457,9 +14973,7 @@
     {
       "id": "IGCSE-18.5-we2",
       "aliases": [
-        "WE2",
-        "QC3",
-        "IGCSE-18.5-q3"
+        "WE2"
       ],
       "course": "IGCSE",
       "subsections": [
@@ -14467,13 +14981,13 @@
       ],
       "topic": "Curved graphs",
       "chapter": "IGCSE-18",
-      "marks": 1,
-      "difficulty": "easy",
+      "marks": 3,
+      "difficulty": "medium",
       "difficulty_estimated": true,
       "type": "fixed",
       "has_markscheme": true,
       "structured": false,
-      "family": "WE2::find the value of y x n x when x n",
+      "family": "WE2::find the values of y x n x when x n x n and x n",
       "source": {
         "kind": "theory",
         "path": "content/theory/IGCSE-18.5.html",
@@ -14491,13 +15005,13 @@
       ],
       "topic": "Curved graphs",
       "chapter": "IGCSE-18",
-      "marks": 1,
-      "difficulty": "easy",
+      "marks": 3,
+      "difficulty": "medium",
       "difficulty_estimated": true,
       "type": "fixed",
       "has_markscheme": true,
       "structured": false,
-      "family": "WE3::the graph of y n x has been drawn write down the y coordinate of the point on th",
+      "family": "WE3::find the y coordinates of the points on y n x where x n x n and x n",
       "source": {
         "kind": "theory",
         "path": "content/theory/IGCSE-18.5.html",
@@ -15547,7 +16061,7 @@
       "type": "fixed",
       "has_markscheme": true,
       "structured": false,
-      "family": "QC3::the angle between a tangent and a chord is n the chord is one equal side of an i",
+      "family": "QC3::a tangent touches a circle at c and cf is a chord the angle between the tangent ",
       "source": {
         "kind": "theory",
         "path": "content/theory/IGCSE-19.4.html",
@@ -15613,7 +16127,7 @@
       "type": "generator",
       "has_markscheme": true,
       "structured": false,
-      "family": "IGCSE-19.4::the angle between a tangent and a chord is n int the chord is one equal side of ",
+      "family": "IGCSE-19.4::a tangent touches a circle at c and cf is a chord the angle between the tangent ",
       "source": {
         "kind": "tasks",
         "path": "data/tasks-IGCSE-19-4.json",
@@ -17869,7 +18383,7 @@
       "type": "generator",
       "has_markscheme": true,
       "structured": false,
-      "family": "IGCSE-21.6::y is directly proportional to x n when x xn int y yn int find y when x xn int",
+      "family": "IGCSE-21.6::y is directly proportional to x n when x xn int y yn int find y when x xn int gi",
       "source": {
         "kind": "tasks",
         "path": "data/tasks-IGCSE-21-6.json",
@@ -17891,7 +18405,7 @@
       "type": "generator",
       "has_markscheme": true,
       "structured": false,
-      "family": "IGCSE-21.6::y is inversely proportional to x when x xn int y yn int find y when x xn int",
+      "family": "IGCSE-21.6::y is inversely proportional to x when x xn int y yn int find y when x xn int giv",
       "source": {
         "kind": "tasks",
         "path": "data/tasks-IGCSE-21-6.json",
@@ -18425,7 +18939,7 @@
       "type": "generator",
       "has_markscheme": true,
       "structured": false,
-      "family": "IGCSE-22.3::f x a int x b int find f n x and hence find f n k int",
+      "family": "IGCSE-22.3::f x a int x b int find f n x and hence find f n k int give your answer correct t",
       "source": {
         "kind": "tasks",
         "path": "data/tasks-IGCSE-22-3.json",
@@ -18961,7 +19475,7 @@
       "type": "generator",
       "has_markscheme": true,
       "structured": false,
-      "family": "IGCSE-23.3::find the magnitude of the vector pmatrix a int b int pmatrix",
+      "family": "IGCSE-23.3::find the magnitude of the vector pmatrix a int b int pmatrix give your answer co",
       "source": {
         "kind": "tasks",
         "path": "data/tasks-IGCSE-23-3.json",
@@ -19169,7 +19683,7 @@
       "type": "generator",
       "has_markscheme": true,
       "structured": false,
-      "family": "IGCSE-24.1::a spinner with m int equal sections is spun and then a fair dice with k int face",
+      "family": "IGCSE-24.1::a spinner with m int equal sections is spun and then a fair k int sided dice is ",
       "source": {
         "kind": "tasks",
         "path": "data/tasks-IGCSE-24-1.json",
@@ -21383,6 +21897,2501 @@
       }
     },
     {
+      "id": "IGCSE-5.1-q1",
+      "aliases": [
+        "QC1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-5.1"
+      ],
+      "topic": "Fractions, percentages and standard form",
+      "chapter": "IGCSE-5",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC1::write n n in its simplest form p q write down p and q",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-5.1.html",
+        "locator": "QC1"
+      }
+    },
+    {
+      "id": "IGCSE-5.1-q2",
+      "aliases": [
+        "QC2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-5.1"
+      ],
+      "topic": "Fractions, percentages and standard form",
+      "chapter": "IGCSE-5",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC2::find the missing number n n n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-5.1.html",
+        "locator": "QC2"
+      }
+    },
+    {
+      "id": "IGCSE-5.1-q3",
+      "aliases": [
+        "QC3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-5.1"
+      ],
+      "topic": "Fractions, percentages and standard form",
+      "chapter": "IGCSE-5",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC3::there are n students in a class and n of them are girls what fraction of the cla",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-5.1.html",
+        "locator": "QC3"
+      }
+    },
+    {
+      "id": "IGCSE-5.1-QC1-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-5.1"
+      ],
+      "topic": "Fractions, percentages and standard form",
+      "chapter": "IGCSE-5",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-5.1::write t int b int in its simplest form p q write down p and q",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-5-1.json",
+        "locator": "IGCSE-5.1-QC1-gen"
+      }
+    },
+    {
+      "id": "IGCSE-5.1-QC2-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-5.1"
+      ],
+      "topic": "Fractions, percentages and standard form",
+      "chapter": "IGCSE-5",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-5.1::find the missing number a int b int m int",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-5-1.json",
+        "locator": "IGCSE-5.1-QC2-gen"
+      }
+    },
+    {
+      "id": "IGCSE-5.1-QC3-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-5.1"
+      ],
+      "topic": "Fractions, percentages and standard form",
+      "chapter": "IGCSE-5",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-5.1::there are t int students in a class and g int of them are girls what fraction of",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-5-1.json",
+        "locator": "IGCSE-5.1-QC3-gen"
+      }
+    },
+    {
+      "id": "IGCSE-5.1-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-5.1"
+      ],
+      "topic": "Fractions, percentages and standard form",
+      "chapter": "IGCSE-5",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": true,
+      "family": "WE1::write each fraction in its simplest form a n n b n n c n n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-5.1.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "IGCSE-5.1-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-5.1"
+      ],
+      "topic": "Fractions, percentages and standard form",
+      "chapter": "IGCSE-5",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::which two of n n n n and n n are equivalent",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-5.1.html",
+        "locator": "WE2"
+      }
+    },
+    {
+      "id": "IGCSE-5.2-q1",
+      "aliases": [
+        "QC1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-5.2"
+      ],
+      "topic": "Fractions, percentages and standard form",
+      "chapter": "IGCSE-5",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC1::work out n n of n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-5.2.html",
+        "locator": "QC1"
+      }
+    },
+    {
+      "id": "IGCSE-5.2-q2",
+      "aliases": [
+        "QC2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-5.2"
+      ],
+      "topic": "Fractions, percentages and standard form",
+      "chapter": "IGCSE-5",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC2::without a calculator work out n n n n give your answer in its simplest form p q ",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-5.2.html",
+        "locator": "QC2"
+      }
+    },
+    {
+      "id": "IGCSE-5.2-q3",
+      "aliases": [
+        "QC3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-5.2"
+      ],
+      "topic": "Fractions, percentages and standard form",
+      "chapter": "IGCSE-5",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC3::without a calculator work out n n n n give your answer in its simplest form p q ",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-5.2.html",
+        "locator": "QC3"
+      }
+    },
+    {
+      "id": "IGCSE-5.2-QC1-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-5.2"
+      ],
+      "topic": "Fractions, percentages and standard form",
+      "chapter": "IGCSE-5",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-5.2::work out a int b int of n int",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-5-2.json",
+        "locator": "IGCSE-5.2-QC1-gen"
+      }
+    },
+    {
+      "id": "IGCSE-5.2-QC2-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-5.2"
+      ],
+      "topic": "Fractions, percentages and standard form",
+      "chapter": "IGCSE-5",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-5.2::without a calculator work out a int b int c int d int give your answer in its si",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-5-2.json",
+        "locator": "IGCSE-5.2-QC2-gen"
+      }
+    },
+    {
+      "id": "IGCSE-5.2-QC3-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-5.2"
+      ],
+      "topic": "Fractions, percentages and standard form",
+      "chapter": "IGCSE-5",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-5.2::without a calculator work out a int b int c int d int give your answer in its si",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-5-2.json",
+        "locator": "IGCSE-5.2-QC3-gen"
+      }
+    },
+    {
+      "id": "IGCSE-5.2-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-5.2"
+      ],
+      "topic": "Fractions, percentages and standard form",
+      "chapter": "IGCSE-5",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE1::without a calculator work out n n n n n n give your answer as a mixed number",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-5.2.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "IGCSE-5.2-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-5.2"
+      ],
+      "topic": "Fractions, percentages and standard form",
+      "chapter": "IGCSE-5",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::without a calculator work out n n n n n n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-5.2.html",
+        "locator": "WE2"
+      }
+    },
+    {
+      "id": "IGCSE-5.3-q1",
+      "aliases": [
+        "QC1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-5.3"
+      ],
+      "topic": "Fractions, percentages and standard form",
+      "chapter": "IGCSE-5",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC1::work out n of n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-5.3.html",
+        "locator": "QC1"
+      }
+    },
+    {
+      "id": "IGCSE-5.3-q2",
+      "aliases": [
+        "QC2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-5.3"
+      ],
+      "topic": "Fractions, percentages and standard form",
+      "chapter": "IGCSE-5",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC2::the number of members of a club rises from n to n find the percentage increase",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-5.3.html",
+        "locator": "QC2"
+      }
+    },
+    {
+      "id": "IGCSE-5.3-q3",
+      "aliases": [
+        "QC3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-5.3"
+      ],
+      "topic": "Fractions, percentages and standard form",
+      "chapter": "IGCSE-5",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC3::after an increase of n a value is n find the value before the increase",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-5.3.html",
+        "locator": "QC3"
+      }
+    },
+    {
+      "id": "IGCSE-5.3-QC1-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-5.3"
+      ],
+      "topic": "Fractions, percentages and standard form",
+      "chapter": "IGCSE-5",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-5.3::work out p int of n int",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-5-3.json",
+        "locator": "IGCSE-5.3-QC1-gen"
+      }
+    },
+    {
+      "id": "IGCSE-5.3-QC2-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-5.3"
+      ],
+      "topic": "Fractions, percentages and standard form",
+      "chapter": "IGCSE-5",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-5.3::the number of members of a club rises from o int to v int find the percentage in",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-5-3.json",
+        "locator": "IGCSE-5.3-QC2-gen"
+      }
+    },
+    {
+      "id": "IGCSE-5.3-QC3-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-5.3"
+      ],
+      "topic": "Fractions, percentages and standard form",
+      "chapter": "IGCSE-5",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-5.3::after an increase of p int a value is v int find the value before the increase",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-5-3.json",
+        "locator": "IGCSE-5.3-QC3-gen"
+      }
+    },
+    {
+      "id": "IGCSE-5.3-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-5.3"
+      ],
+      "topic": "Fractions, percentages and standard form",
+      "chapter": "IGCSE-5",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE1::a bicycle costs n n the price increases by n find the new price",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-5.3.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "IGCSE-5.3-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-5.3"
+      ],
+      "topic": "Fractions, percentages and standard form",
+      "chapter": "IGCSE-5",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::in a sale every price is reduced by n a jacket costs n n in the sale find the or",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-5.3.html",
+        "locator": "WE2"
+      }
+    },
+    {
+      "id": "IGCSE-5.4-q1",
+      "aliases": [
+        "QC1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-5.4"
+      ],
+      "topic": "Fractions, percentages and standard form",
+      "chapter": "IGCSE-5",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC1::write n n n in standard form a n n write down a and n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-5.4.html",
+        "locator": "QC1"
+      }
+    },
+    {
+      "id": "IGCSE-5.4-q2",
+      "aliases": [
+        "QC2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-5.4"
+      ],
+      "topic": "Fractions, percentages and standard form",
+      "chapter": "IGCSE-5",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC2::without a calculator work out n n n n n n give your answer as a n n in standard ",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-5.4.html",
+        "locator": "QC2"
+      }
+    },
+    {
+      "id": "IGCSE-5.4-q3",
+      "aliases": [
+        "QC3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-5.4"
+      ],
+      "topic": "Fractions, percentages and standard form",
+      "chapter": "IGCSE-5",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC3::without a calculator work out n n n n n n n n give your answer as a n n in stand",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-5.4.html",
+        "locator": "QC3"
+      }
+    },
+    {
+      "id": "IGCSE-5.4-QC1-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-5.4"
+      ],
+      "topic": "Fractions, percentages and standard form",
+      "chapter": "IGCSE-5",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-5.4::write x raw in standard form a n n write down a and n",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-5-4.json",
+        "locator": "IGCSE-5.4-QC1-gen"
+      }
+    },
+    {
+      "id": "IGCSE-5.4-QC2-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-5.4"
+      ],
+      "topic": "Fractions, percentages and standard form",
+      "chapter": "IGCSE-5",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-5.4::without a calculator work out a int n p int b int n q int give your answer as a ",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-5-4.json",
+        "locator": "IGCSE-5.4-QC2-gen"
+      }
+    },
+    {
+      "id": "IGCSE-5.4-QC3-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-5.4"
+      ],
+      "topic": "Fractions, percentages and standard form",
+      "chapter": "IGCSE-5",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-5.4::without a calculator work out c raw n p int d raw n q int give your answer as a ",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-5-4.json",
+        "locator": "IGCSE-5.4-QC3-gen"
+      }
+    },
+    {
+      "id": "IGCSE-5.4-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-5.4"
+      ],
+      "topic": "Fractions, percentages and standard form",
+      "chapter": "IGCSE-5",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": true,
+      "family": "WE1::write in standard form a n n n b n n n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-5.4.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "IGCSE-5.4-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-5.4"
+      ],
+      "topic": "Fractions, percentages and standard form",
+      "chapter": "IGCSE-5",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::without a calculator work out n n n n n n give your answer in standard form",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-5.4.html",
+        "locator": "WE2"
+      }
+    },
+    {
+      "id": "IGCSE-6.1-q1",
+      "aliases": [
+        "QC1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-6.1"
+      ],
+      "topic": "Equations, factors and formulae",
+      "chapter": "IGCSE-6",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC1::solve nx n nx n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-6.1.html",
+        "locator": "QC1"
+      }
+    },
+    {
+      "id": "IGCSE-6.1-q2",
+      "aliases": [
+        "QC2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-6.1"
+      ],
+      "topic": "Equations, factors and formulae",
+      "chapter": "IGCSE-6",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC2::solve n x n n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-6.1.html",
+        "locator": "QC2"
+      }
+    },
+    {
+      "id": "IGCSE-6.1-q3",
+      "aliases": [
+        "QC3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-6.1"
+      ],
+      "topic": "Equations, factors and formulae",
+      "chapter": "IGCSE-6",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC3::solve n x n n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-6.1.html",
+        "locator": "QC3"
+      }
+    },
+    {
+      "id": "IGCSE-6.1-QC1-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-6.1"
+      ],
+      "topic": "Equations, factors and formulae",
+      "chapter": "IGCSE-6",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-6.1::solve a int x b int c int x d int",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-6-1.json",
+        "locator": "IGCSE-6.1-QC1-gen"
+      }
+    },
+    {
+      "id": "IGCSE-6.1-QC2-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-6.1"
+      ],
+      "topic": "Equations, factors and formulae",
+      "chapter": "IGCSE-6",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-6.1::solve a int x b int c int",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-6-1.json",
+        "locator": "IGCSE-6.1-QC2-gen"
+      }
+    },
+    {
+      "id": "IGCSE-6.1-QC3-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-6.1"
+      ],
+      "topic": "Equations, factors and formulae",
+      "chapter": "IGCSE-6",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-6.1::solve g int x m int n int",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-6-1.json",
+        "locator": "IGCSE-6.1-QC3-gen"
+      }
+    },
+    {
+      "id": "IGCSE-6.1-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-6.1"
+      ],
+      "topic": "Equations, factors and formulae",
+      "chapter": "IGCSE-6",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE1::solve n nx n n x n n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-6.1.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "IGCSE-6.1-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-6.1"
+      ],
+      "topic": "Equations, factors and formulae",
+      "chapter": "IGCSE-6",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::solve n nx n n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-6.1.html",
+        "locator": "WE2"
+      }
+    },
+    {
+      "id": "IGCSE-6.2-q1",
+      "aliases": [
+        "QC1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-6.2"
+      ],
+      "topic": "Equations, factors and formulae",
+      "chapter": "IGCSE-6",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC1::factorise nx ny completely as k px qy write down k p and q",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-6.2.html",
+        "locator": "QC1"
+      }
+    },
+    {
+      "id": "IGCSE-6.2-q2",
+      "aliases": [
+        "QC2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-6.2"
+      ],
+      "topic": "Equations, factors and formulae",
+      "chapter": "IGCSE-6",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC2::factorise nx n nxy completely as kx px qy write down k p and q",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-6.2.html",
+        "locator": "QC2"
+      }
+    },
+    {
+      "id": "IGCSE-6.2-q3",
+      "aliases": [
+        "QC3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-6.2"
+      ],
+      "topic": "Equations, factors and formulae",
+      "chapter": "IGCSE-6",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC3::factorise xy nx ny n as x m y n write down m and n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-6.2.html",
+        "locator": "QC3"
+      }
+    },
+    {
+      "id": "IGCSE-6.2-QC1-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-6.2"
+      ],
+      "topic": "Equations, factors and formulae",
+      "chapter": "IGCSE-6",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-6.2::factorise x int x y int y completely as k px qy write down k p and q",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-6-2.json",
+        "locator": "IGCSE-6.2-QC1-gen"
+      }
+    },
+    {
+      "id": "IGCSE-6.2-QC2-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-6.2"
+      ],
+      "topic": "Equations, factors and formulae",
+      "chapter": "IGCSE-6",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-6.2::factorise x int x n y int xy completely as kx px qy write down k p and q",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-6-2.json",
+        "locator": "IGCSE-6.2-QC2-gen"
+      }
+    },
+    {
+      "id": "IGCSE-6.2-QC3-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-6.2"
+      ],
+      "topic": "Equations, factors and formulae",
+      "chapter": "IGCSE-6",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-6.2::factorise xy c int x b int y p int as x m y n write down m and n",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-6-2.json",
+        "locator": "IGCSE-6.2-QC3-gen"
+      }
+    },
+    {
+      "id": "IGCSE-6.2-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-6.2"
+      ],
+      "topic": "Equations, factors and formulae",
+      "chapter": "IGCSE-6",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE1::factorise completely na nb nab n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-6.2.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "IGCSE-6.2-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-6.2"
+      ],
+      "topic": "Equations, factors and formulae",
+      "chapter": "IGCSE-6",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::factorise nbx ncx ncy nby",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-6.2.html",
+        "locator": "WE2"
+      }
+    },
+    {
+      "id": "IGCSE-6.3-q1",
+      "aliases": [
+        "QC1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-6.3"
+      ],
+      "topic": "Equations, factors and formulae",
+      "chapter": "IGCSE-6",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC1::make a the subject of v u at then find a when v n u n and t n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-6.3.html",
+        "locator": "QC1"
+      }
+    },
+    {
+      "id": "IGCSE-6.3-q2",
+      "aliases": [
+        "QC2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-6.3"
+      ],
+      "topic": "Equations, factors and formulae",
+      "chapter": "IGCSE-6",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC2::make w the subject of p n l w then find w when p n and l n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-6.3.html",
+        "locator": "QC2"
+      }
+    },
+    {
+      "id": "IGCSE-6.3-q3",
+      "aliases": [
+        "QC3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-6.3"
+      ],
+      "topic": "Equations, factors and formulae",
+      "chapter": "IGCSE-6",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC3::make x the subject of y nx n n where x n then find x when y n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-6.3.html",
+        "locator": "QC3"
+      }
+    },
+    {
+      "id": "IGCSE-6.3-QC1-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-6.3"
+      ],
+      "topic": "Equations, factors and formulae",
+      "chapter": "IGCSE-6",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-6.3::make a the subject of v u at then find a when v v int u u int and t t int",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-6-3.json",
+        "locator": "IGCSE-6.3-QC1-gen"
+      }
+    },
+    {
+      "id": "IGCSE-6.3-QC2-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-6.3"
+      ],
+      "topic": "Equations, factors and formulae",
+      "chapter": "IGCSE-6",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-6.3::make w the subject of p n l w then find w when p p int and l l int",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-6-3.json",
+        "locator": "IGCSE-6.3-QC2-gen"
+      }
+    },
+    {
+      "id": "IGCSE-6.3-QC3-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-6.3"
+      ],
+      "topic": "Equations, factors and formulae",
+      "chapter": "IGCSE-6",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-6.3::make x the subject of y a int x n b int where x n then find x when y y int",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-6-3.json",
+        "locator": "IGCSE-6.3-QC3-gen"
+      }
+    },
+    {
+      "id": "IGCSE-6.3-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-6.3"
+      ],
+      "topic": "Equations, factors and formulae",
+      "chapter": "IGCSE-6",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::the perimeter of a rectangle is p n l w make w the subject and find w when p n a",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-6.3.html",
+        "locator": "WE2"
+      }
+    },
+    {
+      "id": "IGCSE-7.1-q1",
+      "aliases": [
+        "QC1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-7.1"
+      ],
+      "topic": "Perimeter, area and volume",
+      "chapter": "IGCSE-7",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC1::a trapezium has parallel sides n cm and n cm and the perpendicular distance betw",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-7.1.html",
+        "locator": "QC1"
+      }
+    },
+    {
+      "id": "IGCSE-7.1-q2",
+      "aliases": [
+        "QC2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-7.1"
+      ],
+      "topic": "Perimeter, area and volume",
+      "chapter": "IGCSE-7",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC2::find the area of a circle of radius n cm give your answer correct to n significa",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-7.1.html",
+        "locator": "QC2"
+      }
+    },
+    {
+      "id": "IGCSE-7.1-q3",
+      "aliases": [
+        "QC3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-7.1"
+      ],
+      "topic": "Perimeter, area and volume",
+      "chapter": "IGCSE-7",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC3::a sector has radius n cm and angle n find its arc length give your answer correc",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-7.1.html",
+        "locator": "QC3"
+      }
+    },
+    {
+      "id": "IGCSE-7.1-QC1-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-7.1"
+      ],
+      "topic": "Perimeter, area and volume",
+      "chapter": "IGCSE-7",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-7.1::a trapezium has parallel sides a int cm and b int cm and the perpendicular dista",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-7-1.json",
+        "locator": "IGCSE-7.1-QC1-gen"
+      }
+    },
+    {
+      "id": "IGCSE-7.1-QC2-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-7.1"
+      ],
+      "topic": "Perimeter, area and volume",
+      "chapter": "IGCSE-7",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-7.1::find the area of a circle of radius r int cm give your answer correct to n signi",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-7-1.json",
+        "locator": "IGCSE-7.1-QC2-gen"
+      }
+    },
+    {
+      "id": "IGCSE-7.1-QC3-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-7.1"
+      ],
+      "topic": "Perimeter, area and volume",
+      "chapter": "IGCSE-7",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-7.1::a sector has radius r int cm and angle d int find its arc length give your answe",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-7-1.json",
+        "locator": "IGCSE-7.1-QC3-gen"
+      }
+    },
+    {
+      "id": "IGCSE-7.1-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-7.1"
+      ],
+      "topic": "Perimeter, area and volume",
+      "chapter": "IGCSE-7",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE1::find the area and the perimeter of the shape",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-7.1.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "IGCSE-7.1-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-7.1"
+      ],
+      "topic": "Perimeter, area and volume",
+      "chapter": "IGCSE-7",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::find the arc length and the perimeter of the sector give your answers correct to",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-7.1.html",
+        "locator": "WE2"
+      }
+    },
+    {
+      "id": "IGCSE-7.2-q1",
+      "aliases": [
+        "QC1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-7.2"
+      ],
+      "topic": "Perimeter, area and volume",
+      "chapter": "IGCSE-7",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC1::a prism has a hexagonal cross section write down the number of faces f edges e a",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-7.2.html",
+        "locator": "QC1"
+      }
+    },
+    {
+      "id": "IGCSE-7.2-q2",
+      "aliases": [
+        "QC2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-7.2"
+      ],
+      "topic": "Perimeter, area and volume",
+      "chapter": "IGCSE-7",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC2::a pyramid has a pentagonal base write down the number of faces f edges e and ver",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-7.2.html",
+        "locator": "QC2"
+      }
+    },
+    {
+      "id": "IGCSE-7.2-q3",
+      "aliases": [
+        "QC3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-7.2"
+      ],
+      "topic": "Perimeter, area and volume",
+      "chapter": "IGCSE-7",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC3::a cube has edges of length n cm find the area of its net in cm",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-7.2.html",
+        "locator": "QC3"
+      }
+    },
+    {
+      "id": "IGCSE-7.2-QC1-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-7.2"
+      ],
+      "topic": "Perimeter, area and volume",
+      "chapter": "IGCSE-7",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-7.2::a prism has a cross section that is a polygon with n int sides write down the nu",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-7-2.json",
+        "locator": "IGCSE-7.2-QC1-gen"
+      }
+    },
+    {
+      "id": "IGCSE-7.2-QC2-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-7.2"
+      ],
+      "topic": "Perimeter, area and volume",
+      "chapter": "IGCSE-7",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-7.2::a pyramid has a base that is a polygon with n int sides write down the number of",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-7-2.json",
+        "locator": "IGCSE-7.2-QC2-gen"
+      }
+    },
+    {
+      "id": "IGCSE-7.2-QC3-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-7.2"
+      ],
+      "topic": "Perimeter, area and volume",
+      "chapter": "IGCSE-7",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-7.2::a cube has edges of length x int cm find the area of its net in cm",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-7-2.json",
+        "locator": "IGCSE-7.2-QC3-gen"
+      }
+    },
+    {
+      "id": "IGCSE-7.2-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-7.2"
+      ],
+      "topic": "Perimeter, area and volume",
+      "chapter": "IGCSE-7",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE1::how many faces edges and vertices does a triangular prism have",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-7.2.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "IGCSE-7.2-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-7.2"
+      ],
+      "topic": "Perimeter, area and volume",
+      "chapter": "IGCSE-7",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::the net folds to make a cuboid n cm by n cm by n cm find the area of the net",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-7.2.html",
+        "locator": "WE2"
+      }
+    },
+    {
+      "id": "IGCSE-7.3-g0",
+      "aliases": [
+        "IGCSE-6-0"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-7.3"
+      ],
+      "topic": "Perimeter, area and volume",
+      "chapter": "IGCSE-7",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": false,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "gen:IGCSE-6-0",
+      "source": {
+        "kind": "generator",
+        "path": "assets/generators.js",
+        "locator": "IGCSE-6-0",
+        "review_block": "IGCSE 7.3"
+      }
+    },
+    {
+      "id": "IGCSE-7.3-g1",
+      "aliases": [
+        "IGCSE-6-1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-7.3"
+      ],
+      "topic": "Perimeter, area and volume",
+      "chapter": "IGCSE-7",
+      "marks": 3,
+      "difficulty": "easy",
+      "difficulty_estimated": false,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "gen:IGCSE-6-1",
+      "source": {
+        "kind": "generator",
+        "path": "assets/generators.js",
+        "locator": "IGCSE-6-1",
+        "review_block": "IGCSE 7.3"
+      }
+    },
+    {
+      "id": "IGCSE-7.3-g2",
+      "aliases": [
+        "IGCSE-6-2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-7.3"
+      ],
+      "topic": "Perimeter, area and volume",
+      "chapter": "IGCSE-7",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "gen:IGCSE-6-2",
+      "source": {
+        "kind": "generator",
+        "path": "assets/generators.js",
+        "locator": "IGCSE-6-2",
+        "review_block": "IGCSE 7.3"
+      }
+    },
+    {
+      "id": "IGCSE-7.3-g3",
+      "aliases": [
+        "IGCSE-6-3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-7.3"
+      ],
+      "topic": "Perimeter, area and volume",
+      "chapter": "IGCSE-7",
+      "marks": 4,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": true,
+      "family": "gen:IGCSE-6-3",
+      "source": {
+        "kind": "generator",
+        "path": "assets/generators.js",
+        "locator": "IGCSE-6-3",
+        "review_block": "IGCSE 7.3"
+      }
+    },
+    {
+      "id": "IGCSE-7.3-g4",
+      "aliases": [
+        "IGCSE-6-4"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-7.3"
+      ],
+      "topic": "Perimeter, area and volume",
+      "chapter": "IGCSE-7",
+      "marks": 7,
+      "difficulty": "hard",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": true,
+      "family": "gen:IGCSE-6-4",
+      "source": {
+        "kind": "generator",
+        "path": "assets/generators.js",
+        "locator": "IGCSE-6-4",
+        "review_block": "IGCSE 7.3"
+      }
+    },
+    {
+      "id": "IGCSE-7.3-q1",
+      "aliases": [
+        "QC1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-7.3"
+      ],
+      "topic": "Perimeter, area and volume",
+      "chapter": "IGCSE-7",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC1::a cuboid is n cm by n cm by n cm find its volume v in cm and its surface area s ",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-7.3.html",
+        "locator": "QC1"
+      }
+    },
+    {
+      "id": "IGCSE-7.3-q2",
+      "aliases": [
+        "QC2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-7.3"
+      ],
+      "topic": "Perimeter, area and volume",
+      "chapter": "IGCSE-7",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC2::a cylinder has radius n cm and height n cm find its volume give your answer corr",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-7.3.html",
+        "locator": "QC2"
+      }
+    },
+    {
+      "id": "IGCSE-7.3-q3",
+      "aliases": [
+        "QC3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-7.3"
+      ],
+      "topic": "Perimeter, area and volume",
+      "chapter": "IGCSE-7",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC3::a cone has base radius n cm and perpendicular height n cm find its volume the vo",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-7.3.html",
+        "locator": "QC3"
+      }
+    },
+    {
+      "id": "IGCSE-7.3-QC1-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-7.3"
+      ],
+      "topic": "Perimeter, area and volume",
+      "chapter": "IGCSE-7",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-7.3::a cuboid is a int cm by b int cm by c int cm find its volume v in cm and its sur",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-7-3.json",
+        "locator": "IGCSE-7.3-QC1-gen"
+      }
+    },
+    {
+      "id": "IGCSE-7.3-QC2-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-7.3"
+      ],
+      "topic": "Perimeter, area and volume",
+      "chapter": "IGCSE-7",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-7.3::a cylinder has radius r int cm and height h int cm find its volume give your ans",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-7-3.json",
+        "locator": "IGCSE-7.3-QC2-gen"
+      }
+    },
+    {
+      "id": "IGCSE-7.3-QC3-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-7.3"
+      ],
+      "topic": "Perimeter, area and volume",
+      "chapter": "IGCSE-7",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-7.3::a cone has base radius r int cm and perpendicular height h int cm find its volum",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-7-3.json",
+        "locator": "IGCSE-7.3-QC3-gen"
+      }
+    },
+    {
+      "id": "IGCSE-7.3-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-7.3"
+      ],
+      "topic": "Perimeter, area and volume",
+      "chapter": "IGCSE-7",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE1::find the volume and the total surface area of the prism",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-7.3.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "IGCSE-7.3-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-7.3"
+      ],
+      "topic": "Perimeter, area and volume",
+      "chapter": "IGCSE-7",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::a closed cylinder has radius n cm and height n cm find its total surface area gi",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-7.3.html",
+        "locator": "WE2"
+      }
+    },
+    {
+      "id": "IGCSE-8.1-q1",
+      "aliases": [
+        "QC1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-8.1"
+      ],
+      "topic": "Introduction to probability",
+      "chapter": "IGCSE-8",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC1::a bag holds n red n blue and n green counters one counter is taken at random fin",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-8.1.html",
+        "locator": "QC1"
+      }
+    },
+    {
+      "id": "IGCSE-8.1-q2",
+      "aliases": [
+        "QC2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-8.1"
+      ],
+      "topic": "Introduction to probability",
+      "chapter": "IGCSE-8",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC2::the probability that it rains tomorrow is n n find the probability that it does ",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-8.1.html",
+        "locator": "QC2"
+      }
+    },
+    {
+      "id": "IGCSE-8.1-q3",
+      "aliases": [
+        "QC3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-8.1"
+      ],
+      "topic": "Introduction to probability",
+      "chapter": "IGCSE-8",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC3::a fair dice is rolled n times how many sixes would you expect",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-8.1.html",
+        "locator": "QC3"
+      }
+    },
+    {
+      "id": "IGCSE-8.1-QC1-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-8.1"
+      ],
+      "topic": "Introduction to probability",
+      "chapter": "IGCSE-8",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-8.1::a bag holds r int red b int blue and w int green counters one counter is taken a",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-8-1.json",
+        "locator": "IGCSE-8.1-QC1-gen"
+      }
+    },
+    {
+      "id": "IGCSE-8.1-QC2-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-8.1"
+      ],
+      "topic": "Introduction to probability",
+      "chapter": "IGCSE-8",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-8.1::the probability that a train is late is x raw find the probability that the trai",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-8-1.json",
+        "locator": "IGCSE-8.1-QC2-gen"
+      }
+    },
+    {
+      "id": "IGCSE-8.1-QC3-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-8.1"
+      ],
+      "topic": "Introduction to probability",
+      "chapter": "IGCSE-8",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-8.1::a fair spinner has b int equal sections and a int of them are red the spinner is",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-8-1.json",
+        "locator": "IGCSE-8.1-QC3-gen"
+      }
+    },
+    {
+      "id": "IGCSE-8.1-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-8.1"
+      ],
+      "topic": "Introduction to probability",
+      "chapter": "IGCSE-8",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::the relative frequency of rolling a four on a biased dice is n n how many fours ",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-8.1.html",
+        "locator": "WE2"
+      }
+    },
+    {
+      "id": "IGCSE-8.2-q1",
+      "aliases": [
+        "QC1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-8.2"
+      ],
+      "topic": "Introduction to probability",
+      "chapter": "IGCSE-8",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC1::two fair dice are rolled and the scores are added find the probability that the ",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-8.2.html",
+        "locator": "QC1"
+      }
+    },
+    {
+      "id": "IGCSE-8.2-q2",
+      "aliases": [
+        "QC2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-8.2"
+      ],
+      "topic": "Introduction to probability",
+      "chapter": "IGCSE-8",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC2::spinner a is numbered n to n and spinner b is numbered n to n both are fair and ",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-8.2.html",
+        "locator": "QC2"
+      }
+    },
+    {
+      "id": "IGCSE-8.2-q3",
+      "aliases": [
+        "QC3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-8.2"
+      ],
+      "topic": "Introduction to probability",
+      "chapter": "IGCSE-8",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC3::a fair coin is tossed and a fair dice is rolled find the probability of a head a",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-8.2.html",
+        "locator": "QC3"
+      }
+    },
+    {
+      "id": "IGCSE-8.2-QC1-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-8.2"
+      ],
+      "topic": "Introduction to probability",
+      "chapter": "IGCSE-8",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-8.2::two fair dice each numbered n to m int are rolled and the scores are added find ",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-8-2.json",
+        "locator": "IGCSE-8.2-QC1-gen"
+      }
+    },
+    {
+      "id": "IGCSE-8.2-QC2-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-8.2"
+      ],
+      "topic": "Introduction to probability",
+      "chapter": "IGCSE-8",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-8.2::spinner a is numbered n to m int and spinner b is numbered n to n int both are f",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-8-2.json",
+        "locator": "IGCSE-8.2-QC2-gen"
+      }
+    },
+    {
+      "id": "IGCSE-8.2-QC3-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-8.2"
+      ],
+      "topic": "Introduction to probability",
+      "chapter": "IGCSE-8",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-8.2::a fair coin is tossed and a fair spinner numbered n to n int is spun find the pr",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-8-2.json",
+        "locator": "IGCSE-8.2-QC3-gen"
+      }
+    },
+    {
+      "id": "IGCSE-8.2-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-8.2"
+      ],
+      "topic": "Introduction to probability",
+      "chapter": "IGCSE-8",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE1::two fair dice are rolled and the scores are added use the sample space diagram a",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-8.2.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "IGCSE-8.2-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-8.2"
+      ],
+      "topic": "Introduction to probability",
+      "chapter": "IGCSE-8",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::a fair coin is tossed and a fair dice is rolled find the probability of a tail a",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-8.2.html",
+        "locator": "WE2"
+      }
+    },
+    {
+      "id": "IGCSE-8.3-q1",
+      "aliases": [
+        "QC1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-8.3"
+      ],
+      "topic": "Introduction to probability",
+      "chapter": "IGCSE-8",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC1::the probability that sam wins a game is n n and independently the probability th",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-8.3.html",
+        "locator": "QC1"
+      }
+    },
+    {
+      "id": "IGCSE-8.3-q2",
+      "aliases": [
+        "QC2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-8.3"
+      ],
+      "topic": "Introduction to probability",
+      "chapter": "IGCSE-8",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": true,
+      "family": "QC2::events a and b are independent with p a n n and p b n n find the probability tha",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-8.3.html",
+        "locator": "QC2"
+      }
+    },
+    {
+      "id": "IGCSE-8.3-q3",
+      "aliases": [
+        "QC3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-8.3"
+      ],
+      "topic": "Introduction to probability",
+      "chapter": "IGCSE-8",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC3::a spinner can land on red blue or green p red n n and p blue n n find the probab",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-8.3.html",
+        "locator": "QC3"
+      }
+    },
+    {
+      "id": "IGCSE-8.3-QC1-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-8.3"
+      ],
+      "topic": "Introduction to probability",
+      "chapter": "IGCSE-8",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-8.3::the probability that sam wins a game is a int b int and independently the probab",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-8-3.json",
+        "locator": "IGCSE-8.3-QC1-gen"
+      }
+    },
+    {
+      "id": "IGCSE-8.3-QC2-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-8.3"
+      ],
+      "topic": "Introduction to probability",
+      "chapter": "IGCSE-8",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": true,
+      "family": "IGCSE-8.3::events a and b are independent with p a x raw and p b y raw find the probability",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-8-3.json",
+        "locator": "IGCSE-8.3-QC2-gen"
+      }
+    },
+    {
+      "id": "IGCSE-8.3-QC3-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-8.3"
+      ],
+      "topic": "Introduction to probability",
+      "chapter": "IGCSE-8",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-8.3::a spinner can land on red blue or green p red x raw and p blue y raw find the pr",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-8-3.json",
+        "locator": "IGCSE-8.3-QC3-gen"
+      }
+    },
+    {
+      "id": "IGCSE-8.3-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-8.3"
+      ],
+      "topic": "Introduction to probability",
+      "chapter": "IGCSE-8",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE1::the probability that a school bus is late is n n and independently the probabili",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-8.3.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "IGCSE-8.3-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-8.3"
+      ],
+      "topic": "Introduction to probability",
+      "chapter": "IGCSE-8",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::a card is taken at random from cards numbered n to n find the probability that t",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-8.3.html",
+        "locator": "WE2"
+      }
+    },
+    {
       "id": "Least possible interquartile range from a grouped table",
       "aliases": [
         "S1-3.2-PP-9709-61-MJ14-Q7iii"
@@ -22934,6 +25943,30 @@
       }
     },
     {
+      "id": "P1-1.8-q2",
+      "aliases": [
+        "QC2"
+      ],
+      "course": "AS",
+      "subsections": [
+        "P1-1.8"
+      ],
+      "topic": "Quadratics",
+      "chapter": "P1-1",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC2::find the value of k for which x n nx k n has a repeated root",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/P1-1.8.html",
+        "locator": "QC2"
+      }
+    },
+    {
       "id": "P1-1.8-q3",
       "aliases": [
         "QC3"
@@ -23040,7 +26073,7 @@
       "type": "fixed",
       "has_markscheme": true,
       "structured": false,
-      "family": "WE1::find the discriminant of x n nx n n and state the number of real roots",
+      "family": "WE1::find the discriminant of nx n nx n n and state the number of real roots",
       "source": {
         "kind": "theory",
         "path": "content/theory/P1-1.8.html",
@@ -23050,9 +26083,7 @@
     {
       "id": "P1-1.8-we2",
       "aliases": [
-        "WE2",
-        "QC2",
-        "P1-1.8-q2"
+        "WE2"
       ],
       "course": "AS",
       "subsections": [
@@ -23060,13 +26091,13 @@
       ],
       "topic": "Quadratics",
       "chapter": "P1-1",
-      "marks": 1,
-      "difficulty": "easy",
+      "marks": 3,
+      "difficulty": "medium",
       "difficulty_estimated": true,
       "type": "fixed",
       "has_markscheme": true,
       "structured": false,
-      "family": "WE2::find the value of k for which x n nx k n has a repeated root",
+      "family": "WE2::find the set of values of k for which x n nx k n has no real roots",
       "source": {
         "kind": "theory",
         "path": "content/theory/P1-1.8.html",
@@ -25049,6 +28080,54 @@
       }
     },
     {
+      "id": "P1-3.1-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "AS",
+      "subsections": [
+        "P1-3.1"
+      ],
+      "topic": "Coordinate geometry",
+      "chapter": "P1-3",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE1::find the length of the line segment joining a n n and b n n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/P1-3.1.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "P1-3.1-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "AS",
+      "subsections": [
+        "P1-3.1"
+      ],
+      "topic": "Coordinate geometry",
+      "chapter": "P1-3",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::find the midpoint of the line segment joining p n n and q n n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/P1-3.1.html",
+        "locator": "WE2"
+      }
+    },
+    {
       "id": "P1-3.2-QC1-gen",
       "aliases": [],
       "course": "AS",
@@ -25112,6 +28191,54 @@
         "kind": "tasks",
         "path": "data/tasks-P1-3-2.json",
         "locator": "P1-3.2-QC3-gen"
+      }
+    },
+    {
+      "id": "P1-3.2-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "AS",
+      "subsections": [
+        "P1-3.2"
+      ],
+      "topic": "Coordinate geometry",
+      "chapter": "P1-3",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE1::find the gradient of a line perpendicular to the line through a n n and b n n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/P1-3.2.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "P1-3.2-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "AS",
+      "subsections": [
+        "P1-3.2"
+      ],
+      "topic": "Coordinate geometry",
+      "chapter": "P1-3",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::find the equation of the line through n n that is parallel to nx y n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/P1-3.2.html",
+        "locator": "WE2"
       }
     },
     {
@@ -25369,6 +28496,54 @@
         "kind": "tasks",
         "path": "data/tasks-P1-3-4.json",
         "locator": "P1-3.4-QC3-gen"
+      }
+    },
+    {
+      "id": "P1-3.4-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "AS",
+      "subsections": [
+        "P1-3.4"
+      ],
+      "topic": "Coordinate geometry",
+      "chapter": "P1-3",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE1::a circle has centre n n and radius n find its equation and show that it can be w",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/P1-3.4.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "P1-3.4-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "AS",
+      "subsections": [
+        "P1-3.4"
+      ],
+      "topic": "Coordinate geometry",
+      "chapter": "P1-3",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::find the centre and radius of the circle x n y n nx ny n n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/P1-3.4.html",
+        "locator": "WE2"
       }
     },
     {
@@ -29256,7 +32431,7 @@
       "type": "generator",
       "has_markscheme": true,
       "structured": false,
-      "family": "P1-7.2::find the gradient of the curve y a int x b int at the point where x c int",
+      "family": "P1-7.2::find the gradient of the curve y a int x b int at the point where x c int give y",
       "source": {
         "kind": "tasks",
         "path": "data/tasks-P1-7-2.json",
@@ -29278,7 +32453,7 @@
       "type": "generator",
       "has_markscheme": true,
       "structured": false,
-      "family": "P1-7.2::find the gradient of the curve y a int b int x c int at the point where x d int",
+      "family": "P1-7.2::find the gradient of the curve y a int b int x c int at the point where x d int ",
       "source": {
         "kind": "tasks",
         "path": "data/tasks-P1-7-2.json",
@@ -29604,7 +32779,7 @@
       "type": "generator",
       "has_markscheme": true,
       "structured": false,
-      "family": "P1-7.4::given that y a int x find the value of d ny d x n when x c int",
+      "family": "P1-7.4::given that y a int x find the value of d ny d x n when x c int give your answer ",
       "source": {
         "kind": "tasks",
         "path": "data/tasks-P1-7-4.json",
@@ -29626,7 +32801,7 @@
       "type": "generator",
       "has_markscheme": true,
       "structured": false,
-      "family": "P1-7.4::given that y a int x find the value of d ny d x n when x xn int",
+      "family": "P1-7.4::given that y a int x find the value of d ny d x n when x xn int give your answer",
       "source": {
         "kind": "tasks",
         "path": "data/tasks-P1-7-4.json",
@@ -32497,7 +35672,7 @@
       "type": "generator",
       "has_markscheme": true,
       "structured": false,
-      "family": "P23-1.1::solve a int x b int c int give the larger root",
+      "family": "P23-1.1::solve a int x b int c int give the larger root give your answer correct to n sig",
       "source": {
         "kind": "tasks",
         "path": "data/tasks-P23-1-1.json",
@@ -32519,7 +35694,7 @@
       "type": "generator",
       "has_markscheme": true,
       "structured": false,
-      "family": "P23-1.1::solve a int x p int x q int give the sum of the two roots",
+      "family": "P23-1.1::solve a int x p int x q int give the sum of the two roots give your answer corre",
       "source": {
         "kind": "tasks",
         "path": "data/tasks-P23-1-1.json",
@@ -32541,7 +35716,7 @@
       "type": "generator",
       "has_markscheme": true,
       "structured": false,
-      "family": "P23-1.1::solve x b int c int x d int give the only valid root",
+      "family": "P23-1.1::solve x b int c int x d int give the only valid root give your answer correct to",
       "source": {
         "kind": "tasks",
         "path": "data/tasks-P23-1-1.json",
@@ -33861,7 +37036,7 @@
       "type": "generator",
       "has_markscheme": true,
       "structured": false,
-      "family": "P23-11.2::given that z a int b int i and w c int d int i find the real part of z w",
+      "family": "P23-11.2::given that z a int b int i and w c int d int i find the real part of z w give yo",
       "source": {
         "kind": "tasks",
         "path": "data/tasks-P23-11-2.json",
@@ -34025,7 +37200,7 @@
       "type": "generator",
       "has_markscheme": true,
       "structured": false,
-      "family": "P23-11.3::find the modulus of the complex number a int b int i",
+      "family": "P23-11.3::find the modulus of the complex number a int b int i give your answer correct to",
       "source": {
         "kind": "tasks",
         "path": "data/tasks-P23-11-3.json",
@@ -34069,7 +37244,7 @@
       "type": "generator",
       "has_markscheme": true,
       "structured": false,
-      "family": "P23-11.3::find z w where z a int b int i and w c int d int i",
+      "family": "P23-11.3::find z w where z a int b int i and w c int d int i give your answer correct to n",
       "source": {
         "kind": "tasks",
         "path": "data/tasks-P23-11-3.json",
@@ -34397,7 +37572,7 @@
       "type": "generator",
       "has_markscheme": true,
       "structured": false,
-      "family": "P23-11.5::the complex number z satisfies z a int b int i r int find the least value of z",
+      "family": "P23-11.5::the complex number z satisfies z a int b int i r int find the least value of z g",
       "source": {
         "kind": "tasks",
         "path": "data/tasks-P23-11-5.json",
@@ -34555,7 +37730,7 @@
       "type": "generator",
       "has_markscheme": true,
       "structured": false,
-      "family": "P23-2.1::solve n x m int",
+      "family": "P23-2.1::solve n x m int give your answer correct to n significant figures",
       "source": {
         "kind": "tasks",
         "path": "data/tasks-P23-2-1.json",
@@ -36349,6 +39524,54 @@
       }
     },
     {
+      "id": "P23-3.1-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "A2",
+      "subsections": [
+        "P23-3.1"
+      ],
+      "topic": "Trigonometry",
+      "chapter": "P23-3",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE1::find the exact value of n n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/P23-3.1.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "P23-3.1-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "A2",
+      "subsections": [
+        "P23-3.1"
+      ],
+      "topic": "Trigonometry",
+      "chapter": "P23-3",
+      "marks": 4,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::solve n n n for n n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/P23-3.1.html",
+        "locator": "WE2"
+      }
+    },
+    {
       "id": "P23-3.2-QC1-gen",
       "aliases": [],
       "course": "A2",
@@ -36412,6 +39635,54 @@
         "kind": "tasks",
         "path": "data/tasks-P23-3-2.json",
         "locator": "P23-3.2-QC3-gen"
+      }
+    },
+    {
+      "id": "P23-3.2-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "A2",
+      "subsections": [
+        "P23-3.2"
+      ],
+      "topic": "Trigonometry",
+      "chapter": "P23-3",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE1::find the exact value of n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/P23-3.2.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "P23-3.2-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "A2",
+      "subsections": [
+        "P23-3.2"
+      ],
+      "topic": "Trigonometry",
+      "chapter": "P23-3",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::solve n n for n n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/P23-3.2.html",
+        "locator": "WE2"
       }
     },
     {
@@ -36481,6 +39752,54 @@
       }
     },
     {
+      "id": "P23-3.3-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "A2",
+      "subsections": [
+        "P23-3.3"
+      ],
+      "topic": "Trigonometry",
+      "chapter": "P23-3",
+      "marks": 4,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE1::given that n n and is acute find the exact values of n and n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/P23-3.3.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "P23-3.3-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "A2",
+      "subsections": [
+        "P23-3.3"
+      ],
+      "topic": "Trigonometry",
+      "chapter": "P23-3",
+      "marks": 4,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::solve n for n n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/P23-3.3.html",
+        "locator": "WE2"
+      }
+    },
+    {
       "id": "P23-3.4-QC1-gen",
       "aliases": [],
       "course": "A2",
@@ -36544,6 +39863,54 @@
         "kind": "tasks",
         "path": "data/tasks-P23-3-4.json",
         "locator": "P23-3.4-QC3-gen"
+      }
+    },
+    {
+      "id": "P23-3.4-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "A2",
+      "subsections": [
+        "P23-3.4"
+      ],
+      "topic": "Trigonometry",
+      "chapter": "P23-3",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE1::prove that n n n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/P23-3.4.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "P23-3.4-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "A2",
+      "subsections": [
+        "P23-3.4"
+      ],
+      "topic": "Trigonometry",
+      "chapter": "P23-3",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::prove that cosec",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/P23-3.4.html",
+        "locator": "WE2"
       }
     },
     {
@@ -36715,6 +40082,54 @@
         "kind": "tasks",
         "path": "data/tasks-P23-3-5.json",
         "locator": "P23-3.5-QC3-gen"
+      }
+    },
+    {
+      "id": "P23-3.5-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "A2",
+      "subsections": [
+        "P23-3.5"
+      ],
+      "topic": "Trigonometry",
+      "chapter": "P23-3",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE1::express n in the form r where r n and n n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/P23-3.5.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "P23-3.5-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "A2",
+      "subsections": [
+        "P23-3.5"
+      ],
+      "topic": "Trigonometry",
+      "chapter": "P23-3",
+      "marks": 5,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::express n n in the form r where r n and n n hence solve n n n for n n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/P23-3.5.html",
+        "locator": "WE2"
       }
     },
     {
@@ -37078,7 +40493,7 @@
       "type": "generator",
       "has_markscheme": true,
       "structured": false,
-      "family": "P23-4.2::find the gradient of the curve y x n p int x q int at the point where x k int",
+      "family": "P23-4.2::find the gradient of the curve y x n p int x q int at the point where x k int gi",
       "source": {
         "kind": "tasks",
         "path": "data/tasks-P23-4-2.json",
@@ -37426,7 +40841,7 @@
       "type": "generator",
       "has_markscheme": true,
       "structured": false,
-      "family": "P23-4.4::find the gradient of the curve y a int x b int at the point where x p int",
+      "family": "P23-4.4::find the gradient of the curve y a int x b int at the point where x p int give y",
       "source": {
         "kind": "tasks",
         "path": "data/tasks-P23-4-4.json",
@@ -37448,7 +40863,7 @@
       "type": "generator",
       "has_markscheme": true,
       "structured": false,
-      "family": "P23-4.4::find the gradient of the curve y b int a int x at the point where x n",
+      "family": "P23-4.4::find the gradient of the curve y b int a int x at the point where x n give your ",
       "source": {
         "kind": "tasks",
         "path": "data/tasks-P23-4-4.json",
@@ -37851,7 +41266,7 @@
       "type": "generator",
       "has_markscheme": true,
       "structured": false,
-      "family": "P23-4.6::find the gradient of the curve x n xy y n k int at the point p int q int",
+      "family": "P23-4.6::find the gradient of the curve x n xy y n k int at the point p int q int give yo",
       "source": {
         "kind": "tasks",
         "path": "data/tasks-P23-4-6.json",
@@ -37873,7 +41288,7 @@
       "type": "generator",
       "has_markscheme": true,
       "structured": false,
-      "family": "P23-4.6::find the gradient of the curve x ny c int y n k int at the point p int q int",
+      "family": "P23-4.6::find the gradient of the curve x ny c int y n k int at the point p int q int giv",
       "source": {
         "kind": "tasks",
         "path": "data/tasks-P23-4-6.json",
@@ -38083,7 +41498,7 @@
       "type": "generator",
       "has_markscheme": true,
       "structured": false,
-      "family": "P23-4.7::the parametric equations of a curve are x k int t y t n n nn int t find the posi",
+      "family": "P23-4.7::the parametric equations of a curve are x k int t y t n nn int t find the positi",
       "source": {
         "kind": "tasks",
         "path": "data/tasks-P23-4-7.json",
@@ -40675,7 +44090,7 @@
       "type": "generator",
       "has_markscheme": true,
       "structured": false,
-      "family": "P23-8.1::find the gradient of the curve y n k int x at the point where x c int",
+      "family": "P23-8.1::find the gradient of the curve y n k int x at the point where x c int give your ",
       "source": {
         "kind": "tasks",
         "path": "data/tasks-P23-8-1.json",
@@ -40697,7 +44112,7 @@
       "type": "generator",
       "has_markscheme": true,
       "structured": false,
-      "family": "P23-8.1::find the gradient of the curve y n x a int at the point where x b int",
+      "family": "P23-8.1::find the gradient of the curve y n x a int at the point where x b int give your ",
       "source": {
         "kind": "tasks",
         "path": "data/tasks-P23-8-1.json",
@@ -40719,7 +44134,7 @@
       "type": "generator",
       "has_markscheme": true,
       "structured": false,
-      "family": "P23-8.1::find the gradient of the curve y n k int x n at the point where x c int",
+      "family": "P23-8.1::find the gradient of the curve y n k int x n at the point where x c int give you",
       "source": {
         "kind": "tasks",
         "path": "data/tasks-P23-8-1.json",
@@ -41953,7 +45368,7 @@
       "type": "generator",
       "has_markscheme": true,
       "structured": false,
-      "family": "P23-9.1::find the magnitude of the vector v pmatrix a int b int c int pmatrix",
+      "family": "P23-9.1::find the magnitude of the vector v pmatrix a int b int c int pmatrix give your a",
       "source": {
         "kind": "tasks",
         "path": "data/tasks-P23-9-1.json",
@@ -44174,6 +47589,54 @@
       }
     },
     {
+      "id": "S1-3.1-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "AS",
+      "subsections": [
+        "S1-3.1"
+      ],
+      "topic": "Measures of variation",
+      "chapter": "S1-3",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE1::the midday temperatures in c on six days were n n n n n n find the range",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/S1-3.1.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "S1-3.1-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "AS",
+      "subsections": [
+        "S1-3.1"
+      ],
+      "topic": "Measures of variation",
+      "chapter": "S1-3",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::the data set n n x n n has range n and x is less than n find x",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/S1-3.1.html",
+        "locator": "WE2"
+      }
+    },
+    {
       "id": "S1-3.2-g0",
       "aliases": [
         "AS-7-0"
@@ -44528,11 +47991,59 @@
       "type": "generator",
       "has_markscheme": true,
       "structured": false,
-      "family": "S1-3.3::the four values n n q int and q int have mean d int n find the standard deviatio",
+      "family": "S1-3.3::the four values n n q int and q int have mean m int find the standard deviation ",
       "source": {
         "kind": "tasks",
         "path": "data/tasks-S1-3-3.json",
         "locator": "S1-3.3-QC3-gen"
+      }
+    },
+    {
+      "id": "S1-3.3-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "AS",
+      "subsections": [
+        "S1-3.3"
+      ],
+      "topic": "Measures of variation",
+      "chapter": "S1-3",
+      "marks": 4,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE1::find the variance and the standard deviation of n n n n n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/S1-3.3.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "S1-3.3-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "AS",
+      "subsections": [
+        "S1-3.3"
+      ],
+      "topic": "Measures of variation",
+      "chapter": "S1-3",
+      "marks": 4,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::for n values x n and x n n find the mean and the standard deviation",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/S1-3.3.html",
+        "locator": "WE2"
       }
     },
     {
@@ -45012,7 +48523,7 @@
       "type": "generator",
       "has_markscheme": true,
       "structured": true,
-      "family": "S1-4.2::events a and b are such that p a a raw p b b raw and p a b u raw find p a b",
+      "family": "S1-4.2::events a and b are such that p a a raw p b b raw and p a b u raw find p a b give",
       "source": {
         "kind": "tasks",
         "path": "data/tasks-S1-4-2.json",
@@ -45246,7 +48757,7 @@
       "type": "generator",
       "has_markscheme": true,
       "structured": true,
-      "family": "S1-4.3::events a and b are independent with p a a raw and p b b raw find p a b",
+      "family": "S1-4.3::events a and b are independent with p a a raw and p b b raw find p a b give your",
       "source": {
         "kind": "tasks",
         "path": "data/tasks-S1-4-3.json",
@@ -45312,7 +48823,7 @@
       "type": "generator",
       "has_markscheme": true,
       "structured": false,
-      "family": "S1-4.3::a fair n int sided spinner with sides numbered n to n int is spun twice the spin",
+      "family": "S1-4.3::a fair spinner has n int equal sections numbered n to n int it is spun twice the",
       "source": {
         "kind": "tasks",
         "path": "data/tasks-S1-4-3.json",
@@ -45758,7 +49269,7 @@
       "type": "generator",
       "has_markscheme": true,
       "structured": false,
-      "family": "S1-4.5::given that p a b pa raw and p b pb raw find p a given b",
+      "family": "S1-4.5::given that p a b pa raw and p b pb raw find p a given b give your answer correct",
       "source": {
         "kind": "tasks",
         "path": "data/tasks-S1-4-5.json",
@@ -46782,7 +50293,7 @@
       "type": "generator",
       "has_markscheme": true,
       "structured": false,
-      "family": "S1-6.1::the discrete random variable x takes the values n n n int only and p x x kx find",
+      "family": "S1-6.1::the discrete random variable x takes only the integer values from n to n int inc",
       "source": {
         "kind": "tasks",
         "path": "data/tasks-S1-6-1.json",
@@ -46826,7 +50337,7 @@
       "type": "generator",
       "has_markscheme": true,
       "structured": false,
-      "family": "S1-6.1::the discrete random variable x takes the values n n n int only and p x x kx n fi",
+      "family": "S1-6.1::the discrete random variable x takes only the integer values from n to n int inc",
       "source": {
         "kind": "tasks",
         "path": "data/tasks-S1-6-1.json",
@@ -47316,7 +50827,7 @@
       "type": "generator",
       "has_markscheme": true,
       "structured": false,
-      "family": "S1-7.1::the random variable x has the distribution b n int p numn find p x n",
+      "family": "S1-7.1::the random variable x has the distribution b n int p numn find p x n give your a",
       "source": {
         "kind": "tasks",
         "path": "data/tasks-S1-7-1.json",
@@ -47338,7 +50849,7 @@
       "type": "generator",
       "has_markscheme": true,
       "structured": false,
-      "family": "S1-7.1::the random variable x has the distribution b n int p numn find p x n",
+      "family": "S1-7.1::the random variable x has the distribution b n int p numn find p x n give your a",
       "source": {
         "kind": "tasks",
         "path": "data/tasks-S1-7-1.json",
@@ -47360,7 +50871,7 @@
       "type": "generator",
       "has_markscheme": true,
       "structured": false,
-      "family": "S1-7.1::the random variable x has the distribution b n int p numn find var x",
+      "family": "S1-7.1::the random variable x has the distribution b n int p numn find var x give your a",
       "source": {
         "kind": "tasks",
         "path": "data/tasks-S1-7-1.json",
@@ -47502,7 +51013,7 @@
       "type": "generator",
       "has_markscheme": true,
       "structured": false,
-      "family": "S1-7.2::the random variable x has the distribution geo p raw find p x r int",
+      "family": "S1-7.2::the random variable x has the distribution geo p raw find p x r int give your an",
       "source": {
         "kind": "tasks",
         "path": "data/tasks-S1-7-2.json",
@@ -47524,7 +51035,7 @@
       "type": "generator",
       "has_markscheme": true,
       "structured": false,
-      "family": "S1-7.2::the random variable x has the distribution geo p raw find p x r int",
+      "family": "S1-7.2::the random variable x has the distribution geo p raw find p x r int give your an",
       "source": {
         "kind": "tasks",
         "path": "data/tasks-S1-7-2.json",
@@ -47666,7 +51177,7 @@
       "type": "fixed",
       "has_markscheme": true,
       "structured": false,
-      "family": "QC3::the probability density of x is constant and equal to n n for n x n find p n x n",
+      "family": "QC3::the probability density of x is constant and equal to n n for n x n and x also t",
       "source": {
         "kind": "theory",
         "path": "content/theory/S1-8.1.html",
@@ -47732,7 +51243,7 @@
       "type": "generator",
       "has_markscheme": true,
       "structured": false,
-      "family": "S1-8.1::for a continuous random variable x the probability density is constant and equal",
+      "family": "S1-8.1::for a continuous random variable x the probability density function is constant ",
       "source": {
         "kind": "tasks",
         "path": "data/tasks-S1-8-1.json",
@@ -48901,7 +52412,7 @@
       "type": "generator",
       "has_markscheme": true,
       "structured": false,
-      "family": "S2-2.1::the random variable x has the distribution po l dpn write down e x",
+      "family": "S2-2.1::the random variable x has the distribution po l dpn write down e x give your ans",
       "source": {
         "kind": "tasks",
         "path": "data/tasks-S2-2-1.json",
@@ -48923,7 +52434,7 @@
       "type": "generator",
       "has_markscheme": true,
       "structured": false,
-      "family": "S2-2.1::the random variable x has the distribution po l dpn write down var x",
+      "family": "S2-2.1::the random variable x has the distribution po l dpn write down var x give your a",
       "source": {
         "kind": "tasks",
         "path": "data/tasks-S2-2-1.json",
@@ -50061,6 +53572,54 @@
       }
     },
     {
+      "id": "S2-3.1-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "A2",
+      "subsections": [
+        "S2-3.1"
+      ],
+      "topic": "Linear combinations of random variables",
+      "chapter": "S2-3",
+      "marks": 4,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE1::the random variable x has e x n and var x n n find e n nx and var n nx",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/S2-3.1.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "S2-3.1-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "A2",
+      "subsections": [
+        "S2-3.1"
+      ],
+      "topic": "Linear combinations of random variables",
+      "chapter": "S2-3",
+      "marks": 5,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::the random variable x takes the values n n and n with probabilities n n n n and ",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/S2-3.1.html",
+        "locator": "WE2"
+      }
+    },
+    {
       "id": "S2-3.2-QC1-gen",
       "aliases": [],
       "course": "A2",
@@ -50124,6 +53683,30 @@
         "kind": "tasks",
         "path": "data/tasks-S2-3-2.json",
         "locator": "S2-3.2-QC3-gen"
+      }
+    },
+    {
+      "id": "S2-3.2-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "A2",
+      "subsections": [
+        "S2-3.2"
+      ],
+      "topic": "Linear combinations of random variables",
+      "chapter": "S2-3",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE1::the independent random variables x and y have e x n var x n e y n and var y n fi",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/S2-3.2.html",
+        "locator": "WE1"
       }
     },
     {
@@ -50318,6 +53901,54 @@
       }
     },
     {
+      "id": "S2-3.3-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "A2",
+      "subsections": [
+        "S2-3.3"
+      ],
+      "topic": "Linear combinations of random variables",
+      "chapter": "S2-3",
+      "marks": 4,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE1::the independent random variables x n n n and y n n n find p x y",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/S2-3.3.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "S2-3.3-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "A2",
+      "subsections": [
+        "S2-3.3"
+      ],
+      "topic": "Linear combinations of random variables",
+      "chapter": "S2-3",
+      "marks": 4,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::the mass of an apple is normally distributed with mean n g and variance n g n fi",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/S2-3.3.html",
+        "locator": "WE2"
+      }
+    },
+    {
       "id": "S2-3.4-QC1-gen",
       "aliases": [],
       "course": "A2",
@@ -50359,6 +53990,54 @@
         "kind": "tasks",
         "path": "data/tasks-S2-3-4.json",
         "locator": "S2-3.4-QC3-gen"
+      }
+    },
+    {
+      "id": "S2-3.4-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "A2",
+      "subsections": [
+        "S2-3.4"
+      ],
+      "topic": "Linear combinations of random variables",
+      "chapter": "S2-3",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE1::calls arrive at office a at a mean rate of n n per hour and at office b at a mea",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/S2-3.4.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "S2-3.4-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "A2",
+      "subsections": [
+        "S2-3.4"
+      ],
+      "topic": "Linear combinations of random variables",
+      "chapter": "S2-3",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::flaws in a roll of cloth occur at random with mean n n flaws per metre find the ",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/S2-3.4.html",
+        "locator": "WE2"
       }
     },
     {
@@ -50780,6 +54459,30 @@
       }
     },
     {
+      "id": "S2-4.2-q4",
+      "aliases": [
+        "QC4"
+      ],
+      "course": "A2",
+      "subsections": [
+        "S2-4.2"
+      ],
+      "topic": "Continuous random variables",
+      "chapter": "S2-4",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC4::the continuous random variable x has pdf f x x n for n x n f x n for n x n and f",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/S2-4.2.html",
+        "locator": "QC4"
+      }
+    },
+    {
       "id": "S2-4.2-QC1-gen",
       "aliases": [],
       "course": "A2",
@@ -50878,13 +54581,13 @@
       ],
       "topic": "Continuous random variables",
       "chapter": "S2-4",
-      "marks": 6,
-      "difficulty": "hard",
+      "marks": 5,
+      "difficulty": "medium",
       "difficulty_estimated": true,
       "type": "fixed",
       "has_markscheme": true,
       "structured": false,
-      "family": "WE1::the continuous random variable x has pdf f x x n for n x n and f x n otherwise f",
+      "family": "WE1::the continuous random variable x has probability density function f x x n for n ",
       "source": {
         "kind": "theory",
         "path": "content/theory/S2-4.2.html",
@@ -50918,9 +54621,7 @@
     {
       "id": "S2-4.2-we3",
       "aliases": [
-        "WE3",
-        "QC4",
-        "S2-4.2-q4"
+        "WE3"
       ],
       "course": "A2",
       "subsections": [
@@ -50928,13 +54629,13 @@
       ],
       "topic": "Continuous random variables",
       "chapter": "S2-4",
-      "marks": 4,
+      "marks": 3,
       "difficulty": "medium",
       "difficulty_estimated": true,
       "type": "fixed",
       "has_markscheme": true,
       "structured": false,
-      "family": "WE3::the continuous random variable x has pdf f x x n for n x n f x n for n x n and f",
+      "family": "WE3::the continuous random variable x has probability density function f x x n for n ",
       "source": {
         "kind": "theory",
         "path": "content/theory/S2-4.2.html",

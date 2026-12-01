@@ -1,0 +1,442 @@
+[
+    {
+        "id": "IGCSE-5.4-QC1-gen",
+        "section": "IGCSE-5.4",
+        "kind": "generated",
+        "title": "Writing a small number in standard form",
+        "marks": 2,
+        "source": "Theory IGCSE-5.4 Quick check 1",
+        "params": [
+            {
+                "name": "m",
+                "min": 11,
+                "max": 99,
+                "step": 1
+            },
+            {
+                "name": "k",
+                "min": 1,
+                "max": 6,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "X": "m/10*10**(-k)",
+            "M": "m/10",
+            "A": "-k"
+        },
+        "constraints": [
+            "m%10!=0"
+        ],
+        "original": {
+            "m": 36,
+            "k": 4
+        },
+        "stem": "Write {X|raw} in standard form \\(A\\times10^n\\). Write down \\(A\\) and \\(n\\).",
+        "answer": {
+            "parts": [
+                {
+                    "part": "A",
+                    "expression": "m/10",
+                    "format": "A = {M|raw}",
+                    "tolerance": 1e-09
+                },
+                {
+                    "part": "n",
+                    "expression": "-k",
+                    "format": "n = {A|int}",
+                    "accept_as": "integer"
+                }
+            ]
+        },
+        "steps": [
+            {
+                "name": "M",
+                "text_tex": "Move the decimal point until the number is between 1 and 10: \\(A={M|raw}\\)",
+                "result": "m/10",
+                "format": "raw",
+                "mark": "M1",
+                "note": "A must satisfy 1 ≤ A < 10."
+            },
+            {
+                "name": "A",
+                "text_tex": "The point moved {k|int} places to the right and the number is less than 1, so \\(n={A|int}\\)",
+                "result": "-k",
+                "format": "int",
+                "mark": "A1",
+                "note": "Small numbers have a negative power of 10."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 0.00036 = 3.6 × 10^−4"
+            },
+            {
+                "id": "cell",
+                "stem": "The width of a cell is {X|raw} cm. Write this width in standard form \\(A\\times10^n\\), and write down \\(A\\) and \\(n\\)."
+            },
+            {
+                "id": "mass",
+                "stem": "A grain of sand has a mass of {X|raw} g. Express this mass as \\(A\\times10^n\\) in standard form. State \\(A\\) and \\(n\\)."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-5.4"
+            ],
+            "topic": "Fractions, percentages and standard form",
+            "chapter": "IGCSE-5",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-5-4.json",
+                "locator": "IGCSE-5.4-QC1-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-5.4-QC2-gen",
+        "section": "IGCSE-5.4",
+        "kind": "generated",
+        "title": "Multiplying numbers in standard form",
+        "marks": 2,
+        "source": "Theory IGCSE-5.4 Quick check 2",
+        "params": [
+            {
+                "name": "a",
+                "min": 2,
+                "max": 9,
+                "step": 1
+            },
+            {
+                "name": "b",
+                "min": 2,
+                "max": 9,
+                "step": 1
+            },
+            {
+                "name": "p",
+                "min": 2,
+                "max": 9,
+                "step": 1
+            },
+            {
+                "name": "q",
+                "min": 1,
+                "max": 8,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "P": "a*b",
+            "E": "p+q",
+            "M": "a*b/10",
+            "A": "p+q+1"
+        },
+        "constraints": [
+            "a*b>=10",
+            "(a*b)%10!=0"
+        ],
+        "original": {
+            "a": 3,
+            "b": 5,
+            "p": 4,
+            "q": 3
+        },
+        "stem": "Without a calculator, work out \\(({a|int}\\times10^{{{p|int}}})\\times({b|int}\\times10^{{{q|int}}})\\). Give your answer as \\(A\\times10^n\\) in standard form and write down \\(A\\) and \\(n\\).",
+        "answer": {
+            "parts": [
+                {
+                    "part": "A",
+                    "expression": "a*b/10",
+                    "format": "A = {M|raw}",
+                    "tolerance": 1e-09
+                },
+                {
+                    "part": "n",
+                    "expression": "p+q+1",
+                    "format": "n = {A|int}",
+                    "accept_as": "integer"
+                }
+            ]
+        },
+        "steps": [
+            {
+                "name": "M",
+                "text_tex": "\\({a|int}\\times{b|int}={P|int}\\) and \\(10^{{{p|int}}}\\times10^{{{q|int}}}=10^{{{E|int}}}\\); \\({P|int}\\times10^{{{E|int}}}\\) is not in standard form",
+                "result": "a*b/10",
+                "format": "raw",
+                "mark": "M1",
+                "note": "Multiply the numbers; add the powers."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\({P|int}\\times10^{{{E|int}}}={M|raw}\\times10^{{{A|int}}}\\)",
+                "result": "p+q+1",
+                "format": "int",
+                "mark": "A1",
+                "note": "Adjust so that 1 ≤ A < 10."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: (3 × 10^4)(5 × 10^3) = 1.5 × 10^8"
+            },
+            {
+                "id": "area",
+                "stem": "A rectangle is \\({a|int}\\times10^{{{p|int}}}\\) m long and \\({b|int}\\times10^{{{q|int}}}\\) m wide. Without a calculator, find its area as \\(A\\times10^n\\) m² in standard form, and write down \\(A\\) and \\(n\\)."
+            },
+            {
+                "id": "product",
+                "stem": "Find the product of \\({a|int}\\times10^{{{p|int}}}\\) and \\({b|int}\\times10^{{{q|int}}}\\) without a calculator. Write it as \\(A\\times10^n\\) in standard form and state \\(A\\) and \\(n\\)."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-5.4"
+            ],
+            "topic": "Fractions, percentages and standard form",
+            "chapter": "IGCSE-5",
+            "marks": 2,
+            "difficulty": "medium",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-5-4.json",
+                "locator": "IGCSE-5.4-QC2-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-5.4-QC3-gen",
+        "section": "IGCSE-5.4",
+        "kind": "generated",
+        "title": "Dividing numbers in standard form",
+        "marks": 2,
+        "source": "Theory IGCSE-5.4 Quick check 3",
+        "params": [
+            {
+                "name": "d",
+                "min": 11,
+                "max": 49,
+                "step": 1
+            },
+            {
+                "name": "e",
+                "min": 2,
+                "max": 9,
+                "step": 1
+            },
+            {
+                "name": "p",
+                "min": 3,
+                "max": 9,
+                "step": 1
+            },
+            {
+                "name": "q",
+                "min": -4,
+                "max": 5,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "C": "d*e/10",
+            "D": "d/10",
+            "A": "p-q"
+        },
+        "constraints": [
+            "d*e<100",
+            "d%10!=0",
+            "p!=q"
+        ],
+        "original": {
+            "d": 21,
+            "e": 4,
+            "p": 6,
+            "q": -2
+        },
+        "stem": "Without a calculator, work out \\(({C|raw}\\times10^{{{p|int}}})\\div({D|raw}\\times10^{{{q|int}}})\\). Give your answer as \\(A\\times10^n\\) in standard form and write down \\(A\\) and \\(n\\).",
+        "answer": {
+            "parts": [
+                {
+                    "part": "A",
+                    "expression": "e",
+                    "format": "A = {e|int}",
+                    "accept_as": "integer"
+                },
+                {
+                    "part": "n",
+                    "expression": "p-q",
+                    "format": "n = {A|int}",
+                    "accept_as": "integer"
+                }
+            ]
+        },
+        "steps": [
+            {
+                "name": "E",
+                "text_tex": "\\({C|raw}\\div{D|raw}={e|int}\\)",
+                "result": "e",
+                "format": "int",
+                "mark": "M1",
+                "note": "Divide the numbers."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\(10^{{{p|int}}}\\div10^{{{q|int}}}=10^{{{A|int}}}\\), so the answer is \\({e|int}\\times10^{{{A|int}}}\\)",
+                "result": "p-q",
+                "format": "int",
+                "mark": "A1",
+                "note": "Subtract the powers; take care with a negative power."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: (8.4 × 10^6) ÷ (2.1 × 10^−2) = 4 × 10^8"
+            },
+            {
+                "id": "share",
+                "stem": "A total of \\({C|raw}\\times10^{{{p|int}}}\\) kg is shared into \\({D|raw}\\times10^{{{q|int}}}\\) equal parts. Without a calculator, find the mass of each part as \\(A\\times10^n\\) kg, and write down \\(A\\) and \\(n\\)."
+            },
+            {
+                "id": "quotient",
+                "stem": "Work out \\(\\dfrac{{{C|raw}\\times10^{{{p|int}}}}}{{{D|raw}\\times10^{{{q|int}}}}}\\) without a calculator. Write the answer as \\(A\\times10^n\\) in standard form and state \\(A\\) and \\(n\\)."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-5.4"
+            ],
+            "topic": "Fractions, percentages and standard form",
+            "chapter": "IGCSE-5",
+            "marks": 2,
+            "difficulty": "medium",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-5-4.json",
+                "locator": "IGCSE-5.4-QC3-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-5.4-PP-0580-22-FM18-Q2",
+        "section": "IGCSE-5.4",
+        "kind": "pastpaper",
+        "title": "Writing a small number in standard form",
+        "marks": 1,
+        "source": {
+            "paper": "0580/22/F/M/18 Q2",
+            "qp_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_m18_qp_22.pdf",
+            "ms_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_m18_ms_22.pdf",
+            "note": "Stem verbatim from the official QP; marks from the official MS. Question number checked against the QP."
+        },
+        "stem": "<p>Write 0.000 052 3 in standard form. [1]</p>",
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-5.4"
+            ],
+            "topic": "Fractions, percentages and standard form",
+            "chapter": "IGCSE-5",
+            "marks": 1,
+            "difficulty": "easy",
+            "type": "pp",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-5-4.json",
+                "locator": "IGCSE-5.4-PP-0580-22-FM18-Q2"
+            }
+        },
+        "marking": "manual",
+        "steps": [
+            {
+                "name": "s1",
+                "text_tex": "\\(5.23\\times10^{-5}\\)",
+                "result": "None",
+                "format": "raw",
+                "mark": "B1",
+                "note": "Official MS: 5.23 × 10^−5, 1 mark."
+            }
+        ]
+    },
+    {
+        "id": "IGCSE-5.4-PP-0580-23-MJ13-Q9",
+        "section": "IGCSE-5.4",
+        "kind": "pastpaper",
+        "title": "Calculating in standard form",
+        "marks": 4,
+        "source": {
+            "paper": "0580/23/M/J/13 Q9",
+            "qp_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_s13_qp_23.pdf",
+            "ms_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_s13_ms_23.pdf",
+            "note": "Stem verbatim from the official QP; marks from the official MS. Question number checked against the QP."
+        },
+        "stem": "<p>Calculate, giving your answers in standard form,</p><p>(a) \\(2\\times(5.5\\times10^4)\\), [2]</p><p>(b) \\((5.5\\times10^4)-(5\\times10^4)\\). [2]</p>",
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-5.4"
+            ],
+            "topic": "Fractions, percentages and standard form",
+            "chapter": "IGCSE-5",
+            "marks": 4,
+            "difficulty": "medium",
+            "type": "pp",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-5-4.json",
+                "locator": "IGCSE-5.4-PP-0580-23-MJ13-Q9"
+            }
+        },
+        "marking": "manual",
+        "steps": [
+            {
+                "name": "s1",
+                "text_tex": "(a) \\(110\\,000\\)",
+                "result": "None",
+                "format": "raw",
+                "mark": "B1",
+                "note": "Official MS: B1 for 110 000 oe, e.g. 11 × 10^4."
+            },
+            {
+                "name": "s2",
+                "text_tex": "\\(1.1\\times10^5\\)",
+                "result": "None",
+                "format": "raw",
+                "mark": "B1",
+                "note": "Official MS: 1.1 × 10^5, 2 marks."
+            },
+            {
+                "name": "s3",
+                "text_tex": "(b) \\(5000\\)",
+                "result": "None",
+                "format": "raw",
+                "mark": "B1",
+                "note": "Official MS: B1 for 5000 oe, e.g. 0.5 × 10^4."
+            },
+            {
+                "name": "s4",
+                "text_tex": "\\(5\\times10^3\\)",
+                "result": "None",
+                "format": "raw",
+                "mark": "B1",
+                "note": "Official MS: 5 × 10^3, 2 marks."
+            }
+        ]
+    }
+]

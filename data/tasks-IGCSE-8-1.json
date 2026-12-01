@@ -1,0 +1,385 @@
+[
+    {
+        "id": "IGCSE-8.1-QC1-gen",
+        "section": "IGCSE-8.1",
+        "kind": "generated",
+        "title": "Probability from counters in a bag",
+        "marks": 2,
+        "source": "Theory IGCSE-8.1 Quick check 1",
+        "params": [
+            {
+                "name": "r",
+                "min": 1,
+                "max": 9,
+                "step": 1
+            },
+            {
+                "name": "b",
+                "min": 1,
+                "max": 9,
+                "step": 1
+            },
+            {
+                "name": "w",
+                "min": 1,
+                "max": 9,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "T": "r+b+w",
+            "A": "next(t for t in range(1,r+b+w+1) if ((b)*t)%(r+b+w)==0)",
+            "N": "(b)*A/(r+b+w)"
+        },
+        "constraints": [
+            "b!=r+b+w"
+        ],
+        "original": {
+            "r": 3,
+            "b": 5,
+            "w": 4
+        },
+        "stem": "A bag holds {r|int} red, {b|int} blue and {w|int} green counters. One counter is taken at random. Find the probability that it is blue. Give your answer as a fraction \\(\\dfrac{{p}}{{q}}\\) in its simplest form and write down \\(p\\) and \\(q\\).",
+        "answer": {
+            "parts": [
+                {
+                    "part": "p",
+                    "expression": "(b)*A/(r+b+w)",
+                    "format": "p = {N|int}",
+                    "accept_as": "integer"
+                },
+                {
+                    "part": "q",
+                    "expression": "next(t for t in range(1,r+b+w+1) if ((b)*t)%(r+b+w)==0)",
+                    "format": "q = {A|int}",
+                    "accept_as": "integer"
+                }
+            ]
+        },
+        "steps": [
+            {
+                "name": "T",
+                "text_tex": "Total number of counters: \\({r|int}+{b|int}+{w|int}={T|int}\\)",
+                "result": "r+b+w",
+                "format": "int",
+                "mark": "M1",
+                "note": "Count every counter in the bag."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\(\\text{{P(blue)}}=\\dfrac{{{b|int}}}{{{T|int}}}=\\dfrac{{{N|int}}}{{{A|int}}}\\)",
+                "result": "next(t for t in range(1,r+b+w+1) if ((b)*t)%(r+b+w)==0)",
+                "format": "int",
+                "mark": "A1",
+                "note": "Write the fraction in its simplest form."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 3 red, 5 blue, 4 green, P(blue) = 5/12"
+            },
+            {
+                "id": "sweets",
+                "stem": "A jar has {r|int} red, {b|int} blue and {w|int} green sweets. A sweet is chosen at random. What is the probability that it is blue? Give your answer as a fraction \\(\\dfrac{{p}}{{q}}\\) in its simplest form and write down \\(p\\) and \\(q\\)."
+            },
+            {
+                "id": "pens",
+                "stem": "In a box there are {r|int} red pens, {b|int} blue pens and {w|int} green pens. One pen is picked at random. Find P(blue). Give your answer as a fraction \\(\\dfrac{{p}}{{q}}\\) in its simplest form and write down \\(p\\) and \\(q\\)."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-8.1"
+            ],
+            "topic": "Introduction to probability",
+            "chapter": "IGCSE-8",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-8-1.json",
+                "locator": "IGCSE-8.1-QC1-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-8.1-QC2-gen",
+        "section": "IGCSE-8.1",
+        "kind": "generated",
+        "title": "Probability that an event does not happen",
+        "marks": 2,
+        "source": "Theory IGCSE-8.1 Quick check 2",
+        "params": [
+            {
+                "name": "d",
+                "min": 5,
+                "max": 95,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "X": "d/100",
+            "A": "(100-d)/100"
+        },
+        "constraints": [
+            "d%10!=0"
+        ],
+        "original": {
+            "d": 35
+        },
+        "stem": "The probability that a train is late is {X|raw}. Find the probability that the train is not late.",
+        "answer": {
+            "expression": "(100-d)/100",
+            "format": "{A|raw}",
+            "tolerance": 1e-09
+        },
+        "steps": [
+            {
+                "name": "M",
+                "text_tex": "The train is either late or not late, so \\(\\text{{P(not late)}}=1-\\text{{P(late)}}\\)",
+                "result": "d/100",
+                "format": "raw",
+                "mark": "M1",
+                "note": "P(not A) = 1 − P(A)."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\(1-{X|raw}={A|raw}\\)",
+                "result": "(100-d)/100",
+                "format": "raw",
+                "mark": "A1",
+                "note": "Check that the two probabilities add up to 1."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 1 − 0.35 = 0.65"
+            },
+            {
+                "id": "rain",
+                "stem": "The probability that it rains tomorrow is {X|raw}. Find the probability that it does not rain tomorrow."
+            },
+            {
+                "id": "win",
+                "stem": "The probability that a team wins its next match is {X|raw}. What is the probability that the team does not win?"
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-8.1"
+            ],
+            "topic": "Introduction to probability",
+            "chapter": "IGCSE-8",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-8-1.json",
+                "locator": "IGCSE-8.1-QC2-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-8.1-QC3-gen",
+        "section": "IGCSE-8.1",
+        "kind": "generated",
+        "title": "Expected frequency",
+        "marks": 2,
+        "source": "Theory IGCSE-8.1 Quick check 3",
+        "params": [
+            {
+                "name": "a",
+                "min": 1,
+                "max": 9,
+                "step": 1
+            },
+            {
+                "name": "b",
+                "min": 3,
+                "max": 10,
+                "step": 1
+            },
+            {
+                "name": "m",
+                "min": 5,
+                "max": 30,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "n": "b*m",
+            "A": "a*m"
+        },
+        "constraints": [
+            "a<b"
+        ],
+        "original": {
+            "a": 1,
+            "b": 6,
+            "m": 20
+        },
+        "stem": "A fair spinner has {b|int} equal sections and {a|int} of them are red. The spinner is spun {n|int} times. How many times would you expect it to land on red?",
+        "answer": {
+            "expression": "a*m",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "M",
+                "text_tex": "\\(\\text{{P(red)}}=\\dfrac{{{a|int}}}{{{b|int}}}\\)",
+                "result": "a/b",
+                "format": "raw",
+                "mark": "M1",
+                "note": "Find the probability for one spin."
+            },
+            {
+                "name": "A",
+                "text_tex": "Expected number \\(={n|int}\\times\\dfrac{{{a|int}}}{{{b|int}}}={A|int}\\)",
+                "result": "a*m",
+                "format": "int",
+                "mark": "A1",
+                "note": "Multiply the probability by the number of trials."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 120 rolls, P = 1/6, 20 expected"
+            },
+            {
+                "id": "cards",
+                "stem": "A card is taken at random from {b|int} cards, {a|int} of which are marked with a star, and then put back. This is done {n|int} times. How many times would you expect to take a card with a star?"
+            },
+            {
+                "id": "wheel",
+                "stem": "A game wheel is split into {b|int} equal parts, and {a|int} of the parts win a prize. The wheel is spun {n|int} times. Estimate the number of prizes won."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-8.1"
+            ],
+            "topic": "Introduction to probability",
+            "chapter": "IGCSE-8",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-8-1.json",
+                "locator": "IGCSE-8.1-QC3-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-8.1-PP-0580-22-MJ21-Q1",
+        "section": "IGCSE-8.1",
+        "kind": "pastpaper",
+        "title": "Not winning and expected wins",
+        "marks": 2,
+        "source": {
+            "paper": "0580/22/M/J/21 Q1",
+            "qp_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_s21_qp_22.pdf",
+            "ms_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_s21_ms_22.pdf",
+            "note": "Stem verbatim from the official QP; marks from the official MS. Question number checked against the QP."
+        },
+        "stem": "<p>The probability that Jane wins a game is \\(\\dfrac{7}{10}\\).</p><p>(a) Find the probability that Jane does not win the game. [1]</p><p>(b) Jane plays this game 50 times.</p><p>Find the number of times she is expected to win the game. [1]</p>",
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-8.1"
+            ],
+            "topic": "Introduction to probability",
+            "chapter": "IGCSE-8",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "pp",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-8-1.json",
+                "locator": "IGCSE-8.1-PP-0580-22-MJ21-Q1"
+            }
+        },
+        "marking": "manual",
+        "steps": [
+            {
+                "name": "s1",
+                "text_tex": "(a) \\(1-\\dfrac{7}{10}=\\dfrac{3}{10}\\)",
+                "result": "None",
+                "format": "raw",
+                "mark": "B1",
+                "note": "Official MS: 3/10 oe, 1 mark."
+            },
+            {
+                "name": "s2",
+                "text_tex": "(b) \\(50\\times\\dfrac{7}{10}=35\\)",
+                "result": "None",
+                "format": "raw",
+                "mark": "B1",
+                "note": "Official MS: 35, 1 mark."
+            }
+        ]
+    },
+    {
+        "id": "IGCSE-8.1-PP-0580-23-MJ18-Q7",
+        "section": "IGCSE-8.1",
+        "kind": "pastpaper",
+        "title": "Estimating the number of wins",
+        "marks": 2,
+        "source": {
+            "paper": "0580/23/M/J/18 Q7",
+            "qp_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_s18_qp_23.pdf",
+            "ms_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_s18_ms_23.pdf",
+            "note": "Stem verbatim from the official QP; marks from the official MS. Question number checked against the QP."
+        },
+        "stem": "<p>The probability that Kim wins a game is 0.72.</p><p>In one year Kim will play 225 games.</p><p>Work out an estimate of the number of games Kim will win. [2]</p>",
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-8.1"
+            ],
+            "topic": "Introduction to probability",
+            "chapter": "IGCSE-8",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "pp",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-8-1.json",
+                "locator": "IGCSE-8.1-PP-0580-23-MJ18-Q7"
+            }
+        },
+        "marking": "manual",
+        "steps": [
+            {
+                "name": "s1",
+                "text_tex": "\\(225\\times0.72\\)",
+                "result": "None",
+                "format": "raw",
+                "mark": "M1",
+                "note": "Official MS: M1 for 225 × 0.72 oe."
+            },
+            {
+                "name": "s2",
+                "text_tex": "\\(162\\)",
+                "result": "None",
+                "format": "raw",
+                "mark": "A1",
+                "note": "Official MS: 162, 2 marks."
+            }
+        ]
+    }
+]

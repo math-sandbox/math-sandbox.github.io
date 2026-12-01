@@ -1,0 +1,297 @@
+[
+    {
+        "id": "IGCSE-5.1-QC1-gen",
+        "section": "IGCSE-5.1",
+        "kind": "generated",
+        "title": "Simplest form of a fraction",
+        "marks": 2,
+        "source": "Theory IGCSE-5.1 Quick check 1",
+        "params": [
+            {
+                "name": "j",
+                "min": 0,
+                "max": 9,
+                "step": 1
+            },
+            {
+                "name": "k",
+                "min": 2,
+                "max": 12,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "N": "[1,2,3,3,4,5,5,7,7,9][j]",
+            "D": "[2,3,4,5,5,6,8,8,10,10][j]",
+            "T": "k*[1,2,3,3,4,5,5,7,7,9][j]",
+            "B": "k*[2,3,4,5,5,6,8,8,10,10][j]",
+            "A": "[2,3,4,5,5,6,8,8,10,10][j]"
+        },
+        "constraints": [],
+        "original": {
+            "j": 2,
+            "k": 12
+        },
+        "stem": "Write \\(\\dfrac{{{T|int}}}{{{B|int}}}\\) in its simplest form \\(\\dfrac{{p}}{{q}}\\). Write down \\(p\\) and \\(q\\).",
+        "answer": {
+            "parts": [
+                {
+                    "part": "p",
+                    "expression": "[1,2,3,3,4,5,5,7,7,9][j]",
+                    "format": "p = {N|int}",
+                    "accept_as": "integer"
+                },
+                {
+                    "part": "q",
+                    "expression": "[2,3,4,5,5,6,8,8,10,10][j]",
+                    "format": "q = {A|int}",
+                    "accept_as": "integer"
+                }
+            ]
+        },
+        "steps": [
+            {
+                "name": "N",
+                "text_tex": "The HCF of {T|int} and {B|int} is {k|int}, so \\(p={T|int}\\div{k|int}={N|int}\\)",
+                "result": "[1,2,3,3,4,5,5,7,7,9][j]",
+                "format": "int",
+                "mark": "M1",
+                "note": "Divide the numerator and the denominator by their HCF."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\(q={B|int}\\div{k|int}={A|int}\\), giving \\(\\dfrac{{{N|int}}}{{{A|int}}}\\)",
+                "result": "[2,3,4,5,5,6,8,8,10,10][j]",
+                "format": "int",
+                "mark": "A1",
+                "note": "The new numerator and denominator have no common factor other than 1."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 36/48 = 3/4"
+            },
+            {
+                "id": "cancel",
+                "stem": "Cancel \\(\\dfrac{{{T|int}}}{{{B|int}}}\\) fully to \\(\\dfrac{{p}}{{q}}\\). State \\(p\\) and \\(q\\)."
+            },
+            {
+                "id": "lowest",
+                "stem": "Express \\(\\dfrac{{{T|int}}}{{{B|int}}}\\) in its lowest terms as \\(\\dfrac{{p}}{{q}}\\), and write down \\(p\\) and \\(q\\)."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-5.1"
+            ],
+            "topic": "Fractions, percentages and standard form",
+            "chapter": "IGCSE-5",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-5-1.json",
+                "locator": "IGCSE-5.1-QC1-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-5.1-QC2-gen",
+        "section": "IGCSE-5.1",
+        "kind": "generated",
+        "title": "Missing number in equivalent fractions",
+        "marks": 2,
+        "source": "Theory IGCSE-5.1 Quick check 2",
+        "params": [
+            {
+                "name": "a",
+                "min": 1,
+                "max": 11,
+                "step": 1
+            },
+            {
+                "name": "b",
+                "min": 3,
+                "max": 12,
+                "step": 1
+            },
+            {
+                "name": "k",
+                "min": 2,
+                "max": 9,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "M": "b*k",
+            "A": "a*k"
+        },
+        "constraints": [
+            "a<b"
+        ],
+        "original": {
+            "a": 3,
+            "b": 8,
+            "k": 7
+        },
+        "stem": "Find the missing number: \\(\\dfrac{{{a|int}}}{{{b|int}}}=\\dfrac{{\\square}}{{{M|int}}}\\).",
+        "answer": {
+            "expression": "a*k",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "K",
+                "text_tex": "\\({M|int}\\div{b|int}={k|int}\\), so the denominator was multiplied by {k|int}",
+                "result": "k",
+                "format": "int",
+                "mark": "M1",
+                "note": "Find the multiplier from the denominators."
+            },
+            {
+                "name": "A",
+                "text_tex": "Multiply the numerator by the same number: \\({a|int}\\times{k|int}={A|int}\\)",
+                "result": "a*k",
+                "format": "int",
+                "mark": "A1",
+                "note": "Same multiplier top and bottom."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 3/8 = 21/56"
+            },
+            {
+                "id": "pizza",
+                "stem": "\\(\\dfrac{{{a|int}}}{{{b|int}}}\\) of a pizza is the same amount as how many pieces out of {M|int} equal pieces?"
+            },
+            {
+                "id": "equiv",
+                "stem": "Complete the equivalent fraction \\(\\dfrac{{{a|int}}}{{{b|int}}}=\\dfrac{{x}}{{{M|int}}}\\) by finding \\(x\\)."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-5.1"
+            ],
+            "topic": "Fractions, percentages and standard form",
+            "chapter": "IGCSE-5",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-5-1.json",
+                "locator": "IGCSE-5.1-QC2-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-5.1-QC3-gen",
+        "section": "IGCSE-5.1",
+        "kind": "generated",
+        "title": "A fraction of a group in simplest form",
+        "marks": 2,
+        "source": "Theory IGCSE-5.1 Quick check 3",
+        "params": [
+            {
+                "name": "j",
+                "min": 0,
+                "max": 9,
+                "step": 1
+            },
+            {
+                "name": "k",
+                "min": 2,
+                "max": 6,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "T": "k*[2,3,4,5,5,6,8,8,10,10][j]",
+            "G": "k*([2,3,4,5,5,6,8,8,10,10][j]-[1,2,3,3,4,5,5,7,7,9][j])",
+            "Y": "k*[1,2,3,3,4,5,5,7,7,9][j]",
+            "N": "[1,2,3,3,4,5,5,7,7,9][j]",
+            "A": "[2,3,4,5,5,6,8,8,10,10][j]"
+        },
+        "constraints": [],
+        "original": {
+            "j": 3,
+            "k": 6
+        },
+        "stem": "There are {T|int} students in a class and {G|int} of them are girls. What fraction of the class are boys? Give it in its simplest form \\(\\dfrac{{p}}{{q}}\\) and write down \\(p\\) and \\(q\\).",
+        "answer": {
+            "parts": [
+                {
+                    "part": "p",
+                    "expression": "[1,2,3,3,4,5,5,7,7,9][j]",
+                    "format": "p = {N|int}",
+                    "accept_as": "integer"
+                },
+                {
+                    "part": "q",
+                    "expression": "[2,3,4,5,5,6,8,8,10,10][j]",
+                    "format": "q = {A|int}",
+                    "accept_as": "integer"
+                }
+            ]
+        },
+        "steps": [
+            {
+                "name": "Y",
+                "text_tex": "Boys: \\({T|int}-{G|int}={Y|int}\\), so the fraction is \\(\\dfrac{{{Y|int}}}{{{T|int}}}\\)",
+                "result": "k*[1,2,3,3,4,5,5,7,7,9][j]",
+                "format": "int",
+                "mark": "M1",
+                "note": "The question asks about boys, not girls."
+            },
+            {
+                "name": "A",
+                "text_tex": "Divide by the HCF {k|int}: \\(\\dfrac{{{N|int}}}{{{A|int}}}\\)",
+                "result": "[2,3,4,5,5,6,8,8,10,10][j]",
+                "format": "int",
+                "mark": "A1",
+                "note": "Simplest form: no common factor other than 1."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 18 boys out of 30 = 3/5"
+            },
+            {
+                "id": "club",
+                "stem": "A club has {T|int} members and {G|int} of them are adults. The rest are children. Write the fraction of members who are children in its simplest form \\(\\dfrac{{p}}{{q}}\\), and write down \\(p\\) and \\(q\\)."
+            },
+            {
+                "id": "box",
+                "stem": "A box holds {T|int} pens and {G|int} of them are blue. The others are black. What fraction of the pens are black? Simplify to \\(\\dfrac{{p}}{{q}}\\) and write down \\(p\\) and \\(q\\)."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-5.1"
+            ],
+            "topic": "Fractions, percentages and standard form",
+            "chapter": "IGCSE-5",
+            "marks": 2,
+            "difficulty": "medium",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-5-1.json",
+                "locator": "IGCSE-5.1-QC3-gen"
+            }
+        }
+    }
+]

@@ -1,0 +1,90 @@
+[
+  {
+    "section": "IGCSE-7.1",
+    "q": "QC1",
+    "answer": 60,
+    "accept_as": "integer"
+  },
+  {
+    "section": "IGCSE-7.1",
+    "q": "QC2",
+    "answer": 78.5,
+    "accept_as": "sf",
+    "sf": 3
+  },
+  {
+    "section": "IGCSE-7.1",
+    "q": "QC3",
+    "answer": 12.6,
+    "accept_as": "sf",
+    "sf": 3
+  },
+  {
+    "section": "IGCSE-7.2",
+    "q": "QC1a",
+    "answer": 8,
+    "accept_as": "integer"
+  },
+  {
+    "section": "IGCSE-7.2",
+    "q": "QC1b",
+    "answer": 18,
+    "accept_as": "integer"
+  },
+  {
+    "section": "IGCSE-7.2",
+    "q": "QC1c",
+    "answer": 12,
+    "accept_as": "integer"
+  },
+  {
+    "section": "IGCSE-7.2",
+    "q": "QC2a",
+    "answer": 6,
+    "accept_as": "integer"
+  },
+  {
+    "section": "IGCSE-7.2",
+    "q": "QC2b",
+    "answer": 10,
+    "accept_as": "integer"
+  },
+  {
+    "section": "IGCSE-7.2",
+    "q": "QC2c",
+    "answer": 6,
+    "accept_as": "integer"
+  },
+  {
+    "section": "IGCSE-7.2",
+    "q": "QC3",
+    "answer": 96,
+    "accept_as": "integer"
+  },
+  {
+    "section": "IGCSE-7.3",
+    "q": "QC1a",
+    "answer": 60,
+    "accept_as": "integer"
+  },
+  {
+    "section": "IGCSE-7.3",
+    "q": "QC1b",
+    "answer": 94,
+    "accept_as": "integer"
+  },
+  {
+    "section": "IGCSE-7.3",
+    "q": "QC2",
+    "answer": 283,
+    "accept_as": "sf",
+    "sf": 3
+  },
+  {
+    "section": "IGCSE-7.3",
+    "q": "QC3",
+    "answer": 302,
+    "accept_as": "sf",
+    "sf": 3
+  }
+]

@@ -1,0 +1,291 @@
+[
+    {
+        "id": "IGCSE-7.2-QC1-gen",
+        "section": "IGCSE-7.2",
+        "kind": "generated",
+        "title": "Faces, edges and vertices of a prism",
+        "marks": 3,
+        "source": "Theory IGCSE-7.2 Quick check 1",
+        "params": [
+            {
+                "name": "n",
+                "min": 3,
+                "max": 12,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "F": "n+2",
+            "E": "3*n",
+            "A": "2*n"
+        },
+        "constraints": [],
+        "original": {
+            "n": 6
+        },
+        "stem": "A prism has a cross-section that is a polygon with {n|int} sides. Write down the number of faces \\(F\\), edges \\(E\\) and vertices \\(V\\).",
+        "answer": {
+            "parts": [
+                {
+                    "part": "F",
+                    "expression": "n+2",
+                    "format": "F = {F|int}",
+                    "accept_as": "integer"
+                },
+                {
+                    "part": "E",
+                    "expression": "3*n",
+                    "format": "E = {E|int}",
+                    "accept_as": "integer"
+                },
+                {
+                    "part": "V",
+                    "expression": "2*n",
+                    "format": "V = {A|int}",
+                    "accept_as": "integer"
+                }
+            ]
+        },
+        "steps": [
+            {
+                "name": "F",
+                "text_tex": "Two ends and {n|int} side faces: \\(F={n|int}+2={F|int}\\)",
+                "result": "n+2",
+                "format": "int",
+                "mark": "B1",
+                "note": "Count the two end faces."
+            },
+            {
+                "name": "E",
+                "text_tex": "{n|int} edges on each end and {n|int} along the length: \\(E={E|int}\\)",
+                "result": "3*n",
+                "format": "int",
+                "mark": "B1",
+                "note": "Do not forget the edges along the length."
+            },
+            {
+                "name": "A",
+                "text_tex": "{n|int} vertices on each end: \\(V={A|int}\\)",
+                "result": "2*n",
+                "format": "int",
+                "mark": "A1",
+                "note": "Each vertex is on one of the ends."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: hexagonal prism, F = 8, E = 18, V = 12"
+            },
+            {
+                "id": "box",
+                "stem": "A gift box is a prism. Each end of the box is a polygon with {n|int} sides. How many faces \\(F\\), edges \\(E\\) and vertices \\(V\\) does it have?"
+            },
+            {
+                "id": "count",
+                "stem": "For a prism whose cross-section is a polygon with {n|int} sides, find the number of faces \\(F\\), edges \\(E\\) and vertices \\(V\\)."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-7.2"
+            ],
+            "topic": "Perimeter, area and volume",
+            "chapter": "IGCSE-7",
+            "marks": 3,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-7-2.json",
+                "locator": "IGCSE-7.2-QC1-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-7.2-QC2-gen",
+        "section": "IGCSE-7.2",
+        "kind": "generated",
+        "title": "Faces, edges and vertices of a pyramid",
+        "marks": 3,
+        "source": "Theory IGCSE-7.2 Quick check 2",
+        "params": [
+            {
+                "name": "n",
+                "min": 3,
+                "max": 12,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "F": "n+1",
+            "E": "2*n",
+            "A": "n+1"
+        },
+        "constraints": [],
+        "original": {
+            "n": 5
+        },
+        "stem": "A pyramid has a base that is a polygon with {n|int} sides. Write down the number of faces \\(F\\), edges \\(E\\) and vertices \\(V\\).",
+        "answer": {
+            "parts": [
+                {
+                    "part": "F",
+                    "expression": "n+1",
+                    "format": "F = {F|int}",
+                    "accept_as": "integer"
+                },
+                {
+                    "part": "E",
+                    "expression": "2*n",
+                    "format": "E = {E|int}",
+                    "accept_as": "integer"
+                },
+                {
+                    "part": "V",
+                    "expression": "n+1",
+                    "format": "V = {A|int}",
+                    "accept_as": "integer"
+                }
+            ]
+        },
+        "steps": [
+            {
+                "name": "F",
+                "text_tex": "The base and {n|int} triangles: \\(F={F|int}\\)",
+                "result": "n+1",
+                "format": "int",
+                "mark": "B1",
+                "note": "Count the base."
+            },
+            {
+                "name": "E",
+                "text_tex": "{n|int} edges round the base and {n|int} up to the apex: \\(E={E|int}\\)",
+                "result": "2*n",
+                "format": "int",
+                "mark": "B1",
+                "note": "Each base vertex is joined to the apex."
+            },
+            {
+                "name": "A",
+                "text_tex": "{n|int} base vertices and the apex: \\(V={A|int}\\)",
+                "result": "n+1",
+                "format": "int",
+                "mark": "A1",
+                "note": "Include the apex."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: pentagonal pyramid, F = 6, E = 10, V = 6"
+            },
+            {
+                "id": "tent",
+                "stem": "A tent has the shape of a pyramid. Its base is a polygon with {n|int} sides. How many faces \\(F\\), edges \\(E\\) and vertices \\(V\\) does it have?"
+            },
+            {
+                "id": "solid",
+                "stem": "Find the number of faces \\(F\\), edges \\(E\\) and vertices \\(V\\) of a pyramid whose base has {n|int} sides."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-7.2"
+            ],
+            "topic": "Perimeter, area and volume",
+            "chapter": "IGCSE-7",
+            "marks": 3,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-7-2.json",
+                "locator": "IGCSE-7.2-QC2-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-7.2-QC3-gen",
+        "section": "IGCSE-7.2",
+        "kind": "generated",
+        "title": "Area of the net of a cube",
+        "marks": 2,
+        "source": "Theory IGCSE-7.2 Quick check 3",
+        "params": [
+            {
+                "name": "x",
+                "min": 2,
+                "max": 15,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "Q": "x**2",
+            "A": "6*x**2"
+        },
+        "constraints": [],
+        "original": {
+            "x": 4
+        },
+        "stem": "A cube has edges of length {x|int} cm. Find the area of its net in cm².",
+        "answer": {
+            "expression": "6*x**2",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "Q",
+                "text_tex": "Each face is a square: \\({x|int}\\times{x|int}={Q|int}\\)",
+                "result": "x**2",
+                "format": "int",
+                "mark": "M1",
+                "note": "A cube net has 6 equal squares."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\(6\\times{Q|int}={A|int}\\)",
+                "result": "6*x**2",
+                "format": "int",
+                "mark": "A1",
+                "note": "The area of the net is the surface area of the cube."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: edge 4, area 96"
+            },
+            {
+                "id": "card",
+                "stem": "A net for a cube with edge {x|int} cm is cut from card with no waste. What area of card, in cm², is used?"
+            },
+            {
+                "id": "surface",
+                "stem": "The net of a cube is made of squares of side {x|int} cm. Work out the total area of the net in cm²."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-7.2"
+            ],
+            "topic": "Perimeter, area and volume",
+            "chapter": "IGCSE-7",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-7-2.json",
+                "locator": "IGCSE-7.2-QC3-gen"
+            }
+        }
+    }
+]

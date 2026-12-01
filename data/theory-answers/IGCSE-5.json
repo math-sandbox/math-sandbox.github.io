@@ -1,0 +1,116 @@
+[
+  {
+    "section": "IGCSE-5.1",
+    "q": "QC1a",
+    "answer": 3,
+    "accept_as": "integer"
+  },
+  {
+    "section": "IGCSE-5.1",
+    "q": "QC1b",
+    "answer": 4,
+    "accept_as": "integer"
+  },
+  {
+    "section": "IGCSE-5.1",
+    "q": "QC2",
+    "answer": 21,
+    "accept_as": "integer"
+  },
+  {
+    "section": "IGCSE-5.1",
+    "q": "QC3a",
+    "answer": 3,
+    "accept_as": "integer"
+  },
+  {
+    "section": "IGCSE-5.1",
+    "q": "QC3b",
+    "answer": 5,
+    "accept_as": "integer"
+  },
+  {
+    "section": "IGCSE-5.2",
+    "q": "QC1",
+    "answer": 51,
+    "accept_as": "integer"
+  },
+  {
+    "section": "IGCSE-5.2",
+    "q": "QC2a",
+    "answer": 29,
+    "accept_as": "integer"
+  },
+  {
+    "section": "IGCSE-5.2",
+    "q": "QC2b",
+    "answer": 24,
+    "accept_as": "integer"
+  },
+  {
+    "section": "IGCSE-5.2",
+    "q": "QC3a",
+    "answer": 2,
+    "accept_as": "integer"
+  },
+  {
+    "section": "IGCSE-5.2",
+    "q": "QC3b",
+    "answer": 3,
+    "accept_as": "integer"
+  },
+  {
+    "section": "IGCSE-5.3",
+    "q": "QC1",
+    "answer": 91,
+    "accept_as": "integer"
+  },
+  {
+    "section": "IGCSE-5.3",
+    "q": "QC2",
+    "answer": 15,
+    "accept_as": "integer"
+  },
+  {
+    "section": "IGCSE-5.3",
+    "q": "QC3",
+    "answer": 120,
+    "accept_as": "integer"
+  },
+  {
+    "section": "IGCSE-5.4",
+    "q": "QC1a",
+    "answer": 3.6,
+    "tolerance": 1e-09
+  },
+  {
+    "section": "IGCSE-5.4",
+    "q": "QC1b",
+    "answer": -4,
+    "accept_as": "integer"
+  },
+  {
+    "section": "IGCSE-5.4",
+    "q": "QC2a",
+    "answer": 1.5,
+    "tolerance": 1e-09
+  },
+  {
+    "section": "IGCSE-5.4",
+    "q": "QC2b",
+    "answer": 8,
+    "accept_as": "integer"
+  },
+  {
+    "section": "IGCSE-5.4",
+    "q": "QC3a",
+    "answer": 4,
+    "accept_as": "integer"
+  },
+  {
+    "section": "IGCSE-5.4",
+    "q": "QC3b",
+    "answer": 8,
+    "accept_as": "integer"
+  }
+]

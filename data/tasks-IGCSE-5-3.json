@@ -1,0 +1,409 @@
+[
+    {
+        "id": "IGCSE-5.3-QC1-gen",
+        "section": "IGCSE-5.3",
+        "kind": "generated",
+        "title": "Percentage of an amount",
+        "marks": 2,
+        "source": "Theory IGCSE-5.3 Quick check 1",
+        "params": [
+            {
+                "name": "p",
+                "min": 5,
+                "max": 95,
+                "step": 5
+            },
+            {
+                "name": "n",
+                "min": 1,
+                "max": 30,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "N": "20*n",
+            "A": "p*20*n/100"
+        },
+        "constraints": [],
+        "original": {
+            "p": 35,
+            "n": 13
+        },
+        "stem": "Work out \\({p|int}\\%\\) of {N|int}.",
+        "answer": {
+            "expression": "p*20*n/100",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "M",
+                "text_tex": "\\({p|int}\\%=\\dfrac{{{p|int}}}{{100}}\\)",
+                "result": "p/100",
+                "format": "raw",
+                "mark": "M1",
+                "note": "Write the percentage as a fraction or decimal."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\(\\dfrac{{{p|int}}}{{100}}\\times{N|int}={A|int}\\)",
+                "result": "p*20*n/100",
+                "format": "int",
+                "mark": "A1",
+                "note": "Multiply."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 35% of 260 = 91"
+            },
+            {
+                "id": "survey",
+                "stem": "{N|int} people answer a survey and {p|int}% of them say yes. How many people say yes?"
+            },
+            {
+                "id": "land",
+                "stem": "A farm has {N|int} hectares and {p|int}% of the land is used for rice. How many hectares is that?"
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-5.3"
+            ],
+            "topic": "Fractions, percentages and standard form",
+            "chapter": "IGCSE-5",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-5-3.json",
+                "locator": "IGCSE-5.3-QC1-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-5.3-QC2-gen",
+        "section": "IGCSE-5.3",
+        "kind": "generated",
+        "title": "Percentage change",
+        "marks": 2,
+        "source": "Theory IGCSE-5.3 Quick check 2",
+        "params": [
+            {
+                "name": "n",
+                "min": 1,
+                "max": 20,
+                "step": 1
+            },
+            {
+                "name": "p",
+                "min": 5,
+                "max": 60,
+                "step": 5
+            }
+        ],
+        "derived": {
+            "O": "20*n",
+            "C": "20*n*p/100",
+            "V": "20*n+20*n*p/100",
+            "A": "p"
+        },
+        "constraints": [
+            "(20*n*p)%100==0"
+        ],
+        "original": {
+            "n": 4,
+            "p": 15
+        },
+        "stem": "The number of members of a club rises from {O|int} to {V|int}. Find the percentage increase.",
+        "answer": {
+            "expression": "p",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "C",
+                "text_tex": "Change: \\({V|int}-{O|int}={C|int}\\)",
+                "result": "20*n*p/100",
+                "format": "int",
+                "mark": "M1",
+                "note": "Find the increase first."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\(\\dfrac{{{C|int}}}{{{O|int}}}\\times100={A|int}\\%\\)",
+                "result": "p",
+                "format": "int",
+                "mark": "A1",
+                "note": "Divide by the original value."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 80 to 92 is a 15% increase"
+            },
+            {
+                "id": "price",
+                "stem": "The price of a ticket goes up from {O|int} baht to {V|int} baht. Work out the percentage increase."
+            },
+            {
+                "id": "plant",
+                "stem": "A plant grows from {O|int} mm to {V|int} mm tall. Find the percentage increase in its height."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-5.3"
+            ],
+            "topic": "Fractions, percentages and standard form",
+            "chapter": "IGCSE-5",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-5-3.json",
+                "locator": "IGCSE-5.3-QC2-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-5.3-QC3-gen",
+        "section": "IGCSE-5.3",
+        "kind": "generated",
+        "title": "Reverse percentage (Extended)",
+        "marks": 2,
+        "source": "Theory IGCSE-5.3 Quick check 3",
+        "params": [
+            {
+                "name": "n",
+                "min": 1,
+                "max": 25,
+                "step": 1
+            },
+            {
+                "name": "p",
+                "min": 5,
+                "max": 50,
+                "step": 5
+            }
+        ],
+        "derived": {
+            "V": "20*n*(100+p)/100",
+            "M": "(100+p)/100",
+            "A": "20*n"
+        },
+        "constraints": [
+            "(20*n*(100+p))%100==0"
+        ],
+        "original": {
+            "n": 6,
+            "p": 25
+        },
+        "stem": "After an increase of {p|int}%, a value is {V|int}. Find the value before the increase.",
+        "answer": {
+            "expression": "20*n",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "M",
+                "text_tex": "Multiplier \\({M|raw}\\), so \\({M|raw}\\times x={V|int}\\)",
+                "result": "(100+p)/100",
+                "format": "raw",
+                "mark": "M1",
+                "note": "The new value is (100 + p)% of the original."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\(x={V|int}\\div{M|raw}={A|int}\\)",
+                "result": "20*n",
+                "format": "int",
+                "mark": "A1",
+                "note": "Divide by the multiplier; do not take p% of the new value."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 150 after a 25% increase was 120"
+            },
+            {
+                "id": "pop",
+                "stem": "The population of a village increased by {p|int}% and is now {V|int}. What was the population before the increase?"
+            },
+            {
+                "id": "salary",
+                "stem": "After a pay rise of {p|int}%, a worker earns {V|int} dollars a week. How much did the worker earn each week before the rise?"
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-5.3"
+            ],
+            "topic": "Fractions, percentages and standard form",
+            "chapter": "IGCSE-5",
+            "marks": 2,
+            "difficulty": "hard",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-5-3.json",
+                "locator": "IGCSE-5.3-QC3-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-5.3-PP-0580-22-MJ22-Q7",
+        "section": "IGCSE-5.3",
+        "kind": "pastpaper",
+        "title": "Sale price after a percentage decrease",
+        "marks": 2,
+        "source": {
+            "paper": "0580/22/M/J/22 Q7",
+            "qp_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_s22_qp_22.pdf",
+            "ms_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_s22_ms_22.pdf",
+            "note": "Stem verbatim from the official QP; marks from the official MS. Question number checked against the QP."
+        },
+        "stem": "<p>The price of a coat is $126.</p><p>In a sale, this price is reduced by 18%.</p><p>Find the sale price of the coat. [2]</p>",
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-5.3"
+            ],
+            "topic": "Fractions, percentages and standard form",
+            "chapter": "IGCSE-5",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "pp",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-5-3.json",
+                "locator": "IGCSE-5.3-PP-0580-22-MJ22-Q7"
+            }
+        },
+        "marking": "manual",
+        "steps": [
+            {
+                "name": "s1",
+                "text_tex": "\\(126\\times\\left(1-\\dfrac{18}{100}\\right)\\) or \\(18\\%\\) of \\(126=22.68\\)",
+                "result": "None",
+                "format": "raw",
+                "mark": "M1",
+                "note": "Official MS: M1 for 126 × (1 − 18/100) oe or B1 for 22.68."
+            },
+            {
+                "name": "s2",
+                "text_tex": "\\(103.32\\)",
+                "result": "None",
+                "format": "raw",
+                "mark": "A1",
+                "note": "Official MS: 103.32 cao, 2 marks."
+            }
+        ]
+    },
+    {
+        "id": "IGCSE-5.3-PP-0580-21-MJ19-Q1",
+        "section": "IGCSE-5.3",
+        "kind": "pastpaper",
+        "title": "One amount as a percentage of another",
+        "marks": 1,
+        "source": {
+            "paper": "0580/21/M/J/19 Q1",
+            "qp_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_s19_qp_21.pdf",
+            "ms_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_s19_ms_21.pdf",
+            "note": "Stem verbatim from the official QP; marks from the official MS. Question number checked against the QP."
+        },
+        "stem": "<p>Work out $1.20 as a percentage of $16. [1]</p>",
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-5.3"
+            ],
+            "topic": "Fractions, percentages and standard form",
+            "chapter": "IGCSE-5",
+            "marks": 1,
+            "difficulty": "easy",
+            "type": "pp",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-5-3.json",
+                "locator": "IGCSE-5.3-PP-0580-21-MJ19-Q1"
+            }
+        },
+        "marking": "manual",
+        "steps": [
+            {
+                "name": "s1",
+                "text_tex": "\\(\\dfrac{1.20}{16}\\times100=7.5\\%\\)",
+                "result": "None",
+                "format": "raw",
+                "mark": "B1",
+                "note": "Official MS: 7.5 oe, 1 mark."
+            }
+        ]
+    },
+    {
+        "id": "IGCSE-5.3-PP-0580-23-MJ10-Q5",
+        "section": "IGCSE-5.3",
+        "kind": "pastpaper",
+        "title": "Reverse percentage: original cost (Extended)",
+        "marks": 2,
+        "source": {
+            "paper": "0580/23/M/J/10 Q5",
+            "qp_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_s10_qp_23.pdf",
+            "ms_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_s10_ms_23.pdf",
+            "note": "Stem verbatim from the official QP; marks from the official MS. Question number checked against the QP."
+        },
+        "stem": "<p>Amalie makes a profit of 20% when she sells a shirt for $21.60.</p><p>Calculate how much Amalie paid for the shirt. [2]</p>",
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-5.3"
+            ],
+            "topic": "Fractions, percentages and standard form",
+            "chapter": "IGCSE-5",
+            "marks": 2,
+            "difficulty": "medium",
+            "type": "pp",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-5-3.json",
+                "locator": "IGCSE-5.3-PP-0580-23-MJ10-Q5"
+            }
+        },
+        "marking": "manual",
+        "steps": [
+            {
+                "name": "s1",
+                "text_tex": "\\(21.6\\div1.2\\)",
+                "result": "None",
+                "format": "raw",
+                "mark": "M1",
+                "note": "Official MS: M1 for 21.6 ÷ 1.2 oe."
+            },
+            {
+                "name": "s2",
+                "text_tex": "\\(18\\)",
+                "result": "None",
+                "format": "raw",
+                "mark": "A1",
+                "note": "Official MS: 18, 2 marks."
+            }
+        ]
+    }
+]

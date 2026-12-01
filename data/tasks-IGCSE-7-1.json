@@ -1,0 +1,318 @@
+[
+    {
+        "id": "IGCSE-7.1-QC1-gen",
+        "section": "IGCSE-7.1",
+        "kind": "generated",
+        "title": "Area of a trapezium",
+        "marks": 2,
+        "source": "Theory IGCSE-7.1 Quick check 1",
+        "params": [
+            {
+                "name": "a",
+                "min": 2,
+                "max": 15,
+                "step": 1
+            },
+            {
+                "name": "b",
+                "min": 3,
+                "max": 20,
+                "step": 1
+            },
+            {
+                "name": "h",
+                "min": 2,
+                "max": 12,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "T": "a+b",
+            "A": "(a+b)*h/2"
+        },
+        "constraints": [
+            "a<b",
+            "((a+b)*h)%2==0"
+        ],
+        "original": {
+            "a": 7,
+            "b": 13,
+            "h": 6
+        },
+        "stem": "A trapezium has parallel sides {a|int} cm and {b|int} cm, and the perpendicular distance between them is {h|int} cm. Find its area in cm².",
+        "answer": {
+            "expression": "(a+b)*h/2",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "T",
+                "text_tex": "Add the parallel sides: \\({a|int}+{b|int}={T|int}\\)",
+                "result": "a+b",
+                "format": "int",
+                "mark": "M1",
+                "note": "Add the parallel sides first."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\(A=\\dfrac{{1}}{{2}}\\times{T|int}\\times{h|int}={A|int}\\)",
+                "result": "(a+b)*h/2",
+                "format": "int",
+                "mark": "A1",
+                "note": "Use the perpendicular height, not a slant side."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: parallel sides 7 and 13, height 6, area 60"
+            },
+            {
+                "id": "garden",
+                "stem": "A garden bed is a trapezium. Its parallel sides are {a|int} m and {b|int} m long and they are {h|int} m apart. Find the area of the bed in m²."
+            },
+            {
+                "id": "trap",
+                "stem": "Work out the area of a trapezium with parallel sides of length {a|int} cm and {b|int} cm and perpendicular height {h|int} cm. Give the area in cm²."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-7.1"
+            ],
+            "topic": "Perimeter, area and volume",
+            "chapter": "IGCSE-7",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-7-1.json",
+                "locator": "IGCSE-7.1-QC1-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-7.1-QC2-gen",
+        "section": "IGCSE-7.1",
+        "kind": "generated",
+        "title": "Area of a circle",
+        "marks": 2,
+        "source": "Theory IGCSE-7.1 Quick check 2",
+        "params": [
+            {
+                "name": "r",
+                "min": 2,
+                "max": 25,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "Q": "r**2",
+            "A": "3.141592653589793*r**2"
+        },
+        "constraints": [],
+        "original": {
+            "r": 5
+        },
+        "stem": "Find the area of a circle of radius {r|int} cm. Give your answer correct to 3 significant figures.",
+        "answer": {
+            "expression": "3.141592653589793*r**2",
+            "format": "{A|sf3z}",
+            "accept_as": "sf",
+            "sf": 3
+        },
+        "steps": [
+            {
+                "name": "Q",
+                "text_tex": "\\(A=\\pi r^2=\\pi\\times{r|int}^2={Q|int}\\pi\\)",
+                "result": "r**2",
+                "format": "int",
+                "mark": "M1",
+                "note": "Square the radius, not the diameter."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\({Q|int}\\pi\\approx{A|sf3z}\\) cm² (3 s.f.)",
+                "result": "3.141592653589793*r**2",
+                "format": "sf3z",
+                "mark": "A1",
+                "note": "Round only at the end."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: radius 5, area 78.5"
+            },
+            {
+                "id": "table",
+                "stem": "A round table top has a radius of {r|int} cm. Find the area of the table top in cm². Give your answer correct to 3 significant figures."
+            },
+            {
+                "id": "pond",
+                "stem": "A circular pond has radius {r|int} m. Work out the area of the surface of the pond in m². Give your answer correct to 3 significant figures."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-7.1"
+            ],
+            "topic": "Perimeter, area and volume",
+            "chapter": "IGCSE-7",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-7-1.json",
+                "locator": "IGCSE-7.1-QC2-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-7.1-QC3-gen",
+        "section": "IGCSE-7.1",
+        "kind": "generated",
+        "title": "Arc length of a sector (Extended)",
+        "marks": 2,
+        "source": "Theory IGCSE-7.1 Quick check 3",
+        "params": [
+            {
+                "name": "t",
+                "min": 4,
+                "max": 70,
+                "step": 1
+            },
+            {
+                "name": "r",
+                "min": 3,
+                "max": 20,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "D": "5*t",
+            "L": "5*t*2*3.141592653589793*r/360",
+            "A": "5*t*2*3.141592653589793*r/360"
+        },
+        "constraints": [
+            "(360%(5*t))!=0"
+        ],
+        "original": {
+            "t": 16,
+            "r": 9
+        },
+        "stem": "A sector has radius {r|int} cm and angle \\({D|int}^\\circ\\). Find its arc length. Give your answer correct to 3 significant figures.",
+        "answer": {
+            "expression": "5*t*2*3.141592653589793*r/360",
+            "format": "{A|sf3z}",
+            "accept_as": "sf",
+            "sf": 3
+        },
+        "steps": [
+            {
+                "name": "M",
+                "text_tex": "Arc length \\(=\\dfrac{{{D|int}}}{{360}}\\times2\\times\\pi\\times{r|int}\\)",
+                "result": "5*t*2*3.141592653589793*r/360",
+                "format": "sf3z",
+                "mark": "M1",
+                "note": "The arc is the fraction θ/360 of the circumference."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\(={A|sf3z}\\) cm (3 s.f.)",
+                "result": "5*t*2*3.141592653589793*r/360",
+                "format": "sf3z",
+                "mark": "A1",
+                "note": "Use the full value of π."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: radius 9, angle 80°, arc 12.6"
+            },
+            {
+                "id": "cake",
+                "stem": "A slice of a round cake is a sector with radius {r|int} cm and angle \\({D|int}^\\circ\\). Find the length of the curved edge of the slice in cm. Give your answer correct to 3 significant figures."
+            },
+            {
+                "id": "fan",
+                "stem": "A paper fan opens into a sector of radius {r|int} cm with angle \\({D|int}^\\circ\\). Work out the length of its arc in cm. Give your answer correct to 3 significant figures."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-7.1"
+            ],
+            "topic": "Perimeter, area and volume",
+            "chapter": "IGCSE-7",
+            "marks": 2,
+            "difficulty": "hard",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-7-1.json",
+                "locator": "IGCSE-7.1-QC3-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-7.1-PP-0580-22-ON13-Q3",
+        "section": "IGCSE-7.1",
+        "kind": "pastpaper",
+        "title": "Circumference of a circle",
+        "marks": 2,
+        "source": {
+            "paper": "0580/22/O/N/13 Q3",
+            "qp_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_w13_qp_22.pdf",
+            "ms_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_w13_ms_22.pdf",
+            "note": "Stem verbatim from the official QP; marks from the official MS. Question number checked against the QP."
+        },
+        "stem": "<p>Find the circumference of a circle of radius 2.5 cm. [2]</p>",
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-7.1"
+            ],
+            "topic": "Perimeter, area and volume",
+            "chapter": "IGCSE-7",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "pp",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-7-1.json",
+                "locator": "IGCSE-7.1-PP-0580-22-ON13-Q3"
+            }
+        },
+        "marking": "manual",
+        "steps": [
+            {
+                "name": "s1",
+                "text_tex": "\\(2\\times\\pi\\times2.5\\)",
+                "result": "None",
+                "format": "raw",
+                "mark": "M1",
+                "note": "Official MS: M1 for 2 × π × 2.5."
+            },
+            {
+                "name": "s2",
+                "text_tex": "\\(15.7\\) cm",
+                "result": "None",
+                "format": "raw",
+                "mark": "A1",
+                "note": "Official MS: 15.7 or 15.70 to 15.71, 2 marks."
+            }
+        ]
+    }
+]

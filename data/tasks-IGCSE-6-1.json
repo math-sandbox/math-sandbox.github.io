@@ -1,0 +1,409 @@
+[
+    {
+        "id": "IGCSE-6.1-QC1-gen",
+        "section": "IGCSE-6.1",
+        "kind": "generated",
+        "title": "Unknowns on both sides",
+        "marks": 2,
+        "source": "Theory IGCSE-6.1 Quick check 1",
+        "params": [
+            {
+                "name": "a",
+                "min": 3,
+                "max": 9,
+                "step": 1
+            },
+            {
+                "name": "c",
+                "min": 2,
+                "max": 8,
+                "step": 1
+            },
+            {
+                "name": "b",
+                "min": 1,
+                "max": 15,
+                "step": 1
+            },
+            {
+                "name": "x",
+                "min": 1,
+                "max": 12,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "E": "a-c",
+            "d": "(a-c)*x+b",
+            "R": "(a-c)*x",
+            "A": "x"
+        },
+        "constraints": [
+            "a>c+1"
+        ],
+        "original": {
+            "a": 7,
+            "c": 4,
+            "b": 3,
+            "x": 5
+        },
+        "stem": "Solve \\({a|int}x+{b|int}={c|int}x+{d|int}\\).",
+        "answer": {
+            "expression": "x",
+            "format": "x = {A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "R",
+                "text_tex": "Subtract \\({c|int}x\\) and {b|int} from both sides: \\({E|int}x={R|int}\\)",
+                "result": "(a-c)*x",
+                "format": "int",
+                "mark": "M1",
+                "note": "Collect the x terms on one side and the numbers on the other."
+            },
+            {
+                "name": "A",
+                "text_tex": "Divide both sides by {E|int}: \\(x={A|int}\\)",
+                "result": "x",
+                "format": "int",
+                "mark": "A1",
+                "note": "Check by substituting into both sides."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 7x + 3 = 4x + 18 gives x = 5"
+            },
+            {
+                "id": "think",
+                "stem": "I think of a number \\(x\\). Multiplying it by {a|int} and adding {b|int} gives the same result as multiplying it by {c|int} and adding {d|int}. Form and solve an equation to find \\(x\\)."
+            },
+            {
+                "id": "find",
+                "stem": "Find the value of \\(x\\) for which \\({a|int}x+{b|int}\\) and \\({c|int}x+{d|int}\\) are equal."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-6.1"
+            ],
+            "topic": "Equations, factors and formulae",
+            "chapter": "IGCSE-6",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-6-1.json",
+                "locator": "IGCSE-6.1-QC1-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-6.1-QC2-gen",
+        "section": "IGCSE-6.1",
+        "kind": "generated",
+        "title": "An equation with a bracket",
+        "marks": 2,
+        "source": "Theory IGCSE-6.1 Quick check 2",
+        "params": [
+            {
+                "name": "a",
+                "min": 2,
+                "max": 9,
+                "step": 1
+            },
+            {
+                "name": "b",
+                "min": 1,
+                "max": 9,
+                "step": 1
+            },
+            {
+                "name": "x",
+                "min": 2,
+                "max": 15,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "B": "a*b",
+            "c": "a*(x-b)",
+            "K": "a*x",
+            "A": "x"
+        },
+        "constraints": [
+            "x>b"
+        ],
+        "original": {
+            "a": 3,
+            "b": 4,
+            "x": 9
+        },
+        "stem": "Solve \\({a|int}(x-{b|int})={c|int}\\).",
+        "answer": {
+            "expression": "x",
+            "format": "x = {A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "K",
+                "text_tex": "Expand: \\({a|int}x-{B|int}={c|int}\\), so \\({a|int}x={K|int}\\)",
+                "result": "a*x",
+                "format": "int",
+                "mark": "M1",
+                "note": "Multiply both terms in the bracket."
+            },
+            {
+                "name": "A",
+                "text_tex": "Divide both sides by {a|int}: \\(x={A|int}\\)",
+                "result": "x",
+                "format": "int",
+                "mark": "A1",
+                "note": "Or divide both sides by {a|int} first: x − {b|int} = {c|int} ÷ {a|int}."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 3(x − 4) = 15 gives x = 9"
+            },
+            {
+                "id": "tickets",
+                "stem": "{a|int} friends each pay \\(x\\) dollars for a ticket and each gets a discount of {b|int} dollars. They pay {c|int} dollars in total, so \\({a|int}(x-{b|int})={c|int}\\). Solve the equation to find \\(x\\)."
+            },
+            {
+                "id": "value",
+                "stem": "Find \\(x\\) when \\({a|int}(x-{b|int})={c|int}\\)."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-6.1"
+            ],
+            "topic": "Equations, factors and formulae",
+            "chapter": "IGCSE-6",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-6-1.json",
+                "locator": "IGCSE-6.1-QC2-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-6.1-QC3-gen",
+        "section": "IGCSE-6.1",
+        "kind": "generated",
+        "title": "Exponential equation (Extended)",
+        "marks": 2,
+        "source": "Theory IGCSE-6.1 Quick check 3",
+        "params": [
+            {
+                "name": "j",
+                "min": 0,
+                "max": 2,
+                "step": 1
+            },
+            {
+                "name": "x",
+                "min": 1,
+                "max": 7,
+                "step": 1
+            },
+            {
+                "name": "m",
+                "min": 1,
+                "max": 3,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "G": "[2,3,5][j]",
+            "k": "x+m",
+            "N": "[2,3,5][j]**(x+m)",
+            "A": "x"
+        },
+        "constraints": [
+            "x+m>=2",
+            "N<=1024"
+        ],
+        "original": {
+            "j": 0,
+            "x": 4,
+            "m": 1
+        },
+        "stem": "Solve \\({G|int}^{{x+{m|int}}}={N|int}\\).",
+        "answer": {
+            "expression": "x",
+            "format": "x = {A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "k",
+                "text_tex": "\\({N|int}={G|int}^{{{k|int}}}\\), so the indices are equal: \\(x+{m|int}={k|int}\\)",
+                "result": "x+m",
+                "format": "int",
+                "mark": "M1",
+                "note": "Write both sides as powers of the same base."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\(x={A|int}\\)",
+                "result": "x",
+                "format": "int",
+                "mark": "A1",
+                "note": "Solve the linear equation in the indices."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 2^(x+1) = 32 gives x = 4"
+            },
+            {
+                "id": "power",
+                "stem": "Find the value of \\(x\\) such that \\({G|int}^{{x+{m|int}}}\\) is equal to {N|int}."
+            },
+            {
+                "id": "index",
+                "stem": "Write {N|int} as a power of {G|int} and hence solve \\({G|int}^{{x+{m|int}}}={N|int}\\)."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-6.1"
+            ],
+            "topic": "Equations, factors and formulae",
+            "chapter": "IGCSE-6",
+            "marks": 2,
+            "difficulty": "hard",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-6-1.json",
+                "locator": "IGCSE-6.1-QC3-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-6.1-PP-0580-23-ON14-Q6",
+        "section": "IGCSE-6.1",
+        "kind": "pastpaper",
+        "title": "Equation with a fraction",
+        "marks": 3,
+        "source": {
+            "paper": "0580/23/O/N/14 Q6",
+            "qp_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_w14_qp_23.pdf",
+            "ms_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_w14_ms_23.pdf",
+            "note": "Stem verbatim from the official QP; marks from the official MS. Question number checked against the QP."
+        },
+        "stem": "<p>Solve the equation.</p><p>\\(\\dfrac{2x+5}{3}=8\\) [3]</p>",
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-6.1"
+            ],
+            "topic": "Equations, factors and formulae",
+            "chapter": "IGCSE-6",
+            "marks": 3,
+            "difficulty": "easy",
+            "type": "pp",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-6-1.json",
+                "locator": "IGCSE-6.1-PP-0580-23-ON14-Q6"
+            }
+        },
+        "marking": "manual",
+        "steps": [
+            {
+                "name": "s1",
+                "text_tex": "\\(2x+5=8\\times3\\)",
+                "result": "None",
+                "format": "raw",
+                "mark": "M1",
+                "note": "Official MS: M1 for 2x + 5 = 8 × 3 or better."
+            },
+            {
+                "name": "s2",
+                "text_tex": "\\(2x=(8\\times3)-5\\)",
+                "result": "None",
+                "format": "raw",
+                "mark": "M1",
+                "note": "Official MS: M2 for 2x = (8 × 3) − 5 or better oe."
+            },
+            {
+                "name": "s3",
+                "text_tex": "\\(x=9.5\\) or \\(\\dfrac{19}{2}\\)",
+                "result": "None",
+                "format": "raw",
+                "mark": "A1",
+                "note": "Official MS: 9.5 or 19/2, 3 marks."
+            }
+        ]
+    },
+    {
+        "id": "IGCSE-6.1-PP-0580-21-MJ14-Q3",
+        "section": "IGCSE-6.1",
+        "kind": "pastpaper",
+        "title": "Solving a fraction equation",
+        "marks": 2,
+        "source": {
+            "paper": "0580/21/M/J/14 Q3",
+            "qp_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_s14_qp_21.pdf",
+            "ms_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_s14_ms_21.pdf",
+            "note": "Stem verbatim from the official QP; marks from the official MS. Question number checked against the QP."
+        },
+        "stem": "<p>Solve the equation.</p><p>\\(\\dfrac{n-8}{2}=11\\) [2]</p>",
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-6.1"
+            ],
+            "topic": "Equations, factors and formulae",
+            "chapter": "IGCSE-6",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "pp",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-6-1.json",
+                "locator": "IGCSE-6.1-PP-0580-21-MJ14-Q3"
+            }
+        },
+        "marking": "manual",
+        "steps": [
+            {
+                "name": "s1",
+                "text_tex": "\\(n-8=22\\) or \\(\\dfrac{n}{2}=15\\)",
+                "result": "None",
+                "format": "raw",
+                "mark": "M1",
+                "note": "Official MS: M1 for n − 8 = 22 or n/2 = 15."
+            },
+            {
+                "name": "s2",
+                "text_tex": "\\(n=30\\)",
+                "result": "None",
+                "format": "raw",
+                "mark": "A1",
+                "note": "Official MS: 30, 2 marks."
+            }
+        ]
+    }
+]

@@ -1,0 +1,449 @@
+[
+    {
+        "id": "IGCSE-6.2-QC1-gen",
+        "section": "IGCSE-6.2",
+        "kind": "generated",
+        "title": "Taking out a numerical common factor",
+        "marks": 3,
+        "source": "Theory IGCSE-6.2 Quick check 1",
+        "params": [
+            {
+                "name": "k",
+                "min": 2,
+                "max": 9,
+                "step": 1
+            },
+            {
+                "name": "p",
+                "min": 1,
+                "max": 9,
+                "step": 1
+            },
+            {
+                "name": "q",
+                "min": 2,
+                "max": 9,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "G": "next(t for t in range(1,q+1) if (p*t)%q==0)",
+            "X": "k*p",
+            "Y": "k*q",
+            "A": "q"
+        },
+        "constraints": [
+            "p!=q",
+            "G==q",
+            "p>1"
+        ],
+        "original": {
+            "k": 7,
+            "p": 2,
+            "q": 3
+        },
+        "stem": "Factorise \\({X|int}x+{Y|int}y\\) completely as \\(k(px+qy)\\). Write down \\(k\\), \\(p\\) and \\(q\\).",
+        "answer": {
+            "parts": [
+                {
+                    "part": "k",
+                    "expression": "k",
+                    "format": "k = {k|int}",
+                    "accept_as": "integer"
+                },
+                {
+                    "part": "p",
+                    "expression": "p",
+                    "format": "p = {p|int}",
+                    "accept_as": "integer"
+                },
+                {
+                    "part": "q",
+                    "expression": "q",
+                    "format": "q = {A|int}",
+                    "accept_as": "integer"
+                }
+            ]
+        },
+        "steps": [
+            {
+                "name": "k",
+                "text_tex": "The HCF of {X|int} and {Y|int} is {k|int}",
+                "result": "k",
+                "format": "int",
+                "mark": "B1",
+                "note": "Find the highest common factor, not just any common factor."
+            },
+            {
+                "name": "P",
+                "text_tex": "\\({X|int}x\\div{k|int}={p|int}x\\)",
+                "result": "p",
+                "format": "int",
+                "mark": "B1",
+                "note": "Divide each term by the HCF."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\({Y|int}y\\div{k|int}={A|int}y\\), so \\({X|int}x+{Y|int}y={k|int}({p|int}x+{A|int}y)\\)",
+                "result": "q",
+                "format": "int",
+                "mark": "A1",
+                "note": "Expand to check."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 14x + 21y = 7(2x + 3y)"
+            },
+            {
+                "id": "perimeter",
+                "stem": "The perimeter of a shape is \\({X|int}x+{Y|int}y\\) cm. Write this expression fully factorised as \\(k(px+qy)\\), and state \\(k\\), \\(p\\) and \\(q\\)."
+            },
+            {
+                "id": "hcf",
+                "stem": "Take out the highest common factor of \\({X|int}x+{Y|int}y\\) to write it as \\(k(px+qy)\\). Find \\(k\\), \\(p\\) and \\(q\\)."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-6.2"
+            ],
+            "topic": "Equations, factors and formulae",
+            "chapter": "IGCSE-6",
+            "marks": 3,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-6-2.json",
+                "locator": "IGCSE-6.2-QC1-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-6.2-QC2-gen",
+        "section": "IGCSE-6.2",
+        "kind": "generated",
+        "title": "Common factor with a letter",
+        "marks": 3,
+        "source": "Theory IGCSE-6.2 Quick check 2",
+        "params": [
+            {
+                "name": "k",
+                "min": 2,
+                "max": 9,
+                "step": 1
+            },
+            {
+                "name": "p",
+                "min": 1,
+                "max": 9,
+                "step": 1
+            },
+            {
+                "name": "q",
+                "min": 2,
+                "max": 9,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "G": "next(t for t in range(1,q+1) if (p*t)%q==0)",
+            "X": "k*p",
+            "Y": "k*q",
+            "A": "q"
+        },
+        "constraints": [
+            "p!=q",
+            "G==q",
+            "p>1"
+        ],
+        "original": {
+            "k": 4,
+            "p": 3,
+            "q": 5
+        },
+        "stem": "Factorise \\({X|int}x^2+{Y|int}xy\\) completely as \\(kx(px+qy)\\). Write down \\(k\\), \\(p\\) and \\(q\\).",
+        "answer": {
+            "parts": [
+                {
+                    "part": "k",
+                    "expression": "k",
+                    "format": "k = {k|int}",
+                    "accept_as": "integer"
+                },
+                {
+                    "part": "p",
+                    "expression": "p",
+                    "format": "p = {p|int}",
+                    "accept_as": "integer"
+                },
+                {
+                    "part": "q",
+                    "expression": "q",
+                    "format": "q = {A|int}",
+                    "accept_as": "integer"
+                }
+            ]
+        },
+        "steps": [
+            {
+                "name": "k",
+                "text_tex": "The HCF of {X|int} and {Y|int} is {k|int}, and \\(x\\) is a factor of both terms, so the HCF is \\({k|int}x\\)",
+                "result": "k",
+                "format": "int",
+                "mark": "B1",
+                "note": "Include the common letter in the HCF."
+            },
+            {
+                "name": "P",
+                "text_tex": "\\({X|int}x^2\\div{k|int}x={p|int}x\\)",
+                "result": "p",
+                "format": "int",
+                "mark": "B1",
+                "note": "Divide each term by the HCF."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\({Y|int}xy\\div{k|int}x={A|int}y\\), so the answer is \\({k|int}x({p|int}x+{A|int}y)\\)",
+                "result": "q",
+                "format": "int",
+                "mark": "A1",
+                "note": "Check that nothing more can be taken out."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 12x² + 20xy = 4x(3x + 5y)"
+            },
+            {
+                "id": "area",
+                "stem": "The area of a rectangle is \\({X|int}x^2+{Y|int}xy\\) cm². Factorise this completely as \\(kx(px+qy)\\) and write down \\(k\\), \\(p\\) and \\(q\\)."
+            },
+            {
+                "id": "fully",
+                "stem": "Write \\({X|int}x^2+{Y|int}xy\\) in fully factorised form \\(kx(px+qy)\\). State \\(k\\), \\(p\\) and \\(q\\)."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-6.2"
+            ],
+            "topic": "Equations, factors and formulae",
+            "chapter": "IGCSE-6",
+            "marks": 3,
+            "difficulty": "medium",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-6-2.json",
+                "locator": "IGCSE-6.2-QC2-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-6.2-QC3-gen",
+        "section": "IGCSE-6.2",
+        "kind": "generated",
+        "title": "Factorising by grouping (Extended)",
+        "marks": 2,
+        "source": "Theory IGCSE-6.2 Quick check 3",
+        "params": [
+            {
+                "name": "b",
+                "min": 2,
+                "max": 9,
+                "step": 1
+            },
+            {
+                "name": "c",
+                "min": 2,
+                "max": 9,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "P": "b*c",
+            "A": "c"
+        },
+        "constraints": [
+            "b!=c"
+        ],
+        "original": {
+            "b": 4,
+            "c": 5
+        },
+        "stem": "Factorise \\(xy+{c|int}x+{b|int}y+{P|int}\\) as \\((x+m)(y+n)\\). Write down \\(m\\) and \\(n\\).",
+        "answer": {
+            "parts": [
+                {
+                    "part": "m",
+                    "expression": "b",
+                    "format": "m = {b|int}",
+                    "accept_as": "integer"
+                },
+                {
+                    "part": "n",
+                    "expression": "c",
+                    "format": "n = {A|int}",
+                    "accept_as": "integer"
+                }
+            ]
+        },
+        "steps": [
+            {
+                "name": "B",
+                "text_tex": "Group in pairs: \\(x(y+{c|int})+{b|int}(y+{c|int})\\)",
+                "result": "b",
+                "format": "int",
+                "mark": "M1",
+                "note": "Take a common factor out of each pair."
+            },
+            {
+                "name": "A",
+                "text_tex": "Take out the common bracket: \\((x+{b|int})(y+{A|int})\\)",
+                "result": "c",
+                "format": "int",
+                "mark": "A1",
+                "note": "Expand to check."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: xy + 5x + 4y + 20 = (x + 4)(y + 5)"
+            },
+            {
+                "id": "rect",
+                "stem": "The area of a rectangle is \\(xy+{c|int}x+{b|int}y+{P|int}\\). Factorise this expression as \\((x+m)(y+n)\\), and state \\(m\\) and \\(n\\)."
+            },
+            {
+                "id": "group",
+                "stem": "By grouping the terms in pairs, write \\(xy+{c|int}x+{b|int}y+{P|int}\\) in the form \\((x+m)(y+n)\\). Find \\(m\\) and \\(n\\)."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-6.2"
+            ],
+            "topic": "Equations, factors and formulae",
+            "chapter": "IGCSE-6",
+            "marks": 2,
+            "difficulty": "hard",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-6-2.json",
+                "locator": "IGCSE-6.2-QC3-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-6.2-PP-0580-21-MJ12-Q3",
+        "section": "IGCSE-6.2",
+        "kind": "pastpaper",
+        "title": "Factorising completely",
+        "marks": 2,
+        "source": {
+            "paper": "0580/21/M/J/12 Q3",
+            "qp_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_s12_qp_21.pdf",
+            "ms_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_s12_ms_21.pdf",
+            "note": "Stem verbatim from the official QP; marks from the official MS. Question number checked against the QP."
+        },
+        "stem": "<p>Factorise completely.</p><p>\\(15p^2+24pt\\) [2]</p>",
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-6.2"
+            ],
+            "topic": "Equations, factors and formulae",
+            "chapter": "IGCSE-6",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "pp",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-6-2.json",
+                "locator": "IGCSE-6.2-PP-0580-21-MJ12-Q3"
+            }
+        },
+        "marking": "manual",
+        "steps": [
+            {
+                "name": "s1",
+                "text_tex": "\\(3(5p^2+8pt)\\) or \\(p(15p+24t)\\)",
+                "result": "None",
+                "format": "raw",
+                "mark": "B1",
+                "note": "Official MS: B1 for answer of 3(5p² + 8pt) or p(15p + 24t), or SC1 for correct answer seen in working."
+            },
+            {
+                "name": "s2",
+                "text_tex": "\\(3p(5p+8t)\\)",
+                "result": "None",
+                "format": "raw",
+                "mark": "B1",
+                "note": "Official MS: 3p(5p + 8t) final answer, 2 marks."
+            }
+        ]
+    },
+    {
+        "id": "IGCSE-6.2-PP-0580-22-MJ13-Q2",
+        "section": "IGCSE-6.2",
+        "kind": "pastpaper",
+        "title": "Factorising by grouping (Extended)",
+        "marks": 2,
+        "source": {
+            "paper": "0580/22/M/J/13 Q2",
+            "qp_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_s13_qp_22.pdf",
+            "ms_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_s13_ms_22.pdf",
+            "note": "Stem verbatim from the official QP; marks from the official MS. Question number checked against the QP."
+        },
+        "stem": "<p>Factorise completely.</p><p>\\(kp+3k+mp+3m\\) [2]</p>",
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-6.2"
+            ],
+            "topic": "Equations, factors and formulae",
+            "chapter": "IGCSE-6",
+            "marks": 2,
+            "difficulty": "medium",
+            "type": "pp",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-6-2.json",
+                "locator": "IGCSE-6.2-PP-0580-22-MJ13-Q2"
+            }
+        },
+        "marking": "manual",
+        "steps": [
+            {
+                "name": "s1",
+                "text_tex": "\\(k(p+3)+m(p+3)\\) or \\(p(k+m)+3(k+m)\\)",
+                "result": "None",
+                "format": "raw",
+                "mark": "B1",
+                "note": "Official MS: B1 for k(p + 3) + m(p + 3) or p(k + m) + 3(k + m)."
+            },
+            {
+                "name": "s2",
+                "text_tex": "\\((p+3)(k+m)\\)",
+                "result": "None",
+                "format": "raw",
+                "mark": "B1",
+                "note": "Official MS: (p + 3)(k + m), 2 marks."
+            }
+        ]
+    }
+]

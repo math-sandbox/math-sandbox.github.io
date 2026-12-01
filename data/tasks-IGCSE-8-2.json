@@ -1,0 +1,307 @@
+[
+    {
+        "id": "IGCSE-8.2-QC1-gen",
+        "section": "IGCSE-8.2",
+        "kind": "generated",
+        "title": "Totals of two dice",
+        "marks": 2,
+        "source": "Theory IGCSE-8.2 Quick check 1",
+        "params": [
+            {
+                "name": "m",
+                "min": 4,
+                "max": 8,
+                "step": 1
+            },
+            {
+                "name": "s",
+                "min": 2,
+                "max": 16,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "C": "m-abs(s-m-1)",
+            "T": "m*m",
+            "A": "next(t for t in range(1,m*m+1) if ((m-abs(s-m-1))*t)%(m*m)==0)",
+            "N": "(m-abs(s-m-1))*A/(m*m)"
+        },
+        "constraints": [
+            "s<=2*m"
+        ],
+        "original": {
+            "m": 6,
+            "s": 8
+        },
+        "stem": "Two fair dice, each numbered 1 to {m|int}, are rolled and the scores are added. Find the probability that the total is {s|int}. Give your answer as a fraction \\(\\dfrac{{p}}{{q}}\\) in its simplest form and write down \\(p\\) and \\(q\\).",
+        "answer": {
+            "parts": [
+                {
+                    "part": "p",
+                    "expression": "(m-abs(s-m-1))*A/(m*m)",
+                    "format": "p = {N|int}",
+                    "accept_as": "integer"
+                },
+                {
+                    "part": "q",
+                    "expression": "next(t for t in range(1,m*m+1) if ((m-abs(s-m-1))*t)%(m*m)==0)",
+                    "format": "q = {A|int}",
+                    "accept_as": "integer"
+                }
+            ]
+        },
+        "steps": [
+            {
+                "name": "C",
+                "text_tex": "There are \\({m|int}\\times{m|int}={T|int}\\) outcomes, and {C|int} of them give a total of {s|int}",
+                "result": "m-abs(s-m-1)",
+                "format": "int",
+                "mark": "M1",
+                "note": "Count the cells in the sample space diagram."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\(\\text{{P}}=\\dfrac{{{C|int}}}{{{T|int}}}=\\dfrac{{{N|int}}}{{{A|int}}}\\)",
+                "result": "next(t for t in range(1,m*m+1) if ((m-abs(s-m-1))*t)%(m*m)==0)",
+                "format": "int",
+                "mark": "A1",
+                "note": "Simplify the fraction."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: two six-sided dice, P(total 8) = 5/36"
+            },
+            {
+                "id": "board",
+                "stem": "In a board game two fair dice numbered 1 to {m|int} are rolled and the scores are added. What is the probability of a total of {s|int}? Give your answer as a fraction \\(\\dfrac{{p}}{{q}}\\) in its simplest form and write down \\(p\\) and \\(q\\)."
+            },
+            {
+                "id": "table",
+                "stem": "Draw a sample space diagram for the totals of two fair dice, each numbered 1 to {m|int}. Use it to find P(total = {s|int}). Give your answer as a fraction \\(\\dfrac{{p}}{{q}}\\) in its simplest form and write down \\(p\\) and \\(q\\)."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-8.2"
+            ],
+            "topic": "Introduction to probability",
+            "chapter": "IGCSE-8",
+            "marks": 2,
+            "difficulty": "medium",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-8-2.json",
+                "locator": "IGCSE-8.2-QC1-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-8.2-QC2-gen",
+        "section": "IGCSE-8.2",
+        "kind": "generated",
+        "title": "Two spinners: both even",
+        "marks": 2,
+        "source": "Theory IGCSE-8.2 Quick check 2",
+        "params": [
+            {
+                "name": "m",
+                "min": 3,
+                "max": 8,
+                "step": 1
+            },
+            {
+                "name": "n",
+                "min": 3,
+                "max": 9,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "E": "math.floor(m/2)",
+            "F": "math.floor(n/2)",
+            "C": "math.floor(m/2)*math.floor(n/2)",
+            "T": "m*n",
+            "A": "next(t for t in range(1,m*n+1) if ((math.floor(m/2)*math.floor(n/2))*t)%(m*n)==0)",
+            "N": "(math.floor(m/2)*math.floor(n/2))*A/(m*n)"
+        },
+        "constraints": [
+            "m<n"
+        ],
+        "original": {
+            "m": 4,
+            "n": 6
+        },
+        "stem": "Spinner A is numbered 1 to {m|int} and spinner B is numbered 1 to {n|int}. Both are fair and are spun once. Find the probability that both show an even number. Give your answer as a fraction \\(\\dfrac{{p}}{{q}}\\) in its simplest form and write down \\(p\\) and \\(q\\).",
+        "answer": {
+            "parts": [
+                {
+                    "part": "p",
+                    "expression": "(math.floor(m/2)*math.floor(n/2))*A/(m*n)",
+                    "format": "p = {N|int}",
+                    "accept_as": "integer"
+                },
+                {
+                    "part": "q",
+                    "expression": "next(t for t in range(1,m*n+1) if ((math.floor(m/2)*math.floor(n/2))*t)%(m*n)==0)",
+                    "format": "q = {A|int}",
+                    "accept_as": "integer"
+                }
+            ]
+        },
+        "steps": [
+            {
+                "name": "C",
+                "text_tex": "There are \\({m|int}\\times{n|int}={T|int}\\) outcomes; A has {E|int} even numbers and B has {F|int}, so {C|int} outcomes are both even",
+                "result": "math.floor(m/2)*math.floor(n/2)",
+                "format": "int",
+                "mark": "M1",
+                "note": "Use a sample space diagram or multiply the counts."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\(\\text{{P}}=\\dfrac{{{C|int}}}{{{T|int}}}=\\dfrac{{{N|int}}}{{{A|int}}}\\)",
+                "result": "next(t for t in range(1,m*n+1) if ((math.floor(m/2)*math.floor(n/2))*t)%(m*n)==0)",
+                "format": "int",
+                "mark": "A1",
+                "note": "Simplify the fraction."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: spinners 1–4 and 1–6, P(both even) = 1/4"
+            },
+            {
+                "id": "cards",
+                "stem": "Card A is chosen at random from cards numbered 1 to {m|int}, and card B from a different set numbered 1 to {n|int}. Find the probability that both cards show even numbers. Give your answer as a fraction \\(\\dfrac{{p}}{{q}}\\) in its simplest form and write down \\(p\\) and \\(q\\)."
+            },
+            {
+                "id": "game",
+                "stem": "In a game, two fair spinners are spun. One is numbered 1 to {m|int} and the other 1 to {n|int}. Work out P(both even). Give your answer as a fraction \\(\\dfrac{{p}}{{q}}\\) in its simplest form and write down \\(p\\) and \\(q\\)."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-8.2"
+            ],
+            "topic": "Introduction to probability",
+            "chapter": "IGCSE-8",
+            "marks": 2,
+            "difficulty": "medium",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-8-2.json",
+                "locator": "IGCSE-8.2-QC2-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-8.2-QC3-gen",
+        "section": "IGCSE-8.2",
+        "kind": "generated",
+        "title": "A coin and a spinner",
+        "marks": 2,
+        "source": "Theory IGCSE-8.2 Quick check 3",
+        "params": [
+            {
+                "name": "n",
+                "min": 4,
+                "max": 10,
+                "step": 1
+            },
+            {
+                "name": "k",
+                "min": 1,
+                "max": 9,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "L": "k+1",
+            "T": "2*n",
+            "A": "next(t for t in range(1,2*n+1) if ((k)*t)%(2*n)==0)",
+            "N": "(k)*A/(2*n)"
+        },
+        "constraints": [
+            "k<n"
+        ],
+        "original": {
+            "n": 6,
+            "k": 2
+        },
+        "stem": "A fair coin is tossed and a fair spinner numbered 1 to {n|int} is spun. Find the probability of a head and a number less than {L|int}. Give your answer as a fraction \\(\\dfrac{{p}}{{q}}\\) in its simplest form and write down \\(p\\) and \\(q\\).",
+        "answer": {
+            "parts": [
+                {
+                    "part": "p",
+                    "expression": "(k)*A/(2*n)",
+                    "format": "p = {N|int}",
+                    "accept_as": "integer"
+                },
+                {
+                    "part": "q",
+                    "expression": "next(t for t in range(1,2*n+1) if ((k)*t)%(2*n)==0)",
+                    "format": "q = {A|int}",
+                    "accept_as": "integer"
+                }
+            ]
+        },
+        "steps": [
+            {
+                "name": "T",
+                "text_tex": "There are \\(2\\times{n|int}={T|int}\\) outcomes, and {k|int} of them are a head with a number less than {L|int}",
+                "result": "2*n",
+                "format": "int",
+                "mark": "M1",
+                "note": "List the outcomes H1, H2, … systematically."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\(\\text{{P}}=\\dfrac{{{k|int}}}{{{T|int}}}=\\dfrac{{{N|int}}}{{{A|int}}}\\)",
+                "result": "next(t for t in range(1,2*n+1) if ((k)*t)%(2*n)==0)",
+                "format": "int",
+                "mark": "A1",
+                "note": "Simplify the fraction."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: coin and dice, P(head and less than 3) = 1/6"
+            },
+            {
+                "id": "dice",
+                "stem": "A fair coin is tossed and a fair dice numbered 1 to {n|int} is rolled. What is the probability of getting a head and a score less than {L|int}? Give your answer as a fraction \\(\\dfrac{{p}}{{q}}\\) in its simplest form and write down \\(p\\) and \\(q\\)."
+            },
+            {
+                "id": "list",
+                "stem": "List all outcomes when a fair coin is tossed and a fair spinner with sections 1 to {n|int} is spun. Hence find P(head and a number less than {L|int}). Give your answer as a fraction \\(\\dfrac{{p}}{{q}}\\) in its simplest form and write down \\(p\\) and \\(q\\)."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-8.2"
+            ],
+            "topic": "Introduction to probability",
+            "chapter": "IGCSE-8",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-8-2.json",
+                "locator": "IGCSE-8.2-QC3-gen"
+            }
+        }
+    }
+]

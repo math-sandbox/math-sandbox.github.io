@@ -1,0 +1,378 @@
+[
+    {
+        "id": "IGCSE-6.3-QC1-gen",
+        "section": "IGCSE-6.3",
+        "kind": "generated",
+        "title": "Rearranging v = u + at",
+        "marks": 2,
+        "source": "Theory IGCSE-6.3 Quick check 1",
+        "params": [
+            {
+                "name": "u",
+                "min": 0,
+                "max": 20,
+                "step": 1
+            },
+            {
+                "name": "t",
+                "min": 2,
+                "max": 12,
+                "step": 1
+            },
+            {
+                "name": "a",
+                "min": 2,
+                "max": 12,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "v": "u+a*t",
+            "D": "a*t",
+            "A": "a"
+        },
+        "constraints": [],
+        "original": {
+            "u": 8,
+            "t": 6,
+            "a": 7
+        },
+        "stem": "Make \\(a\\) the subject of \\(v=u+at\\). Then find \\(a\\) when \\(v={v|int}\\), \\(u={u|int}\\) and \\(t={t|int}\\).",
+        "answer": {
+            "expression": "a",
+            "format": "a = {A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "D",
+                "text_tex": "\\(a=\\dfrac{{v-u}}{{t}}\\), and \\(v-u={v|int}-{u|int}={D|int}\\)",
+                "result": "a*t",
+                "format": "int",
+                "mark": "M1",
+                "note": "Subtract u from both sides, then divide by t."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\(a=\\dfrac{{{D|int}}}{{{t|int}}}={A|int}\\)",
+                "result": "a",
+                "format": "int",
+                "mark": "A1",
+                "note": "Divide all of v − u by t."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: v = 50, u = 8, t = 6 gives a = 7"
+            },
+            {
+                "id": "car",
+                "stem": "A car speeds up from \\(u\\) m/s to \\(v\\) m/s in \\(t\\) seconds, where \\(v=u+at\\). Rearrange to make \\(a\\) the subject, then find the acceleration \\(a\\) when \\(u={u|int}\\), \\(v={v|int}\\) and \\(t={t|int}\\)."
+            },
+            {
+                "id": "subject",
+                "stem": "Rearrange \\(v=u+at\\) to give \\(a\\) in terms of \\(v\\), \\(u\\) and \\(t\\). Use it to work out \\(a\\) for \\(v={v|int}\\), \\(u={u|int}\\), \\(t={t|int}\\)."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-6.3"
+            ],
+            "topic": "Equations, factors and formulae",
+            "chapter": "IGCSE-6",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-6-3.json",
+                "locator": "IGCSE-6.3-QC1-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-6.3-QC2-gen",
+        "section": "IGCSE-6.3",
+        "kind": "generated",
+        "title": "Rearranging P = 2(l + w)",
+        "marks": 2,
+        "source": "Theory IGCSE-6.3 Quick check 2",
+        "params": [
+            {
+                "name": "l",
+                "min": 4,
+                "max": 30,
+                "step": 1
+            },
+            {
+                "name": "w",
+                "min": 2,
+                "max": 25,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "P": "2*(l+w)",
+            "H": "l+w",
+            "A": "w"
+        },
+        "constraints": [],
+        "original": {
+            "l": 15,
+            "w": 8
+        },
+        "stem": "Make \\(w\\) the subject of \\(P=2(l+w)\\). Then find \\(w\\) when \\(P={P|int}\\) and \\(l={l|int}\\).",
+        "answer": {
+            "expression": "w",
+            "format": "w = {A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "H",
+                "text_tex": "\\(w=\\dfrac{{P}}{{2}}-l\\), and \\(\\dfrac{{P}}{{2}}={H|int}\\)",
+                "result": "l+w",
+                "format": "int",
+                "mark": "M1",
+                "note": "Divide both sides by 2 first."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\(w={H|int}-{l|int}={A|int}\\)",
+                "result": "w",
+                "format": "int",
+                "mark": "A1",
+                "note": "Then subtract l."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: P = 46, l = 15 gives w = 8"
+            },
+            {
+                "id": "field",
+                "stem": "A rectangular field has length \\(l\\) m, width \\(w\\) m and perimeter \\(P=2(l+w)\\) m. Make \\(w\\) the subject, then find the width when the perimeter is {P|int} m and the length is {l|int} m."
+            },
+            {
+                "id": "formula",
+                "stem": "Rearrange \\(P=2(l+w)\\) so that \\(w\\) is the subject, and use it to find \\(w\\) when \\(P={P|int}\\) and \\(l={l|int}\\)."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-6.3"
+            ],
+            "topic": "Equations, factors and formulae",
+            "chapter": "IGCSE-6",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-6-3.json",
+                "locator": "IGCSE-6.3-QC2-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-6.3-QC3-gen",
+        "section": "IGCSE-6.3",
+        "kind": "generated",
+        "title": "Rearranging with a square (Extended)",
+        "marks": 2,
+        "source": "Theory IGCSE-6.3 Quick check 3",
+        "params": [
+            {
+                "name": "a",
+                "min": 2,
+                "max": 5,
+                "step": 1
+            },
+            {
+                "name": "b",
+                "min": 1,
+                "max": 15,
+                "step": 1
+            },
+            {
+                "name": "x",
+                "min": 2,
+                "max": 9,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "y": "a*x**2+b",
+            "Q": "x**2",
+            "Y": "a*x**2",
+            "A": "x"
+        },
+        "constraints": [],
+        "original": {
+            "a": 2,
+            "b": 7,
+            "x": 5
+        },
+        "stem": "Make \\(x\\) the subject of \\(y={a|int}x^2+{b|int}\\), where \\(x\\gt 0\\). Then find \\(x\\) when \\(y={y|int}\\).",
+        "answer": {
+            "expression": "x",
+            "format": "x = {A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "Q",
+                "text_tex": "\\(x=\\sqrt{{\\dfrac{{y-{b|int}}}{{{a|int}}}}}\\), and \\(\\dfrac{{{y|int}-{b|int}}}{{{a|int}}}=\\dfrac{{{Y|int}}}{{{a|int}}}={Q|int}\\)",
+                "result": "x**2",
+                "format": "int",
+                "mark": "M1",
+                "note": "Subtract, divide, then take the square root."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\(x=\\sqrt{{{Q|int}}}={A|int}\\)",
+                "result": "x",
+                "format": "int",
+                "mark": "A1",
+                "note": "x is positive, so take the positive root."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: y = 2x² + 7, y = 57 gives x = 5"
+            },
+            {
+                "id": "energy",
+                "stem": "A formula used in science is \\(y={a|int}x^2+{b|int}\\), with \\(x\\gt 0\\). Rearrange it to make \\(x\\) the subject and find \\(x\\) when \\(y={y|int}\\)."
+            },
+            {
+                "id": "root",
+                "stem": "Write \\(x\\) in terms of \\(y\\) for \\(y={a|int}x^2+{b|int}\\) (\\(x\\gt 0\\)), then calculate \\(x\\) when \\(y={y|int}\\)."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-6.3"
+            ],
+            "topic": "Equations, factors and formulae",
+            "chapter": "IGCSE-6",
+            "marks": 2,
+            "difficulty": "hard",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-6-3.json",
+                "locator": "IGCSE-6.3-QC3-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-6.3-PP-0580-21-ON20-Q7",
+        "section": "IGCSE-6.3",
+        "kind": "pastpaper",
+        "title": "Making x the subject",
+        "marks": 2,
+        "source": {
+            "paper": "0580/21/O/N/20 Q7",
+            "qp_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_w20_qp_21.pdf",
+            "ms_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_w20_ms_21.pdf",
+            "note": "Stem verbatim from the official QP; marks from the official MS. Question number checked against the QP."
+        },
+        "stem": "<p>Make \\(x\\) the subject of this formula.</p><p>\\(2y=5x-7\\) [2]</p>",
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-6.3"
+            ],
+            "topic": "Equations, factors and formulae",
+            "chapter": "IGCSE-6",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "pp",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-6-3.json",
+                "locator": "IGCSE-6.3-PP-0580-21-ON20-Q7"
+            }
+        },
+        "marking": "manual",
+        "steps": [
+            {
+                "name": "s1",
+                "text_tex": "\\(2y+7=5x\\) or \\(\\dfrac{2y}{5}=x-\\dfrac{7}{5}\\)",
+                "result": "None",
+                "format": "raw",
+                "mark": "M1",
+                "note": "Official MS: M1 for 2y + 7 = 5x oe or 2y/5 = x − 7/5."
+            },
+            {
+                "name": "s2",
+                "text_tex": "\\(x=\\dfrac{2y+7}{5}\\)",
+                "result": "None",
+                "format": "raw",
+                "mark": "A1",
+                "note": "Official MS: x = (2y + 7)/5 oe or x = 2y/5 + 7/5 oe, final answer, 2 marks."
+            }
+        ]
+    },
+    {
+        "id": "IGCSE-6.3-PP-0580-23-MJ19-Q10",
+        "section": "IGCSE-6.3",
+        "kind": "pastpaper",
+        "title": "Rearranging a perimeter formula",
+        "marks": 2,
+        "source": {
+            "paper": "0580/23/M/J/19 Q10",
+            "qp_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_s19_qp_23.pdf",
+            "ms_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_s19_ms_23.pdf",
+            "note": "Stem verbatim from the official QP; marks from the official MS. Question number checked against the QP."
+        },
+        "stem": "<p>Rearrange \\(2(w+h)=P\\) to make \\(w\\) the subject. [2]</p>",
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-6.3"
+            ],
+            "topic": "Equations, factors and formulae",
+            "chapter": "IGCSE-6",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "pp",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-6-3.json",
+                "locator": "IGCSE-6.3-PP-0580-23-MJ19-Q10"
+            }
+        },
+        "marking": "manual",
+        "steps": [
+            {
+                "name": "s1",
+                "text_tex": "\\(w+h=\\dfrac{P}{2}\\) or \\(2w+2h=P\\)",
+                "result": "None",
+                "format": "raw",
+                "mark": "M1",
+                "note": "Official MS: M1 for w + h = P/2 or 2w + 2h = P."
+            },
+            {
+                "name": "s2",
+                "text_tex": "\\(w=\\dfrac{P}{2}-h\\) or \\(w=\\dfrac{P-2h}{2}\\)",
+                "result": "None",
+                "format": "raw",
+                "mark": "A1",
+                "note": "Official MS: P/2 − h or (P − 2h)/2, final answer, 2 marks."
+            }
+        ]
+    }
+]

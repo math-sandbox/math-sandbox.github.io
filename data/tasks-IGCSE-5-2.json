@@ -1,0 +1,440 @@
+[
+    {
+        "id": "IGCSE-5.2-QC1-gen",
+        "section": "IGCSE-5.2",
+        "kind": "generated",
+        "title": "A fraction of an amount",
+        "marks": 2,
+        "source": "Theory IGCSE-5.2 Quick check 1",
+        "params": [
+            {
+                "name": "a",
+                "min": 1,
+                "max": 8,
+                "step": 1
+            },
+            {
+                "name": "b",
+                "min": 2,
+                "max": 9,
+                "step": 1
+            },
+            {
+                "name": "m",
+                "min": 3,
+                "max": 25,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "N": "b*m",
+            "A": "a*m"
+        },
+        "constraints": [
+            "a<b"
+        ],
+        "original": {
+            "a": 3,
+            "b": 5,
+            "m": 17
+        },
+        "stem": "Work out \\(\\dfrac{{{a|int}}}{{{b|int}}}\\) of {N|int}.",
+        "answer": {
+            "expression": "a*m",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "M",
+                "text_tex": "\\({N|int}\\div{b|int}={m|int}\\)",
+                "result": "m",
+                "format": "int",
+                "mark": "M1",
+                "note": "Find one part first."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\({a|int}\\times{m|int}={A|int}\\)",
+                "result": "a*m",
+                "format": "int",
+                "mark": "A1",
+                "note": "Then multiply by the numerator."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 3/5 of 85 = 51"
+            },
+            {
+                "id": "km",
+                "stem": "A journey is {N|int} km long. Find \\(\\dfrac{{{a|int}}}{{{b|int}}}\\) of the journey, in km."
+            },
+            {
+                "id": "seeds",
+                "stem": "A packet holds {N|int} seeds and \\(\\dfrac{{{a|int}}}{{{b|int}}}\\) of them are planted. How many seeds are planted?"
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-5.2"
+            ],
+            "topic": "Fractions, percentages and standard form",
+            "chapter": "IGCSE-5",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-5-2.json",
+                "locator": "IGCSE-5.2-QC1-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-5.2-QC2-gen",
+        "section": "IGCSE-5.2",
+        "kind": "generated",
+        "title": "Adding two fractions",
+        "marks": 2,
+        "source": "Theory IGCSE-5.2 Quick check 2",
+        "params": [
+            {
+                "name": "a",
+                "min": 1,
+                "max": 8,
+                "step": 1
+            },
+            {
+                "name": "b",
+                "min": 3,
+                "max": 9,
+                "step": 1
+            },
+            {
+                "name": "c",
+                "min": 1,
+                "max": 8,
+                "step": 1
+            },
+            {
+                "name": "d",
+                "min": 4,
+                "max": 10,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "L": "next(t for t in range(1,b*d+1) if t%b+t%d==0)",
+            "P": "a*d+c*b",
+            "Q": "b*d",
+            "G": "next(t for t in range(1,b+1) if (a*t)%b==0)",
+            "H": "next(t for t in range(1,d+1) if (c*t)%d==0)",
+            "A": "next(t for t in range(1,b*d+1) if ((a*d+c*b)*t)%(b*d)==0)",
+            "N": "(a*d+c*b)*A/(b*d)"
+        },
+        "constraints": [
+            "a<b",
+            "c<d",
+            "b!=d",
+            "G==b",
+            "H==d"
+        ],
+        "original": {
+            "a": 5,
+            "b": 6,
+            "c": 3,
+            "d": 8
+        },
+        "stem": "Without a calculator, work out \\(\\dfrac{{{a|int}}}{{{b|int}}}+\\dfrac{{{c|int}}}{{{d|int}}}\\). Give your answer in its simplest form \\(\\dfrac{{p}}{{q}}\\) and write down \\(p\\) and \\(q\\).",
+        "answer": {
+            "parts": [
+                {
+                    "part": "p",
+                    "expression": "(a*d+c*b)*A/(b*d)",
+                    "format": "p = {N|int}",
+                    "accept_as": "integer"
+                },
+                {
+                    "part": "q",
+                    "expression": "next(t for t in range(1,b*d+1) if ((a*d+c*b)*t)%(b*d)==0)",
+                    "format": "q = {A|int}",
+                    "accept_as": "integer"
+                }
+            ]
+        },
+        "steps": [
+            {
+                "name": "N",
+                "text_tex": "\\(\\dfrac{{{a|int}\\times{d|int}+{c|int}\\times{b|int}}}{{{b|int}\\times{d|int}}}=\\dfrac{{{P|int}}}{{{Q|int}}}\\), so \\(p={N|int}\\)",
+                "result": "(a*d+c*b)*A/(b*d)",
+                "format": "int",
+                "mark": "M1",
+                "note": "Use a common denominator; the LCM {L|int} gives smaller numbers."
+            },
+            {
+                "name": "A",
+                "text_tex": "In simplest form \\(\\dfrac{{{N|int}}}{{{A|int}}}\\), so \\(q={A|int}\\)",
+                "result": "next(t for t in range(1,b*d+1) if ((a*d+c*b)*t)%(b*d)==0)",
+                "format": "int",
+                "mark": "A1",
+                "note": "Cancel any common factor at the end."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 5/6 + 3/8 = 29/24"
+            },
+            {
+                "id": "rope",
+                "stem": "Two pieces of rope are \\(\\dfrac{{{a|int}}}{{{b|int}}}\\) m and \\(\\dfrac{{{c|int}}}{{{d|int}}}\\) m long. Find their total length as a fraction \\(\\dfrac{{p}}{{q}}\\) in its simplest form, and write down \\(p\\) and \\(q\\)."
+            },
+            {
+                "id": "sum",
+                "stem": "Find \\(\\dfrac{{{a|int}}}{{{b|int}}}+\\dfrac{{{c|int}}}{{{d|int}}}\\) as a single fraction \\(\\dfrac{{p}}{{q}}\\) in its lowest terms. State \\(p\\) and \\(q\\)."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-5.2"
+            ],
+            "topic": "Fractions, percentages and standard form",
+            "chapter": "IGCSE-5",
+            "marks": 2,
+            "difficulty": "medium",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-5-2.json",
+                "locator": "IGCSE-5.2-QC2-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-5.2-QC3-gen",
+        "section": "IGCSE-5.2",
+        "kind": "generated",
+        "title": "Dividing by a fraction",
+        "marks": 2,
+        "source": "Theory IGCSE-5.2 Quick check 3",
+        "params": [
+            {
+                "name": "a",
+                "min": 1,
+                "max": 8,
+                "step": 1
+            },
+            {
+                "name": "b",
+                "min": 2,
+                "max": 9,
+                "step": 1
+            },
+            {
+                "name": "c",
+                "min": 1,
+                "max": 8,
+                "step": 1
+            },
+            {
+                "name": "d",
+                "min": 2,
+                "max": 9,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "P": "a*d",
+            "Q": "b*c",
+            "G": "next(t for t in range(1,b+1) if (a*t)%b==0)",
+            "H": "next(t for t in range(1,d+1) if (c*t)%d==0)",
+            "A": "next(t for t in range(1,b*c+1) if (a*d*t)%(b*c)==0)",
+            "N": "a*d*A/(b*c)"
+        },
+        "constraints": [
+            "a<b",
+            "c<d",
+            "G==b",
+            "H==d",
+            "a*d!=b*c"
+        ],
+        "original": {
+            "a": 4,
+            "b": 9,
+            "c": 2,
+            "d": 3
+        },
+        "stem": "Without a calculator, work out \\(\\dfrac{{{a|int}}}{{{b|int}}}\\div\\dfrac{{{c|int}}}{{{d|int}}}\\). Give your answer in its simplest form \\(\\dfrac{{p}}{{q}}\\) and write down \\(p\\) and \\(q\\).",
+        "answer": {
+            "parts": [
+                {
+                    "part": "p",
+                    "expression": "a*d*A/(b*c)",
+                    "format": "p = {N|int}",
+                    "accept_as": "integer"
+                },
+                {
+                    "part": "q",
+                    "expression": "next(t for t in range(1,b*c+1) if (a*d*t)%(b*c)==0)",
+                    "format": "q = {A|int}",
+                    "accept_as": "integer"
+                }
+            ]
+        },
+        "steps": [
+            {
+                "name": "N",
+                "text_tex": "Multiply by the reciprocal: \\(\\dfrac{{{a|int}}}{{{b|int}}}\\times\\dfrac{{{d|int}}}{{{c|int}}}=\\dfrac{{{P|int}}}{{{Q|int}}}\\), so \\(p={N|int}\\)",
+                "result": "a*d*A/(b*c)",
+                "format": "int",
+                "mark": "M1",
+                "note": "Only the second fraction is turned upside down."
+            },
+            {
+                "name": "A",
+                "text_tex": "In simplest form \\(\\dfrac{{{N|int}}}{{{A|int}}}\\), so \\(q={A|int}\\)",
+                "result": "next(t for t in range(1,b*c+1) if (a*d*t)%(b*c)==0)",
+                "format": "int",
+                "mark": "A1",
+                "note": "An improper fraction is fine here."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 4/9 divided by 2/3 = 2/3"
+            },
+            {
+                "id": "quot",
+                "stem": "Find the quotient \\(\\dfrac{{{a|int}}}{{{b|int}}}\\div\\dfrac{{{c|int}}}{{{d|int}}}\\) as \\(\\dfrac{{p}}{{q}}\\) in its simplest form. Write down \\(p\\) and \\(q\\)."
+            },
+            {
+                "id": "reciprocal",
+                "stem": "Use the reciprocal of \\(\\dfrac{{{c|int}}}{{{d|int}}}\\) to work out \\(\\dfrac{{{a|int}}}{{{b|int}}}\\div\\dfrac{{{c|int}}}{{{d|int}}}\\). Give the answer as \\(\\dfrac{{p}}{{q}}\\) in lowest terms and write down \\(p\\) and \\(q\\)."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-5.2"
+            ],
+            "topic": "Fractions, percentages and standard form",
+            "chapter": "IGCSE-5",
+            "marks": 2,
+            "difficulty": "medium",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-5-2.json",
+                "locator": "IGCSE-5.2-QC3-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-5.2-PP-0580-21-ON21-Q7",
+        "section": "IGCSE-5.2",
+        "kind": "pastpaper",
+        "title": "Adding mixed numbers",
+        "marks": 3,
+        "source": {
+            "paper": "0580/21/O/N/21 Q7",
+            "qp_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_w21_qp_21.pdf",
+            "ms_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_w21_ms_21.pdf",
+            "note": "Stem verbatim from the official QP; marks from the official MS. Question number checked against the QP."
+        },
+        "stem": "<p><strong>Without using a calculator</strong>, work out \\(1\\dfrac{5}{6}+\\dfrac{2}{5}\\).</p><p>You must show all your working and give your answer as a mixed number in its simplest form. [3]</p>",
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-5.2"
+            ],
+            "topic": "Fractions, percentages and standard form",
+            "chapter": "IGCSE-5",
+            "marks": 3,
+            "difficulty": "easy",
+            "type": "pp",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-5-2.json",
+                "locator": "IGCSE-5.2-PP-0580-21-ON21-Q7"
+            }
+        },
+        "marking": "manual",
+        "steps": [
+            {
+                "name": "s1",
+                "text_tex": "\\(\\dfrac{55}{30}+\\dfrac{12}{30}\\) or \\(1+\\dfrac{25}{30}+\\dfrac{12}{30}\\)",
+                "result": "None",
+                "format": "raw",
+                "mark": "M1",
+                "note": "Official MS: M1 for 25/30 or 55/30 and 12/30 (accept 25k/30k or 55k/30k and 12k/30k)."
+            },
+            {
+                "name": "s2",
+                "text_tex": "\\(2\\dfrac{7}{30}\\)",
+                "result": "None",
+                "format": "raw",
+                "mark": "A2",
+                "note": "Official MS: 2 7/30 cao, A2. A1 for 67k/30k or 1 37k/30k."
+            }
+        ]
+    },
+    {
+        "id": "IGCSE-5.2-PP-0580-22-MJ18-Q6",
+        "section": "IGCSE-5.2",
+        "kind": "pastpaper",
+        "title": "Subtracting fractions",
+        "marks": 2,
+        "source": {
+            "paper": "0580/22/M/J/18 Q6",
+            "qp_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_s18_qp_22.pdf",
+            "ms_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_s18_ms_22.pdf",
+            "note": "Stem verbatim from the official QP; marks from the official MS. Question number checked against the QP."
+        },
+        "stem": "<p><strong>Without using your calculator</strong>, work out \\(\\dfrac{2}{3}-\\dfrac{1}{12}\\).</p><p>You must show all your working and give your answer as a fraction in its simplest form. [2]</p>",
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-5.2"
+            ],
+            "topic": "Fractions, percentages and standard form",
+            "chapter": "IGCSE-5",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "pp",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-5-2.json",
+                "locator": "IGCSE-5.2-PP-0580-22-MJ18-Q6"
+            }
+        },
+        "marking": "manual",
+        "steps": [
+            {
+                "name": "s1",
+                "text_tex": "\\(\\dfrac{8}{12}-\\dfrac{1}{12}\\)",
+                "result": "None",
+                "format": "raw",
+                "mark": "M1",
+                "note": "Official MS: M1 for correct fractions with a common denominator 12k."
+            },
+            {
+                "name": "s2",
+                "text_tex": "\\(\\dfrac{7}{12}\\)",
+                "result": "None",
+                "format": "raw",
+                "mark": "A1",
+                "note": "Official MS: 7/12 cao."
+            }
+        ]
+    }
+]

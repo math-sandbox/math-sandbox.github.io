@@ -1,0 +1,354 @@
+[
+    {
+        "id": "IGCSE-8.3-QC1-gen",
+        "section": "IGCSE-8.3",
+        "kind": "generated",
+        "title": "Both of two independent events",
+        "marks": 2,
+        "source": "Theory IGCSE-8.3 Quick check 1",
+        "params": [
+            {
+                "name": "a",
+                "min": 1,
+                "max": 8,
+                "step": 1
+            },
+            {
+                "name": "b",
+                "min": 2,
+                "max": 9,
+                "step": 1
+            },
+            {
+                "name": "c",
+                "min": 1,
+                "max": 8,
+                "step": 1
+            },
+            {
+                "name": "d",
+                "min": 2,
+                "max": 9,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "G": "next(t for t in range(1,b+1) if (a*t)%b==0)",
+            "H": "next(t for t in range(1,d+1) if (c*t)%d==0)",
+            "P": "a*c",
+            "Q": "b*d",
+            "A": "next(t for t in range(1,b*d+1) if ((a*c)*t)%(b*d)==0)",
+            "N": "(a*c)*A/(b*d)"
+        },
+        "constraints": [
+            "a<b",
+            "c<d",
+            "G==b",
+            "H==d"
+        ],
+        "original": {
+            "a": 2,
+            "b": 3,
+            "c": 3,
+            "d": 4
+        },
+        "stem": "The probability that Sam wins a game is \\(\\dfrac{{{a|int}}}{{{b|int}}}\\) and, independently, the probability that Lee wins a different game is \\(\\dfrac{{{c|int}}}{{{d|int}}}\\). Find the probability that both win. Give your answer as a fraction \\(\\dfrac{{p}}{{q}}\\) in its simplest form and write down \\(p\\) and \\(q\\).",
+        "answer": {
+            "parts": [
+                {
+                    "part": "p",
+                    "expression": "(a*c)*A/(b*d)",
+                    "format": "p = {N|int}",
+                    "accept_as": "integer"
+                },
+                {
+                    "part": "q",
+                    "expression": "next(t for t in range(1,b*d+1) if ((a*c)*t)%(b*d)==0)",
+                    "format": "q = {A|int}",
+                    "accept_as": "integer"
+                }
+            ]
+        },
+        "steps": [
+            {
+                "name": "P",
+                "text_tex": "Independent, so multiply: \\(\\dfrac{{{a|int}}}{{{b|int}}}\\times\\dfrac{{{c|int}}}{{{d|int}}}=\\dfrac{{{P|int}}}{{{Q|int}}}\\)",
+                "result": "a*c",
+                "format": "int",
+                "mark": "M1",
+                "note": "For \"and\" with independent events, multiply."
+            },
+            {
+                "name": "A",
+                "text_tex": "In its simplest form: \\(\\dfrac{{{N|int}}}{{{A|int}}}\\)",
+                "result": "next(t for t in range(1,b*d+1) if ((a*c)*t)%(b*d)==0)",
+                "format": "int",
+                "mark": "A1",
+                "note": "Cancel common factors."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 2/3 × 3/4 = 1/2"
+            },
+            {
+                "id": "lights",
+                "stem": "The probability that the first traffic light is green is \\(\\dfrac{{{a|int}}}{{{b|int}}}\\). Independently, the probability that the second is green is \\(\\dfrac{{{c|int}}}{{{d|int}}}\\). Find the probability that both lights are green. Give your answer as a fraction \\(\\dfrac{{p}}{{q}}\\) in its simplest form and write down \\(p\\) and \\(q\\)."
+            },
+            {
+                "id": "both",
+                "stem": "Events \\(A\\) and \\(B\\) are independent with \\(\\text{{P}}(A)=\\dfrac{{{a|int}}}{{{b|int}}}\\) and \\(\\text{{P}}(B)=\\dfrac{{{c|int}}}{{{d|int}}}\\). Find \\(\\text{{P}}(A\\text{{ and }}B)\\). Give your answer as a fraction \\(\\dfrac{{p}}{{q}}\\) in its simplest form and write down \\(p\\) and \\(q\\)."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-8.3"
+            ],
+            "topic": "Introduction to probability",
+            "chapter": "IGCSE-8",
+            "marks": 2,
+            "difficulty": "medium",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-8-3.json",
+                "locator": "IGCSE-8.3-QC1-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-8.3-QC2-gen",
+        "section": "IGCSE-8.3",
+        "kind": "generated",
+        "title": "Neither of two independent events",
+        "marks": 2,
+        "source": "Theory IGCSE-8.3 Quick check 2",
+        "params": [
+            {
+                "name": "a",
+                "min": 1,
+                "max": 9,
+                "step": 1
+            },
+            {
+                "name": "c",
+                "min": 1,
+                "max": 9,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "X": "a/10",
+            "Y": "c/10",
+            "U": "(10-a)/10",
+            "V": "(10-c)/10",
+            "A": "(10-a)*(10-c)/100"
+        },
+        "constraints": [
+            "a!=c"
+        ],
+        "original": {
+            "a": 3,
+            "c": 6
+        },
+        "stem": "Events \\(A\\) and \\(B\\) are independent, with \\(\\text{{P}}(A)={X|raw}\\) and \\(\\text{{P}}(B)={Y|raw}\\). Find the probability that neither \\(A\\) nor \\(B\\) happens.",
+        "answer": {
+            "expression": "(10-a)*(10-c)/100",
+            "format": "{A|raw}",
+            "tolerance": 1e-09
+        },
+        "steps": [
+            {
+                "name": "U",
+                "text_tex": "\\(\\text{{P(not }}A)=1-{X|raw}={U|raw}\\) and \\(\\text{{P(not }}B)=1-{Y|raw}={V|raw}\\)",
+                "result": "(10-a)/10",
+                "format": "raw",
+                "mark": "M1",
+                "note": "Find the probability that each event does not happen."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\({U|raw}\\times{V|raw}={A|raw}\\)",
+                "result": "(10-a)*(10-c)/100",
+                "format": "raw",
+                "mark": "A1",
+                "note": "Independent, so multiply."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 0.7 × 0.4 = 0.28"
+            },
+            {
+                "id": "alarm",
+                "stem": "The probability that alarm A fails is {X|raw} and, independently, the probability that alarm B fails is {Y|raw}. Find the probability that neither alarm fails."
+            },
+            {
+                "id": "shots",
+                "stem": "Two players each take one shot at a goal, independently. The probabilities that they score are {X|raw} and {Y|raw}. Find the probability that neither scores."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-8.3"
+            ],
+            "topic": "Introduction to probability",
+            "chapter": "IGCSE-8",
+            "marks": 2,
+            "difficulty": "medium",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-8-3.json",
+                "locator": "IGCSE-8.3-QC2-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-8.3-QC3-gen",
+        "section": "IGCSE-8.3",
+        "kind": "generated",
+        "title": "Either of two mutually exclusive events",
+        "marks": 2,
+        "source": "Theory IGCSE-8.3 Quick check 3",
+        "params": [
+            {
+                "name": "x",
+                "min": 5,
+                "max": 60,
+                "step": 1
+            },
+            {
+                "name": "y",
+                "min": 5,
+                "max": 60,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "X": "x/100",
+            "Y": "y/100",
+            "A": "(x+y)/100"
+        },
+        "constraints": [
+            "x+y<100",
+            "x%10!=0",
+            "x!=y"
+        ],
+        "original": {
+            "x": 35,
+            "y": 40
+        },
+        "stem": "A spinner can land on red, blue or green. \\(\\text{{P(red)}}={X|raw}\\) and \\(\\text{{P(blue)}}={Y|raw}\\). Find the probability that it lands on red or blue.",
+        "answer": {
+            "expression": "(x+y)/100",
+            "format": "{A|raw}",
+            "tolerance": 1e-09
+        },
+        "steps": [
+            {
+                "name": "M",
+                "text_tex": "Red and blue cannot both happen, so they are mutually exclusive. Add \\(\\text{{P(red)}}={X|raw}\\) and \\(\\text{{P(blue)}}={Y|raw}\\)",
+                "result": "x/100",
+                "format": "raw",
+                "mark": "M1",
+                "note": "Mutually exclusive events: P(A or B) = P(A) + P(B)."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\(\\text{{P(red or blue)}}={A|raw}\\)",
+                "result": "(x+y)/100",
+                "format": "raw",
+                "mark": "A1",
+                "note": "Add the two probabilities."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 0.35 + 0.4 = 0.75"
+            },
+            {
+                "id": "bus",
+                "stem": "Ken travels to school by bus, by car or on foot. P(bus) = {X|raw} and P(car) = {Y|raw}. Find the probability that he travels by bus or by car."
+            },
+            {
+                "id": "fruit",
+                "stem": "A child picks one fruit: an apple, a pear or a plum. The probability of an apple is {X|raw} and of a pear is {Y|raw}. Find the probability that the child picks an apple or a pear."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-8.3"
+            ],
+            "topic": "Introduction to probability",
+            "chapter": "IGCSE-8",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-8-3.json",
+                "locator": "IGCSE-8.3-QC3-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-8.3-PP-0580-23-MJ17-Q6",
+        "section": "IGCSE-8.3",
+        "kind": "pastpaper",
+        "title": "Two independent events",
+        "marks": 2,
+        "source": {
+            "paper": "0580/23/M/J/17 Q6",
+            "qp_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_s17_qp_23.pdf",
+            "ms_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_s17_ms_23.pdf",
+            "note": "Stem verbatim from the official QP; marks from the official MS. Question number checked against the QP."
+        },
+        "stem": "<p>The probability that Pedro scores a goal in any match is \\(\\dfrac{2}{5}\\).</p><p>Calculate the probability that Pedro scores a goal in each of the next two matches. [2]</p>",
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-8.3"
+            ],
+            "topic": "Introduction to probability",
+            "chapter": "IGCSE-8",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "pp",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-8-3.json",
+                "locator": "IGCSE-8.3-PP-0580-23-MJ17-Q6"
+            }
+        },
+        "marking": "manual",
+        "steps": [
+            {
+                "name": "s1",
+                "text_tex": "\\(\\dfrac{2}{5}\\times\\dfrac{2}{5}\\)",
+                "result": "None",
+                "format": "raw",
+                "mark": "M1",
+                "note": "Official MS: M1 for 2/5 × 2/5 oe or denominator 5² oe."
+            },
+            {
+                "name": "s2",
+                "text_tex": "\\(\\dfrac{4}{25}\\)",
+                "result": "None",
+                "format": "raw",
+                "mark": "A1",
+                "note": "Official MS: 4/25 oe, 2 marks."
+            }
+        ]
+    }
+]

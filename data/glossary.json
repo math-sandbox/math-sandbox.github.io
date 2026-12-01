@@ -337,7 +337,8 @@
     "term": "multiplier",
     "definition": "The number to multiply by for a percentage change, e.g. 1.05 for +5%, 0.85 for −15%.",
     "sections": [
-      "IGCSE-17.2"
+      "IGCSE-17.2",
+      "IGCSE-5.3"
     ],
     "first_section": "IGCSE-17.2",
     "type": "term",
@@ -758,7 +759,10 @@
     "definition": "One possible result of an experiment.",
     "sections": [
       "S1-4.1",
-      "IGCSE-24.1"
+      "IGCSE-24.1",
+      "IGCSE-8.1",
+      "IGCSE-8.2",
+      "IGCSE-8.3"
     ],
     "first_section": "S1-4.1",
     "type": "term",
@@ -772,7 +776,10 @@
     "term": "event",
     "definition": "A set of one or more outcomes of an experiment.",
     "sections": [
-      "S1-4.1"
+      "S1-4.1",
+      "IGCSE-8.1",
+      "IGCSE-8.2",
+      "IGCSE-8.3"
     ],
     "first_section": "S1-4.1",
     "type": "term",
@@ -786,7 +793,8 @@
     "term": "sample space",
     "definition": "The list or table of all possible outcomes of an experiment (also called the possibility space).",
     "sections": [
-      "S1-4.1"
+      "S1-4.1",
+      "IGCSE-8.1"
     ],
     "first_section": "S1-4.1",
     "type": "term",
@@ -799,7 +807,9 @@
     "term": "equally likely",
     "definition": "Outcomes that all have the same probability, for example when an object is chosen at random.",
     "sections": [
-      "S1-4.1"
+      "S1-4.1",
+      "IGCSE-8.1",
+      "IGCSE-8.2"
     ],
     "first_section": "S1-4.1",
     "type": "term",
@@ -854,7 +864,8 @@
     "definition": "The proportion of trials in which an event happens; an estimate of its probability.",
     "sections": [
       "S1-4.1",
-      "S1-8.3"
+      "S1-8.3",
+      "IGCSE-8.1"
     ],
     "first_section": "S1-4.1",
     "type": "term",
@@ -880,7 +891,8 @@
     "term": "mutually exclusive",
     "definition": "Events that cannot both happen: they have no outcomes in common, so P(A ∩ B) = 0.",
     "sections": [
-      "S1-4.2"
+      "S1-4.2",
+      "IGCSE-8.3"
     ],
     "first_section": "S1-4.2",
     "type": "term",
@@ -1165,7 +1177,8 @@
       "P1-4-review",
       "P1-4.1",
       "IGCSE-3.5",
-      "IGCSE-3.6"
+      "IGCSE-3.6",
+      "IGCSE-7.1"
     ],
     "first_section": "P1-4.1",
     "type": "term",
@@ -1494,7 +1507,8 @@
     "term": "numerator",
     "definition": "The top of a fraction.",
     "sections": [
-      "P23-4.2"
+      "P23-4.2",
+      "IGCSE-5.1"
     ],
     "first_section": "P23-4.2",
     "type": "term",
@@ -1507,7 +1521,9 @@
     "term": "denominator",
     "definition": "The bottom of a fraction.",
     "sections": [
-      "P23-4.2"
+      "P23-4.2",
+      "IGCSE-5.1",
+      "IGCSE-5.2"
     ],
     "first_section": "P23-4.2",
     "type": "term",
@@ -1874,7 +1890,8 @@
       "P1-4.2",
       "P1-4.3",
       "IGCSE-3.5",
-      "IGCSE-4.3"
+      "IGCSE-4.3",
+      "IGCSE-7.1"
     ],
     "first_section": "P1-4.2",
     "type": "term",
@@ -1888,7 +1905,8 @@
     "term": "perimeter",
     "definition": "The total length of the boundary of a region. For a sector this is two radii plus the arc; for a plate made by removing a segment it is the chord plus the remaining (usually major) arc.",
     "sections": [
-      "P1-4.2"
+      "P1-4.2",
+      "IGCSE-7.1"
     ],
     "first_section": "P1-4.2",
     "type": "term",
@@ -6114,7 +6132,9 @@
     "term": "solve",
     "definition": "To find the value or values of the unknown that make an equation true.",
     "sections": [
-      "IGCSE-22.1"
+      "IGCSE-22.1",
+      "IGCSE-6.1",
+      "IGCSE-6.3"
     ],
     "first_section": "IGCSE-22.1",
     "type": "term",
@@ -6129,7 +6149,8 @@
     "sections": [
       "IGCSE-22.2",
       "IGCSE-2.1",
-      "IGCSE-2.2"
+      "IGCSE-2.2",
+      "IGCSE-6.3"
     ],
     "first_section": "IGCSE-22.2",
     "type": "term",
@@ -6143,7 +6164,8 @@
     "term": "subject of a formula",
     "definition": "The letter on its own on one side of a formula, such as v in v = u + at.",
     "sections": [
-      "IGCSE-22.2"
+      "IGCSE-22.2",
+      "IGCSE-6.3"
     ],
     "first_section": "IGCSE-22.2",
     "type": "term",
@@ -6769,7 +6791,8 @@
     "definition": "Events where the outcome of one does not affect the probability of the other; then P(A and B) = P(A) × P(B).",
     "sections": [
       "IGCSE-24.1",
-      "IGCSE-24.2"
+      "IGCSE-24.2",
+      "IGCSE-8.3"
     ],
     "first_section": "IGCSE-24.1",
     "type": "term",
@@ -7108,7 +7131,8 @@
     "definition": "A whole number that can be positive, negative or zero, such as −3, 0 or 12.",
     "sections": [
       "IGCSE-1.1",
-      "IGCSE-1.2"
+      "IGCSE-1.2",
+      "IGCSE-5.4"
     ],
     "first_section": "IGCSE-1.1",
     "type": "term",
@@ -7166,7 +7190,8 @@
     "definition": "The number you multiply by to get 1. The reciprocal of a is 1/a, so the reciprocal of 4 is 0.25.",
     "sections": [
       "IGCSE-1.1",
-      "IGCSE-1.5"
+      "IGCSE-1.5",
+      "IGCSE-5.2"
     ],
     "first_section": "IGCSE-1.1",
     "type": "term",
@@ -7240,7 +7265,8 @@
     "definition": "The smallest number that is a multiple of each of the given numbers. The LCM of 4 and 6 is 12.",
     "sections": [
       "IGCSE-1.2",
-      "IGCSE-1.3"
+      "IGCSE-1.3",
+      "IGCSE-5.2"
     ],
     "first_section": "IGCSE-1.2",
     "type": "term",
@@ -7255,7 +7281,9 @@
     "definition": "The largest number that is a factor of each of the given numbers. The HCF of 12 and 18 is 6.",
     "sections": [
       "IGCSE-1.2",
-      "IGCSE-1.3"
+      "IGCSE-1.3",
+      "IGCSE-5.1",
+      "IGCSE-6.2"
     ],
     "first_section": "IGCSE-1.2",
     "type": "term",
@@ -7431,7 +7459,8 @@
     "term": "laws of indices",
     "definition": "Rules for powers of the same base: add indices to multiply, subtract indices to divide, multiply indices for a power of a power.",
     "sections": [
-      "IGCSE-2.5"
+      "IGCSE-2.5",
+      "IGCSE-5.4"
     ],
     "first_section": "IGCSE-2.5",
     "type": "term",
@@ -7526,7 +7555,8 @@
     "term": "variable",
     "definition": "A letter that stands for a number that can change or is not known.",
     "sections": [
-      "IGCSE-2.1"
+      "IGCSE-2.1",
+      "IGCSE-6.3"
     ],
     "first_section": "IGCSE-2.1",
     "type": "term",
@@ -7617,7 +7647,8 @@
     "definition": "Terms with exactly the same letters and powers, such as 3ab and −5ab.",
     "sections": [
       "IGCSE-2.3",
-      "IGCSE-2.4"
+      "IGCSE-2.4",
+      "IGCSE-6.1"
     ],
     "first_section": "IGCSE-2.3",
     "type": "term",
@@ -7644,7 +7675,10 @@
     "term": "expand",
     "definition": "Multiply out brackets, so that each term inside is multiplied by the term outside.",
     "sections": [
-      "IGCSE-2.4"
+      "IGCSE-2.4",
+      "IGCSE-6.1",
+      "IGCSE-6.2",
+      "IGCSE-6.3"
     ],
     "first_section": "IGCSE-2.4",
     "type": "term",
@@ -7658,7 +7692,9 @@
     "term": "substitute",
     "definition": "Replace each letter by its given value.",
     "sections": [
-      "IGCSE-2.2"
+      "IGCSE-2.2",
+      "IGCSE-6.1",
+      "IGCSE-6.3"
     ],
     "first_section": "IGCSE-2.2",
     "type": "term",
@@ -7918,7 +7954,8 @@
     "term": "parallelogram",
     "definition": "A quadrilateral with both pairs of opposite sides parallel and equal.",
     "sections": [
-      "IGCSE-3.3"
+      "IGCSE-3.3",
+      "IGCSE-7.1"
     ],
     "first_section": "IGCSE-3.3",
     "type": "term",
@@ -7932,7 +7969,8 @@
     "term": "rhombus",
     "definition": "A parallelogram with all four sides equal.",
     "sections": [
-      "IGCSE-3.3"
+      "IGCSE-3.3",
+      "IGCSE-7.1"
     ],
     "first_section": "IGCSE-3.3",
     "type": "term",
@@ -7944,8 +7982,10 @@
     "id": "trapezium",
     "term": "trapezium",
     "definition": "A quadrilateral with exactly one pair of parallel sides.",
-    "sections": [],
-    "first_section": null,
+    "sections": [
+      "IGCSE-7.1"
+    ],
+    "first_section": "IGCSE-7.1",
     "type": "term",
     "match": [
       "trapezium"
@@ -7956,7 +7996,8 @@
     "term": "kite",
     "definition": "A quadrilateral with two pairs of equal sides next to each other.",
     "sections": [
-      "IGCSE-3.3"
+      "IGCSE-3.3",
+      "IGCSE-7.1"
     ],
     "first_section": "IGCSE-3.3",
     "type": "term",
@@ -7985,7 +8026,8 @@
     "term": "polygon",
     "definition": "A flat shape with three or more straight sides.",
     "sections": [
-      "IGCSE-3.4"
+      "IGCSE-3.4",
+      "IGCSE-7.2"
     ],
     "first_section": "IGCSE-3.4",
     "type": "term",
@@ -8040,7 +8082,9 @@
     "definition": "A line from the centre of a circle to the circle, and its length. The plural is radii.",
     "sections": [
       "IGCSE-3.5",
-      "IGCSE-3.6"
+      "IGCSE-3.6",
+      "IGCSE-7.1",
+      "IGCSE-7.3"
     ],
     "first_section": "IGCSE-3.5",
     "type": "term",
@@ -8054,7 +8098,8 @@
     "term": "diameter",
     "definition": "A chord through the centre of a circle, and its length. It is twice the radius.",
     "sections": [
-      "IGCSE-3.5"
+      "IGCSE-3.5",
+      "IGCSE-7.1"
     ],
     "first_section": "IGCSE-3.5",
     "type": "term",
@@ -8067,8 +8112,10 @@
     "id": "circumference",
     "term": "circumference",
     "definition": "The curved edge of a circle, and its length.",
-    "sections": [],
-    "first_section": null,
+    "sections": [
+      "IGCSE-7.1"
+    ],
+    "first_section": "IGCSE-7.1",
     "type": "term",
     "match": [
       "circumference"
@@ -8360,6 +8407,417 @@
     "match": [
       "line graphs",
       "line graph"
+    ]
+  },
+  {
+    "id": "equivalent-fraction",
+    "term": "equivalent fraction",
+    "definition": "A fraction with the same value as another, made by multiplying or dividing the numerator and denominator by the same number: 2/5 = 6/15.",
+    "sections": [
+      "IGCSE-5.1"
+    ],
+    "first_section": "IGCSE-5.1",
+    "type": "term",
+    "match": [
+      "equivalent fractions",
+      "equivalent fraction"
+    ]
+  },
+  {
+    "id": "simplest-form-fraction",
+    "term": "simplest form of a fraction",
+    "definition": "A fraction is in its simplest form when the numerator and denominator have no common factor other than 1, such as 3/4.",
+    "sections": [
+      "IGCSE-5.1"
+    ],
+    "first_section": "IGCSE-5.1",
+    "type": "term",
+    "match": [
+      "lowest terms"
+    ]
+  },
+  {
+    "id": "mixed-number",
+    "term": "mixed number",
+    "definition": "A number written as a whole number and a fraction, such as 2 1/4.",
+    "sections": [
+      "IGCSE-5.1",
+      "IGCSE-5.2"
+    ],
+    "first_section": "IGCSE-5.1",
+    "type": "term",
+    "match": [
+      "mixed numbers",
+      "mixed number"
+    ]
+  },
+  {
+    "id": "common-denominator",
+    "term": "common denominator",
+    "definition": "A denominator shared by two or more fractions, usually the LCM of their denominators, used to add or subtract them.",
+    "sections": [
+      "IGCSE-5.2"
+    ],
+    "first_section": "IGCSE-5.2",
+    "type": "term",
+    "match": [
+      "common denominator"
+    ]
+  },
+  {
+    "id": "percentage",
+    "term": "percentage",
+    "definition": "A number of parts per hundred, written with the % sign: 35% means 35/100.",
+    "sections": [
+      "IGCSE-5.3"
+    ],
+    "first_section": "IGCSE-5.3",
+    "type": "term",
+    "match": [
+      "percentages",
+      "percentage"
+    ]
+  },
+  {
+    "id": "percentage-increase",
+    "term": "percentage increase",
+    "definition": "An increase written as a percentage of the original amount: increase ÷ original × 100.",
+    "sections": [
+      "IGCSE-5.3"
+    ],
+    "first_section": "IGCSE-5.3",
+    "type": "term",
+    "match": [
+      "percentage increase"
+    ]
+  },
+  {
+    "id": "percentage-decrease",
+    "term": "percentage decrease",
+    "definition": "A decrease written as a percentage of the original amount: decrease ÷ original × 100.",
+    "sections": [],
+    "first_section": null,
+    "type": "term",
+    "match": [
+      "percentage decrease"
+    ]
+  },
+  {
+    "id": "reverse-percentage",
+    "term": "reverse percentage",
+    "definition": "Finding the original amount before a percentage change, by dividing the new amount by the multiplier.",
+    "sections": [
+      "IGCSE-5.3"
+    ],
+    "first_section": "IGCSE-5.3",
+    "type": "term",
+    "match": [
+      "reverse percentages",
+      "reverse percentage"
+    ]
+  },
+  {
+    "id": "standard-form",
+    "term": "standard form",
+    "definition": "A way of writing a number as A × 10ⁿ, where 1 ≤ A < 10 and n is an integer, such as 3.6 × 10⁻⁴.",
+    "sections": [
+      "IGCSE-5.4"
+    ],
+    "first_section": "IGCSE-5.4",
+    "type": "term",
+    "match": [
+      "standard form"
+    ]
+  },
+  {
+    "id": "power-of-10",
+    "term": "power of 10",
+    "definition": "A number such as 10², 10⁵ or 10⁻³, made by using 10 as a factor a number of times.",
+    "sections": [
+      "IGCSE-5.4"
+    ],
+    "first_section": "IGCSE-5.4",
+    "type": "term",
+    "match": [
+      "powers of 10",
+      "power of 10"
+    ]
+  },
+  {
+    "id": "linear-equation",
+    "term": "linear equation",
+    "definition": "An equation in which the unknown has no power other than 1, such as 3x + 1 = 13.",
+    "sections": [
+      "IGCSE-6.1"
+    ],
+    "first_section": "IGCSE-6.1",
+    "type": "term",
+    "match": [
+      "linear equations",
+      "linear equation"
+    ]
+  },
+  {
+    "id": "inverse-operation",
+    "term": "inverse operation",
+    "definition": "The operation that undoes another: subtraction undoes addition, division undoes multiplication, a square root undoes squaring.",
+    "sections": [
+      "IGCSE-6.3"
+    ],
+    "first_section": "IGCSE-6.3",
+    "type": "term",
+    "match": [
+      "inverse operations",
+      "inverse operation"
+    ]
+  },
+  {
+    "id": "fully-factorised",
+    "term": "fully factorised",
+    "definition": "Factorised so that the terms inside the bracket have no common factor left, such as 2x(2x + 3).",
+    "sections": [
+      "IGCSE-6.2"
+    ],
+    "first_section": "IGCSE-6.2",
+    "type": "term",
+    "match": [
+      "fully factorised"
+    ]
+  },
+  {
+    "id": "common-factor",
+    "term": "common factor",
+    "definition": "A number or expression that divides exactly into each of the given numbers or terms.",
+    "sections": [
+      "IGCSE-5.1",
+      "IGCSE-5.2",
+      "IGCSE-6.2"
+    ],
+    "first_section": "IGCSE-5.1",
+    "type": "term",
+    "match": [
+      "common factors",
+      "common factor"
+    ]
+  },
+  {
+    "id": "rearrange",
+    "term": "rearrange",
+    "definition": "Change the subject of a formula by doing the same inverse operations to both sides.",
+    "sections": [
+      "IGCSE-6.3"
+    ],
+    "first_section": "IGCSE-6.3",
+    "type": "term",
+    "match": [
+      "rearranging",
+      "rearranged",
+      "rearrange"
+    ]
+  },
+  {
+    "id": "face-of-a-solid",
+    "term": "face",
+    "definition": "A flat surface of a solid. A cube has 6 faces.",
+    "sections": [
+      "IGCSE-7.2",
+      "IGCSE-7.3"
+    ],
+    "first_section": "IGCSE-7.2",
+    "type": "term",
+    "match": [
+      "faces",
+      "face"
+    ]
+  },
+  {
+    "id": "edge-of-a-solid",
+    "term": "edge",
+    "definition": "A line where two faces of a solid meet. A cube has 12 edges.",
+    "sections": [
+      "IGCSE-7.2"
+    ],
+    "first_section": "IGCSE-7.2",
+    "type": "term",
+    "match": [
+      "edges",
+      "edge"
+    ]
+  },
+  {
+    "id": "vertex-of-a-solid",
+    "term": "vertex (of a solid)",
+    "definition": "A corner of a solid, where edges meet. The plural is vertices. A cube has 8 vertices.",
+    "sections": [
+      "IGCSE-7.2"
+    ],
+    "first_section": "IGCSE-7.2",
+    "type": "term",
+    "match": [
+      "vertices"
+    ]
+  },
+  {
+    "id": "prism",
+    "term": "prism",
+    "definition": "A solid with the same cross-section all along its length, such as a cuboid or a triangular prism.",
+    "sections": [
+      "IGCSE-7.2",
+      "IGCSE-7.3"
+    ],
+    "first_section": "IGCSE-7.2",
+    "type": "term",
+    "match": [
+      "prisms",
+      "prism"
+    ]
+  },
+  {
+    "id": "pyramid",
+    "term": "pyramid",
+    "definition": "A solid with a polygon base and triangular faces that meet at one point, the apex.",
+    "sections": [
+      "IGCSE-7.2",
+      "IGCSE-7.3"
+    ],
+    "first_section": "IGCSE-7.2",
+    "type": "term",
+    "match": [
+      "pyramids",
+      "pyramid"
+    ]
+  },
+  {
+    "id": "net-of-a-solid",
+    "term": "net",
+    "definition": "A flat shape that can be folded to make a solid.",
+    "sections": [
+      "IGCSE-7.2",
+      "IGCSE-7.3"
+    ],
+    "first_section": "IGCSE-7.2",
+    "type": "term",
+    "match": [
+      "nets",
+      "net"
+    ]
+  },
+  {
+    "id": "surface-area",
+    "term": "surface area",
+    "definition": "The total area of all the faces or surfaces of a solid, measured in square units.",
+    "sections": [
+      "IGCSE-7.2",
+      "IGCSE-7.3"
+    ],
+    "first_section": "IGCSE-7.2",
+    "type": "term",
+    "match": [
+      "surface area"
+    ]
+  },
+  {
+    "id": "volume",
+    "term": "volume",
+    "definition": "The amount of space a solid takes up, measured in cubic units such as cm³.",
+    "sections": [
+      "IGCSE-7.3"
+    ],
+    "first_section": "IGCSE-7.3",
+    "type": "term",
+    "match": [
+      "volumes",
+      "volume"
+    ]
+  },
+  {
+    "id": "cylinder",
+    "term": "cylinder",
+    "definition": "A prism with a circular cross-section. Its volume is πr²h.",
+    "sections": [
+      "IGCSE-7.2",
+      "IGCSE-7.3"
+    ],
+    "first_section": "IGCSE-7.2",
+    "type": "term",
+    "match": [
+      "cylinders",
+      "cylinder"
+    ]
+  },
+  {
+    "id": "cone",
+    "term": "cone",
+    "definition": "A solid with a circular base and a curved surface that rises to a point. Its volume is (1/3)πr²h.",
+    "sections": [
+      "IGCSE-7.2",
+      "IGCSE-7.3"
+    ],
+    "first_section": "IGCSE-7.2",
+    "type": "term",
+    "match": [
+      "cones",
+      "cone"
+    ]
+  },
+  {
+    "id": "sphere",
+    "term": "sphere",
+    "definition": "A perfectly round solid; every point on its surface is the same distance r from the centre. Its volume is (4/3)πr³.",
+    "sections": [
+      "IGCSE-7.2",
+      "IGCSE-7.3"
+    ],
+    "first_section": "IGCSE-7.2",
+    "type": "term",
+    "match": [
+      "spheres",
+      "sphere"
+    ]
+  },
+  {
+    "id": "cross-section",
+    "term": "cross-section",
+    "definition": "The shape you see when you cut straight through a solid. A prism has the same cross-section all along its length.",
+    "sections": [
+      "IGCSE-7.2",
+      "IGCSE-7.3"
+    ],
+    "first_section": "IGCSE-7.2",
+    "type": "term",
+    "match": [
+      "cross-sections",
+      "cross-section"
+    ]
+  },
+  {
+    "id": "probability",
+    "term": "probability",
+    "definition": "A number from 0 (impossible) to 1 (certain) that measures how likely an event is.",
+    "sections": [
+      "IGCSE-8.1",
+      "IGCSE-8.2",
+      "IGCSE-8.3"
+    ],
+    "first_section": "IGCSE-8.1",
+    "type": "term",
+    "match": [
+      "probabilities",
+      "probability"
+    ]
+  },
+  {
+    "id": "sample-space-diagram",
+    "term": "sample space diagram",
+    "definition": "A table that shows all the possible outcomes when two things happen together, such as rolling two dice.",
+    "sections": [
+      "IGCSE-8.2"
+    ],
+    "first_section": "IGCSE-8.2",
+    "type": "term",
+    "match": [
+      "sample space diagrams",
+      "sample space diagram"
     ]
   }
 ]
