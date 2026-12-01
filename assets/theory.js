@@ -333,11 +333,11 @@
       var rows = [{ year: 0, simple: money(P), compound: money(P) }].concat(built).map(function (row) {
         return { year: row.year, simple: row.simple, compound: row.compound, difference: money(row.compound - row.simple) };
       });
-      var head = "<table><thead><tr>" + d.columns.map(function (c) { return "<th>" + c + "</th>"; }).join("") + "</tr></thead><tbody>";
+      var head = "<div class=\"table-wrap\"><table><thead><tr>" + d.columns.map(function (c) { return "<th>" + c + "</th>"; }).join("") + "</tr></thead><tbody>";
       rows.forEach(function (row) {
         head += "<tr><td>" + row.year + "</td><td>" + bucks(row.simple) + "</td><td>" + bucks(row.compound) + "</td><td>" + bucks(row.difference) + "</td></tr>";
       });
-      table.innerHTML = head + "</tbody></table>";
+      table.innerHTML = head + "</tbody></table></div>";
       clearSvg(svg);
       var vals = rows.reduce(function (acc, row) { return acc.concat([row.simple, row.compound]); }, []);
       var lo = Math.min.apply(null, vals);

@@ -21,9 +21,12 @@
   }
   function payloadFromNumber(x) {
     if (!isFinite(x)) return null;
-    if (x === 0) return { sign: 1, digits: "0", exp: 0, zero: true };
+    if (x === 0 || Math.abs(x) < 1e-15) return { sign: 1, digits: "0", exp: 0, zero: true };
     var sign = x < 0 ? -1 : 1;
-    return parsePlain(String(Math.abs(x)), sign);
+    var ax = Math.abs(x);
+    var nearest = Math.round(ax);
+    var text = Math.abs(ax - nearest) <= ax * Number.EPSILON * 16 ? String(nearest) : String(ax + ax * Number.EPSILON * 8);
+    return parsePlain(text, sign);
   }
   function roundPayload(p, n) {
     if (!p) return null;

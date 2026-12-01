@@ -103,11 +103,10 @@ mjx-container:not([display="true"]){display:inline;vertical-align:baseline;overf
 .calc-out{margin-top:8px;overflow-x:auto}
 .calc-out table{width:100%;border-collapse:collapse;font-size:.85rem}
 .calc-out th,.calc-out td{border:1px solid var(--line);padding:4px 6px;text-align:left}
-.viz-ladder{overflow-x:hidden;max-width:100%}
-.viz-ladder table{width:100%;max-width:100%;table-layout:fixed;font-size:.7rem}
-.viz-ladder th,.viz-ladder td{padding:2px 3px;min-width:0;max-width:100%;overflow:hidden}
-.viz-ladder th:first-child,.viz-ladder td:first-child{width:2.2rem}
-.viz-ladder mjx-container{max-width:100%;overflow:hidden}
+.viz-ladder{overflow-x:auto;max-width:100%}
+.viz-ladder table{width:max-content;min-width:100%;max-width:none;table-layout:auto;font-size:.7rem}
+.viz-ladder th,.viz-ladder td{padding:2px 3px;white-space:normal;overflow-wrap:normal;word-break:normal;hyphens:none}
+.viz-ladder mjx-container{max-width:none;overflow:visible}
 @media (max-width:360px){
   .viz-ladder table{font-size:.58rem}
   .viz-ladder th,.viz-ladder td{padding:1px 2px}
@@ -120,6 +119,7 @@ mjx-container:not([display="true"]){display:inline;vertical-align:baseline;overf
 .ch-action{white-space:nowrap}
 .viz h3,.viz p,.viz li,.viz button,.viz-read span{overflow-wrap:break-word}
 .viz .calc-out th,.viz .calc-out td{overflow-wrap:normal;word-break:normal;hyphens:none;white-space:normal}
+.viz .calc-out.viz-ladder th,.viz .calc-out.viz-ladder td{overflow-wrap:normal;word-break:normal;hyphens:none;white-space:normal}
 .viz-read{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;font-size:.85rem}
 .viz-read span{display:block;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-width:0}
 .viz-chart{display:block;width:100%;max-width:100%;height:auto;overflow:hidden}
@@ -229,10 +229,11 @@ mjx-container:not([display="true"]){display:inline;vertical-align:baseline;overf
   .pc-btn{flex:1 1 calc(50% - 8px)}
 }
 .theory table,[data-panel] table{border-collapse:collapse;font-size:.85rem;margin:.5rem 0}
-.theory th,.theory td,[data-panel] th,[data-panel] td{overflow-wrap:anywhere}
+.theory td,[data-panel] td{overflow-wrap:anywhere}
 .practice-card svg,.theory svg,.worked-example svg,.sec-body svg,figure svg{display:block;width:100%;max-width:100%;height:auto}
-.theory th,.theory td,[data-panel] th,[data-panel] td{border:1px solid var(--line);padding:4px 6px;text-align:left;overflow-wrap:break-word}
-.theory th,[data-panel] th{white-space:normal;overflow-wrap:anywhere}
+.theory th,.theory td,[data-panel] th,[data-panel] td{border:1px solid var(--line);padding:4px 6px;text-align:left}
+.theory td,[data-panel] td{overflow-wrap:break-word}
+.theory th,[data-panel] th,.table-wrap th{white-space:normal;overflow-wrap:normal;word-break:normal;hyphens:none}
 .theory mjx-container,[data-panel] mjx-container{max-width:100%}
 .theory mjx-container[display="true"],[data-panel] mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden}
 .h-scroll{max-width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;margin:.4rem 0;padding-bottom:8px;scrollbar-gutter:stable}

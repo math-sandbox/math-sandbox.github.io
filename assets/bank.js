@@ -218,8 +218,13 @@
     return hits;
   }
 
+  function identicalEq(s) {
+    return /([A-Za-z0-9\\^_{}().+\-−]{1,48})=\1(?![A-Za-z0-9\\])/.test(String(s).replace(/\s/g, ""));
+  }
+
   function polishGenerated(s) {
     let t = String(s || "");
+    const fn = "sinh|cosh|tanh|sin|cos|tan|ln|log|sec|csc|cot";
     t = t.replace(/\\\(\(([+\-−]?\d+(?:\.\d+)?)\)\\\)/g, "\\($1\\)");
     t = t.replace(/(^|[\s=+\-−,;:{(.\/])\(([+\-−]?\d+(?:\.\d+)?)\)(?!\s*[,)])/g, function (m, pre, num, off, str) {
       const rest = str.slice(off + m.length);
@@ -237,14 +242,32 @@
     } while (t !== prev);
     t = t.replace(/\{\+/g, "{");
     t = t.replace(/=\+/g, "=");
+    t = t.replace(new RegExp("(^|[^0-9A-Za-z.\\\\])1(\\\\(?:" + fn + ")(?![A-Za-z]))", "g"), "$1$2");
     t = t.replace(/(^|[^0-9A-Za-z.\\])1([A-Za-z])(?![0-9A-Za-z])/g, function (_, pre, v) {
       if (v === "e" || v === "E") return pre + "1" + v;
       return pre + v;
     });
+    if (!/dividend|division|placeholder/i.test(t)) {
+      const beforeZero = t;
+      t = t.replace(new RegExp("(^|[+\\-−=(\\s])0(?:[A-Za-z](?![A-Za-z])|\\\\(?:" + fn + ")(?![A-Za-z]))(?:\\^\\{[0-9]+\\}|\\^[0-9]+)?", "g"), function (m, pre) {
+        if (pre === "+" || pre === "-" || pre === "−") return "";
+        return pre;
+      });
+      if (/^[+\-−]?0(?:[A-Za-z]|\\)/.test(beforeZero)) t = t.replace(/^\+/, "");
+      t = t.replace(/([A-Za-z)\}](?:\^\{[^}]+\}|\^[0-9]+)*)\+0(?![0-9.A-Za-z\\^(])/g, function (m, pre, off, str) {
+        if (/[0-9]/.test(str.charAt(off - 1)) && /^e/i.test(pre)) return m;
+        const next = str.slice(0, off) + pre + str.slice(off + m.length);
+        if (identicalEq(next) && !identicalEq(str)) return m;
+        return pre;
+      });
+    }
+    const powered = t.replace(/([A-Za-z\)])\^\{1\}/g, "$1").replace(/([A-Za-z\)])\^1(?![0-9{])/g, "$1");
+    if (!identicalEq(powered) || identicalEq(t)) t = powered;
     t = t.replace(/(^|[^0-9A-Za-z.\\])(\d+)?([A-Za-z])\^0(?![0-9.])/g, function (_, pre, digits) {
       if (!digits || digits === "1") return pre + "1";
       return pre + digits;
     });
+    if (!t.trim() && String(s || "").trim()) t = "0";
     return t;
   }
 

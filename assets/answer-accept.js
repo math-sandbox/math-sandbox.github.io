@@ -80,8 +80,12 @@
   }
   function payloadFromNumber(x) {
     if (!isFinite(x)) return null;
-    if (x === 0) return zeroPayload();
-    return parseDecimalText(String(x));
+    if (x === 0 || Math.abs(x) < 1e-15) return zeroPayload();
+    var sign = x < 0 ? -1 : 1;
+    var ax = Math.abs(x);
+    var nearest = Math.round(ax);
+    var text = Math.abs(ax - nearest) <= ax * Number.EPSILON * 16 ? String(nearest) : String(ax + ax * Number.EPSILON * 8);
+    return parseDecimalText((sign < 0 ? "-" : "") + text);
   }
   function payloadFromGot(got) {
     if (typeof got === "string") return parseDecimalText(got);
