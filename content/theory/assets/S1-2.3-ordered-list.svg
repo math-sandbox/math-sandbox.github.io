@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 240" width="440" height="auto" preserveAspectRatio="xMinYMin meet" style="max-width:440px;height:auto" role="img" aria-labelledby="S1-2-3-ordered-list-t S1-2-3-ordered-list-d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 240" preserveAspectRatio="xMinYMin meet" style="max-width:100%;height:auto" role="img" aria-labelledby="S1-2-3-ordered-list-t S1-2-3-ordered-list-d">
 <title id="S1-2-3-ordered-list-t">The median of seven ordered values is the fourth value, 8</title>
 <desc id="S1-2-3-ordered-list-d">The ordered list 3, 5, 6, 8, 11, 12, 15 has seven values, so the median is the 4th value, 8.</desc>
 <rect x="0" y="0" width="440" height="240" fill="#fff"/>

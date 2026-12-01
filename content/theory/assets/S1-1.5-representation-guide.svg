@@ -1,4 +1,4 @@
-<svg preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="100%" height="auto" role="img" aria-label="Guide to choosing a data representation.">
+<svg preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="100%" role="img" aria-label="Guide to choosing a data representation." style="max-width:100%;height:auto">
   <style>
     .box { fill:#e8f0f7; stroke:#2c4a6e; stroke-width:1.2; }
     .leaf { fill:#dceee0; stroke:#2c4a6e; stroke-width:1.2; }

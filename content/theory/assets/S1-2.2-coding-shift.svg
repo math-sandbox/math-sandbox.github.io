@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" width="420" height="auto" preserveAspectRatio="xMinYMin meet" style="max-width:420px;height:auto" role="img" aria-labelledby="s122b-t s122b-d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" preserveAspectRatio="xMinYMin meet" style="max-width:100%;height:auto" role="img" aria-labelledby="s122b-t s122b-d">
 <title id="s122b-t">Coding by subtracting a constant shifts the mean by the same amount</title>
 <desc id="s122b-d">A number line of values of x with mean 23, and a parallel line of coded values x minus 20 with mean 3. The whole set, including the mean, is translated by minus 20.</desc>
 <text x="50" y="36" font-family="serif" font-size="13" fill="#1d4ed8">values of x</text>

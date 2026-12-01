@@ -947,6 +947,18 @@
     });
   }
   function mountPanel(panel, tasks) {
+    var qcHave = {};
+    tasks.forEach(function (task) {
+      var m = String(task.id || "").match(/QC(\d+)(?:-gen)?$/i);
+      if (m) qcHave[m[1]] = 1;
+    });
+    panel.querySelectorAll(".quick-check").forEach(function (box) {
+      var dq = String(box.getAttribute("data-q") || "").match(/QC(\d+)/i);
+      var title = (box.querySelector("h4") || {}).textContent || "";
+      var fromTitle = title.match(/Quick check\s+(\d+)/i);
+      var n = (dq && dq[1]) || (fromTitle && fromTitle[1]);
+      if (n && qcHave[n]) box.remove();
+    });
     panel.querySelectorAll(".practice-card").forEach(function (n) { n.remove(); });
     var soon = panel.querySelector(".soon");
     if (soon) soon.remove();

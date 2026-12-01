@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" width="420" height="auto" preserveAspectRatio="xMinYMin meet" style="max-width:420px;height:auto" role="img" aria-labelledby="s221-t s221-d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" preserveAspectRatio="xMinYMin meet" style="max-width:100%;height:auto" role="img" aria-labelledby="s221-t s221-d">
 <title id="s221-t">Bar chart of the Poisson distribution with mean 2.4</title>
 <desc id="s221-d">A bar chart of P of X equals k for k from 0 to 8, for a Poisson distribution with mean 2.4. The probabilities rise to a peak at 2 and then decrease.</desc>
 <line x1="42" y1="240" x2="390" y2="240" stroke="#333" stroke-width="1.2"/>

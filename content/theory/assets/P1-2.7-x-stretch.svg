@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" width="440" height="auto" preserveAspectRatio="xMinYMin meet" style="max-width:440px;height:auto" role="img" aria-labelledby="P1-2-7-x-stretch-t P1-2-7-x-stretch-d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" preserveAspectRatio="xMinYMin meet" style="max-width:100%;height:auto" role="img" aria-labelledby="P1-2-7-x-stretch-t P1-2-7-x-stretch-d">
 <title id="P1-2-7-x-stretch-t">A stretch of y equals (x minus 1) squared by factor one half parallel to the x-axis</title>
 <desc id="P1-2-7-x-stretch-d">The graph of y equals (2x minus 1) squared is a stretch of y equals (x minus 1) squared by scale factor 1/2 parallel to the x-axis, because x is replaced by 2x. The turning point (1, 0) is mapped to (0.5, 0).</desc>
 <rect x="0" y="0" width="440" height="300" fill="#fff"/>

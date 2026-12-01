@@ -495,6 +495,16 @@
     }
     return "Soon";
   }
+  function wrapTables(root) {
+    if (!root) return;
+    root.querySelectorAll("table").forEach(function (table) {
+      if (table.closest(".table-wrap")) return;
+      var wrap = document.createElement("div");
+      wrap.className = "table-wrap";
+      table.parentNode.insertBefore(wrap, table);
+      wrap.appendChild(table);
+    });
+  }
   function mountTheory(secEl, html, secId, index, sourceUrl) {
     var tmp = document.createElement("div");
     fillTheory(tmp, html, sourceUrl);
@@ -534,7 +544,7 @@
     }
     tmp.querySelectorAll(":scope > h2").forEach(function (h) { h.remove(); });
     tmp.querySelectorAll("h3").forEach(function (h) {
-      if (/^quick checks$/i.test(h.textContent.trim())) h.remove();
+      if (/^quick checks?$/i.test(h.textContent.trim())) h.remove();
     });
     ex.innerHTML = "";
     pr.innerHTML = "";
@@ -546,6 +556,9 @@
       pr.appendChild(qc);
     });
     while (tmp.firstChild) learn.appendChild(tmp.firstChild);
+    wrapTables(learn);
+    wrapTables(ex);
+    wrapTables(pr);
     if (window.msWidget) {
       window.msWidget.scan(learn);
       window.msWidget.scan(ex);

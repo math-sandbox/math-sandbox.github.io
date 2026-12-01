@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" width="420" height="auto" preserveAspectRatio="xMinYMin meet" style="max-width:420px;height:auto" role="img" aria-labelledby="s223-t s223-d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" preserveAspectRatio="xMinYMin meet" style="max-width:100%;height:auto" role="img" aria-labelledby="s223-t s223-d">
 <title id="s223-t">Bar comparison of B(60, 0.08) and Po(4.8)</title>
 <desc id="s223-d">For k from 0 to 12, paired bars show the binomial probabilities for 60 trials with success probability 0.08 and the Poisson probabilities with mean 4.8. The two sets of heights stay close.</desc>
 <line x1="40" y1="244" x2="400" y2="244" stroke="#333" stroke-width="1.2"/>

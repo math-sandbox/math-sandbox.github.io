@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 250" width="440" height="auto" preserveAspectRatio="xMinYMin meet" style="max-width:440px;height:auto" role="img" aria-labelledby="S2-2-4-continuity-t S2-2-4-continuity-d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 250" preserveAspectRatio="xMinYMin meet" style="max-width:100%;height:auto" role="img" aria-labelledby="S2-2-4-continuity-t S2-2-4-continuity-d">
 <title id="S2-2-4-continuity-t">Continuity correction: P of X less than 36 is approximated by P of Y less than 35.5</title>
 <desc id="S2-2-4-continuity-d">If X is Poisson with mean 30, the normal approximating variable Y has mean 30 and variance 30. The event X less than 36 is replaced by Y less than 35.5.</desc>
 <rect x="0" y="0" width="440" height="250" fill="#fff"/>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" width="420" height="auto" preserveAspectRatio="xMinYMin meet" style="max-width:420px;height:auto" role="img" aria-labelledby="p222-t p222-d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" preserveAspectRatio="xMinYMin meet" style="max-width:100%;height:auto" role="img" aria-labelledby="p222-t p222-d">
 <title id="p222-t">Graphs of y equals a to the x and y equals log base a of x, reflections in y equals x</title>
 <desc id="p222-d">Two curves, reflections of each other in the line y equals x. The increasing curve y equals a to the x passes through (0, 1). The increasing curve y equals log base a of x passes through (1, 0).</desc>
 <line x1="40" y1="250" x2="390" y2="250" stroke="#333" stroke-width="1.2"/>

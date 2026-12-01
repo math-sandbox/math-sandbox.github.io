@@ -11,7 +11,7 @@ function msTable(rows) {
         `<tr><td>${row.part || ""}</td><td>${row.answer || ""}</td><td>${row.marks || ""}</td><td>${row.guidance || ""}</td></tr>`
     )
     .join("");
-  return `<table class="ms"><thead><tr><th>Part</th><th>Answer</th><th>Marks</th><th>Guidance</th></tr></thead><tbody>${body}</tbody></table><p>Total ${markTotal(rows)} marks</p>`;
+  return `<div class="table-wrap"><table class="ms"><thead><tr><th>Part</th><th>Answer</th><th>Marks</th><th>Guidance</th></tr></thead><tbody>${body}</tbody></table></div><p>Total ${markTotal(rows)} marks</p>`;
 }
 function topicHeading(n, title) {
   return n + ". " + title;

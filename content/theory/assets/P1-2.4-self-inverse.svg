@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="auto" preserveAspectRatio="xMinYMin meet" style="max-width:400px;height:auto" role="img" aria-labelledby="P1-2-4-self-inverse-t P1-2-4-self-inverse-d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" preserveAspectRatio="xMinYMin meet" style="max-width:100%;height:auto" role="img" aria-labelledby="P1-2-4-self-inverse-t P1-2-4-self-inverse-d">
 <title id="P1-2-4-self-inverse-t">A self-inverse linear graph is symmetric about y = x</title>
 <desc id="P1-2-4-self-inverse-d">The graph of y equals 6 minus x is a straight line at right angles to y equals x and is unchanged when reflected in y equals x, so the function is self-inverse. The points (2, 4) and (4, 2) both lie on the graph.</desc>
 <rect x="0" y="0" width="400" height="300" fill="#fff"/>

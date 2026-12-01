@@ -573,7 +573,7 @@
             continue;
           }
         }
-        if (groups.length < qMax + 1) {
+        if (groups.length < qMax) {
           const extraQ = makeBundle(pool.filter((r) => r.type !== "pp" && !isStructuredRec(r) && r.marks >= mp), used, Math.min(10, Math.max(need, mp)), rng, mp, fam);
           if (extraQ) {
             groups.push(commitGroup(extraQ, used, fam));
@@ -584,21 +584,23 @@
           pool.filter((r) => !used.has(r.id) && r.type !== "pp" && r.marks >= mp && !(isGenRec(r) && fam.has(recFamily(r)))),
           need
         );
-        if (fill.length === 1 && groups.length < qMax + 2) {
+        if (fill.length === 1 && groups.length < qMax) {
           groups.push(commitGroup({ items: fill }, used, fam));
           continue;
         }
         if (fill.length > 1) {
           const s0 = secKey(fill[0]);
-          if (fill.every((r) => secKey(r) === s0) && groups.length < qMax + 2) {
+          if (fill.every((r) => secKey(r) === s0) && groups.length < qMax) {
             groups.push(commitGroup({ items: fill.slice(0, 3) }, used, fam));
             continue;
           }
-          groups.push(commitGroup({ items: [fill[0]] }, used, fam));
-          continue;
+          if (groups.length < qMax) {
+            groups.push(commitGroup({ items: [fill[0]] }, used, fam));
+            continue;
+          }
         }
         const last = pool.find((r) => !used.has(r.id) && r.marks === need && r.marks >= mp && !(isGenRec(r) && fam.has(recFamily(r))));
-        if (last && groups.length < qMax + 2) {
+        if (last && groups.length < qMax) {
           groups.push(commitGroup({ items: [last] }, used, fam));
           continue;
         }
@@ -819,6 +821,101 @@
     return groups;
   }
 
+  function fitMockGroups(groups, pool, target, qMin, qMax, minPart) {
+    const cap = qMax || 99;
+    const floor = qMin || 1;
+    const mp = minPart == null ? 2 : minPart;
+    const used = new Set();
+    const fam = new Set();
+    groups.forEach((g) => g.items.forEach((r) => { used.add(r.id); fam.add(recFamily(r)); }));
+    const total = () => groups.reduce((n, g) => n + gMarks(g), 0);
+    const free = (marks, sec) => pool.find((r) => !used.has(r.id) && r.marks === marks && r.marks >= mp && !isStructuredRec(r) && !(isGenRec(r) && fam.has(recFamily(r))) && (!sec || secKey(r) === sec));
+    const release = (r) => {
+      used.delete(r.id);
+      const f = recFamily(r);
+      if (!groups.some((g) => g.items.some((it) => it !== r && recFamily(it) === f))) fam.delete(f);
+    };
+    const take = (r) => { used.add(r.id); fam.add(recFamily(r)); };
+    let guard = 0;
+    while (groups.length > cap && guard++ < 40) {
+      const g = groups.filter((x) => !isLockedGroup(x)).sort((a, b) => gMarks(a) - gMarks(b))[0];
+      if (!g) break;
+      g.items.forEach(release);
+      groups.splice(groups.indexOf(g), 1);
+    }
+    guard = 0;
+    while (total() !== target && guard++ < 80) {
+      const need = target - total();
+      if (need > 0 && groups.length < cap) {
+        const hit = free(need) || pool.filter((r) => !used.has(r.id) && r.marks <= need && r.marks >= mp && !isStructuredRec(r) && !(isGenRec(r) && fam.has(recFamily(r)))).sort((a, b) => b.marks - a.marks)[0];
+        if (hit) {
+          groups.push({ items: [hit] });
+          take(hit);
+          continue;
+        }
+      }
+      let moved = false;
+      const sign = need > 0 ? 1 : -1;
+      const lim = Math.min(Math.abs(need), 12);
+      for (let k = lim; k >= 1 && !moved; k--) {
+        for (const g of groups) {
+          if (isLockedGroup(g) || moved) continue;
+          for (const r of g.items) {
+            const altMarks = r.marks + sign * k;
+            if (altMarks < mp) continue;
+            const sec = secKey(r);
+            const alt = free(altMarks, sec) || (g.items.length === 1 ? free(altMarks) : null);
+            if (!alt) continue;
+            release(r);
+            g.items[g.items.indexOf(r)] = alt;
+            take(alt);
+            moved = true;
+            break;
+          }
+        }
+      }
+      if (!moved) {
+        for (let k = lim; k >= 1 && !moved; k--) {
+          for (const g of groups) {
+            if (isLockedGroup(g) || moved) continue;
+            const alt = free(gMarks(g) + sign * k);
+            if (!alt) continue;
+            g.items.forEach(release);
+            g.items.length = 0;
+            g.items.push(alt);
+            take(alt);
+            moved = true;
+          }
+        }
+      }
+      if (!moved) {
+        for (let k = lim; k >= 1 && !moved; k--) {
+          for (const g of groups) {
+            const alt = free(gMarks(g) + sign * k);
+            if (!alt) continue;
+            g.items.forEach(release);
+            groups.splice(groups.indexOf(g), 1);
+            groups.push({ items: [alt] });
+            take(alt);
+            moved = true;
+            break;
+          }
+        }
+      }
+      if (moved) continue;
+      if (need < 0 && groups.length > floor) {
+        const g = groups.filter((x) => !isLockedGroup(x) && gMarks(x) <= -need).sort((a, b) => gMarks(b) - gMarks(a))[0];
+        if (g) {
+          g.items.forEach(release);
+          groups.splice(groups.indexOf(g), 1);
+          continue;
+        }
+      }
+      break;
+    }
+    return groups;
+  }
+
   function pickMock(records, template, opt) {
     const rng = mulberry(opt.seed || 1);
     let pool = filterPool(records, {
@@ -827,17 +924,18 @@
       papers: template.papers,
     });
     if (template.id !== "0580-P2") pool = pool.filter((r) => r.marks >= 2);
-    if (template.id === "0580-P2") return assembleIgP2(pool, rng, template);
-    if (template.id === "0580-P4") {
-      return assembleP4(pool, rng, template);
-    }
-    return assembleStructured(pool, rng, template, {
+    let groups;
+    if (template.id === "0580-P2") groups = assembleIgP2(pool, rng, template);
+    else if (template.id === "0580-P4") groups = assembleP4(pool, rng, template);
+    else groups = assembleStructured(pool, rng, template, {
       qMin: template.qMin || 9,
       qMax: template.qMax || 11,
       shortMax: 2,
       minItem: 4,
       maxItem: 10,
     });
+    const minPart = template.id === "0580-P2" ? 1 : template.qMin ? 3 : 2;
+    return fitMockGroups(groups, pool, template.marks, template.qMin || 0, template.qMax || 0, minPart);
   }
 
   function interp(s, env, fmt) {

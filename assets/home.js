@@ -7,10 +7,6 @@
     var course = map[cls];
     if (!course) return;
     try { localStorage.setItem("ms-class", cls); } catch (e) {}
-    if (q.get("today")) {
-      location.replace("week.html?" + q.toString());
-      return;
-    }
     location.replace("course.html?c=" + encodeURIComponent(course));
   }
   fetch("data/courses.json", { cache: "no-store" })

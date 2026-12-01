@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 290" width="440" height="auto" preserveAspectRatio="xMinYMin meet" style="max-width:440px;height:auto" role="img" aria-labelledby="P23-2-8-linear-form-t P23-2-8-linear-form-d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 290" preserveAspectRatio="xMinYMin meet" style="max-width:100%;height:auto" role="img" aria-labelledby="P23-2-8-linear-form-t P23-2-8-linear-form-d">
 <title id="P23-2-8-linear-form-t">A straight-line graph of lg y against x through (0, 2) and (4, 4)</title>
 <desc id="P23-2-8-linear-form-d">If y equals A times 10 to the power p x, then lg y equals lg A plus p x. The intercept 2 means A is 100, and the gradient is 0.5, so p is 0.5.</desc>
 <rect x="0" y="0" width="440" height="290" fill="#fff"/>

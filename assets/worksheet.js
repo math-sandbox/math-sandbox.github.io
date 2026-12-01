@@ -387,6 +387,40 @@
       ctx.strictUnique = false;
       const questions = questionsFromPicks(picks, state, ctx, v);
       const want = Number(template.marks) || 0;
+      const qCap = template.qMax || 0;
+      if (qCap) {
+        let fold = 0;
+        while (questions.length > qCap && fold++ < 12) {
+          const a = questions.find((q) => String(q.q).indexOf("wq-part") < 0);
+          const b = a && questions.find((q) => q !== a && q.section && q.section === a.section && String(q.q).indexOf("wq-part") < 0);
+          if (!a || !b) break;
+          const ia = questions.indexOf(a);
+          const ib = questions.indexOf(b);
+          questions[ia] = {
+            n: a.n,
+            id: a.id + "+" + b.id,
+            label: a.label,
+            family: [a.family, b.family].filter(Boolean).join("|"),
+            section: a.section,
+            seed: a.seed,
+            q:
+              '<p class="wq-part"><span class="wq-partlab">(a)</span><span class="wq-partbody">' +
+              a.q +
+              '</span><span class="wq-partmk">[' +
+              a.marks +
+              ']</span></p><p class="wq-part"><span class="wq-partlab">(b)</span><span class="wq-partbody">' +
+              b.q +
+              '</span><span class="wq-partmk">[' +
+              b.marks +
+              "]</span></p>",
+            answer: "(a) " + (a.answer || "") + " (b) " + (b.answer || ""),
+            solution: (a.solution || []).concat(b.solution || []),
+            marks: a.marks + b.marks,
+            type: a.type === b.type ? a.type : "mixed",
+          };
+          questions.splice(ib, 1);
+        }
+      }
       let total0 = questions.reduce((s, q) => s + Number(q.marks), 0);
       const qMax = template.qMax || 14;
       if (total0 !== want) {
@@ -422,7 +456,36 @@
           const shorts = questions.filter((q) => q.marks <= 3).length;
           const minM = template.id === "0580-P4" ? (need >= 4 || shorts >= 4 ? 4 : 2) : 2;
           const capN = template.qMax || (template.id === "0580-P4" ? 22 : template.id === "0580-P2" ? 24 : 16);
-          if (questions.length >= capN && need > 0 && extraPool.every((r) => r.marks !== need)) break;
+          if (questions.length >= capN) {
+            const donor = [...questions].reverse().find((q) =>
+              extraPool.some((r) => extraOk(r) && !ctx.usedIds.has(r.id) && !r.structured && r.marks === q.marks + need && r.marks >= minM)
+            );
+            if (!donor) break;
+            const swap = extraPool.find((r) => extraOk(r) && !ctx.usedIds.has(r.id) && !r.structured && r.marks === donor.marks + need && r.marks >= minM);
+            const got = B2.materialize(swap, itemSeed(state.seed, v, 800 + guard), ctx);
+            if (!got || !got.out || !got.out.q) {
+              ctx.usedIds.add(swap.id);
+              continue;
+            }
+            ctx.usedIds.add(swap.id);
+            const addMk = Number(got.out.marks || swap.marks) || 0;
+            const at = questions.indexOf(donor);
+            questions[at] = {
+              n: donor.n,
+              id: swap.id,
+              label: labelFor(swap),
+              family: swap.family || "",
+              section: (swap.subsections && swap.subsections[0]) || "",
+              seed: got.seed,
+              q: got.out.q + (got.out.sourceCode ? '<p class="wq-src">' + got.out.sourceCode + "</p>" : ""),
+              answer: got.out.answer,
+              solution: got.out.solution || [],
+              marks: addMk,
+              type: swap.type,
+            };
+            total0 += addMk - donor.marks;
+            continue;
+          }
           const rec = extraPool.find(
             (r) =>
               extraOk(r) &&
@@ -430,7 +493,7 @@
               r.marks <= need &&
               r.marks >= minM &&
               !r.structured &&
-              (questions.length < capN || r.marks === need)
+              questions.length < capN
           );
           if (!rec) break;
           const got = B2.materialize(rec, itemSeed(state.seed, v, 800 + guard), ctx);
@@ -476,7 +539,7 @@
                   r.marks === need &&
                   r.marks >= 2 &&
                   !r.structured &&
-                  (questions.length < capN || r.marks === need)
+                  questions.length < capN
               ) ||
               extraPool.find(
                 (r) =>
@@ -693,9 +756,9 @@
       )
       .join("");
     return (
-      '<table class="ms"><thead><tr><th>Part</th><th>Answer</th><th>Marks</th><th>Guidance</th></tr></thead><tbody>' +
+      '<div class="table-wrap"><table class="ms"><thead><tr><th>Part</th><th>Answer</th><th>Marks</th><th>Guidance</th></tr></thead><tbody>' +
       body +
-      "</tbody></table>"
+      "</tbody></table></div>"
     );
   }
 
@@ -743,7 +806,7 @@
     const scale = v.scale || { pct: 0, band: "U", school10: 0 };
     return (
       '<section class="scorecard"><h2>Score sheet</h2>' +
-      '<table class="ms"><thead><tr><th>M</th><th>A</th><th>B</th><th>Raw</th><th>Paper</th><th>%</th><th>School</th></tr></thead><tbody><tr>' +
+      '<div class="table-wrap"><table class="ms"><thead><tr><th>M</th><th>A</th><th>B</th><th>Raw</th><th>Paper</th><th>%</th><th>School</th></tr></thead><tbody><tr>' +
       "<td>" +
       tok.M +
       "</td><td>" +
@@ -760,7 +823,7 @@
       esc(scale.band) +
       " (" +
       scale.school10 +
-      "/10)</td></tr></tbody></table>" +
+      "/10)</td></tr></tbody></table></div>" +
       "<p>M = method, A = accuracy, B = independent. School scale reuses the stored raw / total as a percentage, then a 10-point mark.</p></section>"
     );
   }

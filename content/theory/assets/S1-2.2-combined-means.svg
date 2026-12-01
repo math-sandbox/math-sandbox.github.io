@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 220" width="420" height="auto" preserveAspectRatio="xMinYMin meet" style="max-width:420px;height:auto" role="img" aria-labelledby="s122a-t s122a-d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 220" preserveAspectRatio="xMinYMin meet" style="max-width:100%;height:auto" role="img" aria-labelledby="s122a-t s122a-d">
 <title id="s122a-t">Combined mean of two groups of different sizes</title>
 <desc id="s122a-d">A block of 15 recordings with mean 12 and a block of 10 recordings with mean 18. The combined mean 14.4 is closer to 12 than to 18, and is not halfway at 15.</desc>
 <line x1="40" y1="150" x2="390" y2="150" stroke="#333" stroke-width="1.2"/>

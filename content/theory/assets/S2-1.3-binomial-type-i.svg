@@ -1,4 +1,4 @@
-<svg preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 320" width="100%" height="auto" role="img" aria-label="Binomial distribution B of 8 trials with probability 0.5, with 7 and 8 shaded as the critical region.">
+<svg preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 320" width="100%" role="img" aria-label="Binomial distribution B of 8 trials with probability 0.5, with 7 and 8 shaded as the critical region." style="max-width:100%;height:auto">
   <style>
     .t { font-family: "DejaVu Sans", sans-serif; font-size:12px; fill:#1a1a1a; }
     .lab { font-family: "DejaVu Sans", sans-serif; font-size:13px; fill:#1a1a1a; }
