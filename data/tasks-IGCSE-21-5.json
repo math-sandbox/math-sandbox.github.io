@@ -38,7 +38,7 @@
             "q": 300,
             "n2": 12
         },
-        "stem": "Jamie needs {q|int} g of flour to make {n1|int} cakes. How much flour does he need to make {n2|int} cakes?",
+        "stem": "Jamie needs {q|int} g of flour to make {n1|int} cakes. How much flour does he need to make {n2|int} cakes? Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "q*n2/n1",
             "format": "{A|sf3z}",
@@ -70,11 +70,11 @@
             },
             {
                 "id": "sugar",
-                "stem": "A recipe uses {q|int} g of sugar for {n1|int} biscuits. How much sugar is needed for {n2|int} biscuits?"
+                "stem": "A recipe uses {q|int} g of sugar for {n1|int} biscuits. How much sugar is needed for {n2|int} biscuits? Give your answer correct to 3 significant figures."
             },
             {
                 "id": "paint",
-                "stem": "To paint {n1|int} fence panels you need {q|int} ml of paint. Find the amount of paint needed for {n2|int} panels."
+                "stem": "To paint {n1|int} fence panels you need {q|int} ml of paint. Find the amount of paint needed for {n2|int} panels. Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {
@@ -134,7 +134,7 @@
             "d": 10,
             "w2": 4
         },
-        "stem": "It takes {w1|int} builders {d|int} days to build a wall. How many days would it take {w2|int} builders, working at the same rate?",
+        "stem": "It takes {w1|int} builders {d|int} days to build a wall. How many days would it take {w2|int} builders, working at the same rate? Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "W/w2",
             "format": "{A|sf3z}",
@@ -166,11 +166,11 @@
             },
             {
                 "id": "pumps",
-                "stem": "{w1|int} pumps can empty a tank in {d|int} hours. How long would {w2|int} identical pumps take? Give your answer in hours."
+                "stem": "{w1|int} pumps can empty a tank in {d|int} hours. How long would {w2|int} identical pumps take? Give your answer in hours. Give your answer correct to 3 significant figures."
             },
             {
                 "id": "food",
-                "stem": "A supply of food lasts {w1|int} people for {d|int} days. For how many days would it last {w2|int} people eating at the same rate?"
+                "stem": "A supply of food lasts {w1|int} people for {d|int} days. For how many days would it last {w2|int} people eating at the same rate? Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {

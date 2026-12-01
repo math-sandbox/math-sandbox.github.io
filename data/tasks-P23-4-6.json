@@ -32,7 +32,7 @@
    "p": 3,
    "q": 4
   },
-  "stem": "Find the gradient of the tangent to the circle \\(x^2+y^2={r2|int}\\) at the point \\(({p|int},\\ {q|int})\\).",
+  "stem": "Find the gradient of the tangent to the circle \\(x^2+y^2={r2|int}\\) at the point \\(({p|int},\\ {q|int})\\). Give your answer correct to 2 decimal places.",
   "answer": {
    "expression": "-p/q",
    "format": "{G|num}",
@@ -71,7 +71,7 @@
    },
    {
     "id": "curve",
-    "stem": "The point \\(({p|int},\\ {q|int})\\) lies on the curve \\(x^2+y^2={r2|int}\\). Find the value of \\(\\dfrac{{\\mathrm{{d}}y}}{{\\mathrm{{d}}x}}\\) at this point.",
+    "stem": "The point \\(({p|int},\\ {q|int})\\) lies on the curve \\(x^2+y^2={r2|int}\\). Find the value of \\(\\dfrac{{\\mathrm{{d}}y}}{{\\mathrm{{d}}x}}\\) at this point. Give your answer correct to 2 decimal places.",
     "params": [
      {
       "name": "p",
@@ -89,7 +89,7 @@
    },
    {
     "id": "tangent",
-    "stem": "A tangent is drawn to the circle \\(x^2+y^2={r2|int}\\) at the point \\(({p|int},\\ {q|int})\\). Find the gradient of this tangent.",
+    "stem": "A tangent is drawn to the circle \\(x^2+y^2={r2|int}\\) at the point \\(({p|int},\\ {q|int})\\). Find the gradient of this tangent. Give your answer correct to 2 decimal places.",
     "params": [
      {
       "name": "p",
@@ -142,7 +142,7 @@
    "p": 1,
    "q": 2
   },
-  "stem": "Find the gradient of the curve \\(x^2+xy+y^2={K|int}\\) at the point \\(({p|int},\\ {q|int})\\).",
+  "stem": "Find the gradient of the curve \\(x^2+xy+y^2={K|int}\\) at the point \\(({p|int},\\ {q|int})\\). Give your answer correct to 2 decimal places.",
   "answer": {
    "expression": "-(2*p+q)/(p+2*q)",
    "format": "{G|num}",
@@ -189,7 +189,7 @@
    },
    {
     "id": "tangent",
-    "stem": "Find the gradient of the tangent to the curve \\(x^2+xy+y^2={K|int}\\) at the point \\(({p|int},\\ {q|int})\\).",
+    "stem": "Find the gradient of the tangent to the curve \\(x^2+xy+y^2={K|int}\\) at the point \\(({p|int},\\ {q|int})\\). Give your answer correct to 2 decimal places.",
     "params": [
      {
       "name": "p",
@@ -207,7 +207,7 @@
    },
    {
     "id": "value",
-    "stem": "The point \\(({p|int},\\ {q|int})\\) lies on the curve \\(x^2+xy+y^2={K|int}\\). Find the value of \\(\\dfrac{{\\mathrm{{d}}y}}{{\\mathrm{{d}}x}}\\) at this point.",
+    "stem": "The point \\(({p|int},\\ {q|int})\\) lies on the curve \\(x^2+xy+y^2={K|int}\\). Find the value of \\(\\dfrac{{\\mathrm{{d}}y}}{{\\mathrm{{d}}x}}\\) at this point. Give your answer correct to 2 decimal places.",
     "params": [
      {
       "name": "p",
@@ -267,7 +267,7 @@
    "p": 2,
    "q": 1
   },
-  "stem": "Find the gradient of the curve \\(x^2y+{c|int}y^3={K|int}\\) at the point \\(({p|int},\\ {q|int})\\).",
+  "stem": "Find the gradient of the curve \\(x^2y+{c|int}y^3={K|int}\\) at the point \\(({p|int},\\ {q|int})\\). Give your answer correct to 2 decimal places.",
   "answer": {
    "expression": "-2*p*q/(p*p+3*c*q*q)",
    "format": "{G|num}",
@@ -314,7 +314,7 @@
    },
    {
     "id": "tangent",
-    "stem": "Find the gradient of the tangent to the curve \\(x^2y+{c|int}y^3={K|int}\\) at the point \\(({p|int},\\ {q|int})\\).",
+    "stem": "Find the gradient of the tangent to the curve \\(x^2y+{c|int}y^3={K|int}\\) at the point \\(({p|int},\\ {q|int})\\). Give your answer correct to 2 decimal places.",
     "params": [
      {
       "name": "c",
@@ -338,7 +338,7 @@
    },
    {
     "id": "value",
-    "stem": "The point \\(({p|int},\\ {q|int})\\) lies on the curve \\(x^2y+{c|int}y^3={K|int}\\). Find the value of \\(\\dfrac{{\\mathrm{{d}}y}}{{\\mathrm{{d}}x}}\\) there.",
+    "stem": "The point \\(({p|int},\\ {q|int})\\) lies on the curve \\(x^2y+{c|int}y^3={K|int}\\). Find the value of \\(\\dfrac{{\\mathrm{{d}}y}}{{\\mathrm{{d}}x}}\\) there. Give your answer correct to 2 decimal places.",
     "params": [
      {
       "name": "c",
@@ -462,7 +462,7 @@
    "p": 1,
    "q": 1
   },
-  "stem": "Find the gradient of the curve \\(x^3+{a|int}xy^2-y^3={K|int}\\) at the point with coordinates \\(({p|int},\\ {q|int})\\).",
+  "stem": "Find the gradient of the curve \\(x^3+{a|int}xy^2-y^3={K|int}\\) at the point with coordinates \\(({p|int},\\ {q|int})\\). Give your answer correct to 2 decimal places.",
   "answer": {
    "expression": "-(3*p*p+a*q*q)/(2*a*p*q-3*q*q)",
    "format": "{G|num}",
@@ -509,7 +509,7 @@
    },
    {
     "id": "tangent",
-    "stem": "Find the gradient of the tangent to the curve \\(x^3+{a|int}xy^2-y^3={K|int}\\) at the point \\(({p|int},\\ {q|int})\\).",
+    "stem": "Find the gradient of the tangent to the curve \\(x^3+{a|int}xy^2-y^3={K|int}\\) at the point \\(({p|int},\\ {q|int})\\). Give your answer correct to 2 decimal places.",
     "params": [
      {
       "name": "a",
@@ -533,7 +533,7 @@
    },
    {
     "id": "value",
-    "stem": "The point \\(({p|int},\\ {q|int})\\) lies on the curve \\(x^3+{a|int}xy^2-y^3={K|int}\\). Find the value of \\(\\dfrac{{\\mathrm{{d}}y}}{{\\mathrm{{d}}x}}\\) at this point.",
+    "stem": "The point \\(({p|int},\\ {q|int})\\) lies on the curve \\(x^3+{a|int}xy^2-y^3={K|int}\\). Find the value of \\(\\dfrac{{\\mathrm{{d}}y}}{{\\mathrm{{d}}x}}\\) at this point. Give your answer correct to 2 decimal places.",
     "params": [
      {
       "name": "a",

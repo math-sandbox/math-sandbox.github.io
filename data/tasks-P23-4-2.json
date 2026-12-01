@@ -45,7 +45,7 @@
    "c": 2,
    "d": 1
   },
-  "stem": "Find the gradient of the curve \\(y=\\dfrac{{{a|int}x+{b|int}}}{{x-{c|int}}}\\) at the point where \\(x={k|int}\\).",
+  "stem": "Find the gradient of the curve \\(y=\\dfrac{{{a|int}x+{b|int}}}{{x-{c|int}}}\\) at the point where \\(x={k|int}\\). Give your answer correct to 2 decimal places.",
   "answer": {
    "expression": "-(a*c+b)/d**2",
    "format": "{G|num}",
@@ -92,7 +92,7 @@
    },
    {
     "id": "tangent",
-    "stem": "Find the gradient of the tangent to the curve \\(y=\\dfrac{{{a|int}x+{b|int}}}{{x-{c|int}}}\\) at the point where \\(x={k|int}\\).",
+    "stem": "Find the gradient of the tangent to the curve \\(y=\\dfrac{{{a|int}x+{b|int}}}{{x-{c|int}}}\\) at the point where \\(x={k|int}\\). Give your answer correct to 2 decimal places.",
     "params": [
      {
       "name": "a",
@@ -116,7 +116,7 @@
    },
    {
     "id": "value",
-    "stem": "Given that \\(y=\\dfrac{{{a|int}x+{b|int}}}{{x-{c|int}}}\\), find the value of \\(\\dfrac{{\\mathrm{{d}}y}}{{\\mathrm{{d}}x}}\\) when \\(x={k|int}\\).",
+    "stem": "Given that \\(y=\\dfrac{{{a|int}x+{b|int}}}{{x-{c|int}}}\\), find the value of \\(\\dfrac{{\\mathrm{{d}}y}}{{\\mathrm{{d}}x}}\\) when \\(x={k|int}\\). Give your answer correct to 2 decimal places.",
     "params": [
      {
       "name": "a",
@@ -173,7 +173,7 @@
    "a": 2,
    "b": 1
   },
-  "stem": "The curve \\(y=\\dfrac{{x^2}}{{{a|int}x-{b|int}}}\\) has a stationary point where \\(x\\neq0\\). Find (a) its \\(x\\)-coordinate, (b) its \\(y\\)-coordinate.",
+  "stem": "The curve \\(y=\\dfrac{{x^2}}{{{a|int}x-{b|int}}}\\) has a stationary point where \\(x\\neq0\\). Find (a) its \\(x\\)-coordinate, (b) its \\(y\\)-coordinate. Give non-exact answers correct to 2 decimal places.",
   "answer": {
    "parts": [
     {
@@ -239,7 +239,7 @@
    },
    {
     "id": "turning",
-    "stem": "The curve \\(y=\\dfrac{{x^2}}{{{a|int}x-{b|int}}}\\) has two turning points, one of which is the origin. Find (a) the \\(x\\)-coordinate, (b) the \\(y\\)-coordinate of the other turning point.",
+    "stem": "The curve \\(y=\\dfrac{{x^2}}{{{a|int}x-{b|int}}}\\) has two turning points, one of which is the origin. Find (a) the \\(x\\)-coordinate, (b) the \\(y\\)-coordinate of the other turning point. Give non-exact answers correct to 2 decimal places.",
     "params": [
      {
       "name": "a",
@@ -257,7 +257,7 @@
    },
    {
     "id": "gradient-zero",
-    "stem": "Find the coordinates of the point, other than the origin, where the curve \\(y=\\dfrac{{x^2}}{{{a|int}x-{b|int}}}\\) has gradient zero: (a) the \\(x\\)-coordinate, (b) the \\(y\\)-coordinate.",
+    "stem": "Find the coordinates of the point, other than the origin, where the curve \\(y=\\dfrac{{x^2}}{{{a|int}x-{b|int}}}\\) has gradient zero: (a) the \\(x\\)-coordinate, (b) the \\(y\\)-coordinate. Give non-exact answers correct to 2 decimal places.",
     "params": [
      {
       "name": "a",
@@ -315,7 +315,7 @@
    "q": 2,
    "k": 0
   },
-  "stem": "Find the gradient of the curve \\(y=\\dfrac{{x^2+{p|int}}}{{x+{q|int}}}\\) at the point where \\(x={k|int}\\).",
+  "stem": "Find the gradient of the curve \\(y=\\dfrac{{x^2+{p|int}}}{{x+{q|int}}}\\) at the point where \\(x={k|int}\\). Give your answer correct to 2 decimal places.",
   "answer": {
    "expression": "(k*k+2*k*q-p)/(k+q)**2",
    "format": "{G|num}",
@@ -362,7 +362,7 @@
    },
    {
     "id": "tangent",
-    "stem": "Find the gradient of the tangent to the curve \\(y=\\dfrac{{x^2+{p|int}}}{{x+{q|int}}}\\) at the point where \\(x={k|int}\\).",
+    "stem": "Find the gradient of the tangent to the curve \\(y=\\dfrac{{x^2+{p|int}}}{{x+{q|int}}}\\) at the point where \\(x={k|int}\\). Give your answer correct to 2 decimal places.",
     "params": [
      {
       "name": "p",
@@ -386,7 +386,7 @@
    },
    {
     "id": "value",
-    "stem": "Given that \\(y=\\dfrac{{x^2+{p|int}}}{{x+{q|int}}}\\), find the value of \\(\\dfrac{{\\mathrm{{d}}y}}{{\\mathrm{{d}}x}}\\) when \\(x={k|int}\\).",
+    "stem": "Given that \\(y=\\dfrac{{x^2+{p|int}}}{{x+{q|int}}}\\), find the value of \\(\\dfrac{{\\mathrm{{d}}y}}{{\\mathrm{{d}}x}}\\) when \\(x={k|int}\\). Give your answer correct to 2 decimal places.",
     "params": [
      {
       "name": "p",
@@ -540,7 +540,7 @@
    "k": 2,
    "q": 4
   },
-  "stem": "A curve has equation \\(y=\\dfrac{{{a|int}x^3+{kq|int}x-{q|int}}}{{{k|int}x-1}}\\). Find \\(\\dfrac{{\\mathrm{{d}}y}}{{\\mathrm{{d}}x}}\\) and hence find the coordinates of the stationary points: (a) the \\(y\\)-coordinate of the stationary point on the \\(y\\)-axis, (b) the \\(x\\)-coordinate and (c) the \\(y\\)-coordinate of the other stationary point.",
+  "stem": "A curve has equation \\(y=\\dfrac{{{a|int}x^3+{kq|int}x-{q|int}}}{{{k|int}x-1}}\\). Find \\(\\dfrac{{\\mathrm{{d}}y}}{{\\mathrm{{d}}x}}\\) and hence find the coordinates of the stationary points: (a) the \\(y\\)-coordinate of the stationary point on the \\(y\\)-axis, (b) the \\(x\\)-coordinate and (c) the \\(y\\)-coordinate of the other stationary point. Give your answers as exact decimals.",
   "answer": {
    "parts": [
     {
@@ -566,7 +566,7 @@
   "steps": [
    {
     "name": "m1",
-    "text_tex": "\\(\\dfrac{{\\mathrm{{d}}y}}{{\\mathrm{{d}}x}}=\\dfrac{{({k|int}x-1)(3{a|int}x^2+{kq|int})-{k|int}({a|int}x^3+{kq|int}x-{q|int})}}{{({k|int}x-1)^2}}\\)",
+    "text_tex": "\\(\\dfrac{{\\mathrm{{d}}y}}{{\\mathrm{{d}}x}}=\\dfrac{{({k|int}x-1)({ta|int}x^2+{kq|int})-{k|int}({a|int}x^3+{kq|int}x-{q|int})}}{{({k|int}x-1)^2}}\\)",
     "result": "None",
     "format": "num",
     "mark": "M1",
@@ -612,7 +612,7 @@
    },
    {
     "id": "turning",
-    "stem": "The curve \\(y=\\dfrac{{{a|int}x^3+{kq|int}x-{q|int}}}{{{k|int}x-1}}\\) has two stationary points. Find (a) the \\(y\\)-coordinate of the one where \\(x=0\\), (b) the \\(x\\)-coordinate and (c) the \\(y\\)-coordinate of the other one.",
+    "stem": "The curve \\(y=\\dfrac{{{a|int}x^3+{kq|int}x-{q|int}}}{{{k|int}x-1}}\\) has two stationary points. Find (a) the \\(y\\)-coordinate of the one where \\(x=0\\), (b) the \\(x\\)-coordinate and (c) the \\(y\\)-coordinate of the other one. Give your answers as exact decimals.",
     "params": [
      {
       "name": "a",
@@ -636,7 +636,7 @@
    },
    {
     "id": "fx",
-    "stem": "It is given that \\(\\mathrm{{f}}(x)=\\dfrac{{{a|int}x^3+{kq|int}x-{q|int}}}{{{k|int}x-1}}\\). Find (a) \\(\\mathrm{{f}}(0)\\), which is a stationary value, (b) the \\(x\\)-coordinate and (c) the \\(y\\)-coordinate of the other stationary point of \\(y=\\mathrm{{f}}(x)\\).",
+    "stem": "It is given that \\(\\mathrm{{f}}(x)=\\dfrac{{{a|int}x^3+{kq|int}x-{q|int}}}{{{k|int}x-1}}\\). Find (a) \\(\\mathrm{{f}}(0)\\), which is a stationary value, (b) the \\(x\\)-coordinate and (c) the \\(y\\)-coordinate of the other stationary point of \\(y=\\mathrm{{f}}(x)\\). Give your answers as exact decimals.",
     "params": [
      {
       "name": "a",

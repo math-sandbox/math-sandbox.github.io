@@ -1,0 +1,254 @@
+[
+    {
+        "id": "IGCSE-3.5-QC1-gen",
+        "section": "IGCSE-3.5",
+        "kind": "generated",
+        "title": "Angle in a triangle made by two radii",
+        "marks": 2,
+        "source": "Theory IGCSE-3.5 Quick check 1",
+        "params": [
+            {
+                "name": "t",
+                "min": 20,
+                "max": 160,
+                "step": 2
+            }
+        ],
+        "derived": {
+            "D": "180-t",
+            "A": "(180-t)/2"
+        },
+        "constraints": [
+            "t!=60",
+            "t!=90"
+        ],
+        "original": {
+            "t": 110
+        },
+        "stem": "O is the centre of a circle. A and B are points on the circle and angle \\(AOB={t|int}^\\circ\\). Find angle \\(OAB\\).",
+        "answer": {
+            "expression": "(180-t)/2",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "D",
+                "text_tex": "\\(OA=OB\\) (radii), so angles OAB and OBA are equal and add up to \\(180^\\circ-{t|int}^\\circ={D|int}^\\circ\\)",
+                "result": "180-t",
+                "format": "int",
+                "mark": "M1",
+                "note": "Two radii make an isosceles triangle."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\({D|int}^\\circ\\div2={A|int}^\\circ\\)",
+                "result": "(180-t)/2",
+                "format": "int",
+                "mark": "A1",
+                "note": "Share equally between the two base angles."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: angle AOB 110, angle OAB 35"
+            },
+            {
+                "id": "wheel",
+                "stem": "Two spokes OA and OB of a bicycle wheel with centre O make an angle of \\({t|int}^\\circ\\). The chord AB is drawn. Find angle \\(OAB\\)."
+            },
+            {
+                "id": "obc",
+                "stem": "In a circle with centre O, the chord BC is drawn and angle \\(BOC={t|int}^\\circ\\). Find angle \\(OBC\\)."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-3.5"
+            ],
+            "topic": "Lines, angles and shapes",
+            "chapter": "IGCSE-3",
+            "marks": 2,
+            "difficulty": "medium",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-3-5.json",
+                "locator": "IGCSE-3.5-QC1-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-3.5-QC2-gen",
+        "section": "IGCSE-3.5",
+        "kind": "generated",
+        "title": "Angles at the centre",
+        "marks": 2,
+        "source": "Theory IGCSE-3.5 Quick check 2",
+        "params": [
+            {
+                "name": "a",
+                "min": 40,
+                "max": 170,
+                "step": 1
+            },
+            {
+                "name": "b",
+                "min": 40,
+                "max": 170,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "T": "a+b",
+            "A": "360-a-b"
+        },
+        "constraints": [
+            "360-a-b>=20",
+            "a!=b"
+        ],
+        "original": {
+            "a": 125,
+            "b": 140
+        },
+        "stem": "A circle is divided into three sectors. The angles at the centre of two of the sectors are \\({a|int}^\\circ\\) and \\({b|int}^\\circ\\). Find the angle at the centre of the third sector.",
+        "answer": {
+            "expression": "360-a-b",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "T",
+                "text_tex": "\\({a|int}^\\circ+{b|int}^\\circ={T|int}^\\circ\\)",
+                "result": "a+b",
+                "format": "int",
+                "mark": "M1",
+                "note": "Add the known angles."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\(360^\\circ-{T|int}^\\circ={A|int}^\\circ\\) (angles round a point)",
+                "result": "360-a-b",
+                "format": "int",
+                "mark": "A1",
+                "note": "Angles round the centre add up to 360 degrees."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 125 and 140, third angle 95"
+            },
+            {
+                "id": "pizza",
+                "stem": "A round pizza is cut into three pieces from the centre. Two pieces have angles of \\({a|int}^\\circ\\) and \\({b|int}^\\circ\\) at the centre. Find the angle of the third piece."
+            },
+            {
+                "id": "arc",
+                "stem": "Three radii OA, OB and OC divide a circle into three sectors. Angle \\(AOB={a|int}^\\circ\\) and angle \\(BOC={b|int}^\\circ\\). Find angle \\(COA\\), the angle of the third sector."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-3.5"
+            ],
+            "topic": "Lines, angles and shapes",
+            "chapter": "IGCSE-3",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-3-5.json",
+                "locator": "IGCSE-3.5-QC2-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-3.5-QC3-gen",
+        "section": "IGCSE-3.5",
+        "kind": "generated",
+        "title": "Radius from the longest chord",
+        "marks": 2,
+        "source": "Theory IGCSE-3.5 Quick check 3",
+        "params": [
+            {
+                "name": "n",
+                "min": 31,
+                "max": 299,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "d": "n/10",
+            "A": "n/20"
+        },
+        "constraints": [
+            "n%10!=0"
+        ],
+        "original": {
+            "n": 136
+        },
+        "stem": "The longest chord of a circle is {d|raw} cm. Find the radius of the circle.",
+        "answer": {
+            "expression": "n/20",
+            "format": "{A|raw}",
+            "tolerance": 1e-06
+        },
+        "steps": [
+            {
+                "name": "E",
+                "text_tex": "The longest chord is a diameter, so the diameter is {d|raw} cm",
+                "result": "n/10",
+                "format": "raw",
+                "mark": "M1",
+                "note": "A diameter is the longest chord."
+            },
+            {
+                "name": "A",
+                "text_tex": "Radius \\(={d|raw}\\div2={A|raw}\\) cm",
+                "result": "n/20",
+                "format": "raw",
+                "mark": "A1",
+                "note": "The radius is half the diameter."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 13.6 cm, radius 6.8 cm"
+            },
+            {
+                "id": "table",
+                "stem": "A round table is {d|raw} cm across at its widest point. Find its radius."
+            },
+            {
+                "id": "diam",
+                "stem": "A circle has a diameter of {d|raw} cm. Write down the length of its radius."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-3.5"
+            ],
+            "topic": "Lines, angles and shapes",
+            "chapter": "IGCSE-3",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-3-5.json",
+                "locator": "IGCSE-3.5-QC3-gen"
+            }
+        }
+    }
+]

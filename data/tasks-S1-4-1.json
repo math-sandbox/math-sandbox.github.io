@@ -28,7 +28,7 @@
       "b": 14,
       "g": 21
     },
-    "stem": "One student is chosen at random from a class of {b|int} boys and {g|int} girls. Find the probability that the student chosen is a girl.",
+    "stem": "One student is chosen at random from a class of {b|int} boys and {g|int} girls. Find the probability that the student chosen is a girl. Give your answer correct to 3 significant figures.",
     "answer": {
       "expression": "g/N",
       "format": "{E|sf3z}",
@@ -60,14 +60,14 @@
       },
       {
         "id": "counters",
-        "stem": "A bag contains {b|int} red counters and {g|int} blue counters. One counter is taken from the bag at random. Find the probability that it is blue.",
+        "stem": "A bag contains {b|int} red counters and {g|int} blue counters. One counter is taken from the bag at random. Find the probability that it is blue. Give your answer correct to 3 significant figures.",
         "step_text": {
           "E": "\\(\\mathrm{P(blue)}=\\dfrac{{g|int}}{{N|int}}\\approx{E|sf3z}\\)"
         }
       },
       {
         "id": "raffle",
-        "stem": "In a raffle, {b|int} tickets are sold to adults and {g|int} tickets are sold to children. One winning ticket is drawn at random. Find the probability that the winning ticket belongs to a child.",
+        "stem": "In a raffle, {b|int} tickets are sold to adults and {g|int} tickets are sold to children. One winning ticket is drawn at random. Find the probability that the winning ticket belongs to a child. Give your answer correct to 3 significant figures.",
         "params": [
           {
             "name": "b",
@@ -321,7 +321,7 @@
       "a": 0.2,
       "b": 0.35
     },
-    "stem": "A biased spinner has four sections labelled 1, 2, 3 and 4. The probability that it lands on 1 is {a|raw} and the probability that it lands on 2 is {b|raw}. Landing on 4 is twice as likely as landing on 3. Find the probability that the spinner lands on 4.",
+    "stem": "A biased spinner has four sections labelled 1, 2, 3 and 4. The probability that it lands on 1 is {a|raw} and the probability that it lands on 2 is {b|raw}. Landing on 4 is twice as likely as landing on 3. Find the probability that the spinner lands on 4. Give your answer as an exact decimal.",
     "answer": {
       "expression": "2*(1-a-b)/3",
       "format": "{E|raw}",
@@ -360,11 +360,11 @@
       },
       {
         "id": "tetra",
-        "stem": "A biased four-sided die has faces numbered 1, 2, 3 and 4. The probability of throwing a 1 is {a|raw} and the probability of throwing a 2 is {b|raw}. A 4 is twice as likely to be thrown as a 3. Find the probability of throwing a 4."
+        "stem": "A biased four-sided die has faces numbered 1, 2, 3 and 4. The probability of throwing a 1 is {a|raw} and the probability of throwing a 2 is {b|raw}. A 4 is twice as likely to be thrown as a 3. Find the probability of throwing a 4. Give your answer as an exact decimal."
       },
       {
         "id": "sweets",
-        "stem": "A sweet is taken at random from a jar of red, green, yellow and orange sweets. The probability that it is red is {a|raw} and the probability that it is green is {b|raw}. An orange sweet is twice as likely to be taken as a yellow sweet. Find the probability that the sweet taken is orange.",
+        "stem": "A sweet is taken at random from a jar of red, green, yellow and orange sweets. The probability that it is red is {a|raw} and the probability that it is green is {b|raw}. An orange sweet is twice as likely to be taken as a yellow sweet. Find the probability that the sweet taken is orange. Give your answer as an exact decimal.",
         "step_text": {
           "X": "\\(x=\\mathrm{P(yellow)}={X|raw}\\)",
           "E": "\\(\\mathrm{P(orange)}=2x={E|raw}\\)"
@@ -763,7 +763,7 @@
       "b": 3,
       "r": 2
     },
-    "stem": "The faces of a biased die are numbered 1, 2, 3, 4, 5 and 6. The probabilities of throwing odd numbers are all the same. The probabilities of throwing even numbers are all the same. Each odd number is {r|int} times as likely to be thrown as each even number. Find the probability of throwing a 5.",
+    "stem": "The faces of a biased die are numbered 1, 2, 3, 4, 5 and 6. The probabilities of throwing odd numbers are all the same. The probabilities of throwing even numbers are all the same. Each odd number is {r|int} times as likely to be thrown as each even number. Find the probability of throwing a 5. Give your answer correct to 3 significant figures.",
     "answer": {
       "expression": "r/T",
       "format": "\\(\\dfrac{{r|int}}{{T|int}}\\approx{E|sf3z}\\)",

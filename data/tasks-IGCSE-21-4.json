@@ -30,7 +30,7 @@
             "V": 12,
             "t": 4
         },
-        "stem": "A car starts from rest and reaches a speed of {V|int} m/s after {t|int} seconds, accelerating at a constant rate. Find the acceleration.",
+        "stem": "A car starts from rest and reaches a speed of {V|int} m/s after {t|int} seconds, accelerating at a constant rate. Find the acceleration. Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "V/t",
             "format": "{A|sf3z}",
@@ -62,11 +62,11 @@
             },
             {
                 "id": "tram",
-                "stem": "A tram accelerates uniformly from rest to {V|int} m/s in {t|int} seconds. Calculate its acceleration in \\(\\text{m/s}^2\\)."
+                "stem": "A tram accelerates uniformly from rest to {V|int} m/s in {t|int} seconds. Calculate its acceleration in \\(\\text{m/s}^2\\). Give your answer correct to 3 significant figures."
             },
             {
                 "id": "graph",
-                "stem": "A speed-time graph is a straight line from the origin to the point where the time is {t|int} seconds and the speed is {V|int} m/s. Find the acceleration shown by the graph."
+                "stem": "A speed-time graph is a straight line from the origin to the point where the time is {t|int} seconds and the speed is {V|int} m/s. Find the acceleration shown by the graph. Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {
@@ -223,7 +223,7 @@
             "D": 12,
             "m": 45
         },
-        "stem": "A distance-time graph shows a cyclist travelling {D|int} km in {m|int} minutes at a constant speed. Find the cyclist's speed in km/h.",
+        "stem": "A distance-time graph shows a cyclist travelling {D|int} km in {m|int} minutes at a constant speed. Find the cyclist's speed in km/h. Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "D/H",
             "format": "{A|sf3z}",
@@ -255,11 +255,11 @@
             },
             {
                 "id": "boat",
-                "stem": "On a distance-time graph, a boat's journey is a straight line showing {D|int} km in {m|int} minutes. Calculate the speed of the boat in kilometres per hour."
+                "stem": "On a distance-time graph, a boat's journey is a straight line showing {D|int} km in {m|int} minutes. Calculate the speed of the boat in kilometres per hour. Give your answer correct to 3 significant figures."
             },
             {
                 "id": "runner",
-                "stem": "A runner covers {D|int} km in {m|int} minutes at a steady pace. The distance-time graph is a straight line. Find the gradient of the line in km/h."
+                "stem": "A runner covers {D|int} km in {m|int} minutes at a steady pace. The distance-time graph is a straight line. Find the gradient of the line in km/h. Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {

@@ -7,18 +7,27 @@
 <img src="assets/P23-3.4-identity.svg" alt="A reminder that a trigonometric identity is proved by rewriting one side until it matches the other"/>
 <figcaption>An identity is proved by algebraic rewriting, not by checking a single numerical value.</figcaption>
 </figure>
-<div class="worked-example"><h4>Worked example 1</h4>
-<p class="src">Book: proving identities, printed pp.66-67. New special-angle check only, to stay within integer values.</p>
-<p>Find the value of \(2\operatorname{cosec} 90^\circ\tan 45^\circ\).</p>
+<div class="worked-example">
+<h4>Worked example 1: Proving an identity with double angles</h4>
+<p class="src">Book: proving identities, printed pp.66-67. New numbers, different from the quick checks.</p>
+<p>Prove that \(\dfrac{\sin 2\theta}{1+\cos 2\theta}\equiv\tan\theta\).</p>
 <ol class="steps">
-<li>\(2\operatorname{cosec} 90^\circ\tan 45^\circ=2\times 1\times 1=2\), which equals \(\sec^2 45^\circ\). <span class="mark">A1</span></li>
-</ol></div>
-<div class="worked-example"><h4>Worked example 2</h4>
-<p class="src">Book: proving identities, printed pp.66-67. New special-angle numbers.</p>
-<p>Find the value of \(\sec^2 60^\circ\).</p>
+<li>\(\sin 2\theta\) \(=2\sin\theta\cos\theta\) and \(1+\cos 2\theta\) \(=1+(2\cos^2\theta-1)\) \(=2\cos^2\theta\). <span class="mark">M1</span></li>
+<li>\(\dfrac{2\sin\theta\cos\theta}{2\cos^2\theta}\) \(=\dfrac{\sin\theta}{\cos\theta}\) <span class="mark">M1</span></li>
+<li>\(=\tan\theta\), as required. <span class="mark">A1</span></li>
+</ol>
+<p class="final"><strong>Answer:</strong> shown</p>
+</div>
+<div class="worked-example">
+<h4>Worked example 2: Proving an identity with reciprocal ratios</h4>
+<p class="src">Book: proving identities, printed pp.66-67. New numbers, different from the quick checks.</p>
+<p>Prove that \(\operatorname{cosec}\theta-\sin\theta\equiv\cos\theta\cot\theta\).</p>
 <ol class="steps">
-<li>\(\sec 60^\circ=2\), so \(\sec^2 60^\circ=4\). <span class="mark">A1</span></li>
-</ol></div>
+<li>\(\operatorname{cosec}\theta-\sin\theta\) \(=\dfrac{1}{\sin\theta}-\sin\theta\) \(=\dfrac{1-\sin^2\theta}{\sin\theta}\) <span class="mark">M1</span></li>
+<li>\(=\dfrac{\cos^2\theta}{\sin\theta}\) \(=\cos\theta\times\dfrac{\cos\theta}{\sin\theta}\) \(=\cos\theta\cot\theta\), as required. <span class="mark">A1</span></li>
+</ol>
+<p class="final"><strong>Answer:</strong> shown</p>
+</div>
 <h3>Common mistakes</h3><ul>
 <li>Treating a proof of an identity as if it were an equation, for example by crossing out a factor that might be zero.</li>
 <li>Stopping after a substitution such as \(\operatorname{cosec} 2\theta=1/\sin 2\theta\) and not rewriting the left-hand side fully in \(\sin\theta\) and \(\cos\theta\).</li>

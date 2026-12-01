@@ -1,0 +1,392 @@
+[
+    {
+        "id": "IGCSE-2.3-QC1-gen",
+        "section": "IGCSE-2.3",
+        "kind": "generated",
+        "title": "Collecting like terms",
+        "marks": 2,
+        "source": "Theory IGCSE-2.3 Quick check 1",
+        "params": [
+            {
+                "name": "m1",
+                "min": 4,
+                "max": 12,
+                "step": 1
+            },
+            {
+                "name": "m2",
+                "min": 2,
+                "max": 8,
+                "step": 1
+            },
+            {
+                "name": "n1",
+                "min": 2,
+                "max": 8,
+                "step": 1
+            },
+            {
+                "name": "n2",
+                "min": 3,
+                "max": 14,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "P": "m1-m2",
+            "N": "n2-n1",
+            "A": "n1-n2"
+        },
+        "constraints": [
+            "m1-m2>=2",
+            "n2-n1>=2"
+        ],
+        "original": {
+            "m1": 7,
+            "m2": 2,
+            "n1": 3,
+            "n2": 8
+        },
+        "stem": "Simplify \\({m1|int}a+{n1|int}b-{m2|int}a-{n2|int}b\\). Give your answer in the form \\(pa+qb\\) and write down the values of \\(p\\) and \\(q\\).",
+        "answer": {
+            "parts": [
+                {
+                    "part": "p",
+                    "expression": "m1-m2",
+                    "format": "p = {P|int}",
+                    "accept_as": "integer"
+                },
+                {
+                    "part": "q",
+                    "expression": "n1-n2",
+                    "format": "q = {A|int}",
+                    "accept_as": "integer"
+                }
+            ]
+        },
+        "steps": [
+            {
+                "name": "P",
+                "text_tex": "\\({m1|int}a-{m2|int}a={P|int}a\\)",
+                "result": "m1-m2",
+                "format": "int",
+                "mark": "M1",
+                "note": "Collect the a terms."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\({n1|int}b-{n2|int}b=-{N|int}b\\), so \\({P|int}a-{N|int}b\\)",
+                "result": "n1-n2",
+                "format": "int",
+                "mark": "A1",
+                "note": "The coefficient of b is negative."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 5a - 5b"
+            },
+            {
+                "id": "order",
+                "stem": "Write \\({n1|int}b+{m1|int}a-{n2|int}b-{m2|int}a\\) in the form \\(pa+qb\\). Find \\(p\\) and \\(q\\)."
+            },
+            {
+                "id": "collect",
+                "stem": "Collect like terms in \\({m1|int}a-{m2|int}a+{n1|int}b-{n2|int}b\\), writing the result as \\(pa+qb\\). State \\(p\\) and \\(q\\)."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-2.3"
+            ],
+            "topic": "Making sense of algebra",
+            "chapter": "IGCSE-2",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-2-3.json",
+                "locator": "IGCSE-2.3-QC1-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-2.3-QC2-gen",
+        "section": "IGCSE-2.3",
+        "kind": "generated",
+        "title": "Perimeter of a triangle",
+        "marks": 3,
+        "source": "Theory IGCSE-2.3 Quick check 2",
+        "params": [
+            {
+                "name": "a1",
+                "min": 2,
+                "max": 6,
+                "step": 1
+            },
+            {
+                "name": "a2",
+                "min": 2,
+                "max": 6,
+                "step": 1
+            },
+            {
+                "name": "a3",
+                "min": 2,
+                "max": 6,
+                "step": 1
+            },
+            {
+                "name": "b1",
+                "min": 1,
+                "max": 9,
+                "step": 1
+            },
+            {
+                "name": "b2",
+                "min": 1,
+                "max": 9,
+                "step": 1
+            },
+            {
+                "name": "b3",
+                "min": 1,
+                "max": 9,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "K": "a1+a2+a3",
+            "A": "b1-b2+b3"
+        },
+        "constraints": [
+            "b1-b2+b3>0"
+        ],
+        "original": {
+            "a1": 2,
+            "a2": 4,
+            "a3": 3,
+            "b1": 3,
+            "b2": 1,
+            "b3": 5
+        },
+        "stem": "The sides of a triangle are \\(({a1|int}x+{b1|int})\\) cm, \\(({a2|int}x-{b2|int})\\) cm and \\(({a3|int}x+{b3|int})\\) cm. Write an expression for the perimeter in the form \\(kx+c\\) and write down \\(k\\) and \\(c\\).",
+        "answer": {
+            "parts": [
+                {
+                    "part": "k",
+                    "expression": "a1+a2+a3",
+                    "format": "k = {K|int}",
+                    "accept_as": "integer"
+                },
+                {
+                    "part": "c",
+                    "expression": "b1-b2+b3",
+                    "format": "c = {A|int}",
+                    "accept_as": "integer"
+                }
+            ]
+        },
+        "steps": [
+            {
+                "name": "E",
+                "text_tex": "Perimeter is the sum of the three sides",
+                "result": "a1",
+                "format": "int",
+                "mark": "M1",
+                "note": "Add all three expressions."
+            },
+            {
+                "name": "K",
+                "text_tex": "\\({a1|int}x+{a2|int}x+{a3|int}x={K|int}x\\)",
+                "result": "a1+a2+a3",
+                "format": "int",
+                "mark": "A1",
+                "note": "Collect the x terms."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\({b1|int}-{b2|int}+{b3|int}={A|int}\\)",
+                "result": "b1-b2+b3",
+                "format": "int",
+                "mark": "A1",
+                "note": "Collect the constants, keeping each sign."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 9x + 7"
+            },
+            {
+                "id": "fence",
+                "stem": "A triangular garden has sides of length \\(({a1|int}x+{b1|int})\\) m, \\(({a2|int}x-{b2|int})\\) m and \\(({a3|int}x+{b3|int})\\) m. The length of fence around it is \\(kx+c\\) metres. Find \\(k\\) and \\(c\\)."
+            },
+            {
+                "id": "sum",
+                "stem": "Add \\(({a1|int}x+{b1|int})\\), \\(({a2|int}x-{b2|int})\\) and \\(({a3|int}x+{b3|int})\\). Write the answer as \\(kx+c\\) and state \\(k\\) and \\(c\\)."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-2.3"
+            ],
+            "topic": "Making sense of algebra",
+            "chapter": "IGCSE-2",
+            "marks": 3,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-2-3.json",
+                "locator": "IGCSE-2.3-QC2-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-2.3-QC3-gen",
+        "section": "IGCSE-2.3",
+        "kind": "generated",
+        "title": "Multiplying algebraic terms",
+        "marks": 3,
+        "source": "Theory IGCSE-2.3 Quick check 3",
+        "params": [
+            {
+                "name": "a",
+                "min": 2,
+                "max": 9,
+                "step": 1
+            },
+            {
+                "name": "b",
+                "min": 2,
+                "max": 9,
+                "step": 1
+            },
+            {
+                "name": "p",
+                "min": 2,
+                "max": 5,
+                "step": 1
+            },
+            {
+                "name": "q",
+                "min": 2,
+                "max": 5,
+                "step": 1
+            },
+            {
+                "name": "r",
+                "min": 2,
+                "max": 5,
+                "step": 1
+            },
+            {
+                "name": "s",
+                "min": 2,
+                "max": 5,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "K": "a*b",
+            "M": "p+r",
+            "A": "q+s"
+        },
+        "constraints": [],
+        "original": {
+            "a": 4,
+            "b": 3,
+            "p": 2,
+            "q": 3,
+            "r": 4,
+            "s": 2
+        },
+        "stem": "Simplify \\({a|int}x^{{{p|int}}}y^{{{q|int}}}\\times{b|int}x^{{{r|int}}}y^{{{s|int}}}\\). Give your answer in the form \\(kx^my^n\\) and write down \\(k\\), \\(m\\) and \\(n\\).",
+        "answer": {
+            "parts": [
+                {
+                    "part": "k",
+                    "expression": "a*b",
+                    "format": "k = {K|int}",
+                    "accept_as": "integer"
+                },
+                {
+                    "part": "m",
+                    "expression": "p+r",
+                    "format": "m = {M|int}",
+                    "accept_as": "integer"
+                },
+                {
+                    "part": "n",
+                    "expression": "q+s",
+                    "format": "n = {A|int}",
+                    "accept_as": "integer"
+                }
+            ]
+        },
+        "steps": [
+            {
+                "name": "K",
+                "text_tex": "Multiply the numbers: \\({a|int}\\times{b|int}={K|int}\\)",
+                "result": "a*b",
+                "format": "int",
+                "mark": "B1",
+                "note": "Numbers first."
+            },
+            {
+                "name": "M",
+                "text_tex": "\\(x^{{{p|int}}}\\times x^{{{r|int}}}=x^{{{M|int}}}\\)",
+                "result": "p+r",
+                "format": "int",
+                "mark": "M1",
+                "note": "Multiplying powers of the same letter: add the indices."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\(y^{{{q|int}}}\\times y^{{{s|int}}}=y^{{{A|int}}}\\)",
+                "result": "q+s",
+                "format": "int",
+                "mark": "A1",
+                "note": "Then the y terms."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 12 x^6 y^5"
+            },
+            {
+                "id": "area",
+                "stem": "A rectangle has length \\({a|int}x^{{{p|int}}}y^{{{q|int}}}\\) and width \\({b|int}x^{{{r|int}}}y^{{{s|int}}}\\). Its area is \\(kx^my^n\\). Find \\(k\\), \\(m\\) and \\(n\\)."
+            },
+            {
+                "id": "prod",
+                "stem": "Write the product of \\({a|int}x^{{{p|int}}}y^{{{q|int}}}\\) and \\({b|int}x^{{{r|int}}}y^{{{s|int}}}\\) as \\(kx^my^n\\). State \\(k\\), \\(m\\) and \\(n\\)."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-2.3"
+            ],
+            "topic": "Making sense of algebra",
+            "chapter": "IGCSE-2",
+            "marks": 3,
+            "difficulty": "medium",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-2-3.json",
+                "locator": "IGCSE-2.3-QC3-gen"
+            }
+        }
+    }
+]

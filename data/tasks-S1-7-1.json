@@ -33,7 +33,7 @@
             "n": 6,
             "p": 0.3
         },
-        "stem": "The random variable \\(X\\) has the distribution \\(\\mathrm{B}({n|int}, {p|num2})\\). Find \\(P(X=2)\\).",
+        "stem": "The random variable \\(X\\) has the distribution \\(\\mathrm{B}({n|int}, {p|num2})\\). Find \\(P(X=2)\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "C*p*p*math.pow(q,m)",
             "format": "{A|sf3z}",
@@ -123,7 +123,7 @@
             "n": 5,
             "p": 0.2
         },
-        "stem": "The random variable \\(X\\) has the distribution \\(\\mathrm{B}({n|int}, {p|num2})\\). Find \\(P(X\\ge 1)\\).",
+        "stem": "The random variable \\(X\\) has the distribution \\(\\mathrm{B}({n|int}, {p|num2})\\). Find \\(P(X\\ge 1)\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "1-Q",
             "format": "{A|sf3z}",
@@ -155,11 +155,11 @@
             },
             {
                 "id": "faulty",
-                "stem": "\\({n|int}\\) light bulbs are chosen from a large batch in which the probability that a bulb is faulty is \\({p|num2}\\). Find the probability that at least one of the bulbs is faulty."
+                "stem": "\\({n|int}\\) light bulbs are chosen from a large batch in which the probability that a bulb is faulty is \\({p|num2}\\). Find the probability that at least one of the bulbs is faulty. Give your answer correct to 3 significant figures."
             },
             {
                 "id": "rain",
-                "stem": "The probability of rain on any day is \\({p|num2}\\), independently of other days. Find the probability that it rains on at least one of \\({n|int}\\) days."
+                "stem": "The probability of rain on any day is \\({p|num2}\\), independently of other days. Find the probability that it rains on at least one of \\({n|int}\\) days. Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {
@@ -213,7 +213,7 @@
             "n": 20,
             "p": 0.3
         },
-        "stem": "The random variable \\(X\\) has the distribution \\(\\mathrm{B}({n|int}, {p|num2})\\). Find \\(\\mathrm{Var}(X)\\).",
+        "stem": "The random variable \\(X\\) has the distribution \\(\\mathrm{B}({n|int}, {p|num2})\\). Find \\(\\mathrm{Var}(X)\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "n*p*q",
             "format": "{A|sf3z}",
@@ -245,11 +245,11 @@
             },
             {
                 "id": "quiz",
-                "stem": "A quiz has \\({n|int}\\) questions. For each question, the probability that Lin answers correctly is \\({p|num2}\\), independently. \\(X\\) is the number of correct answers. Find the variance of \\(X\\)."
+                "stem": "A quiz has \\({n|int}\\) questions. For each question, the probability that Lin answers correctly is \\({p|num2}\\), independently. \\(X\\) is the number of correct answers. Find the variance of \\(X\\). Give your answer correct to 3 significant figures."
             },
             {
                 "id": "bin",
-                "stem": "\\(X\\sim\\mathrm{B}({n|int}, {p|num2})\\). Calculate the variance of \\(X\\)."
+                "stem": "\\(X\\sim\\mathrm{B}({n|int}, {p|num2})\\). Calculate the variance of \\(X\\). Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {

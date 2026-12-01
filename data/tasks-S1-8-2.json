@@ -39,7 +39,7 @@
             "s": 5,
             "d": 8
         },
-        "stem": "The random variable \\(X\\) has the distribution \\(\\mathrm{N}({mu|int}, {v|int})\\). Find the value of \\(z\\) such that \\(P(X\\lt {x|int})=\\Phi(z)\\).",
+        "stem": "The random variable \\(X\\) has the distribution \\(\\mathrm{N}({mu|int}, {v|int})\\). Find the value of \\(z\\) such that \\(P(X\\lt {x|int})=\\Phi(z)\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "d/s",
             "format": "{A|sf3z}",
@@ -71,11 +71,11 @@
             },
             {
                 "id": "heights",
-                "stem": "The heights of some plants are normally distributed with mean \\({mu|int}\\) cm and standard deviation \\({s|int}\\) cm. Find the standardised value \\(z\\) that corresponds to a height of \\({x|int}\\) cm."
+                "stem": "The heights of some plants are normally distributed with mean \\({mu|int}\\) cm and standard deviation \\({s|int}\\) cm. Find the standardised value \\(z\\) that corresponds to a height of \\({x|int}\\) cm. Give your answer correct to 3 significant figures."
             },
             {
                 "id": "times",
-                "stem": "The time taken to complete a task is normally distributed with mean \\({mu|int}\\) seconds and variance \\({v|int}\\) seconds squared. Find the value of \\(z\\) for which the probability of a time less than \\({x|int}\\) seconds is \\(\\Phi(z)\\)."
+                "stem": "The time taken to complete a task is normally distributed with mean \\({mu|int}\\) seconds and variance \\({v|int}\\) seconds squared. Find the value of \\(z\\) for which the probability of a time less than \\({x|int}\\) seconds is \\(\\Phi(z)\\). Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {
@@ -137,7 +137,7 @@
             "d": 10,
             "i": 2
         },
-        "stem": "The random variable \\(X\\) has the distribution \\(\\mathrm{N}({mu|int}, \\sigma^2)\\), and \\(P(X\\lt {x|int})={P|raw}\\). Given that \\(\\Phi({Z|raw})={P|raw}\\), find \\(\\sigma\\).",
+        "stem": "The random variable \\(X\\) has the distribution \\(\\mathrm{N}({mu|int}, \\sigma^2)\\), and \\(P(X\\lt {x|int})={P|raw}\\). Given that \\(\\Phi({Z|raw})={P|raw}\\), find \\(\\sigma\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "d/Z",
             "format": "{A|sf3z}",
@@ -169,11 +169,11 @@
             },
             {
                 "id": "bags",
-                "stem": "The masses of bags of rice are normally distributed with mean \\({mu|int}\\) g. The proportion of bags with mass less than \\({x|int}\\) g is \\({P|raw}\\). Using \\(\\Phi({Z|raw})={P|raw}\\), find the standard deviation of the masses."
+                "stem": "The masses of bags of rice are normally distributed with mean \\({mu|int}\\) g. The proportion of bags with mass less than \\({x|int}\\) g is \\({P|raw}\\). Using \\(\\Phi({Z|raw})={P|raw}\\), find the standard deviation of the masses. Give your answer correct to 3 significant figures."
             },
             {
                 "id": "scores",
-                "stem": "Scores in a test are modelled by a normal distribution with mean \\({mu|int}\\). The probability that a score is below \\({x|int}\\) is \\({P|raw}\\). Given that \\(\\Phi({Z|raw})={P|raw}\\), find the standard deviation of the scores."
+                "stem": "Scores in a test are modelled by a normal distribution with mean \\({mu|int}\\). The probability that a score is below \\({x|int}\\) is \\({P|raw}\\). Given that \\(\\Phi({Z|raw})={P|raw}\\), find the standard deviation of the scores. Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {
@@ -236,7 +236,7 @@
             "s": 6,
             "i": 3
         },
-        "stem": "The random variable \\(X\\) has the distribution \\(\\mathrm{N}({mu|int}, {v|int})\\). Given that \\(\\Phi({Z|raw})={P|raw}\\), find the value of \\(x\\) such that \\(P(X\\gt x)={T|raw}\\).",
+        "stem": "The random variable \\(X\\) has the distribution \\(\\mathrm{N}({mu|int}, {v|int})\\). Given that \\(\\Phi({Z|raw})={P|raw}\\), find the value of \\(x\\) such that \\(P(X\\gt x)={T|raw}\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "mu+Z*s",
             "format": "{A|sf3z}",
@@ -268,11 +268,11 @@
             },
             {
                 "id": "eggs",
-                "stem": "The masses of eggs are normally distributed with mean \\({mu|int}\\) g and standard deviation \\({s|int}\\) g. Eggs heavier than \\(w\\) g are labelled extra large, and the proportion labelled extra large is \\({T|raw}\\). Given that \\(\\Phi({Z|raw})={P|raw}\\), find \\(w\\)."
+                "stem": "The masses of eggs are normally distributed with mean \\({mu|int}\\) g and standard deviation \\({s|int}\\) g. Eggs heavier than \\(w\\) g are labelled extra large, and the proportion labelled extra large is \\({T|raw}\\). Given that \\(\\Phi({Z|raw})={P|raw}\\), find \\(w\\). Give your answer correct to 3 significant figures."
             },
             {
                 "id": "journey",
-                "stem": "Journey times are normally distributed with mean \\({mu|int}\\) minutes and standard deviation \\({s|int}\\) minutes. A proportion \\({T|raw}\\) of journeys take longer than \\(t\\) minutes. Use \\(\\Phi({Z|raw})={P|raw}\\) to find \\(t\\)."
+                "stem": "Journey times are normally distributed with mean \\({mu|int}\\) minutes and standard deviation \\({s|int}\\) minutes. A proportion \\({T|raw}\\) of journeys take longer than \\(t\\) minutes. Use \\(\\Phi({Z|raw})={P|raw}\\) to find \\(t\\). Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {

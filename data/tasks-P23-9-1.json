@@ -38,7 +38,7 @@
             "b": -3,
             "c": 6
         },
-        "stem": "Find the magnitude of the vector \\(\\mathbf{v}=\\begin{pmatrix}{a|int}\\\\{b|int}\\\\{c|int}\\end{pmatrix}\\).",
+        "stem": "Find the magnitude of the vector \\(\\mathbf{v}=\\begin{pmatrix}{a|int}\\\\{b|int}\\\\{c|int}\\end{pmatrix}\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "math.pow(N,0.5)",
             "format": "{A|sf3z}",
@@ -70,11 +70,11 @@
             },
             {
                 "id": "disp",
-                "stem": "A displacement is given by the column vector \\(\\begin{pmatrix}{a|int}\\\\{b|int}\\\\{c|int}\\end{pmatrix}\\). Find the length of the displacement."
+                "stem": "A displacement is given by the column vector \\(\\begin{pmatrix}{a|int}\\\\{b|int}\\\\{c|int}\\end{pmatrix}\\). Find the length of the displacement. Give your answer correct to 3 significant figures."
             },
             {
                 "id": "ijk",
-                "stem": "The vector \\(\\mathbf{v}\\) has components \\({a|int}\\), \\({b|int}\\) and \\({c|int}\\) in the directions of \\(\\mathbf{i}\\), \\(\\mathbf{j}\\) and \\(\\mathbf{k}\\). Find \\(\\lvert \\mathbf{v}\\rvert \\)."
+                "stem": "The vector \\(\\mathbf{v}\\) has components \\({a|int}\\), \\({b|int}\\) and \\({c|int}\\) in the directions of \\(\\mathbf{i}\\), \\(\\mathbf{j}\\) and \\(\\mathbf{k}\\). Find \\(\\lvert \\mathbf{v}\\rvert \\). Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {

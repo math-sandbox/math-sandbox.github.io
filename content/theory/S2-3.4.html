@@ -10,18 +10,28 @@ Rates must first be adjusted so that they refer to the same interval of time (or
 <img src="assets/S2-3.4-poisson.svg" alt="Two independent Poisson random variables and their sum, which is also Poisson"/>
 <figcaption>Independent Poisson random variables on the same interval add by adding their parameters.</figcaption>
 </figure>
-<div class="worked-example"><h4>Worked example 1</h4>
-<p class="src">Book: printed pp.64-67. New integer numbers.</p>
-<p>\(X\sim\operatorname{Po}(3)\) and \(Y\sim\operatorname{Po}(5)\) are independent. Write down the parameter of the distribution of \(X+Y\).</p>
+<div class="worked-example">
+<h4>Worked example 1: Adding two Poisson variables</h4>
+<p class="src">Book: printed pp.64-67. New numbers, different from the quick checks.</p>
+<p>Calls arrive at office \(A\) at a mean rate of \(2.1\) per hour and at office \(B\) at a mean rate of \(1.4\) per hour, independently, and each follows a Poisson distribution. Find the probability that exactly \(2\) calls arrive in total in one hour.</p>
 <ol class="steps">
-<li>\(X+Y\sim\operatorname{Po}(8)\), so the parameter is \(8\). <span class="mark">A1</span></li>
-</ol></div>
-<div class="worked-example"><h4>Worked example 2</h4>
-<p class="src">Book: printed pp.64-67. New integer numbers.</p>
-<p>The number of events in a 5-minute period has the distribution \(\operatorname{Po}(10)\). Write down the parameter of the distribution for a 1-minute period, using the same model with a constant rate.</p>
+<li>Total \(T\) \(\sim\mathrm{Po}(2.1+1.4)\) \(=\mathrm{Po}(3.5)\). <span class="mark">M1</span></li>
+<li>\(\mathrm{P}(T=2)\) \(=\mathrm{e}^{-3.5}\dfrac{3.5^2}{2!}\) <span class="mark">M1</span></li>
+<li>\(=0.185\) (3 s.f.). <span class="mark">A1</span></li>
+</ol>
+<p class="final"><strong>Answer:</strong> \(0.185\)</p>
+</div>
+<div class="worked-example">
+<h4>Worked example 2: Changing the interval</h4>
+<p class="src">Book: printed pp.64-67. New numbers, different from the quick checks.</p>
+<p>Flaws in a roll of cloth occur at random, with mean \(0.8\) flaws per metre. Find the probability that a \(3\) m length has at most \(1\) flaw.</p>
 <ol class="steps">
-<li>The 1-minute parameter is \(10/5=2\). <span class="mark">A1</span></li>
-</ol></div>
+<li>For \(3\) m, \(\lambda=3\times 0.8=2.4\), so \(X\sim\mathrm{Po}(2.4)\). <span class="mark">B1</span></li>
+<li>\(\mathrm{P}(X\le 1)\) \(=\mathrm{e}^{-2.4}(1+2.4)\) <span class="mark">M1</span></li>
+<li>\(=0.308\) (3 s.f.). <span class="mark">A1</span></li>
+</ol>
+<p class="final"><strong>Answer:</strong> \(0.308\)</p>
+</div>
 <h3>Common mistakes</h3><ul>
 <li>Adding Poisson parameters that refer to different intervals of time, without first scaling to a common interval.</li>
 <li>Writing \(aX\sim\operatorname{Po}(a\lambda)\) for a constant \(a\neq 1\). A multiple of a Poisson random variable is not in general Poisson.</li>

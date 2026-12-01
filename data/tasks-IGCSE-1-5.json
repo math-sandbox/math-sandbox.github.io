@@ -1,0 +1,282 @@
+[
+    {
+        "id": "IGCSE-1.5-QC1-gen",
+        "section": "IGCSE-1.5",
+        "kind": "generated",
+        "title": "Cube root without a calculator",
+        "marks": 2,
+        "source": "Theory IGCSE-1.5 Quick check 1",
+        "params": [
+            {
+                "name": "j",
+                "min": 0,
+                "max": 9,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "n": "[12,14,15,18,20,21,24,28,30,35][j]",
+            "N": "[12,14,15,18,20,21,24,28,30,35][j]**3",
+            "A": "[12,14,15,18,20,21,24,28,30,35][j]"
+        },
+        "constraints": [],
+        "original": {
+            "j": 1
+        },
+        "stem": "Without using a calculator, find \\(\\sqrt[3]{{{N|int}}}\\).",
+        "answer": {
+            "expression": "n",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "P",
+                "text_tex": "Write {N|int} as a product of prime factors and group equal primes in threes",
+                "result": "N",
+                "format": "int",
+                "mark": "M1",
+                "note": "Repeated division by primes, then group in threes."
+            },
+            {
+                "name": "A",
+                "text_tex": "Take one prime from each group: \\(\\sqrt[3]{{{N|int}}}={A|int}\\)",
+                "result": "n",
+                "format": "int",
+                "mark": "A1",
+                "note": "Check by cubing your answer."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: cube root of 2744 is 14"
+            },
+            {
+                "id": "cube",
+                "stem": "A cube has a volume of {N|int} cubic centimetres. Without a calculator, find the length of one edge in centimetres."
+            },
+            {
+                "id": "solve",
+                "stem": "Without using a calculator, solve \\(x^3={N|int}\\)."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-1.5"
+            ],
+            "topic": "Review of number concepts",
+            "chapter": "IGCSE-1",
+            "marks": 2,
+            "difficulty": "medium",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-1-5.json",
+                "locator": "IGCSE-1.5-QC1-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-1.5-QC2-gen",
+        "section": "IGCSE-1.5",
+        "kind": "generated",
+        "title": "Laws of indices with negative indices",
+        "marks": 2,
+        "source": "Theory IGCSE-1.5 Quick check 2",
+        "params": [
+            {
+                "name": "j",
+                "min": 0,
+                "max": 3,
+                "step": 1
+            },
+            {
+                "name": "a",
+                "min": 2,
+                "max": 9,
+                "step": 1
+            },
+            {
+                "name": "b",
+                "min": 1,
+                "max": 6,
+                "step": 1
+            },
+            {
+                "name": "c",
+                "min": 1,
+                "max": 6,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "p": "[2,3,5,7][j]",
+            "M": "a-b",
+            "A": "a-b+c"
+        },
+        "constraints": [
+            "a!=b"
+        ],
+        "original": {
+            "j": 0,
+            "a": 5,
+            "b": 2,
+            "c": 4
+        },
+        "stem": "\\({p|int}^{{{a|int}}}\\times{p|int}^{{-{b|int}}}\\div{p|int}^{{-{c|int}}}={p|int}^k\\). Find \\(k\\).",
+        "answer": {
+            "expression": "a-b+c",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "M",
+                "text_tex": "Multiply, so add the indices: \\({a|int}+(-{b|int})={M|int}\\)",
+                "result": "a-b",
+                "format": "int",
+                "mark": "M1",
+                "note": "Same base: add indices when multiplying."
+            },
+            {
+                "name": "A",
+                "text_tex": "Divide, so subtract the indices: \\({M|int}-(-{c|int})={A|int}\\)",
+                "result": "a-b+c",
+                "format": "int",
+                "mark": "A1",
+                "note": "Subtracting a negative index adds it."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 2 to the 5, times 2 to the minus 2, divided by 2 to the minus 4, gives k = 7"
+            },
+            {
+                "id": "power",
+                "stem": "Write \\({p|int}^{{{a|int}}}\\times{p|int}^{{-{b|int}}}\\div{p|int}^{{-{c|int}}}\\) as a single power of {p|int}. Give the index only."
+            },
+            {
+                "id": "fill",
+                "stem": "Find the missing index: \\({p|int}^{{{a|int}}}\\times{p|int}^{{-{b|int}}}\\div{p|int}^{{-{c|int}}}={p|int}^{{\\square}}\\)."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-1.5"
+            ],
+            "topic": "Review of number concepts",
+            "chapter": "IGCSE-1",
+            "marks": 2,
+            "difficulty": "medium",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-1-5.json",
+                "locator": "IGCSE-1.5-QC2-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-1.5-QC3-gen",
+        "section": "IGCSE-1.5",
+        "kind": "generated",
+        "title": "Fractional index (Extended)",
+        "marks": 2,
+        "source": "Theory IGCSE-1.5 Quick check 3",
+        "params": [
+            {
+                "name": "r",
+                "min": 2,
+                "max": 5,
+                "step": 1
+            },
+            {
+                "name": "n",
+                "min": 2,
+                "max": 4,
+                "step": 1
+            },
+            {
+                "name": "m",
+                "min": 2,
+                "max": 3,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "N": "r**n",
+            "A": "r**m"
+        },
+        "constraints": [
+            "m!=n",
+            "n*m!=8",
+            "r**n<=625"
+        ],
+        "original": {
+            "r": 2,
+            "n": 4,
+            "m": 3
+        },
+        "stem": "Find the value of \\({N|int}^{{\\frac{{{m|int}}}{{{n|int}}}}}\\).",
+        "answer": {
+            "expression": "r**m",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "R",
+                "text_tex": "Root first: \\(\\sqrt[{n|int}]{{{N|int}}}={r|int}\\)",
+                "result": "r",
+                "format": "int",
+                "mark": "M1",
+                "note": "The denominator of the index is the root."
+            },
+            {
+                "name": "A",
+                "text_tex": "Then the power: \\({r|int}^{{{m|int}}}={A|int}\\)",
+                "result": "r**m",
+                "format": "int",
+                "mark": "A1",
+                "note": "The numerator of the index is the power."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 16 to the power three quarters is 8"
+            },
+            {
+                "id": "root",
+                "stem": "Write \\({N|int}^{{\\frac{{{m|int}}}{{{n|int}}}}}\\) using a root sign and then evaluate it."
+            },
+            {
+                "id": "area",
+                "stem": "The formula \\(y=x^{{\\frac{{{m|int}}}{{{n|int}}}}}\\) is used in a model. Find \\(y\\) when \\(x={N|int}\\)."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-1.5"
+            ],
+            "topic": "Review of number concepts",
+            "chapter": "IGCSE-1",
+            "marks": 2,
+            "difficulty": "hard",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-1-5.json",
+                "locator": "IGCSE-1.5-QC3-gen"
+            }
+        }
+    }
+]

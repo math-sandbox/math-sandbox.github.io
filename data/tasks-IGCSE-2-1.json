@@ -1,0 +1,333 @@
+[
+    {
+        "id": "IGCSE-2.1-QC1-gen",
+        "section": "IGCSE-2.1",
+        "kind": "generated",
+        "title": "Total cost as an expression",
+        "marks": 3,
+        "source": "Theory IGCSE-2.1 Quick check 1",
+        "params": [
+            {
+                "name": "m",
+                "min": 2,
+                "max": 6,
+                "step": 1
+            },
+            {
+                "name": "n",
+                "min": 2,
+                "max": 6,
+                "step": 1
+            },
+            {
+                "name": "c",
+                "min": 2,
+                "max": 15,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "K": "m+n",
+            "A": "n*c"
+        },
+        "constraints": [],
+        "original": {
+            "m": 3,
+            "n": 2,
+            "c": 6
+        },
+        "stem": "A pen costs \\(p\\) cents. A pencil costs {c|int} cents less than a pen. Write an expression for the total cost, in cents, of {m|int} pens and {n|int} pencils in the form \\(ap-b\\). Write down the values of \\(a\\) and \\(b\\).",
+        "answer": {
+            "parts": [
+                {
+                    "part": "a",
+                    "expression": "m+n",
+                    "format": "a = {K|int}",
+                    "accept_as": "integer"
+                },
+                {
+                    "part": "b",
+                    "expression": "n*c",
+                    "format": "b = {A|int}",
+                    "accept_as": "integer"
+                }
+            ]
+        },
+        "steps": [
+            {
+                "name": "E",
+                "text_tex": "Total \\(={m|int}p+{n|int}(p-{c|int})\\)",
+                "result": "m",
+                "format": "int",
+                "mark": "M1",
+                "note": "Write the cost of one pencil first, then multiply."
+            },
+            {
+                "name": "K",
+                "text_tex": "\\(={m|int}p+{n|int}p-{A|int}\\), so \\(a={K|int}\\)",
+                "result": "m+n",
+                "format": "int",
+                "mark": "A1",
+                "note": "Collect the terms in p."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\(={K|int}p-{A|int}\\), so \\(b={A|int}\\)",
+                "result": "n*c",
+                "format": "int",
+                "mark": "A1",
+                "note": "The constant is the number of pencils times the saving."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 3 pens and 2 pencils, 5p minus 12"
+            },
+            {
+                "id": "cafe",
+                "stem": "A cup of coffee costs \\(p\\) cents. A cup of tea costs {c|int} cents less than a coffee. Write an expression for the total cost, in cents, of {m|int} coffees and {n|int} teas in the form \\(ap-b\\). Write down \\(a\\) and \\(b\\)."
+            },
+            {
+                "id": "tickets",
+                "stem": "An adult ticket costs \\(p\\) dollars and a child ticket costs {c|int} dollars less. A group buys {m|int} adult tickets and {n|int} child tickets. Write the total cost, in dollars, in the form \\(ap-b\\) and write down \\(a\\) and \\(b\\)."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-2.1"
+            ],
+            "topic": "Making sense of algebra",
+            "chapter": "IGCSE-2",
+            "marks": 3,
+            "difficulty": "medium",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-2-1.json",
+                "locator": "IGCSE-2.1-QC1-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-2.1-QC2-gen",
+        "section": "IGCSE-2.1",
+        "kind": "generated",
+        "title": "Sum of ages as an expression",
+        "marks": 3,
+        "source": "Theory IGCSE-2.1 Quick check 2",
+        "params": [
+            {
+                "name": "k",
+                "min": 2,
+                "max": 5,
+                "step": 1
+            },
+            {
+                "name": "d",
+                "min": 2,
+                "max": 9,
+                "step": 1
+            },
+            {
+                "name": "t",
+                "min": 2,
+                "max": 10,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "K": "k+1",
+            "F": "d+t",
+            "A": "d+2*t"
+        },
+        "constraints": [],
+        "original": {
+            "k": 3,
+            "d": 4,
+            "t": 5
+        },
+        "stem": "Ming is \\(m\\) years old. Her father is {d|int} years older than {k|int} times her age. Write an expression for the sum of their ages in {t|int} years’ time in the form \\(am+b\\). Write down the values of \\(a\\) and \\(b\\).",
+        "answer": {
+            "parts": [
+                {
+                    "part": "a",
+                    "expression": "k+1",
+                    "format": "a = {K|int}",
+                    "accept_as": "integer"
+                },
+                {
+                    "part": "b",
+                    "expression": "d+2*t",
+                    "format": "b = {A|int}",
+                    "accept_as": "integer"
+                }
+            ]
+        },
+        "steps": [
+            {
+                "name": "E",
+                "text_tex": "Father now: \\({k|int}m+{d|int}\\)",
+                "result": "k",
+                "format": "int",
+                "mark": "B1",
+                "note": "Times her age, then add."
+            },
+            {
+                "name": "K",
+                "text_tex": "In {t|int} years: \\((m+{t|int})+({k|int}m+{F|int})\\), so \\(a={K|int}\\)",
+                "result": "k+1",
+                "format": "int",
+                "mark": "M1",
+                "note": "Add the number of years to both ages."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\(={K|int}m+{A|int}\\), so \\(b={A|int}\\)",
+                "result": "d+2*t",
+                "format": "int",
+                "mark": "A1",
+                "note": "Collect like terms."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 4m + 14"
+            },
+            {
+                "id": "brother",
+                "stem": "Ali is \\(m\\) years old. His uncle is {d|int} years older than {k|int} times Ali’s age. In {t|int} years’ time, the sum of their ages is \\(am+b\\). Find \\(a\\) and \\(b\\)."
+            },
+            {
+                "id": "trees",
+                "stem": "A young tree is \\(m\\) years old. An older tree is {d|int} years older than {k|int} times the age of the young tree. Write the sum of their ages {t|int} years from now in the form \\(am+b\\), and write down \\(a\\) and \\(b\\)."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-2.1"
+            ],
+            "topic": "Making sense of algebra",
+            "chapter": "IGCSE-2",
+            "marks": 3,
+            "difficulty": "medium",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-2-1.json",
+                "locator": "IGCSE-2.1-QC2-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-2.1-QC3-gen",
+        "section": "IGCSE-2.1",
+        "kind": "generated",
+        "title": "Total number of sweets",
+        "marks": 3,
+        "source": "Theory IGCSE-2.1 Quick check 3",
+        "params": [
+            {
+                "name": "c",
+                "min": 2,
+                "max": 9,
+                "step": 1
+            },
+            {
+                "name": "k",
+                "min": 2,
+                "max": 5,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "K": "k+2",
+            "L": "k*c",
+            "A": "(k+1)*c"
+        },
+        "constraints": [],
+        "original": {
+            "c": 5,
+            "k": 2
+        },
+        "stem": "Sara has \\(x\\) sweets. Tom has {c|int} more sweets than Sara. Lee has {k|int} times as many sweets as Tom. Write an expression for the total number of sweets in the form \\(ax+b\\). Write down the values of \\(a\\) and \\(b\\).",
+        "answer": {
+            "parts": [
+                {
+                    "part": "a",
+                    "expression": "k+2",
+                    "format": "a = {K|int}",
+                    "accept_as": "integer"
+                },
+                {
+                    "part": "b",
+                    "expression": "(k+1)*c",
+                    "format": "b = {A|int}",
+                    "accept_as": "integer"
+                }
+            ]
+        },
+        "steps": [
+            {
+                "name": "E",
+                "text_tex": "Tom: \\(x+{c|int}\\); Lee: \\({k|int}(x+{c|int})={k|int}x+{L|int}\\)",
+                "result": "k",
+                "format": "int",
+                "mark": "M1",
+                "note": "Lee has a multiple of the whole of Tom’s amount."
+            },
+            {
+                "name": "K",
+                "text_tex": "Total: \\(x+x+{c|int}+{k|int}x+{L|int}\\), so \\(a={K|int}\\)",
+                "result": "k+2",
+                "format": "int",
+                "mark": "A1",
+                "note": "Add the x terms."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\(={K|int}x+{A|int}\\), so \\(b={A|int}\\)",
+                "result": "(k+1)*c",
+                "format": "int",
+                "mark": "A1",
+                "note": "Add the numbers."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 4x + 15"
+            },
+            {
+                "id": "cards",
+                "stem": "Ana has \\(x\\) cards. Ben has {c|int} more cards than Ana. Carl has {k|int} times as many cards as Ben. Write the total number of cards in the form \\(ax+b\\) and write down \\(a\\) and \\(b\\)."
+            },
+            {
+                "id": "marbles",
+                "stem": "Bag A holds \\(x\\) marbles. Bag B holds {c|int} more than bag A. Bag C holds {k|int} times as many as bag B. Find \\(a\\) and \\(b\\) when the total number of marbles is written as \\(ax+b\\)."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-2.1"
+            ],
+            "topic": "Making sense of algebra",
+            "chapter": "IGCSE-2",
+            "marks": 3,
+            "difficulty": "medium",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-2-1.json",
+                "locator": "IGCSE-2.1-QC3-gen"
+            }
+        }
+    }
+]

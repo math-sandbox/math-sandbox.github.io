@@ -25,7 +25,7 @@
         "original": {
             "n": 6
         },
-        "stem": "{n|int} people, including Ali and Ben, sit in a row of {n|int} seats in a random order. Find the probability that Ali and Ben sit next to each other.",
+        "stem": "{n|int} people, including Ali and Ben, sit in a row of {n|int} seats in a random order. Find the probability that Ali and Ben sit next to each other. Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "F/T",
             "format": "{E|sf3z}",
@@ -114,7 +114,7 @@
             "W": 6,
             "r": 4
         },
-        "stem": "{r|int} people are chosen at random from a group of {M|int} men and {W|int} women. Find the probability that all {r|int} people chosen are women.",
+        "stem": "{r|int} people are chosen at random from a group of {M|int} men and {W|int} women. Find the probability that all {r|int} people chosen are women. Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "F/T",
             "format": "{E|sf3z}",
@@ -203,7 +203,7 @@
             "W": 4,
             "r": 3
         },
-        "stem": "{r|int} people are chosen at random from a group of {M|int} men and {W|int} women. Find the probability that at least one woman is chosen.",
+        "stem": "{r|int} people are chosen at random from a group of {M|int} men and {W|int} women. Find the probability that at least one woman is chosen. Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "1-F/T",
             "format": "{E|sf3z}",

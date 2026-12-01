@@ -132,7 +132,7 @@
             "a": 2,
             "r": 3
         },
-        "stem": "A point moves along the curve \\(y=\\dfrac{{k|int}}{x}\\) so that its \\(x\\)-coordinate increases at a rate of \\({r|int}\\) units per second. Find the rate of change of the \\(y\\)-coordinate when \\(x={a|int}\\).",
+        "stem": "A point moves along the curve \\(y=\\dfrac{{k|int}}{x}\\) so that its \\(x\\)-coordinate increases at a rate of \\({r|int}\\) units per second. Find the rate of change of the \\(y\\)-coordinate when \\(x={a|int}\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "0-k*r/(a*a)",
             "format": "{A|sf3z}",
@@ -164,11 +164,11 @@
             },
             {
                 "id": "bead",
-                "stem": "A bead slides along the curve \\(y=\\dfrac{{k|int}}{x}\\), with \\(x\\gt 0\\). When \\(x={a|int}\\), \\(x\\) is increasing at \\({r|int}\\) units per second. Find \\(\\dfrac{dy}{dt}\\) at this moment."
+                "stem": "A bead slides along the curve \\(y=\\dfrac{{k|int}}{x}\\), with \\(x\\gt 0\\). When \\(x={a|int}\\), \\(x\\) is increasing at \\({r|int}\\) units per second. Find \\(\\dfrac{dy}{dt}\\) at this moment. Give your answer correct to 3 significant figures."
             },
             {
                 "id": "relation",
-                "stem": "The variables are related by \\(xy={k|int}\\), and \\(x\\) increases at a constant rate of \\({r|int}\\) units per second. Find the rate of change of \\(y\\) when \\(x={a|int}\\)."
+                "stem": "The variables are related by \\(xy={k|int}\\), and \\(x\\) increases at a constant rate of \\({r|int}\\) units per second. Find the rate of change of \\(y\\) when \\(x={a|int}\\). Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {

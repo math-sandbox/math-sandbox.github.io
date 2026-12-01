@@ -111,7 +111,7 @@
             "n": 6,
             "N": 40
         },
-        "stem": "A random sample of {n|int} students is chosen from the {N|int} students in a year group. Find the probability that a particular student, Lina, is in the sample.",
+        "stem": "A random sample of {n|int} students is chosen from the {N|int} students in a year group. Find the probability that a particular student, Lina, is in the sample. Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "n/N",
             "format": "{A|sf3z}",
@@ -143,11 +143,11 @@
             },
             {
                 "id": "workers",
-                "stem": "A company has {N|int} employees. A random sample of {n|int} employees is chosen for a survey. Find the probability that a particular employee is chosen."
+                "stem": "A company has {N|int} employees. A random sample of {n|int} employees is chosen for a survey. Find the probability that a particular employee is chosen. Give your answer correct to 3 significant figures."
             },
             {
                 "id": "plants",
-                "stem": "A random sample of {n|int} plants is taken from a field of {N|int} plants. Find the probability that one particular plant is in the sample."
+                "stem": "A random sample of {n|int} plants is taken from a field of {N|int} plants. Find the probability that one particular plant is in the sample. Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {

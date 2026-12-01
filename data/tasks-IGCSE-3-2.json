@@ -1,0 +1,312 @@
+[
+    {
+        "id": "IGCSE-3.2-QC1-gen",
+        "section": "IGCSE-3.2",
+        "kind": "generated",
+        "title": "Third angle of an isosceles triangle",
+        "marks": 2,
+        "source": "Theory IGCSE-3.2 Quick check 1",
+        "params": [
+            {
+                "name": "b",
+                "min": 46,
+                "max": 88,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "D": "2*b",
+            "A": "180-2*b"
+        },
+        "constraints": [
+            "b!=60"
+        ],
+        "original": {
+            "b": 72
+        },
+        "stem": "An isosceles triangle has base angles of \\({b|int}^\\circ\\). Find the third angle.",
+        "answer": {
+            "expression": "180-2*b",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "D",
+                "text_tex": "The base angles are equal: \\(2\\times{b|int}^\\circ={D|int}^\\circ\\)",
+                "result": "2*b",
+                "format": "int",
+                "mark": "M1",
+                "note": "Both base angles are the same size."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\(180^\\circ-{D|int}^\\circ={A|int}^\\circ\\) (angle sum of a triangle)",
+                "result": "180-2*b",
+                "format": "int",
+                "mark": "A1",
+                "note": "Angles in a triangle add up to 180 degrees."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: base angles 72, third angle 36"
+            },
+            {
+                "id": "roof",
+                "stem": "The end of a roof is an isosceles triangle. The two angles at the base of the roof are each \\({b|int}^\\circ\\). Find the angle at the top."
+            },
+            {
+                "id": "pqr",
+                "stem": "In triangle PQR, \\(PQ=PR\\) and angle \\(PQR={b|int}^\\circ\\). Find angle \\(QPR\\)."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-3.2"
+            ],
+            "topic": "Lines, angles and shapes",
+            "chapter": "IGCSE-3",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-3-2.json",
+                "locator": "IGCSE-3.2-QC1-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-3.2-QC2-gen",
+        "section": "IGCSE-3.2",
+        "kind": "generated",
+        "title": "Missing interior angle from an exterior angle",
+        "marks": 2,
+        "source": "Theory IGCSE-3.2 Quick check 2",
+        "params": [
+            {
+                "name": "e",
+                "min": 95,
+                "max": 170,
+                "step": 1
+            },
+            {
+                "name": "a",
+                "min": 20,
+                "max": 80,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "A": "e-a"
+        },
+        "constraints": [
+            "e-a>=10",
+            "e-a!=a"
+        ],
+        "original": {
+            "e": 125,
+            "a": 48
+        },
+        "stem": "An exterior angle of a triangle is \\({e|int}^\\circ\\). One of the opposite interior angles is \\({a|int}^\\circ\\). Find the other opposite interior angle.",
+        "answer": {
+            "expression": "e-a",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "E",
+                "text_tex": "\\({a|int}^\\circ+y={e|int}^\\circ\\) (exterior angle of a triangle)",
+                "result": "a",
+                "format": "int",
+                "mark": "M1",
+                "note": "The exterior angle equals the sum of the two opposite interior angles."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\(y={e|int}^\\circ-{a|int}^\\circ={A|int}^\\circ\\)",
+                "result": "e-a",
+                "format": "int",
+                "mark": "A1",
+                "note": "Subtract."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 125 and 48, other angle 77"
+            },
+            {
+                "id": "abc",
+                "stem": "In triangle ABC, side BC is extended to D. Angle \\(ACD={e|int}^\\circ\\) and angle \\(BAC={a|int}^\\circ\\). Find angle \\(ABC\\)."
+            },
+            {
+                "id": "ramp",
+                "stem": "A ramp makes a triangle with the ground. The exterior angle at the bottom of the ramp is \\({e|int}^\\circ\\) and the angle at the top of the ramp is \\({a|int}^\\circ\\). Find the third angle of the triangle at the far end."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-3.2"
+            ],
+            "topic": "Lines, angles and shapes",
+            "chapter": "IGCSE-3",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-3-2.json",
+                "locator": "IGCSE-3.2-QC2-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-3.2-QC3-gen",
+        "section": "IGCSE-3.2",
+        "kind": "generated",
+        "title": "Angles of a triangle with algebra",
+        "marks": 2,
+        "source": "Theory IGCSE-3.2 Quick check 3",
+        "params": [
+            {
+                "name": "k",
+                "min": 2,
+                "max": 4,
+                "step": 1
+            },
+            {
+                "name": "x",
+                "min": 15,
+                "max": 40,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "d": "180-(k+2)*x",
+            "K": "k+2",
+            "R": "(k+2)*x",
+            "A": "x"
+        },
+        "constraints": [
+            "180-(k+2)*x>=5",
+            "180-(k+2)*x!=x"
+        ],
+        "original": {
+            "k": 2,
+            "x": 40
+        },
+        "stem": "The angles of a triangle are \\(x^\\circ\\), \\((x+{d|int})^\\circ\\) and \\({k|int}x^\\circ\\). Find \\(x\\).",
+        "answer": {
+            "expression": "x",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "E",
+                "text_tex": "\\(x+x+{d|int}+{k|int}x=180\\) (angle sum of a triangle), so \\({K|int}x={R|int}\\)",
+                "result": "k+2",
+                "format": "int",
+                "mark": "M1",
+                "note": "Add the three angles and set equal to 180."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\(x={A|int}\\)",
+                "result": "x",
+                "format": "int",
+                "mark": "A1",
+                "note": "Divide by the coefficient of x."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: x, x + 20, 2x gives x = 40"
+            },
+            {
+                "id": "largest",
+                "stem": "A triangle has angles of \\(x^\\circ\\), \\((x+{d|int})^\\circ\\) and \\({k|int}x^\\circ\\). Write an equation in \\(x\\) and solve it."
+            },
+            {
+                "id": "sign",
+                "stem": "A triangular road sign has angles \\({k|int}x^\\circ\\), \\(x^\\circ\\) and \\((x+{d|int})^\\circ\\). Find the value of \\(x\\)."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-3.2"
+            ],
+            "topic": "Lines, angles and shapes",
+            "chapter": "IGCSE-3",
+            "marks": 2,
+            "difficulty": "medium",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-3-2.json",
+                "locator": "IGCSE-3.2-QC3-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-3.2-PP-0580-22-ON24-Q2",
+        "section": "IGCSE-3.2",
+        "kind": "pastpaper",
+        "title": "Angle in an isosceles triangle",
+        "marks": 2,
+        "source": {
+            "paper": "0580/22/O/N/24 Q2",
+            "qp_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_w24_qp_22.pdf",
+            "ms_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_w24_ms_22.pdf",
+            "note": "Stem verbatim from the official QP (table set out vertically / diagram redrawn to fit narrow screens); marks from the official MS. Question number checked against the QP."
+        },
+        "stem": "<p>The diagram shows an isosceles triangle.</p><p><svg viewBox=\"0 0 380 165\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-labelledby=\"ig32pp-t ig32pp-d\" style=\"width:100%;max-width:380px;height:auto\"><title id=\"ig32pp-t\">Isosceles triangle</title><desc id=\"ig32pp-d\">Isosceles triangle with the two equal sides marked. The angle at the top is x degrees and the base angle on the right is 43 degrees.</desc><path d=\"M40 150 L170 40 L300 150 Z\" fill=\"none\" stroke=\"#1a1a1a\" stroke-width=\"1.3\"/><line x1=\"100.5\" y1=\"89.7\" x2=\"109.5\" y2=\"100.3\" stroke=\"#1a1a1a\" stroke-width=\"1.3\"/><line x1=\"239.5\" y1=\"89.7\" x2=\"230.5\" y2=\"100.3\" stroke=\"#1a1a1a\" stroke-width=\"1.3\"/><path d=\"M150.2 56.8 A26 26 0 0 0 189.8 56.8\" fill=\"none\" stroke=\"#1a1a1a\" stroke-width=\"1.2\"/><text x=\"170\" y=\"75\" font-size=\"13\" font-family=\"serif\" text-anchor=\"middle\">x°</text><path d=\"M270 150 A30 30 0 0 1 277.1 130.6\" fill=\"none\" stroke=\"#1a1a1a\" stroke-width=\"1.2\"/><text x=\"254\" y=\"143\" font-size=\"13\" font-family=\"serif\" text-anchor=\"middle\">43°</text><text x=\"318\" y=\"60\" font-size=\"12\" font-family=\"serif\">NOT TO</text><text x=\"318\" y=\"75\" font-size=\"12\" font-family=\"serif\">SCALE</text></svg></p><p>Find the value of \\(x\\). [2]</p>",
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-3.2"
+            ],
+            "topic": "Lines, angles and shapes",
+            "chapter": "IGCSE-3",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "pp",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-3-2.json",
+                "locator": "IGCSE-3.2-PP-0580-22-ON24-Q2"
+            }
+        },
+        "marking": "manual",
+        "steps": [
+            {
+                "name": "s1",
+                "text_tex": "\\(x+2\\times43=180\\)",
+                "result": "None",
+                "format": "raw",
+                "mark": "M1",
+                "note": "Official MS: M1 for x + 2 × 43 = 180 oe."
+            },
+            {
+                "name": "s2",
+                "text_tex": "\\(x=94\\)",
+                "result": "None",
+                "format": "raw",
+                "mark": "A1",
+                "note": "Official MS: 94, 2 marks."
+            }
+        ]
+    }
+]

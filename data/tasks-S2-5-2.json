@@ -31,7 +31,7 @@
             "s": 12,
             "k": 6
         },
-        "stem": "The random variable \\(X\\) has standard deviation \\({s|int}\\). Find the standard deviation of the mean of a random sample of \\({n|int}\\) values of \\(X\\).",
+        "stem": "The random variable \\(X\\) has standard deviation \\({s|int}\\). Find the standard deviation of the mean of a random sample of \\({n|int}\\) values of \\(X\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "s/k",
             "format": "{A|sf3z}",
@@ -63,11 +63,11 @@
             },
             {
                 "id": "mass",
-                "stem": "The masses of apples have standard deviation \\({s|int}\\) grams. A random sample of \\({n|int}\\) apples is taken. Find the standard deviation of the sample mean mass."
+                "stem": "The masses of apples have standard deviation \\({s|int}\\) grams. A random sample of \\({n|int}\\) apples is taken. Find the standard deviation of the sample mean mass. Give your answer correct to 3 significant figures."
             },
             {
                 "id": "se",
-                "stem": "A population has standard deviation \\({s|int}\\). Random samples of size \\({n|int}\\) are taken and the mean of each sample is found. Find the standard deviation of the distribution of these sample means."
+                "stem": "A population has standard deviation \\({s|int}\\). Random samples of size \\({n|int}\\) are taken and the mean of each sample is found. Find the standard deviation of the distribution of these sample means. Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {
@@ -225,7 +225,7 @@
             "k": 4,
             "d": 2
         },
-        "stem": "The random variable \\(X\\) has mean \\({m|int}\\) and standard deviation \\({s|int}\\). The mean of a random sample of \\({n|int}\\) values is \\(\\bar{X}\\). Find the value of \\(z\\) used to calculate \\(P(\\bar{X}\\gt {c|int})\\) with the standard normal distribution.",
+        "stem": "The random variable \\(X\\) has mean \\({m|int}\\) and standard deviation \\({s|int}\\). The mean of a random sample of \\({n|int}\\) values is \\(\\bar{X}\\). Find the value of \\(z\\) used to calculate \\(P(\\bar{X}\\gt {c|int})\\) with the standard normal distribution. Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "d/se",
             "format": "{A|sf3z}",
@@ -257,11 +257,11 @@
             },
             {
                 "id": "bags",
-                "stem": "Bags of rice have masses with mean \\({m|int}\\) g and standard deviation \\({s|int}\\) g. A random sample of \\({n|int}\\) bags is taken. To find the probability that the sample mean is more than \\({c|int}\\) g, find the standardised value \\(z\\)."
+                "stem": "Bags of rice have masses with mean \\({m|int}\\) g and standard deviation \\({s|int}\\) g. A random sample of \\({n|int}\\) bags is taken. To find the probability that the sample mean is more than \\({c|int}\\) g, find the standardised value \\(z\\). Give your answer correct to 3 significant figures."
             },
             {
                 "id": "clt",
-                "stem": "A population has mean \\({m|int}\\) and standard deviation \\({s|int}\\). For a random sample of size \\({n|int}\\), find \\(z=\\dfrac{\\bar{x}-\\mu}{\\sigma/\\sqrt{n} }\\) when \\(\\bar{x}={c|int}\\)."
+                "stem": "A population has mean \\({m|int}\\) and standard deviation \\({s|int}\\). For a random sample of size \\({n|int}\\), find \\(z=\\dfrac{\\bar{x}-\\mu}{\\sigma/\\sqrt{n} }\\) when \\(\\bar{x}={c|int}\\). Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {

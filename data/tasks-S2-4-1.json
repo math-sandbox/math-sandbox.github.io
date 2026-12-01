@@ -22,7 +22,7 @@
     "original": {
       "a": 4
     },
-    "stem": "The continuous random variable \\(X\\) has probability density function \\(\\mathrm{f}(x)=kx\\) for \\(0\\le x\\le{a|int}\\), and \\(\\mathrm{f}(x)=0\\) otherwise. Find the value of the constant \\(k\\).",
+    "stem": "The continuous random variable \\(X\\) has probability density function \\(\\mathrm{f}(x)=kx\\) for \\(0\\le x\\le{a|int}\\), and \\(\\mathrm{f}(x)=0\\) otherwise. Find the value of the constant \\(k\\). Give your answer correct to 3 significant figures.",
     "answer": {
       "expression": "2/a2",
       "format": "\\(k=\\dfrac{2}{{a2|int}}\\approx{K|sf3z}\\)",
@@ -62,7 +62,7 @@
       },
       {
         "id": "length",
-        "stem": "The length, \\(X\\) cm, of a piece of wire cut by a machine has probability density function \\(\\mathrm{f}(x)=kx\\) for \\(0\\le x\\le{a|int}\\), and \\(\\mathrm{f}(x)=0\\) otherwise. Find the value of the constant \\(k\\).",
+        "stem": "The length, \\(X\\) cm, of a piece of wire cut by a machine has probability density function \\(\\mathrm{f}(x)=kx\\) for \\(0\\le x\\le{a|int}\\), and \\(\\mathrm{f}(x)=0\\) otherwise. Find the value of the constant \\(k\\). Give your answer correct to 3 significant figures.",
         "params": [
           {
             "name": "a",
@@ -74,7 +74,7 @@
       },
       {
         "id": "waiting",
-        "stem": "The waiting time, \\(T\\) minutes, at a ticket office has probability density function \\(\\mathrm{f}(t)=kt\\) for \\(0\\le t\\le{a|int}\\), and \\(\\mathrm{f}(t)=0\\) otherwise. Find the value of the constant \\(k\\).",
+        "stem": "The waiting time, \\(T\\) minutes, at a ticket office has probability density function \\(\\mathrm{f}(t)=kt\\) for \\(0\\le t\\le{a|int}\\), and \\(\\mathrm{f}(t)=0\\) otherwise. Find the value of the constant \\(k\\). Give your answer correct to 3 significant figures.",
         "params": [
           {
             "name": "a",
@@ -122,7 +122,7 @@
       "a": 3,
       "b": 2
     },
-    "stem": "The continuous random variable \\(X\\) has probability density function \\(\\mathrm{f}(x)=kx^2\\) for \\(0\\le x\\le{a|int}\\), and \\(\\mathrm{f}(x)=0\\) otherwise.\n(a) Find the value of \\(k\\).\n(b) Find \\(\\mathrm{P}(X<{b|int})\\).",
+    "stem": "The continuous random variable \\(X\\) has probability density function \\(\\mathrm{f}(x)=kx^2\\) for \\(0\\le x\\le{a|int}\\), and \\(\\mathrm{f}(x)=0\\) otherwise.\n(a) Find the value of \\(k\\).\n(b) Find \\(\\mathrm{P}(X<{b|int})\\). Give non-exact answers correct to 3 significant figures.",
     "answer": {
       "parts": [
         {
@@ -182,7 +182,7 @@
       },
       {
         "id": "mass",
-        "stem": "The mass, \\(X\\) kg, of sand in a bag has probability density function \\(\\mathrm{f}(x)=kx^2\\) for \\(0\\le x\\le{a|int}\\), and \\(\\mathrm{f}(x)=0\\) otherwise.\n(a) Find the value of \\(k\\).\n(b) Find the probability that a bag contains less than {b|int} kg of sand.",
+        "stem": "The mass, \\(X\\) kg, of sand in a bag has probability density function \\(\\mathrm{f}(x)=kx^2\\) for \\(0\\le x\\le{a|int}\\), and \\(\\mathrm{f}(x)=0\\) otherwise.\n(a) Find the value of \\(k\\).\n(b) Find the probability that a bag contains less than {b|int} kg of sand. Give non-exact answers correct to 3 significant figures.",
         "params": [
           {
             "name": "a",
@@ -200,7 +200,7 @@
       },
       {
         "id": "distance",
-        "stem": "The distance, \\(X\\) km, that a delivery driver travels between two stops has probability density function \\(\\mathrm{f}(x)=kx^2\\) for \\(0\\le x\\le{a|int}\\), and \\(\\mathrm{f}(x)=0\\) otherwise.\n(a) Find the value of \\(k\\).\n(b) Find the probability that the distance is less than {b|int} km.",
+        "stem": "The distance, \\(X\\) km, that a delivery driver travels between two stops has probability density function \\(\\mathrm{f}(x)=kx^2\\) for \\(0\\le x\\le{a|int}\\), and \\(\\mathrm{f}(x)=0\\) otherwise.\n(a) Find the value of \\(k\\).\n(b) Find the probability that the distance is less than {b|int} km. Give non-exact answers correct to 3 significant figures.",
         "params": [
           {
             "name": "a",
@@ -251,7 +251,7 @@
       "a": 4,
       "b": 1
     },
-    "stem": "The continuous random variable \\(X\\) has probability density function \\(\\mathrm{f}(x)=k({a|int}-x)\\) for \\(0\\le x\\le{a|int}\\), and \\(\\mathrm{f}(x)=0\\) otherwise. Find \\(\\mathrm{P}(X>{b|int})\\).",
+    "stem": "The continuous random variable \\(X\\) has probability density function \\(\\mathrm{f}(x)=k({a|int}-x)\\) for \\(0\\le x\\le{a|int}\\), and \\(\\mathrm{f}(x)=0\\) otherwise. Find \\(\\mathrm{P}(X>{b|int})\\). Give your answer correct to 3 significant figures.",
     "answer": {
       "expression": "d2/a2",
       "format": "\\(\\dfrac{{d2|int}}{{a2|int}}\\approx{P|sf3z}\\)",
@@ -299,7 +299,7 @@
       },
       {
         "id": "repair",
-        "stem": "The time, \\(T\\) hours, taken to repair a machine has probability density function \\(\\mathrm{f}(t)=k({a|int}-t)\\) for \\(0\\le t\\le{a|int}\\), and \\(\\mathrm{f}(t)=0\\) otherwise. Find the probability that a repair takes more than {b|int} hours.",
+        "stem": "The time, \\(T\\) hours, taken to repair a machine has probability density function \\(\\mathrm{f}(t)=k({a|int}-t)\\) for \\(0\\le t\\le{a|int}\\), and \\(\\mathrm{f}(t)=0\\) otherwise. Find the probability that a repair takes more than {b|int} hours. Give your answer correct to 3 significant figures.",
         "params": [
           {
             "name": "a",
@@ -320,7 +320,7 @@
       },
       {
         "id": "rope",
-        "stem": "The length, \\(X\\) m, of rope left on a reel has probability density function \\(\\mathrm{f}(x)=k({a|int}-x)\\) for \\(0\\le x\\le{a|int}\\), and \\(\\mathrm{f}(x)=0\\) otherwise. Find the probability that more than {b|int} m of rope is left.",
+        "stem": "The length, \\(X\\) m, of rope left on a reel has probability density function \\(\\mathrm{f}(x)=k({a|int}-x)\\) for \\(0\\le x\\le{a|int}\\), and \\(\\mathrm{f}(x)=0\\) otherwise. Find the probability that more than {b|int} m of rope is left. Give your answer correct to 3 significant figures.",
         "params": [
           {
             "name": "a",
@@ -370,7 +370,7 @@
       "a": 2,
       "b": 1.5
     },
-    "stem": "The continuous random variable \\(X\\) has probability density function \\(\\mathrm{f}(x)=\\dfrac{k}{x^2}\\) for \\(1\\le x\\le{a|int}\\), and \\(\\mathrm{f}(x)=0\\) otherwise.\n(a) Find the value of \\(k\\).\n(b) Find \\(\\mathrm{P}(X>{b|raw})\\).",
+    "stem": "The continuous random variable \\(X\\) has probability density function \\(\\mathrm{f}(x)=\\dfrac{k}{x^2}\\) for \\(1\\le x\\le{a|int}\\), and \\(\\mathrm{f}(x)=0\\) otherwise.\n(a) Find the value of \\(k\\).\n(b) Find \\(\\mathrm{P}(X>{b|raw})\\). Give non-exact answers correct to 3 significant figures.",
     "answer": {
       "parts": [
         {
@@ -430,7 +430,7 @@
       },
       {
         "id": "journey",
-        "stem": "The journey time, \\(T\\) hours, of a ferry has probability density function \\(\\mathrm{f}(t)=\\dfrac{k}{t^2}\\) for \\(1\\le t\\le{a|int}\\), and \\(\\mathrm{f}(t)=0\\) otherwise.\n(a) Find the value of \\(k\\).\n(b) Find the probability that a journey takes more than {b|raw} hours.",
+        "stem": "The journey time, \\(T\\) hours, of a ferry has probability density function \\(\\mathrm{f}(t)=\\dfrac{k}{t^2}\\) for \\(1\\le t\\le{a|int}\\), and \\(\\mathrm{f}(t)=0\\) otherwise.\n(a) Find the value of \\(k\\).\n(b) Find the probability that a journey takes more than {b|raw} hours. Give non-exact answers correct to 3 significant figures.",
         "params": [
           {
             "name": "a",
@@ -452,7 +452,7 @@
       },
       {
         "id": "call",
-        "stem": "The length, \\(X\\) minutes, of a telephone call to a help line has probability density function \\(\\mathrm{f}(x)=\\dfrac{k}{x^2}\\) for \\(1\\le x\\le{a|int}\\), and \\(\\mathrm{f}(x)=0\\) otherwise.\n(a) Find the value of \\(k\\).\n(b) Find the probability that a call lasts more than {b|raw} minutes.",
+        "stem": "The length, \\(X\\) minutes, of a telephone call to a help line has probability density function \\(\\mathrm{f}(x)=\\dfrac{k}{x^2}\\) for \\(1\\le x\\le{a|int}\\), and \\(\\mathrm{f}(x)=0\\) otherwise.\n(a) Find the value of \\(k\\).\n(b) Find the probability that a call lasts more than {b|raw} minutes. Give non-exact answers correct to 3 significant figures.",
         "params": [
           {
             "name": "a",
@@ -765,7 +765,7 @@
       "c": 15,
       "b": 10
     },
-    "stem": "The waiting time, \\(T\\) minutes, at a bus stop has probability density function given by\n\\(\\mathrm{f}(t)=\\begin{cases}k({c2|int}-t^2) & 0\\leqslant t\\leqslant{c|int},\\\\ 0 & \\text{otherwise,}\\end{cases}\\)\nwhere \\(k\\) is a constant.\n(i) Find the value of \\(k\\).\n(ii) Find the probability that a passenger waits for more than {b|int} minutes.",
+    "stem": "The waiting time, \\(T\\) minutes, at a bus stop has probability density function given by\n\\(\\mathrm{f}(t)=\\begin{cases}k({c2|int}-t^2) & 0\\leqslant t\\leqslant{c|int},\\\\ 0 & \\text{otherwise,}\\end{cases}\\)\nwhere \\(k\\) is a constant.\n(i) Find the value of \\(k\\).\n(ii) Find the probability that a passenger waits for more than {b|int} minutes. Give non-exact answers correct to 3 significant figures.",
     "answer": {
       "parts": [
         {
@@ -841,7 +841,7 @@
       },
       {
         "id": "service",
-        "stem": "The time, \\(T\\) minutes, taken to serve a customer at a bank has probability density function given by\n\\(\\mathrm{f}(t)=\\begin{cases}k({c2|int}-t^2) & 0\\leqslant t\\leqslant{c|int},\\\\ 0 & \\text{otherwise,}\\end{cases}\\)\nwhere \\(k\\) is a constant.\n(i) Find the value of \\(k\\).\n(ii) Find the probability that serving a customer takes more than {b|int} minutes.",
+        "stem": "The time, \\(T\\) minutes, taken to serve a customer at a bank has probability density function given by\n\\(\\mathrm{f}(t)=\\begin{cases}k({c2|int}-t^2) & 0\\leqslant t\\leqslant{c|int},\\\\ 0 & \\text{otherwise,}\\end{cases}\\)\nwhere \\(k\\) is a constant.\n(i) Find the value of \\(k\\).\n(ii) Find the probability that serving a customer takes more than {b|int} minutes. Give non-exact answers correct to 3 significant figures.",
         "params": [
           {
             "name": "c",
@@ -859,7 +859,7 @@
       },
       {
         "id": "depth",
-        "stem": "The depth, \\(T\\) m, of water in a tank has probability density function given by\n\\(\\mathrm{f}(t)=\\begin{cases}k({c2|int}-t^2) & 0\\leqslant t\\leqslant{c|int},\\\\ 0 & \\text{otherwise,}\\end{cases}\\)\nwhere \\(k\\) is a constant.\n(i) Find the value of \\(k\\).\n(ii) Find the probability that the depth is more than {b|int} m.",
+        "stem": "The depth, \\(T\\) m, of water in a tank has probability density function given by\n\\(\\mathrm{f}(t)=\\begin{cases}k({c2|int}-t^2) & 0\\leqslant t\\leqslant{c|int},\\\\ 0 & \\text{otherwise,}\\end{cases}\\)\nwhere \\(k\\) is a constant.\n(i) Find the value of \\(k\\).\n(ii) Find the probability that the depth is more than {b|int} m. Give non-exact answers correct to 3 significant figures.",
         "params": [
           {
             "name": "c",
@@ -917,7 +917,7 @@
       "p": 1,
       "q": 2
     },
-    "stem": "A random variable \\(X\\) has probability density function given by\n\\(\\mathrm{f}(x)=\\begin{cases}k({a|int}x-x^2) & 0\\leqslant x\\leqslant{a|int},\\\\ 0 & \\text{otherwise.}\\end{cases}\\)\n(i) Find the value of \\(k\\).\n(ii) Find \\(\\mathrm{P}({p|int}\\leqslant X\\leqslant{q|int})\\).",
+    "stem": "A random variable \\(X\\) has probability density function given by\n\\(\\mathrm{f}(x)=\\begin{cases}k({a|int}x-x^2) & 0\\leqslant x\\leqslant{a|int},\\\\ 0 & \\text{otherwise.}\\end{cases}\\)\n(i) Find the value of \\(k\\).\n(ii) Find \\(\\mathrm{P}({p|int}\\leqslant X\\leqslant{q|int})\\). Give non-exact answers correct to 3 significant figures.",
     "answer": {
       "parts": [
         {
@@ -985,7 +985,7 @@
       },
       {
         "id": "time",
-        "stem": "The time, \\(X\\) hours, that a battery lasts in a test is modelled by a random variable with probability density function\n\\(\\mathrm{f}(x)=\\begin{cases}k({a|int}x-x^2) & 0\\leqslant x\\leqslant{a|int},\\\\ 0 & \\text{otherwise.}\\end{cases}\\)\n(i) Find the value of \\(k\\).\n(ii) Find \\(\\mathrm{P}({p|int}\\leqslant X\\leqslant{q|int})\\).",
+        "stem": "The time, \\(X\\) hours, that a battery lasts in a test is modelled by a random variable with probability density function\n\\(\\mathrm{f}(x)=\\begin{cases}k({a|int}x-x^2) & 0\\leqslant x\\leqslant{a|int},\\\\ 0 & \\text{otherwise.}\\end{cases}\\)\n(i) Find the value of \\(k\\).\n(ii) Find \\(\\mathrm{P}({p|int}\\leqslant X\\leqslant{q|int})\\). Give non-exact answers correct to 3 significant figures.",
         "params": [
           {
             "name": "a",
@@ -1009,7 +1009,7 @@
       },
       {
         "id": "height",
-        "stem": "The height, \\(X\\) m, reached by a ball is modelled by a random variable with probability density function\n\\(\\mathrm{f}(x)=\\begin{cases}k({a|int}x-x^2) & 0\\leqslant x\\leqslant{a|int},\\\\ 0 & \\text{otherwise.}\\end{cases}\\)\n(i) Find the value of \\(k\\).\n(ii) Find the probability that the height is between {p|int} m and {q|int} m.",
+        "stem": "The height, \\(X\\) m, reached by a ball is modelled by a random variable with probability density function\n\\(\\mathrm{f}(x)=\\begin{cases}k({a|int}x-x^2) & 0\\leqslant x\\leqslant{a|int},\\\\ 0 & \\text{otherwise.}\\end{cases}\\)\n(i) Find the value of \\(k\\).\n(ii) Find the probability that the height is between {p|int} m and {q|int} m. Give non-exact answers correct to 3 significant figures.",
         "params": [
           {
             "name": "a",
@@ -1074,7 +1074,7 @@
       "n": 10,
       "b": 9
     },
-    "stem": "The time, in minutes, taken by people to complete a task is modelled by the continuous random variable \\(X\\) with probability density function given by\n\\(\\mathrm{f}(x)=\\begin{cases}\\dfrac{k}{x^2} & {m|int}\\leqslant x\\leqslant{n|int},\\\\ 0 & \\text{otherwise,}\\end{cases}\\)\nwhere \\(k\\) is a constant.\n(i) Find the value of \\(k\\).\n(ii) Find \\(\\mathrm{P}(X>{b|int})\\).",
+    "stem": "The time, in minutes, taken by people to complete a task is modelled by the continuous random variable \\(X\\) with probability density function given by\n\\(\\mathrm{f}(x)=\\begin{cases}\\dfrac{k}{x^2} & {m|int}\\leqslant x\\leqslant{n|int},\\\\ 0 & \\text{otherwise,}\\end{cases}\\)\nwhere \\(k\\) is a constant.\n(i) Find the value of \\(k\\).\n(ii) Find \\(\\mathrm{P}(X>{b|int})\\). Give non-exact answers correct to 3 significant figures.",
     "answer": {
       "parts": [
         {
@@ -1150,7 +1150,7 @@
       },
       {
         "id": "bulbs",
-        "stem": "The lifetime, \\(X\\) years, of a light bulb is modelled by a random variable with probability density function given by\n\\(\\mathrm{f}(x)=\\begin{cases}\\dfrac{k}{x^2} & {m|int}\\leqslant x\\leqslant{n|int},\\\\ 0 & \\text{otherwise,}\\end{cases}\\)\nwhere \\(k\\) is a constant.\n(i) Find the value of \\(k\\).\n(ii) Find the probability that a bulb lasts more than {b|int} years.",
+        "stem": "The lifetime, \\(X\\) years, of a light bulb is modelled by a random variable with probability density function given by\n\\(\\mathrm{f}(x)=\\begin{cases}\\dfrac{k}{x^2} & {m|int}\\leqslant x\\leqslant{n|int},\\\\ 0 & \\text{otherwise,}\\end{cases}\\)\nwhere \\(k\\) is a constant.\n(i) Find the value of \\(k\\).\n(ii) Find the probability that a bulb lasts more than {b|int} years. Give non-exact answers correct to 3 significant figures.",
         "params": [
           {
             "name": "m",
@@ -1174,7 +1174,7 @@
       },
       {
         "id": "distance",
-        "stem": "The distance, \\(X\\) km, that a taxi travels on a journey is modelled by a random variable with probability density function given by\n\\(\\mathrm{f}(x)=\\begin{cases}\\dfrac{k}{x^2} & {m|int}\\leqslant x\\leqslant{n|int},\\\\ 0 & \\text{otherwise,}\\end{cases}\\)\nwhere \\(k\\) is a constant.\n(i) Find the value of \\(k\\).\n(ii) Find the probability that a journey is longer than {b|int} km.",
+        "stem": "The distance, \\(X\\) km, that a taxi travels on a journey is modelled by a random variable with probability density function given by\n\\(\\mathrm{f}(x)=\\begin{cases}\\dfrac{k}{x^2} & {m|int}\\leqslant x\\leqslant{n|int},\\\\ 0 & \\text{otherwise,}\\end{cases}\\)\nwhere \\(k\\) is a constant.\n(i) Find the value of \\(k\\).\n(ii) Find the probability that a journey is longer than {b|int} km. Give non-exact answers correct to 3 significant figures.",
         "params": [
           {
             "name": "m",

@@ -42,7 +42,7 @@
             "pc": 40,
             "d": -4
         },
-        "stem": "The random variable \\(X\\) has the distribution \\(\\mathrm{B}({n|int}, {pr|raw})\\). A normal approximation is used to find \\(P(X\\lt {k|int})\\). Find the standardised value \\(z\\) such that this probability is approximately \\(\\Phi(z)\\).",
+        "stem": "The random variable \\(X\\) has the distribution \\(\\mathrm{B}({n|int}, {pr|raw})\\). A normal approximation is used to find \\(P(X\\lt {k|int})\\). Find the standardised value \\(z\\) such that this probability is approximately \\(\\Phi(z)\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "(kc-mu)/math.pow(va,0.5)",
             "format": "{A|sf3z}",
@@ -86,7 +86,7 @@
             },
             {
                 "id": "seeds",
-                "stem": "Each seed in a packet germinates with probability \\({pr|raw}\\), independently. For a packet of \\({n|int}\\) seeds, a normal approximation with a continuity correction is used for the probability that fewer than \\({k|int}\\) seeds germinate. Find the standardised value \\(z\\)."
+                "stem": "Each seed in a packet germinates with probability \\({pr|raw}\\), independently. For a packet of \\({n|int}\\) seeds, a normal approximation with a continuity correction is used for the probability that fewer than \\({k|int}\\) seeds germinate. Find the standardised value \\(z\\). Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {
@@ -242,7 +242,7 @@
             "pc": 30,
             "d": 5
         },
-        "stem": "The random variable \\(X\\) has the distribution \\(\\mathrm{B}({n|int}, {pr|raw})\\). Using a normal approximation, \\(P(X\\gt {k|int})\\approx1-\\Phi(z)\\). Find \\(z\\).",
+        "stem": "The random variable \\(X\\) has the distribution \\(\\mathrm{B}({n|int}, {pr|raw})\\). Using a normal approximation, \\(P(X\\gt {k|int})\\approx1-\\Phi(z)\\). Find \\(z\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "(kc-mu)/math.pow(va,0.5)",
             "format": "{A|sf3z}",
@@ -286,7 +286,7 @@
             },
             {
                 "id": "coins",
-                "stem": "A biased coin shows heads with probability \\({pr|raw}\\). It is thrown \\({n|int}\\) times. Using a normal approximation with a continuity correction, the probability of more than \\({k|int}\\) heads is approximately \\(1-\\Phi(z)\\). Find the value of \\(z\\)."
+                "stem": "A biased coin shows heads with probability \\({pr|raw}\\). It is thrown \\({n|int}\\) times. Using a normal approximation with a continuity correction, the probability of more than \\({k|int}\\) heads is approximately \\(1-\\Phi(z)\\). Find the value of \\(z\\). Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {

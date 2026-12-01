@@ -278,7 +278,7 @@
             "i": 2,
             "N": 400
         },
-        "stem": "The values of a variable are normally distributed with mean \\({mu|int}\\) and standard deviation \\(\\sigma\\). In a random sample of \\({N|int}\\) values, \\({c|int}\\) were greater than \\({x|int}\\). Given that \\(\\Phi({Z|raw})={PH|raw}\\), estimate \\(\\sigma\\).",
+        "stem": "The values of a variable are normally distributed with mean \\({mu|int}\\) and standard deviation \\(\\sigma\\). In a random sample of \\({N|int}\\) values, \\({c|int}\\) were greater than \\({x|int}\\). Given that \\(\\Phi({Z|raw})={PH|raw}\\), estimate \\(\\sigma\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "d/Z",
             "format": "{A|sf3z}",
@@ -287,7 +287,7 @@
         },
         "steps": [
             {
-                "name": "T",
+                "name": "Zs",
                 "text_tex": "\\(P(X\\gt {x|int})=\\dfrac{{c|int}}{{N|int}}={T|raw}\\), so \\(\\Phi(z)={PH|raw}\\) and \\(z={Z|raw}\\)",
                 "result": "Z",
                 "format": "raw",
@@ -318,11 +318,11 @@
             },
             {
                 "id": "sugar",
-                "stem": "The masses, in grams, of bags of flour are normally distributed with mean \\({mu|int}\\) and standard deviation \\(\\sigma\\). In a random sample of \\({N|int}\\) bags, \\({c|int}\\) weighed more than \\({x|int}\\) grams. Using \\(\\Phi({Z|raw})={PH|raw}\\), estimate \\(\\sigma\\)."
+                "stem": "The masses, in grams, of bags of flour are normally distributed with mean \\({mu|int}\\) and standard deviation \\(\\sigma\\). In a random sample of \\({N|int}\\) bags, \\({c|int}\\) weighed more than \\({x|int}\\) grams. Using \\(\\Phi({Z|raw})={PH|raw}\\), estimate \\(\\sigma\\). Give your answer correct to 3 significant figures."
             },
             {
                 "id": "exercise",
-                "stem": "The time, in minutes, that Lina spends reading each day is normally distributed with mean \\({mu|int}\\) and standard deviation \\(\\sigma\\). Over \\({N|int}\\) days she read for more than \\({x|int}\\) minutes on \\({c|int}\\) days. Given that \\(\\Phi({Z|raw})={PH|raw}\\), estimate \\(\\sigma\\)."
+                "stem": "The time, in minutes, that Lina spends reading each day is normally distributed with mean \\({mu|int}\\) and standard deviation \\(\\sigma\\). Over \\({N|int}\\) days she read for more than \\({x|int}\\) minutes on \\({c|int}\\) days. Given that \\(\\Phi({Z|raw})={PH|raw}\\), estimate \\(\\sigma\\). Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {

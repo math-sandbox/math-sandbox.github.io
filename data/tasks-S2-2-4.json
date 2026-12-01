@@ -117,7 +117,7 @@
     "original": {
       "k": 36
     },
-    "stem": "The Poisson random variable \\(X\\) is approximated by a continuous normal random variable \\(Y\\). The probability \\(\\mathrm{P}(X\\lt {k|int})\\) is approximated by \\(\\mathrm{P}(Y\\lt c)\\). What is the value of \\(c\\)?",
+    "stem": "The Poisson random variable \\(X\\) is approximated by a continuous normal random variable \\(Y\\). The probability \\(\\mathrm{P}(X\\lt {k|int})\\) is approximated by \\(\\mathrm{P}(Y\\lt c)\\). What is the value of \\(c\\)? Give your answer correct to 3 significant figures.",
     "answer": {
       "expression": "k-0.5",
       "format": "{A|dp1}",

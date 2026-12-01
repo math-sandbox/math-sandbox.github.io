@@ -33,7 +33,7 @@
       "n": 80,
       "k": 4
     },
-    "stem": "The random variable \\(X\\) has the distribution \\(\\mathrm{B}({n|int}{,}{P|num2})\\). What is the Poisson parameter of a suitable approximating distribution?",
+    "stem": "The random variable \\(X\\) has the distribution \\(\\mathrm{B}({n|int}{,}{P|num2})\\). What is the Poisson parameter of a suitable approximating distribution? Give your answer correct to 3 significant figures.",
     "answer": {
       "expression": "n*k/100",
       "format": "{E|dp1}",
@@ -65,12 +65,12 @@
       },
       {
         "id": "items",
-        "stem": "A batch of {n|int} items each has probability {P|num2} of being imperfect, independently. What is the Poisson parameter of a suitable approximating distribution for the number of imperfect items?",
+        "stem": "A batch of {n|int} items each has probability {P|num2} of being imperfect, independently. What is the Poisson parameter of a suitable approximating distribution for the number of imperfect items? Give your answer correct to 3 significant figures.",
         "note": "items frame"
       },
       {
         "id": "write",
-        "stem": "Write down the Poisson parameter used to approximate \\(\\mathrm{B}({n|int}{,}{P|num2})\\).",
+        "stem": "Write down the Poisson parameter used to approximate \\(\\mathrm{B}({n|int}{,}{P|num2})\\). Give your answer correct to 3 significant figures.",
         "note": "write frame"
       }
     ]

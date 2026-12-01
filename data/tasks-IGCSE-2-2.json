@@ -1,0 +1,289 @@
+[
+    {
+        "id": "IGCSE-2.2-QC1-gen",
+        "section": "IGCSE-2.2",
+        "kind": "generated",
+        "title": "Substituting a negative value",
+        "marks": 2,
+        "source": "Theory IGCSE-2.2 Quick check 1",
+        "params": [
+            {
+                "name": "p",
+                "min": 2,
+                "max": 7,
+                "step": 1
+            },
+            {
+                "name": "q",
+                "min": 2,
+                "max": 9,
+                "step": 1
+            },
+            {
+                "name": "s",
+                "min": 1,
+                "max": 6,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "P": "p*s*s",
+            "Q": "q*s",
+            "A": "p*s*s+q*s"
+        },
+        "constraints": [],
+        "original": {
+            "p": 5,
+            "q": 3,
+            "s": 2
+        },
+        "stem": "Find the value of \\({p|int}x^2-{q|int}x\\) when \\(x=-{s|int}\\).",
+        "answer": {
+            "expression": "p*s*s+q*s",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "P",
+                "text_tex": "\\({p|int}\\times(-{s|int})^2-{q|int}\\times(-{s|int})={P|int}+{Q|int}\\)",
+                "result": "p*s*s",
+                "format": "int",
+                "mark": "M1",
+                "note": "A negative number squared is positive; minus a negative is plus."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\(={A|int}\\)",
+                "result": "p*s*s+q*s",
+                "format": "int",
+                "mark": "A1",
+                "note": "Add the two values."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 5x squared minus 3x at x = -2 is 26"
+            },
+            {
+                "id": "formula",
+                "stem": "The formula \\(h={p|int}t^2-{q|int}t\\) is used in a model. Find \\(h\\) when \\(t=-{s|int}\\)."
+            },
+            {
+                "id": "eval",
+                "stem": "Evaluate \\({p|int}x^2-{q|int}x\\) for \\(x=-{s|int}\\). Show your substitution."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-2.2"
+            ],
+            "topic": "Making sense of algebra",
+            "chapter": "IGCSE-2",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-2-2.json",
+                "locator": "IGCSE-2.2-QC1-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-2.2-QC2-gen",
+        "section": "IGCSE-2.2",
+        "kind": "generated",
+        "title": "Substituting into a formula with a bracket",
+        "marks": 2,
+        "source": "Theory IGCSE-2.2 Quick check 2",
+        "params": [
+            {
+                "name": "a",
+                "min": 2,
+                "max": 9,
+                "step": 1
+            },
+            {
+                "name": "b",
+                "min": 1,
+                "max": 9,
+                "step": 1
+            },
+            {
+                "name": "c",
+                "min": 2,
+                "max": 9,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "S": "c+b",
+            "Q": "c*c",
+            "T": "a*(c+b)",
+            "A": "a*(c+b)-c*c"
+        },
+        "constraints": [
+            "a*(c+b)!=c*c"
+        ],
+        "original": {
+            "a": 3,
+            "b": 4,
+            "c": 5
+        },
+        "stem": "Find the value of \\(y={a|int}(x+{b|int})-x^2\\) when \\(x={c|int}\\).",
+        "answer": {
+            "expression": "a*(c+b)-c*c",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "T",
+                "text_tex": "\\(x+{b|int}={S|int}\\) and \\(x^2={Q|int}\\), so \\(y={a|int}\\times{S|int}-{Q|int}\\)",
+                "result": "a*(c+b)",
+                "format": "int",
+                "mark": "M1",
+                "note": "Work out the bracket and the power first."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\(y={T|int}-{Q|int}={A|int}\\)",
+                "result": "a*(c+b)-c*c",
+                "format": "int",
+                "mark": "A1",
+                "note": "The answer may be negative."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: y = 3(x+4) - x squared at x = 5 is 2"
+            },
+            {
+                "id": "table",
+                "stem": "Complete the entry in a table of values for \\(y={a|int}(x+{b|int})-x^2\\) at \\(x={c|int}\\)."
+            },
+            {
+                "id": "ball",
+                "stem": "The height of a ball, in metres, is modelled by \\(y={a|int}(x+{b|int})-x^2\\). Find \\(y\\) when \\(x={c|int}\\)."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-2.2"
+            ],
+            "topic": "Making sense of algebra",
+            "chapter": "IGCSE-2",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-2-2.json",
+                "locator": "IGCSE-2.2-QC2-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-2.2-QC3-gen",
+        "section": "IGCSE-2.2",
+        "kind": "generated",
+        "title": "Substituting into a fraction",
+        "marks": 2,
+        "source": "Theory IGCSE-2.2 Quick check 3",
+        "params": [
+            {
+                "name": "a",
+                "min": 2,
+                "max": 9,
+                "step": 1
+            },
+            {
+                "name": "e",
+                "min": 1,
+                "max": 9,
+                "step": 1
+            },
+            {
+                "name": "c",
+                "min": 2,
+                "max": 5,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "N": "3*a-e",
+            "A": "(3*a-e)/c"
+        },
+        "constraints": [
+            "(3*a-e)%c==0",
+            "3*a-e!=0"
+        ],
+        "original": {
+            "a": 4,
+            "e": 2,
+            "c": 5
+        },
+        "stem": "Find the value of \\(\\dfrac{{3a+b}}{{c}}\\) when \\(a={a|int}\\), \\(b=-{e|int}\\) and \\(c={c|int}\\).",
+        "answer": {
+            "expression": "(3*a-e)/c",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "N",
+                "text_tex": "Top: \\(3\\times{a|int}+(-{e|int})={N|int}\\)",
+                "result": "3*a-e",
+                "format": "int",
+                "mark": "M1",
+                "note": "A fraction bar groups the top: work it out first."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\({N|int}\\div{c|int}={A|int}\\)",
+                "result": "(3*a-e)/c",
+                "format": "int",
+                "mark": "A1",
+                "note": "Then divide by the bottom."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: (3a+b)/c with a = 4, b = -2, c = 5 is 2"
+            },
+            {
+                "id": "formula",
+                "stem": "A formula is \\(T=\\dfrac{{3a+b}}{{c}}\\). Work out \\(T\\) when \\(a={a|int}\\), \\(b=-{e|int}\\) and \\(c={c|int}\\)."
+            },
+            {
+                "id": "mean",
+                "stem": "Evaluate \\(\\dfrac{{3a+b}}{{c}}\\) for \\(a={a|int}\\), \\(b=-{e|int}\\), \\(c={c|int}\\)."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-2.2"
+            ],
+            "topic": "Making sense of algebra",
+            "chapter": "IGCSE-2",
+            "marks": 2,
+            "difficulty": "medium",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-2-2.json",
+                "locator": "IGCSE-2.2-QC3-gen"
+            }
+        }
+    }
+]

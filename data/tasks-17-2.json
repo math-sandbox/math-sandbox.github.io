@@ -456,7 +456,7 @@
    "r": 2,
    "n": 6
   },
-  "stem": "A town has {a|cnt} people. The population decreases by {r|raw}% each year. Estimate the population after {n|int} years.",
+  "stem": "A town has {a|cnt} people. The population decreases by {r|raw}% each year. Estimate the population after {n|int} years. Give your answer correct to 3 significant figures.",
   "answer": {
    "expression": "a*(1-r/100)**n",
    "format": "{y|sf3} people (3 s.f.)",
@@ -488,7 +488,7 @@
    },
    {
     "id": "car",
-    "stem": "A car is bought for ${a|money}. Its value decreases by {r|raw}% each year. Estimate its value after {n|int} years.",
+    "stem": "A car is bought for ${a|money}. Its value decreases by {r|raw}% each year. Estimate its value after {n|int} years. Give your answer correct to 3 significant figures.",
     "params": [
      {
       "name": "a",
@@ -516,7 +516,7 @@
    },
    {
     "id": "fish",
-    "stem": "A lake has {a|cnt} fish. The number of fish decreases by {r|raw}% each year. Estimate the number of fish after {n|int} years.",
+    "stem": "A lake has {a|cnt} fish. The number of fish decreases by {r|raw}% each year. Estimate the number of fish after {n|int} years. Give your answer correct to 3 significant figures.",
     "params": [
      {
       "name": "a",
@@ -544,7 +544,7 @@
    },
    {
     "id": "machine",
-    "stem": "A factory machine costs ${a|money}. It depreciates by {r|raw}% each year. Estimate its value after {n|int} years.",
+    "stem": "A factory machine costs ${a|money}. It depreciates by {r|raw}% each year. Estimate its value after {n|int} years. Give your answer correct to 3 significant figures.",
     "params": [
      {
       "name": "a",
@@ -964,7 +964,7 @@
    "r": 2.5,
    "n": 5
   },
-  "stem": "The number of tickets sold has grown exponentially at a constant rate of {r|raw}% per year. {n|int} years ago, {a|cnt} tickets were sold. Calculate the number of tickets sold this year.",
+  "stem": "The number of tickets sold has grown exponentially at a constant rate of {r|raw}% per year. {n|int} years ago, {a|cnt} tickets were sold. Calculate the number of tickets sold this year. Give your answer to the nearest whole number.",
   "answer": {
    "expression": "a*(1+r/100)**n",
    "format": "{y|cnt}",
@@ -995,7 +995,7 @@
    },
    {
     "id": "population",
-    "stem": "The population of a town has grown exponentially at a constant rate of {r|raw}% per year. {n|int} years ago, the population was {a|cnt}. Calculate the population this year.",
+    "stem": "The population of a town has grown exponentially at a constant rate of {r|raw}% per year. {n|int} years ago, the population was {a|cnt}. Calculate the population this year. Give your answer to the nearest whole number.",
     "params": [
      {
       "name": "a",
@@ -1023,7 +1023,7 @@
    },
    {
     "id": "visitors",
-    "stem": "The number of visitors to a website each year has grown exponentially at a constant rate of {r|raw}% per year. {n|int} years ago, there were {a|cnt} visitors. Calculate the number of visitors this year.",
+    "stem": "The number of visitors to a website each year has grown exponentially at a constant rate of {r|raw}% per year. {n|int} years ago, there were {a|cnt} visitors. Calculate the number of visitors this year. Give your answer to the nearest whole number.",
     "params": [
      {
       "name": "a",
@@ -1090,7 +1090,7 @@
    "r": 4,
    "n": 3
   },
-  "stem": "The average attendance increased exponentially by {r|raw}% each year for the {n|int} years from {Y0|int} to {Y1|int}. In {Y1|int} the average attendance was {F|cnt}. Find the average attendance for {Y0|int}.",
+  "stem": "The average attendance increased exponentially by {r|raw}% each year for the {n|int} years from {Y0|int} to {Y1|int}. In {Y1|int} the average attendance was {F|cnt}. Find the average attendance for {Y0|int}. Give your answer to the nearest whole number.",
   "answer": {
    "expression": "F/(1+r/100)**n",
    "format": "{k|cnt}",
@@ -1157,7 +1157,7 @@
    },
    {
     "id": "village",
-    "stem": "The population of a village increased exponentially by {r|raw}% each year for the {n|int} years from {Y0|int} to {Y1|int}. In {Y1|int} the population was {F|cnt}. Find the population in {Y0|int}.",
+    "stem": "The population of a village increased exponentially by {r|raw}% each year for the {n|int} years from {Y0|int} to {Y1|int}. In {Y1|int} the population was {F|cnt}. Find the population in {Y0|int}. Give your answer to the nearest whole number.",
     "params": [
      {
       "name": "F",

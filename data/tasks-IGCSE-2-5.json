@@ -1,0 +1,343 @@
+[
+    {
+        "id": "IGCSE-2.5-QC1-gen",
+        "section": "IGCSE-2.5",
+        "kind": "generated",
+        "title": "Power of a product",
+        "marks": 3,
+        "source": "Theory IGCSE-2.5 Quick check 1",
+        "params": [
+            {
+                "name": "a",
+                "min": 2,
+                "max": 5,
+                "step": 1
+            },
+            {
+                "name": "p",
+                "min": 2,
+                "max": 5,
+                "step": 1
+            },
+            {
+                "name": "q",
+                "min": 2,
+                "max": 5,
+                "step": 1
+            },
+            {
+                "name": "n",
+                "min": 2,
+                "max": 3,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "K": "a**n",
+            "M": "p*n",
+            "A": "q*n"
+        },
+        "constraints": [
+            "a**n<=125"
+        ],
+        "original": {
+            "a": 3,
+            "p": 2,
+            "q": 3,
+            "n": 3
+        },
+        "stem": "Simplify \\(({a|int}x^{{{p|int}}}y^{{{q|int}}})^{{{n|int}}}\\). Give your answer in the form \\(kx^my^n\\) and write down \\(k\\), \\(m\\) and \\(n\\).",
+        "answer": {
+            "parts": [
+                {
+                    "part": "k",
+                    "expression": "a**n",
+                    "format": "k = {K|int}",
+                    "accept_as": "integer"
+                },
+                {
+                    "part": "m",
+                    "expression": "p*n",
+                    "format": "m = {M|int}",
+                    "accept_as": "integer"
+                },
+                {
+                    "part": "n",
+                    "expression": "q*n",
+                    "format": "n = {A|int}",
+                    "accept_as": "integer"
+                }
+            ]
+        },
+        "steps": [
+            {
+                "name": "K",
+                "text_tex": "\\({a|int}^{{{n|int}}}={K|int}\\)",
+                "result": "a**n",
+                "format": "int",
+                "mark": "B1",
+                "note": "The number inside the bracket is raised to the power too."
+            },
+            {
+                "name": "M",
+                "text_tex": "\\(x^{{{p|int}\\times{n|int}}}=x^{{{M|int}}}\\)",
+                "result": "p*n",
+                "format": "int",
+                "mark": "M1",
+                "note": "Power of a power: multiply the indices."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\(y^{{{q|int}\\times{n|int}}}=y^{{{A|int}}}\\)",
+                "result": "q*n",
+                "format": "int",
+                "mark": "A1",
+                "note": "Do the same for y."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 27 x^6 y^9"
+            },
+            {
+                "id": "cube",
+                "stem": "Write \\(({a|int}x^{{{p|int}}}y^{{{q|int}}})^{{{n|int}}}\\) without brackets as \\(kx^my^n\\). State \\(k\\), \\(m\\) and \\(n\\)."
+            },
+            {
+                "id": "vol",
+                "stem": "Remove the brackets from \\(({a|int}x^{{{p|int}}}y^{{{q|int}}})^{{{n|int}}}\\) and write the result as \\(kx^my^n\\). Find \\(k\\), \\(m\\) and \\(n\\)."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-2.5"
+            ],
+            "topic": "Making sense of algebra",
+            "chapter": "IGCSE-2",
+            "marks": 3,
+            "difficulty": "medium",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-2-5.json",
+                "locator": "IGCSE-2.5-QC1-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-2.5-QC2-gen",
+        "section": "IGCSE-2.5",
+        "kind": "generated",
+        "title": "Unknown index",
+        "marks": 2,
+        "source": "Theory IGCSE-2.5 Quick check 2",
+        "params": [
+            {
+                "name": "k",
+                "min": 2,
+                "max": 9,
+                "step": 1
+            },
+            {
+                "name": "b",
+                "min": 2,
+                "max": 5,
+                "step": 1
+            },
+            {
+                "name": "n",
+                "min": 2,
+                "max": 10,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "B": "b**n",
+            "N": "k*b**n",
+            "A": "n"
+        },
+        "constraints": [
+            "b**n<=1024"
+        ],
+        "original": {
+            "k": 4,
+            "b": 3,
+            "n": 4
+        },
+        "stem": "Find the value of \\(x\\) when \\({k|int}\\times{b|int}^x={N|int}\\).",
+        "answer": {
+            "expression": "n",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "B",
+                "text_tex": "Divide by {k|int}: \\({b|int}^x={B|int}\\)",
+                "result": "b**n",
+                "format": "int",
+                "mark": "M1",
+                "note": "Get the power on its own first."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\({B|int}={b|int}^{{{A|int}}}\\), so \\(x={A|int}\\)",
+                "result": "n",
+                "format": "int",
+                "mark": "A1",
+                "note": "Write the number as a power of the same base."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 4 times 3^x = 324 gives x = 4"
+            },
+            {
+                "id": "solve",
+                "stem": "Solve \\({k|int}\\times{b|int}^x={N|int}\\)."
+            },
+            {
+                "id": "cells",
+                "stem": "A number of cells is modelled by \\({k|int}\\times{b|int}^x\\) after \\(x\\) hours. Find \\(x\\) when there are {N|int} cells."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-2.5"
+            ],
+            "topic": "Making sense of algebra",
+            "chapter": "IGCSE-2",
+            "marks": 2,
+            "difficulty": "medium",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-2-5.json",
+                "locator": "IGCSE-2.5-QC2-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-2.5-QC3-gen",
+        "section": "IGCSE-2.5",
+        "kind": "generated",
+        "title": "Fractional index of a term (Extended)",
+        "marks": 2,
+        "source": "Theory IGCSE-2.5 Quick check 3",
+        "params": [
+            {
+                "name": "r",
+                "min": 2,
+                "max": 3,
+                "step": 1
+            },
+            {
+                "name": "q",
+                "min": 2,
+                "max": 4,
+                "step": 1
+            },
+            {
+                "name": "s",
+                "min": 1,
+                "max": 3,
+                "step": 1
+            },
+            {
+                "name": "p",
+                "min": 1,
+                "max": 4,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "C": "r**q",
+            "E": "q*s",
+            "K": "r**p",
+            "A": "p*s"
+        },
+        "constraints": [
+            "p%q!=0",
+            "p*s>=2",
+            "r**q<=81"
+        ],
+        "original": {
+            "r": 2,
+            "q": 4,
+            "s": 2,
+            "p": 3
+        },
+        "stem": "Simplify \\(({C|int}x^{{{E|int}}})^{{\\frac{{{p|int}}}{{{q|int}}}}}\\). Give your answer in the form \\(kx^m\\) and write down \\(k\\) and \\(m\\).",
+        "answer": {
+            "parts": [
+                {
+                    "part": "k",
+                    "expression": "r**p",
+                    "format": "k = {K|int}",
+                    "accept_as": "integer"
+                },
+                {
+                    "part": "m",
+                    "expression": "p*s",
+                    "format": "m = {A|int}",
+                    "accept_as": "integer"
+                }
+            ]
+        },
+        "steps": [
+            {
+                "name": "K",
+                "text_tex": "\\({C|int}^{{\\frac{{{p|int}}}{{{q|int}}}}}=\\left(\\sqrt[{q|int}]{{{C|int}}}\\right)^{{{p|int}}}={K|int}\\)",
+                "result": "r**p",
+                "format": "int",
+                "mark": "M1",
+                "note": "Root first, then the power."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\(x^{{{E|int}\\times\\frac{{{p|int}}}{{{q|int}}}}}=x^{{{A|int}}}\\)",
+                "result": "p*s",
+                "format": "int",
+                "mark": "A1",
+                "note": "Multiply the indices."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 8 x^6"
+            },
+            {
+                "id": "write",
+                "stem": "Write \\(({C|int}x^{{{E|int}}})^{{\\frac{{{p|int}}}{{{q|int}}}}}\\) as \\(kx^m\\). State \\(k\\) and \\(m\\)."
+            },
+            {
+                "id": "model",
+                "stem": "A model uses \\(({C|int}x^{{{E|int}}})^{{\\frac{{{p|int}}}{{{q|int}}}}}\\). Simplify it to \\(kx^m\\) and write down \\(k\\) and \\(m\\)."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-2.5"
+            ],
+            "topic": "Making sense of algebra",
+            "chapter": "IGCSE-2",
+            "marks": 2,
+            "difficulty": "hard",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-2-5.json",
+                "locator": "IGCSE-2.5-QC3-gen"
+            }
+        }
+    }
+]

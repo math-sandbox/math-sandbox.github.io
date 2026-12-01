@@ -393,7 +393,7 @@
             "a2": 0,
             "a3": -1
         },
-        "stem": "Find the cosine of the acute angle between the lines \\(\\mathbf{r}=\\begin{pmatrix}{a1|int}\\\\{a2|int}\\\\{a3|int}\\end{pmatrix}+\\lambda\\begin{pmatrix}{d1|int}\\\\{d2|int}\\\\{d3|int}\\end{pmatrix}\\) and \\(\\mathbf{r}=\\begin{pmatrix}{a2|int}\\\\{a3|int}\\\\{a1|int}\\end{pmatrix}+\\mu\\begin{pmatrix}{f1|int}\\\\{f2|int}\\\\{f3|int}\\end{pmatrix}\\).",
+        "stem": "Find the cosine of the acute angle between the lines \\(\\mathbf{r}=\\begin{pmatrix}{a1|int}\\\\{a2|int}\\\\{a3|int}\\end{pmatrix}+\\lambda\\begin{pmatrix}{d1|int}\\\\{d2|int}\\\\{d3|int}\\end{pmatrix}\\) and \\(\\mathbf{r}=\\begin{pmatrix}{a2|int}\\\\{a3|int}\\\\{a1|int}\\end{pmatrix}+\\mu\\begin{pmatrix}{f1|int}\\\\{f2|int}\\\\{f3|int}\\end{pmatrix}\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "abs(D)/math.pow(P,0.5)",
             "format": "{A|sf3z}",
@@ -425,11 +425,11 @@
             },
             {
                 "id": "ang",
-                "stem": "The acute angle between the lines \\(\\mathbf{r}=\\begin{pmatrix}{a1|int}\\\\{a2|int}\\\\{a3|int}\\end{pmatrix}+\\lambda\\begin{pmatrix}{d1|int}\\\\{d2|int}\\\\{d3|int}\\end{pmatrix}\\) and \\(\\mathbf{r}=\\begin{pmatrix}{a2|int}\\\\{a3|int}\\\\{a1|int}\\end{pmatrix}+\\mu\\begin{pmatrix}{f1|int}\\\\{f2|int}\\\\{f3|int}\\end{pmatrix}\\) is \\(\\theta\\). Find \\(\\cos\\theta\\)."
+                "stem": "The acute angle between the lines \\(\\mathbf{r}=\\begin{pmatrix}{a1|int}\\\\{a2|int}\\\\{a3|int}\\end{pmatrix}+\\lambda\\begin{pmatrix}{d1|int}\\\\{d2|int}\\\\{d3|int}\\end{pmatrix}\\) and \\(\\mathbf{r}=\\begin{pmatrix}{a2|int}\\\\{a3|int}\\\\{a1|int}\\end{pmatrix}+\\mu\\begin{pmatrix}{f1|int}\\\\{f2|int}\\\\{f3|int}\\end{pmatrix}\\) is \\(\\theta\\). Find \\(\\cos\\theta\\). Give your answer correct to 3 significant figures."
             },
             {
                 "id": "dir",
-                "stem": "Two lines have direction vectors \\(\\begin{pmatrix}{d1|int}\\\\{d2|int}\\\\{d3|int}\\end{pmatrix}\\) and \\(\\begin{pmatrix}{f1|int}\\\\{f2|int}\\\\{f3|int}\\end{pmatrix}\\). Find the cosine of the acute angle between the lines."
+                "stem": "Two lines have direction vectors \\(\\begin{pmatrix}{d1|int}\\\\{d2|int}\\\\{d3|int}\\end{pmatrix}\\) and \\(\\begin{pmatrix}{f1|int}\\\\{f2|int}\\\\{f3|int}\\end{pmatrix}\\). Find the cosine of the acute angle between the lines. Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {

@@ -32,7 +32,7 @@
             "k": 2,
             "c": 1
         },
-        "stem": "Find the gradient of the curve \\(y=\\tan^{-1}({k|int}x)\\) at the point where \\(x={c|int}\\).",
+        "stem": "Find the gradient of the curve \\(y=\\tan^{-1}({k|int}x)\\) at the point where \\(x={c|int}\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "k/Dn",
             "format": "{A|sf3z}",
@@ -64,11 +64,11 @@
             },
             {
                 "id": "deriv",
-                "stem": "Given that \\(y=\\tan^{-1}({k|int}x)\\), find the value of \\(\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}\\) when \\(x={c|int}\\)."
+                "stem": "Given that \\(y=\\tan^{-1}({k|int}x)\\), find the value of \\(\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}\\) when \\(x={c|int}\\). Give your answer correct to 3 significant figures."
             },
             {
                 "id": "tangent",
-                "stem": "A curve has equation \\(y=\\tan^{-1}({k|int}x)\\). Find the gradient of the tangent to the curve at \\(x={c|int}\\)."
+                "stem": "A curve has equation \\(y=\\tan^{-1}({k|int}x)\\). Find the gradient of the tangent to the curve at \\(x={c|int}\\). Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {
@@ -121,7 +121,7 @@
             "a": 3,
             "b": 4
         },
-        "stem": "Find the gradient of the curve \\(y=\\tan^{-1}\\left(\\dfrac{x}{{a|int}}\\right)\\) at the point where \\(x={b|int}\\).",
+        "stem": "Find the gradient of the curve \\(y=\\tan^{-1}\\left(\\dfrac{x}{{a|int}}\\right)\\) at the point where \\(x={b|int}\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "a/Dn",
             "format": "{A|sf3z}",
@@ -153,11 +153,11 @@
             },
             {
                 "id": "deriv",
-                "stem": "Given that \\(y=\\tan^{-1}\\left(\\dfrac{x}{{a|int}}\\right)\\), find the value of \\(\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}\\) when \\(x={b|int}\\)."
+                "stem": "Given that \\(y=\\tan^{-1}\\left(\\dfrac{x}{{a|int}}\\right)\\), find the value of \\(\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}\\) when \\(x={b|int}\\). Give your answer correct to 3 significant figures."
             },
             {
                 "id": "rate",
-                "stem": "Find the rate of change of \\(\\tan^{-1}\\left(\\dfrac{x}{{a|int}}\\right)\\) with respect to \\(x\\) when \\(x={b|int}\\)."
+                "stem": "Find the rate of change of \\(\\tan^{-1}\\left(\\dfrac{x}{{a|int}}\\right)\\) with respect to \\(x\\) when \\(x={b|int}\\). Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {
@@ -211,7 +211,7 @@
             "k": 2,
             "c": 1
         },
-        "stem": "Find the gradient of the curve \\(y=\\tan^{-1}({k|int}x^2)\\) at the point where \\(x={c|int}\\).",
+        "stem": "Find the gradient of the curve \\(y=\\tan^{-1}({k|int}x^2)\\) at the point where \\(x={c|int}\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "Nm/Dn",
             "format": "{A|sf3z}",
@@ -243,11 +243,11 @@
             },
             {
                 "id": "deriv",
-                "stem": "Given that \\(y=\\tan^{-1}({k|int}x^2)\\), find the value of \\(\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}\\) when \\(x={c|int}\\)."
+                "stem": "Given that \\(y=\\tan^{-1}({k|int}x^2)\\), find the value of \\(\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}\\) when \\(x={c|int}\\). Give your answer correct to 3 significant figures."
             },
             {
                 "id": "tangent",
-                "stem": "A curve has equation \\(y=\\tan^{-1}({k|int}x^2)\\). Find the gradient of the tangent where \\(x={c|int}\\)."
+                "stem": "A curve has equation \\(y=\\tan^{-1}({k|int}x^2)\\). Find the gradient of the tangent where \\(x={c|int}\\). Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {

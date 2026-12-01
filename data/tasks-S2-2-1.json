@@ -24,7 +24,7 @@
     "original": {
       "l": 3.6
     },
-    "stem": "The random variable \\(X\\) has the distribution \\(\\mathrm{Po}({l|dp1})\\). Write down \\(\\mathrm{E}(X)\\).",
+    "stem": "The random variable \\(X\\) has the distribution \\(\\mathrm{Po}({l|dp1})\\). Write down \\(\\mathrm{E}(X)\\). Give your answer correct to 3 significant figures.",
     "answer": {
       "expression": "l",
       "format": "{E|sf3z}",
@@ -56,12 +56,12 @@
       },
       {
         "id": "mean",
-        "stem": "If \\(X\\sim\\mathrm{Po}({l|dp1})\\), what is the mean of \\(X\\)?",
+        "stem": "If \\(X\\sim\\mathrm{Po}({l|dp1})\\), what is the mean of \\(X\\)? Give your answer correct to 3 significant figures.",
         "note": "mean frame"
       },
       {
         "id": "write",
-        "stem": "Write down the mean of a random variable with the distribution \\(\\mathrm{Po}({l|dp1})\\).",
+        "stem": "Write down the mean of a random variable with the distribution \\(\\mathrm{Po}({l|dp1})\\). Give your answer correct to 3 significant figures.",
         "note": "write-down frame"
       }
     ]
@@ -91,7 +91,7 @@
     "original": {
       "l": 3.6
     },
-    "stem": "The random variable \\(X\\) has the distribution \\(\\mathrm{Po}({l|dp1})\\). Write down \\(\\mathrm{Var}(X)\\).",
+    "stem": "The random variable \\(X\\) has the distribution \\(\\mathrm{Po}({l|dp1})\\). Write down \\(\\mathrm{Var}(X)\\). Give your answer correct to 3 significant figures.",
     "answer": {
       "expression": "l",
       "format": "{E|sf3z}",
@@ -123,12 +123,12 @@
       },
       {
         "id": "var",
-        "stem": "If \\(X\\sim\\mathrm{Po}({l|dp1})\\), what is the variance of \\(X\\)?",
+        "stem": "If \\(X\\sim\\mathrm{Po}({l|dp1})\\), what is the variance of \\(X\\)? Give your answer correct to 3 significant figures.",
         "note": "var frame"
       },
       {
         "id": "write",
-        "stem": "Write down the variance of a random variable with the distribution \\(\\mathrm{Po}({l|dp1})\\).",
+        "stem": "Write down the variance of a random variable with the distribution \\(\\mathrm{Po}({l|dp1})\\). Give your answer correct to 3 significant figures.",
         "note": "write-down frame"
       }
     ]
@@ -158,7 +158,7 @@
     "original": {
       "l": 3.6
     },
-    "stem": "A Poisson random variable \\(X\\) satisfies \\(\\mathrm{P}(X=1)={l|dp1}\\,\\mathrm{P}(X=0)\\). What is the Poisson parameter?",
+    "stem": "A Poisson random variable \\(X\\) satisfies \\(\\mathrm{P}(X=1)={l|dp1}\\,\\mathrm{P}(X=0)\\). What is the Poisson parameter? Give your answer correct to 3 significant figures.",
     "answer": {
       "expression": "l",
       "format": "{E|sf3z}",
@@ -190,12 +190,12 @@
       },
       {
         "id": "ratio",
-        "stem": "Given that \\(\\mathrm{P}(X=1)={l|dp1}\\,\\mathrm{P}(X=0)\\) for a Poisson random variable \\(X\\), find \\(\\lambda\\).",
+        "stem": "Given that \\(\\mathrm{P}(X=1)={l|dp1}\\,\\mathrm{P}(X=0)\\) for a Poisson random variable \\(X\\), find \\(\\lambda\\). Give your answer correct to 3 significant figures.",
         "note": "ratio frame"
       },
       {
         "id": "param",
-        "stem": "If \\(X\\) has a Poisson distribution and \\(\\mathrm{P}(X=1)/\\mathrm{P}(X=0)={l|dp1}\\), what is the Poisson parameter?",
+        "stem": "If \\(X\\) has a Poisson distribution and \\(\\mathrm{P}(X=1)/\\mathrm{P}(X=0)={l|dp1}\\), what is the Poisson parameter? Give your answer correct to 3 significant figures.",
         "note": "param frame"
       }
     ]

@@ -172,7 +172,8 @@
             "A": "a1+L*d1"
         },
         "constraints": [
-            "d3>=1"
+            "d3>=1",
+            "L!=0"
         ],
         "original": {
             "a1": 2,
@@ -320,7 +321,7 @@
             "p2": 5,
             "p3": 6
         },
-        "stem": "The line \\(l\\) has equation \\(\\mathbf{r}=\\begin{pmatrix}{a1|int}\\\\{a2|int}\\\\{a3|int}\\end{pmatrix}+\\lambda\\begin{pmatrix}{d1|int}\\\\{d2|int}\\\\{d3|int}\\end{pmatrix}\\) and the point \\(A\\) has position vector \\(\\begin{pmatrix}{p1|int}\\\\{p2|int}\\\\{p3|int}\\end{pmatrix}\\). \\(N\\) is the foot of the perpendicular from \\(A\\) to \\(l\\). Find the value of \\(\\lambda\\) at \\(N\\).",
+        "stem": "The line \\(l\\) has equation \\(\\mathbf{r}=\\begin{pmatrix}{a1|int}\\\\{a2|int}\\\\{a3|int}\\end{pmatrix}+\\lambda\\begin{pmatrix}{d1|int}\\\\{d2|int}\\\\{d3|int}\\end{pmatrix}\\) and the point \\(A\\) has position vector \\(\\begin{pmatrix}{p1|int}\\\\{p2|int}\\\\{p3|int}\\end{pmatrix}\\). \\(N\\) is the foot of the perpendicular from \\(A\\) to \\(l\\). Find the value of \\(\\lambda\\) at \\(N\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "T/S",
             "format": "{A|sf3z}",
@@ -352,11 +353,11 @@
             },
             {
                 "id": "foot",
-                "stem": "Find the value of the parameter \\(\\lambda\\) for the point \\(N\\) on the line \\(\\mathbf{r}=\\begin{pmatrix}{a1|int}\\\\{a2|int}\\\\{a3|int}\\end{pmatrix}+\\lambda\\begin{pmatrix}{d1|int}\\\\{d2|int}\\\\{d3|int}\\end{pmatrix}\\) that is closest to the point \\(A\\) \\(\\begin{pmatrix}{p1|int}\\\\{p2|int}\\\\{p3|int}\\end{pmatrix}\\)."
+                "stem": "Find the value of the parameter \\(\\lambda\\) for the point \\(N\\) on the line \\(\\mathbf{r}=\\begin{pmatrix}{a1|int}\\\\{a2|int}\\\\{a3|int}\\end{pmatrix}+\\lambda\\begin{pmatrix}{d1|int}\\\\{d2|int}\\\\{d3|int}\\end{pmatrix}\\) that is closest to the point \\(A\\) \\(\\begin{pmatrix}{p1|int}\\\\{p2|int}\\\\{p3|int}\\end{pmatrix}\\). Give your answer correct to 3 significant figures."
             },
             {
                 "id": "perp",
-                "stem": "The point \\(N\\) on the line \\(\\mathbf{r}=\\begin{pmatrix}{a1|int}\\\\{a2|int}\\\\{a3|int}\\end{pmatrix}+\\lambda\\begin{pmatrix}{d1|int}\\\\{d2|int}\\\\{d3|int}\\end{pmatrix}\\) is such that \\(AN\\) is perpendicular to the line, where \\(A\\) has position vector \\(\\begin{pmatrix}{p1|int}\\\\{p2|int}\\\\{p3|int}\\end{pmatrix}\\). Find \\(\\lambda\\) at \\(N\\)."
+                "stem": "The point \\(N\\) on the line \\(\\mathbf{r}=\\begin{pmatrix}{a1|int}\\\\{a2|int}\\\\{a3|int}\\end{pmatrix}+\\lambda\\begin{pmatrix}{d1|int}\\\\{d2|int}\\\\{d3|int}\\end{pmatrix}\\) is such that \\(AN\\) is perpendicular to the line, where \\(A\\) has position vector \\(\\begin{pmatrix}{p1|int}\\\\{p2|int}\\\\{p3|int}\\end{pmatrix}\\). Find \\(\\lambda\\) at \\(N\\). Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {

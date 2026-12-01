@@ -28,7 +28,7 @@
       "a": 0.4,
       "b": 0.5
     },
-    "stem": "Events \\(A\\) and \\(B\\) are independent, with \\(\\mathrm{P}(A)={a|raw}\\) and \\(\\mathrm{P}(B)={b|raw}\\). Find \\(\\mathrm{P}(A\\cap B)\\).",
+    "stem": "Events \\(A\\) and \\(B\\) are independent, with \\(\\mathrm{P}(A)={a|raw}\\) and \\(\\mathrm{P}(B)={b|raw}\\). Find \\(\\mathrm{P}(A\\cap B)\\). Give your answer as an exact decimal.",
     "answer": {
       "expression": "a*b",
       "format": "{Pr|raw}",
@@ -59,7 +59,7 @@
       },
       {
         "id": "faults",
-        "stem": "The probability that a new machine develops a mechanical fault in a year is {a|raw} and, independently, the probability that it develops an electrical fault is {b|raw}. Find the probability that it develops both types of fault in a year.",
+        "stem": "The probability that a new machine develops a mechanical fault in a year is {a|raw} and, independently, the probability that it develops an electrical fault is {b|raw}. Find the probability that it develops both types of fault in a year. Give your answer as an exact decimal.",
         "step_text": {
           "I": "\\(\\mathrm{P}(A\\cap B)={a|raw}\\times{b|raw}\\)",
           "Pr": "\\(={Pr|raw}\\)"
@@ -67,7 +67,7 @@
       },
       {
         "id": "weather",
-        "stem": "The probability that it rains on Saturday is {a|raw} and, independently, the probability that it rains on Sunday is {b|raw}. Find the probability that it rains on both days.",
+        "stem": "The probability that it rains on Saturday is {a|raw} and, independently, the probability that it rains on Sunday is {b|raw}. Find the probability that it rains on both days. Give your answer as an exact decimal.",
         "step_text": {
           "I": "\\(\\mathrm{P}(A\\cap B)={a|raw}\\times{b|raw}\\)",
           "Pr": "\\(={Pr|raw}\\)"
@@ -184,7 +184,7 @@
       "b": 0.4,
       "i": 0.2
     },
-    "stem": "Events \\(A\\) and \\(B\\) are such that \\(\\mathrm{P}(A)={a|raw}\\), \\(\\mathrm{P}(B)={b|raw}\\) and \\(\\mathrm{P}(A\\cap B)={i|raw}\\). Find \\(\\mathrm{P}(A)\\times\\mathrm{P}(B)\\). Hence decide whether \\(A\\) and \\(B\\) are independent.",
+    "stem": "Events \\(A\\) and \\(B\\) are such that \\(\\mathrm{P}(A)={a|raw}\\), \\(\\mathrm{P}(B)={b|raw}\\) and \\(\\mathrm{P}(A\\cap B)={i|raw}\\). Find \\(\\mathrm{P}(A)\\times\\mathrm{P}(B)\\). Hence decide whether \\(A\\) and \\(B\\) are independent. Give your answer as an exact decimal.",
     "answer": {
       "expression": "a*b",
       "format": "{Pr|raw}",
@@ -215,7 +215,7 @@
       },
       {
         "id": "club",
-        "stem": "In a club, the probability that a randomly chosen member is a junior is {a|raw} and the probability that a member plays tennis is {b|raw}. The probability that a member is a junior and plays tennis is {i|raw}. Find the product of the first two probabilities, and hence decide whether the events are independent.",
+        "stem": "In a club, the probability that a randomly chosen member is a junior is {a|raw} and the probability that a member plays tennis is {b|raw}. The probability that a member is a junior and plays tennis is {i|raw}. Find the product of the first two probabilities, and hence decide whether the events are independent. Give your answer as an exact decimal.",
         "step_text": {
           "M": "\\({a|raw}\\times{b|raw}\\)",
           "Pr": "\\(={Pr|raw}\\)"
@@ -223,7 +223,7 @@
       },
       {
         "id": "survey",
-        "stem": "In a survey, \\(\\mathrm{P}(A)={a|raw}\\), \\(\\mathrm{P}(B)={b|raw}\\) and \\(\\mathrm{P}(A\\cap B)={i|raw}\\). Find \\(\\mathrm{P}(A)\\times\\mathrm{P}(B)\\), and hence decide whether \\(A\\) and \\(B\\) are independent.",
+        "stem": "In a survey, \\(\\mathrm{P}(A)={a|raw}\\), \\(\\mathrm{P}(B)={b|raw}\\) and \\(\\mathrm{P}(A\\cap B)={i|raw}\\). Find \\(\\mathrm{P}(A)\\times\\mathrm{P}(B)\\), and hence decide whether \\(A\\) and \\(B\\) are independent. Give your answer as an exact decimal.",
         "step_text": {}
       }
     ]
@@ -250,7 +250,7 @@
     "original": {
       "n": 2
     },
-    "stem": "A fair \\({n|int}\\)-sided spinner, with sides numbered \\(1\\) to \\({n|int}\\), is spun twice. The spins are independent. Find the probability that both spins show a 1.",
+    "stem": "A fair spinner has \\({n|int}\\) equal sections numbered \\(1\\) to \\({n|int}\\). It is spun twice. The spins are independent. Find the probability that both spins show a 1. Give your answer correct to 3 significant figures.",
     "answer": {
       "expression": "1/(n*n)",
       "format": "\\(\\dfrac{1}{{n2|int}}={E|raw}\\)",
@@ -282,13 +282,25 @@
       },
       {
         "id": "dice",
-        "stem": "A fair \\({n|int}\\)-sided die is rolled twice. The rolls are independent. Find the probability that both rolls show a 1.",
-        "step_text": {}
+        "stem": "A fair \\({n|int}\\)-sided die is rolled twice. The rolls are independent. Find the probability that both rolls show a 1. Give your answer correct to 3 significant figures.",
+        "step_text": {
+          "m": "Each roll shows 1 with probability \\(\\dfrac{1}{{n|int}}\\). The rolls are independent."
+        },
+        "params": [
+          {
+            "name": "n",
+            "min": 4,
+            "max": 12,
+            "step": 2
+          }
+        ]
       },
       {
         "id": "cards",
-        "stem": "A card is drawn at random from \\({n|int}\\) cards numbered \\(1\\) to \\({n|int}\\), replaced, and a second card is drawn. Find the probability that both cards show a 1.",
-        "step_text": {}
+        "stem": "A card is drawn at random from \\({n|int}\\) cards numbered \\(1\\) to \\({n|int}\\), replaced, and a second card is drawn. Find the probability that both cards show a 1. Give your answer correct to 3 significant figures.",
+        "step_text": {
+          "m": "Each draw shows 1 with probability \\(\\dfrac{1}{{n|int}}\\). The card is replaced, so the draws are independent."
+        }
       }
     ]
   },

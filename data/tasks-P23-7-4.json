@@ -111,7 +111,7 @@
             "a": 3,
             "k": 4
         },
-        "stem": "Find the coefficient of \\(x\\) in the expansion of \\(\\sqrt{{A2|int}+{k|int}x}\\) in ascending powers of \\(x\\).",
+        "stem": "Find the coefficient of \\(x\\) in the expansion of \\(\\sqrt{{A2|int}+{k|int}x}\\) in ascending powers of \\(x\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "k/(2*a)",
             "format": "{E|sf3z}",
@@ -194,7 +194,7 @@
             "a": 3,
             "b": 2
         },
-        "stem": "Find the coefficient of \\(x^2\\) in the expansion of \\(\\dfrac{1}{{a|int}+{b|int}x}\\) in ascending powers of \\(x\\).",
+        "stem": "Find the coefficient of \\(x^2\\) in the expansion of \\(\\dfrac{1}{{a|int}+{b|int}x}\\) in ascending powers of \\(x\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "b*b/(a*a*a)",
             "format": "{E|sf3z}",

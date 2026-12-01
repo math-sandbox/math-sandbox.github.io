@@ -175,7 +175,7 @@
    "b": 1,
    "c": 3
   },
-  "stem": "Find the gradient of the curve \\(y=\\dfrac{x-{b|int}}{x+{c|int}}\\) at the point where \\(x=0\\).",
+  "stem": "Find the gradient of the curve \\(y=\\dfrac{x-{b|int}}{x+{c|int}}\\) at the point where \\(x=0\\). Give your answer correct to 3 significant figures.",
   "answer": {
    "expression": "(b+c)/(c*c)",
    "format": "{E|sf3z}",
@@ -215,12 +215,12 @@
    },
    {
     "id": "point",
-    "stem": "A curve has equation \\(y=\\dfrac{x-{b|int}}{x+{c|int}}\\). Find the value of \\(\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}\\) at \\(x=0\\).",
+    "stem": "A curve has equation \\(y=\\dfrac{x-{b|int}}{x+{c|int}}\\). Find the value of \\(\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}\\) at \\(x=0\\). Give your answer correct to 3 significant figures.",
     "note": "dy/dx wording"
    },
    {
     "id": "word",
-    "stem": "Find \\(\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}\\) when \\(x=0\\) for the curve \\(y=\\dfrac{x-{b|int}}{x+{c|int}}\\).",
+    "stem": "Find \\(\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}\\) when \\(x=0\\) for the curve \\(y=\\dfrac{x-{b|int}}{x+{c|int}}\\). Give your answer correct to 3 significant figures.",
     "note": "when x=0 wording"
    }
   ]

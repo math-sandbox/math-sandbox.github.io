@@ -24,7 +24,7 @@
         "original": {
             "v": 72
         },
-        "stem": "A car travels at {v|int} km/h. Write this speed in metres per second.",
+        "stem": "A car travels at {v|int} km/h. Write this speed in metres per second. Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "M/3600",
             "format": "{A|sf3z}",
@@ -56,11 +56,11 @@
             },
             {
                 "id": "train",
-                "stem": "A train has a speed of {v|int} km/h. What is its speed in m/s?"
+                "stem": "A train has a speed of {v|int} km/h. What is its speed in m/s? Give your answer correct to 3 significant figures."
             },
             {
                 "id": "bird",
-                "stem": "A bird flies at a constant {v|int} kilometres per hour. Convert this speed to metres per second."
+                "stem": "A bird flies at a constant {v|int} kilometres per hour. Convert this speed to metres per second. Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {
@@ -128,7 +128,7 @@
             "d2": 3,
             "v2": 6
         },
-        "stem": "Ola walks {d1|int} km at a speed of {v1|int} km/h and then {d2|int} km at a speed of {v2|dp1} km/h. Work out Ola's average speed for the whole journey.",
+        "stem": "Ola walks {d1|int} km at a speed of {v1|int} km/h and then {d2|int} km at a speed of {v2|dp1} km/h. Work out Ola's average speed for the whole journey. Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "D/Tt",
             "format": "{A|sf3z}",
@@ -168,11 +168,11 @@
             },
             {
                 "id": "cycle",
-                "stem": "A cyclist rides {d1|int} km at {v1|int} km/h and then a further {d2|int} km at {v2|dp1} km/h. Find the average speed for the whole ride."
+                "stem": "A cyclist rides {d1|int} km at {v1|int} km/h and then a further {d2|int} km at {v2|dp1} km/h. Find the average speed for the whole ride. Give your answer correct to 3 significant figures."
             },
             {
                 "id": "run",
-                "stem": "Zara runs {d1|int} km at an average speed of {v1|int} km/h, then walks {d2|int} km at {v2|dp1} km/h. Calculate her average speed for the whole distance."
+                "stem": "Zara runs {d1|int} km at an average speed of {v1|int} km/h, then walks {d2|int} km at {v2|dp1} km/h. Calculate her average speed for the whole distance. Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {
@@ -224,7 +224,7 @@
             "V": 600,
             "r": 12
         },
-        "stem": "Water flows into a tank at a rate of {r|int} litres per minute. How many minutes does it take to put {V|int} litres of water into the tank?",
+        "stem": "Water flows into a tank at a rate of {r|int} litres per minute. How many minutes does it take to put {V|int} litres of water into the tank? Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "V/r",
             "format": "{A|sf3z}",
@@ -256,11 +256,11 @@
             },
             {
                 "id": "pool",
-                "stem": "A pump empties a pond at {r|int} litres per minute. How long does it take to pump out {V|int} litres? Give your answer in minutes."
+                "stem": "A pump empties a pond at {r|int} litres per minute. How long does it take to pump out {V|int} litres? Give your answer in minutes. Give your answer correct to 3 significant figures."
             },
             {
                 "id": "fuel",
-                "stem": "Fuel is pumped into a truck at {r|int} litres per minute. Find the time, in minutes, needed to pump {V|int} litres."
+                "stem": "Fuel is pumped into a truck at {r|int} litres per minute. Find the time, in minutes, needed to pump {V|int} litres. Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {

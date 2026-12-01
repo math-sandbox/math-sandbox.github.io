@@ -45,7 +45,7 @@
             "c": 1,
             "p": 1
         },
-        "stem": "Find the gradient of the normal to the curve \\(y={a|int}x^2+{b|int}x+{c|int}\\) at the point where \\(x={p|int}\\).",
+        "stem": "Find the gradient of the normal to the curve \\(y={a|int}x^2+{b|int}x+{c|int}\\) at the point where \\(x={p|int}\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "-1/m",
             "format": "{A|sf3z}",
@@ -77,11 +77,11 @@
             },
             {
                 "id": "perp",
-                "stem": "The normal to \\(y={a|int}x^2+{b|int}x+{c|int}\\) is drawn at the point with \\(x={p|int}\\). Find its gradient."
+                "stem": "The normal to \\(y={a|int}x^2+{b|int}x+{c|int}\\) is drawn at the point with \\(x={p|int}\\). Find its gradient. Give your answer correct to 3 significant figures."
             },
             {
                 "id": "norm",
-                "stem": "Find the gradient of the line perpendicular to the tangent of \\(y={a|int}x^2+{b|int}x+{c|int}\\) at \\(x={p|int}\\)."
+                "stem": "Find the gradient of the line perpendicular to the tangent of \\(y={a|int}x^2+{b|int}x+{c|int}\\) at \\(x={p|int}\\). Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {

@@ -1,0 +1,355 @@
+[
+    {
+        "id": "IGCSE-1.7-QC1-gen",
+        "section": "IGCSE-1.7",
+        "kind": "generated",
+        "title": "Round to 2 decimal places",
+        "marks": 2,
+        "source": "Theory IGCSE-1.7 Quick check 1",
+        "params": [
+            {
+                "name": "n",
+                "min": 100001,
+                "max": 999999,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "x": "n/10000",
+            "d": "math.floor(n/10)%10",
+            "A": "math.floor((n+50)/100)/100"
+        },
+        "constraints": [
+            "n%10!=0"
+        ],
+        "original": {
+            "n": 173862
+        },
+        "stem": "Round \\({x|raw}\\) to 2 decimal places.",
+        "answer": {
+            "expression": "math.floor((n+50)/100)/100",
+            "format": "{A|num2}",
+            "tolerance": 1e-06
+        },
+        "steps": [
+            {
+                "name": "d",
+                "text_tex": "The digit after the second decimal place is {d|int}: round up if it is 5 or more, otherwise keep the second decimal digit",
+                "result": "math.floor(n/10)%10",
+                "format": "int",
+                "mark": "M1",
+                "note": "Look only at the next digit."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\({x|raw}\\approx{A|num2}\\) (2 d.p.)",
+                "result": "math.floor((n+50)/100)/100",
+                "format": "num2",
+                "mark": "A1",
+                "note": "Keep exactly two digits after the decimal point."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 17.3862 is 17.39 to 2 d.p."
+            },
+            {
+                "id": "money",
+                "stem": "A calculator shows {x|raw} dollars as the answer to a problem. Write the amount to the nearest cent, that is, to 2 decimal places."
+            },
+            {
+                "id": "mass",
+                "stem": "A mass is measured as \\({x|raw}\\) kg. Write it correct to 2 decimal places."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-1.7"
+            ],
+            "topic": "Review of number concepts",
+            "chapter": "IGCSE-1",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-1-7.json",
+                "locator": "IGCSE-1.7-QC1-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-1.7-QC2-gen",
+        "section": "IGCSE-1.7",
+        "kind": "generated",
+        "title": "Round to 3 significant figures",
+        "marks": 2,
+        "source": "Theory IGCSE-1.7 Quick check 2",
+        "params": [
+            {
+                "name": "m",
+                "min": 10001,
+                "max": 99999,
+                "step": 1
+            },
+            {
+                "name": "j",
+                "min": 0,
+                "max": 5,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "p": "[-7,-6,-5,1,2,3][j]",
+            "x": "m*10**[-7,-6,-5,1,2,3][j]",
+            "A": "math.floor((m+50)/100)*100*10**[-7,-6,-5,1,2,3][j]"
+        },
+        "constraints": [
+            "m%10!=0",
+            "m<99950"
+        ],
+        "original": {
+            "m": 47386,
+            "j": 0
+        },
+        "stem": "Round \\({x|raw}\\) to 3 significant figures.",
+        "answer": {
+            "expression": "math.floor((m+50)/100)*100*10**p",
+            "format": "{A|sf3z}",
+            "tolerance": 1e-09
+        },
+        "steps": [
+            {
+                "name": "F",
+                "text_tex": "Count from the first non-zero digit; look at the fourth significant figure to decide whether to round up",
+                "result": "m",
+                "format": "int",
+                "mark": "M1",
+                "note": "Zeros before the first non-zero digit are not significant."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\({x|raw}\\approx{A|sf3z}\\) (3 s.f.)",
+                "result": "math.floor((m+50)/100)*100*10**p",
+                "format": "sf3z",
+                "mark": "A1",
+                "note": "Large numbers keep place-holder zeros; small numbers keep their leading zeros."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 0.0047386 is 0.00474 to 3 s.f."
+            },
+            {
+                "id": "sci",
+                "stem": "A scientist records a measurement of \\({x|raw}\\). Write it correct to 3 significant figures."
+            },
+            {
+                "id": "pop",
+                "stem": "Give \\({x|raw}\\) correct to 3 significant figures."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-1.7"
+            ],
+            "topic": "Review of number concepts",
+            "chapter": "IGCSE-1",
+            "marks": 2,
+            "difficulty": "medium",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-1-7.json",
+                "locator": "IGCSE-1.7-QC2-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-1.7-QC3-gen",
+        "section": "IGCSE-1.7",
+        "kind": "generated",
+        "title": "Estimate by rounding to 1 s.f.",
+        "marks": 3,
+        "source": "Theory IGCSE-1.7 Quick check 3",
+        "params": [
+            {
+                "name": "d1",
+                "min": 2,
+                "max": 9,
+                "step": 1
+            },
+            {
+                "name": "u",
+                "min": -40,
+                "max": 44,
+                "step": 1
+            },
+            {
+                "name": "d2",
+                "min": 2,
+                "max": 9,
+                "step": 1
+            },
+            {
+                "name": "v",
+                "min": -40,
+                "max": 44,
+                "step": 1
+            },
+            {
+                "name": "k",
+                "min": 0,
+                "max": 1,
+                "step": 1
+            },
+            {
+                "name": "w",
+                "min": -40,
+                "max": 44,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "T": "d1*10",
+            "a": "d1*10+u/10",
+            "b": "d2+v/100",
+            "d3": "[2,5][k]",
+            "c": "[2,5][k]+w/100",
+            "N": "d1*10*d2",
+            "A": "d1*10*d2/[2,5][k]"
+        },
+        "constraints": [
+            "u!=0",
+            "v!=0",
+            "w!=0"
+        ],
+        "original": {
+            "d1": 6,
+            "u": 18,
+            "d2": 9,
+            "v": -30,
+            "k": 0,
+            "w": 13
+        },
+        "stem": "By rounding each number to 1 significant figure, estimate the value of \\(\\dfrac{{{a|raw}\\times{b|raw}}}{{{c|raw}}}\\). Show your working.",
+        "answer": {
+            "expression": "d1*10*d2/d3",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "R",
+                "text_tex": "Rounded values: \\({a|raw}\\approx{T|int}\\), \\({b|raw}\\approx{d2|int}\\), \\({c|raw}\\approx{d3|int}\\)",
+                "result": "d1*10",
+                "format": "int",
+                "mark": "M1",
+                "note": "Round each number to 1 significant figure before calculating."
+            },
+            {
+                "name": "N",
+                "text_tex": "\\(\\dfrac{{{T|int}\\times{d2|int}}}{{{d3|int}}}=\\dfrac{{{N|int}}}{{{d3|int}}}\\)",
+                "result": "d1*10*d2",
+                "format": "int",
+                "mark": "M1",
+                "note": "Multiply the rounded values on the top."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\(={A|int}\\)",
+                "result": "d1*10*d2/d3",
+                "format": "int",
+                "mark": "A1",
+                "note": "This is an estimate, so it is a round number."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: about 60 times 9 over 2, estimate 270"
+            },
+            {
+                "id": "cost",
+                "stem": "A school buys {a|raw} metres of ribbon at {b|raw} dollars per metre and shares the cost between \\({c|raw}\\) classes. By rounding each number to 1 significant figure, estimate the value of \\(\\dfrac{{{a|raw}\\times{b|raw}}}{{{c|raw}}}\\)."
+            },
+            {
+                "id": "check",
+                "stem": "A calculator gives an answer for \\(\\dfrac{{{a|raw}\\times{b|raw}}}{{{c|raw}}}\\). Round each number to 1 significant figure to find an estimate to check it."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-1.7"
+            ],
+            "topic": "Review of number concepts",
+            "chapter": "IGCSE-1",
+            "marks": 3,
+            "difficulty": "medium",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-1-7.json",
+                "locator": "IGCSE-1.7-QC3-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-1.7-PP-0580-22-FM17-Q3",
+        "section": "IGCSE-1.7",
+        "kind": "pastpaper",
+        "title": "Estimate using 1 significant figure",
+        "marks": 2,
+        "source": {
+            "paper": "0580/22/F/M/17 Q3",
+            "qp_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_m17_qp_22.pdf",
+            "ms_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_m17_ms_22.pdf",
+            "note": "Stem verbatim from the official QP; marks from the official MS. Question number checked against the QP."
+        },
+        "stem": "<p><strong>Without using your calculator</strong> and by rounding each number correct to 1 significant figure, estimate the value of</p><p>\\(\\dfrac{10.3\\times19.5}{88.9-43.2}\\).</p><p>You must show all your working. [2]</p>",
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-1.7"
+            ],
+            "topic": "Review of number concepts",
+            "chapter": "IGCSE-1",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "pp",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-1-7.json",
+                "locator": "IGCSE-1.7-PP-0580-22-FM17-Q3"
+            }
+        },
+        "marking": "manual",
+        "steps": [
+            {
+                "name": "s1",
+                "text_tex": "\\(\\dfrac{10\\times20}{90-40}\\)",
+                "result": "None",
+                "format": "raw",
+                "mark": "M1",
+                "note": "Official MS: M1 for (10 × 20)/(90 − 40)."
+            },
+            {
+                "name": "s2",
+                "text_tex": "4",
+                "result": "None",
+                "format": "raw",
+                "mark": "A1",
+                "note": "Official MS: 4 nfww, A1."
+            }
+        ]
+    }
+]

@@ -179,7 +179,8 @@
       }
     ],
     "derived": {
-      "E": "(2*r+s+24)/6"
+      "E": "(2*r+s+24)/6",
+      "K6": "2*r+s+24"
     },
     "constraints": [
       "(2*r+s+24) % 6 == 0"
@@ -201,11 +202,11 @@
         "result": "None",
         "format": "num",
         "mark": "M1",
-        "note": "Set up the two remainder equations. The worked values use a+b=r+5 and 2a-b=(s+14)/2, then 3a=2r-s-3."
+        "note": "Set up the two remainder equations: f(1)=r gives a+b=r+5 and f(-2)=s gives 4a-2b=s+14."
       },
       {
         "name": "E",
-        "text_tex": "Adding twice the first equation to the second gives \\(6a=2{r|int}+{s|int}+24\\), so \\(a={E|int}\\).",
+        "text_tex": "Adding twice the first equation to the second gives \\(6a=2\\times{r|int}+({s|int})+24={K6|int}\\), so \\(a={E|int}\\).",
         "result": "(2*r+s+24)/6",
         "format": "raw",
         "mark": "A1",

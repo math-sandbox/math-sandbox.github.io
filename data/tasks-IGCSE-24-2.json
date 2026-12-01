@@ -32,7 +32,7 @@
             "a": 3,
             "b": 4
         },
-        "stem": "The probability that Ana is late on Monday is \\({p|raw}\\) and the probability that she is late on Tuesday is \\({q|raw}\\), independently. Use a tree diagram to find the probability that she is late on both days.",
+        "stem": "The probability that Ana is late on Monday is \\({p|raw}\\) and the probability that she is late on Tuesday is \\({q|raw}\\), independently. Use a tree diagram to find the probability that she is late on both days. Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "a*b/100",
             "format": "{A|sf3z}",
@@ -64,11 +64,11 @@
             },
             {
                 "id": "targets",
-                "stem": "Ben hits a target with probability \\({p|raw}\\) and Carla hits it with probability \\({q|raw}\\), independently. Find the probability that both of them hit the target."
+                "stem": "Ben hits a target with probability \\({p|raw}\\) and Carla hits it with probability \\({q|raw}\\), independently. Find the probability that both of them hit the target. Give your answer correct to 3 significant figures."
             },
             {
                 "id": "machines",
-                "stem": "Machine A breaks down on a given day with probability \\({p|raw}\\) and machine B with probability \\({q|raw}\\), independently. Find the probability that both machines break down on that day."
+                "stem": "Machine A breaks down on a given day with probability \\({p|raw}\\) and machine B with probability \\({q|raw}\\), independently. Find the probability that both machines break down on that day. Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {
@@ -125,7 +125,7 @@
             "a": 4,
             "b": 5
         },
-        "stem": "The probability that a train is late at station A is \\({p|raw}\\) and the probability that it is late at station B is \\({q|raw}\\), independently. Find the probability that the train is late at one or both of the stations.",
+        "stem": "The probability that a train is late at station A is \\({p|raw}\\) and the probability that it is late at station B is \\({q|raw}\\), independently. Find the probability that the train is late at one or both of the stations. Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "1-N",
             "format": "{A|sf3z}",
@@ -157,11 +157,11 @@
             },
             {
                 "id": "bulbs",
-                "stem": "Two light bulbs fail within a year with probabilities \\({p|raw}\\) and \\({q|raw}\\), independently. Find the probability that at least one of them fails within a year."
+                "stem": "Two light bulbs fail within a year with probabilities \\({p|raw}\\) and \\({q|raw}\\), independently. Find the probability that at least one of them fails within a year. Give your answer correct to 3 significant figures."
             },
             {
                 "id": "exams",
-                "stem": "Dev passes his maths test with probability \\({p|raw}\\) and his science test with probability \\({q|raw}\\), independently. Find the probability that he passes at least one of the two tests."
+                "stem": "Dev passes his maths test with probability \\({p|raw}\\) and his science test with probability \\({q|raw}\\), independently. Find the probability that he passes at least one of the two tests. Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {

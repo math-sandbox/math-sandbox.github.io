@@ -175,7 +175,7 @@
             "b2": 4,
             "b3": 2
         },
-        "stem": "Find the cosine of the angle between the vectors \\(\\begin{pmatrix}{a1|int}\\\\{a2|int}\\\\{a3|int}\\end{pmatrix}\\) and \\(\\begin{pmatrix}{b1|int}\\\\{b2|int}\\\\{b3|int}\\end{pmatrix}\\).",
+        "stem": "Find the cosine of the angle between the vectors \\(\\begin{pmatrix}{a1|int}\\\\{a2|int}\\\\{a3|int}\\end{pmatrix}\\) and \\(\\begin{pmatrix}{b1|int}\\\\{b2|int}\\\\{b3|int}\\end{pmatrix}\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "D/math.pow(P,0.5)",
             "format": "{A|sf3z}",
@@ -207,11 +207,11 @@
             },
             {
                 "id": "ang",
-                "stem": "The angle between \\(\\mathbf{u}=\\begin{pmatrix}{a1|int}\\\\{a2|int}\\\\{a3|int}\\end{pmatrix}\\) and \\(\\mathbf{v}=\\begin{pmatrix}{b1|int}\\\\{b2|int}\\\\{b3|int}\\end{pmatrix}\\) is \\(\\theta\\). Find \\(\\cos\\theta\\)."
+                "stem": "The angle between \\(\\mathbf{u}=\\begin{pmatrix}{a1|int}\\\\{a2|int}\\\\{a3|int}\\end{pmatrix}\\) and \\(\\mathbf{v}=\\begin{pmatrix}{b1|int}\\\\{b2|int}\\\\{b3|int}\\end{pmatrix}\\) is \\(\\theta\\). Find \\(\\cos\\theta\\). Give your answer correct to 3 significant figures."
             },
             {
                 "id": "oab",
-                "stem": "Relative to an origin \\(O\\), \\(\\overrightarrow{OA}=\\begin{pmatrix}{a1|int}\\\\{a2|int}\\\\{a3|int}\\end{pmatrix}\\) and \\(\\overrightarrow{OB}=\\begin{pmatrix}{b1|int}\\\\{b2|int}\\\\{b3|int}\\end{pmatrix}\\). Find the cosine of angle \\(AOB\\)."
+                "stem": "Relative to an origin \\(O\\), \\(\\overrightarrow{OA}=\\begin{pmatrix}{a1|int}\\\\{a2|int}\\\\{a3|int}\\end{pmatrix}\\) and \\(\\overrightarrow{OB}=\\begin{pmatrix}{b1|int}\\\\{b2|int}\\\\{b3|int}\\end{pmatrix}\\). Find the cosine of angle \\(AOB\\). Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {

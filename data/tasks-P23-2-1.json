@@ -157,7 +157,7 @@
     "original": {
       "m": -2
     },
-    "stem": "Solve \\(\\log_{10} x={m|int}\\).",
+    "stem": "Solve \\(\\log_{10} x={m|int}\\). Give your answer correct to 3 significant figures.",
     "answer": {
       "expression": "math.pow(10,m)",
       "format": "{E|sf3z}",
@@ -189,12 +189,12 @@
       },
       {
         "id": "exp",
-        "stem": "Convert \\(\\log_{10} x={m|int}\\) to exponential form and find \\(x\\).",
+        "stem": "Convert \\(\\log_{10} x={m|int}\\) to exponential form and find \\(x\\). Give your answer correct to 3 significant figures.",
         "note": "exp frame"
       },
       {
         "id": "value",
-        "stem": "Find the value of \\(x\\) for which \\(\\log_{10} x={m|int}\\).",
+        "stem": "Find the value of \\(x\\) for which \\(\\log_{10} x={m|int}\\). Give your answer correct to 3 significant figures.",
         "note": "value frame"
       }
     ]

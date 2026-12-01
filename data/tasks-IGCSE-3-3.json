@@ -1,0 +1,271 @@
+[
+    {
+        "id": "IGCSE-3.3-QC1-gen",
+        "section": "IGCSE-3.3",
+        "kind": "generated",
+        "title": "Fourth angle of a quadrilateral",
+        "marks": 2,
+        "source": "Theory IGCSE-3.3 Quick check 1",
+        "params": [
+            {
+                "name": "a",
+                "min": 50,
+                "max": 140,
+                "step": 1
+            },
+            {
+                "name": "b",
+                "min": 50,
+                "max": 140,
+                "step": 1
+            },
+            {
+                "name": "c",
+                "min": 50,
+                "max": 140,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "T": "a+b+c",
+            "A": "360-a-b-c"
+        },
+        "constraints": [
+            "360-a-b-c>=20",
+            "360-a-b-c<=170"
+        ],
+        "original": {
+            "a": 95,
+            "b": 120,
+            "c": 64
+        },
+        "stem": "Three angles of a quadrilateral are \\({a|int}^\\circ\\), \\({b|int}^\\circ\\) and \\({c|int}^\\circ\\). Find the fourth angle.",
+        "answer": {
+            "expression": "360-a-b-c",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "T",
+                "text_tex": "\\({a|int}^\\circ+{b|int}^\\circ+{c|int}^\\circ={T|int}^\\circ\\)",
+                "result": "a+b+c",
+                "format": "int",
+                "mark": "M1",
+                "note": "Add the known angles."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\(360^\\circ-{T|int}^\\circ={A|int}^\\circ\\) (angle sum of a quadrilateral)",
+                "result": "360-a-b-c",
+                "format": "int",
+                "mark": "A1",
+                "note": "The angles of a quadrilateral add up to 360 degrees."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 95, 120, 64, fourth angle 81"
+            },
+            {
+                "id": "field",
+                "stem": "A field is in the shape of a quadrilateral. Three of its corners have angles of \\({a|int}^\\circ\\), \\({b|int}^\\circ\\) and \\({c|int}^\\circ\\). Find the angle at the fourth corner."
+            },
+            {
+                "id": "pqrs",
+                "stem": "In quadrilateral PQRS, angle \\(P={a|int}^\\circ\\), angle \\(Q={b|int}^\\circ\\) and angle \\(R={c|int}^\\circ\\). Find angle \\(S\\)."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-3.3"
+            ],
+            "topic": "Lines, angles and shapes",
+            "chapter": "IGCSE-3",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-3-3.json",
+                "locator": "IGCSE-3.3-QC1-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-3.3-QC2-gen",
+        "section": "IGCSE-3.3",
+        "kind": "generated",
+        "title": "Adjacent angle in a parallelogram",
+        "marks": 2,
+        "source": "Theory IGCSE-3.3 Quick check 2",
+        "params": [
+            {
+                "name": "a",
+                "min": 35,
+                "max": 145,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "A": "180-a"
+        },
+        "constraints": [
+            "a!=90"
+        ],
+        "original": {
+            "a": 57
+        },
+        "stem": "ABCD is a parallelogram. Angle \\(A={a|int}^\\circ\\). Find angle \\(B\\).",
+        "answer": {
+            "expression": "180-a",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "E",
+                "text_tex": "AD is parallel to BC, so angles A and B are co-interior",
+                "result": "a",
+                "format": "int",
+                "mark": "M1",
+                "note": "Neighbouring angles of a parallelogram add up to 180 degrees."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\(180^\\circ-{a|int}^\\circ={A|int}^\\circ\\)",
+                "result": "180-a",
+                "format": "int",
+                "mark": "A1",
+                "note": "Subtract from 180."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: angle A 57, angle B 123"
+            },
+            {
+                "id": "rhombus",
+                "stem": "PQRS is a rhombus. Angle \\(P={a|int}^\\circ\\). Find angle \\(Q\\)."
+            },
+            {
+                "id": "tile",
+                "stem": "A floor tile is a parallelogram. One of its angles is \\({a|int}^\\circ\\). Find the size of an angle next to it."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-3.3"
+            ],
+            "topic": "Lines, angles and shapes",
+            "chapter": "IGCSE-3",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-3-3.json",
+                "locator": "IGCSE-3.3-QC2-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-3.3-QC3-gen",
+        "section": "IGCSE-3.3",
+        "kind": "generated",
+        "title": "Quadrilateral angles with algebra",
+        "marks": 2,
+        "source": "Theory IGCSE-3.3 Quick check 3",
+        "params": [
+            {
+                "name": "p",
+                "min": 2,
+                "max": 4,
+                "step": 1
+            },
+            {
+                "name": "x",
+                "min": 15,
+                "max": 40,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "q": "p+1",
+            "r": "p+2",
+            "K": "3*p+3",
+            "s": "360-(3*p+3)*x",
+            "R": "(3*p+3)*x",
+            "A": "x"
+        },
+        "constraints": [
+            "360-(3*p+3)*x>=40",
+            "360-(3*p+3)*x<=150"
+        ],
+        "original": {
+            "p": 2,
+            "x": 32
+        },
+        "stem": "The angles of a quadrilateral are \\({p|int}x^\\circ\\), \\({q|int}x^\\circ\\), \\({r|int}x^\\circ\\) and \\({s|int}^\\circ\\). Find \\(x\\).",
+        "answer": {
+            "expression": "x",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "E",
+                "text_tex": "\\({K|int}x+{s|int}=360\\) (angle sum of a quadrilateral), so \\({K|int}x={R|int}\\)",
+                "result": "3*p+3",
+                "format": "int",
+                "mark": "M1",
+                "note": "Add all four angles and set equal to 360."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\(x={R|int}\\div{K|int}={A|int}\\)",
+                "result": "x",
+                "format": "int",
+                "mark": "A1",
+                "note": "Divide."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 2x, 3x, 4x and 72 gives x = 32"
+            },
+            {
+                "id": "land",
+                "stem": "A plot of land is a quadrilateral with angles \\({p|int}x^\\circ\\), \\({q|int}x^\\circ\\), \\({r|int}x^\\circ\\) and \\({s|int}^\\circ\\). Find the value of \\(x\\)."
+            },
+            {
+                "id": "eqn",
+                "stem": "Write an equation for the angle sum of a quadrilateral with angles \\({p|int}x^\\circ\\), \\({q|int}x^\\circ\\), \\({r|int}x^\\circ\\) and \\({s|int}^\\circ\\), and solve it."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-3.3"
+            ],
+            "topic": "Lines, angles and shapes",
+            "chapter": "IGCSE-3",
+            "marks": 2,
+            "difficulty": "medium",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-3-3.json",
+                "locator": "IGCSE-3.3-QC3-gen"
+            }
+        }
+    }
+]

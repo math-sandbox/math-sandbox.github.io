@@ -30,7 +30,7 @@
             "N0": 400,
             "r": 10
         },
-        "stem": "The rate of increase of a population \\(N\\) is proportional to \\(N\\). When \\(N={N0|int}\\), the population is increasing at a rate of \\({r|int}\\) per year. Writing \\(\\dfrac{dN}{dt}=kN\\), find \\(k\\).",
+        "stem": "The rate of increase of a population \\(N\\) is proportional to \\(N\\). When \\(N={N0|int}\\), the population is increasing at a rate of \\({r|int}\\) per year. Writing \\(\\dfrac{dN}{dt}=kN\\), find \\(k\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "r/N0",
             "format": "{A|sf3z}",
@@ -62,11 +62,11 @@
             },
             {
                 "id": "fish",
-                "stem": "The number of fish \\(N\\) in a lake grows at a rate proportional to \\(N\\). When there are \\({N0|int}\\) fish, the number is increasing at \\({r|int}\\) fish per year. Treating \\(N\\) as continuous, with \\(\\dfrac{dN}{dt}=kN\\), find the value of \\(k\\)."
+                "stem": "The number of fish \\(N\\) in a lake grows at a rate proportional to \\(N\\). When there are \\({N0|int}\\) fish, the number is increasing at \\({r|int}\\) fish per year. Treating \\(N\\) as continuous, with \\(\\dfrac{dN}{dt}=kN\\), find the value of \\(k\\). Give your answer correct to 3 significant figures."
             },
             {
                 "id": "cells",
-                "stem": "A colony of cells has \\(N\\) cells at time \\(t\\) hours, and \\(N\\) increases at a rate proportional to \\(N\\). When \\(N={N0|int}\\), \\(\\dfrac{dN}{dt}={r|int}\\). Find the constant of proportionality \\(k\\)."
+                "stem": "A colony of cells has \\(N\\) cells at time \\(t\\) hours, and \\(N\\) increases at a rate proportional to \\(N\\). When \\(N={N0|int}\\), \\(\\dfrac{dN}{dt}={r|int}\\). Find the constant of proportionality \\(k\\). Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {
@@ -112,7 +112,7 @@
         "original": {
             "kk": 5
         },
-        "stem": "A quantity \\(N\\) satisfies \\(\\dfrac{dN}{dt}={k|raw}N\\), where \\(t\\) is the time in years. Find the time taken for \\(N\\) to double.",
+        "stem": "A quantity \\(N\\) satisfies \\(\\dfrac{dN}{dt}={k|raw}N\\), where \\(t\\) is the time in years. Find the time taken for \\(N\\) to double. Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "math.log(2)/k",
             "format": "{A|sf3z}",
@@ -144,11 +144,11 @@
             },
             {
                 "id": "money",
-                "stem": "An amount of money \\(N\\) grows so that \\(\\dfrac{dN}{dt}={k|raw}N\\), with \\(t\\) in years. Find how long it takes for the amount to double."
+                "stem": "An amount of money \\(N\\) grows so that \\(\\dfrac{dN}{dt}={k|raw}N\\), with \\(t\\) in years. Find how long it takes for the amount to double. Give your answer correct to 3 significant figures."
             },
             {
                 "id": "population",
-                "stem": "A population grows at a rate equal to \\({k|raw}\\) times its size, with time \\(t\\) in years. By forming and solving a differential equation, find how long the population takes to double."
+                "stem": "A population grows at a rate equal to \\({k|raw}\\) times its size, with time \\(t\\) in years. By forming and solving a differential equation, find how long the population takes to double. Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {
@@ -209,7 +209,7 @@
             "kk": 2,
             "T": 3
         },
-        "stem": "The variables \\(x\\) and \\(t\\) satisfy \\(\\dfrac{dx}{dt}={k|raw}({a|int}-x)\\), where \\(x\\lt {a|int}\\), and \\(x=0\\) when \\(t=0\\). Find the value of \\(x\\) when \\(t={T|int}\\).",
+        "stem": "The variables \\(x\\) and \\(t\\) satisfy \\(\\dfrac{dx}{dt}={k|raw}({a|int}-x)\\), where \\(x\\lt {a|int}\\), and \\(x=0\\) when \\(t=0\\). Find the value of \\(x\\) when \\(t={T|int}\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "a*(1-math.pow(2.718281828459045,0-kk/10*T))",
             "format": "{A|sf3z}",
@@ -241,11 +241,11 @@
             },
             {
                 "id": "tank",
-                "stem": "A tank holds \\({a|int}\\) litres when full. Water flows in so that the volume \\(x\\) litres at time \\(t\\) minutes satisfies \\(\\dfrac{dx}{dt}={k|raw}({a|int}-x)\\). The tank is empty when \\(t=0\\). Find \\(x\\) when \\(t={T|int}\\)."
+                "stem": "A tank holds \\({a|int}\\) litres when full. Water flows in so that the volume \\(x\\) litres at time \\(t\\) minutes satisfies \\(\\dfrac{dx}{dt}={k|raw}({a|int}-x)\\). The tank is empty when \\(t=0\\). Find \\(x\\) when \\(t={T|int}\\). Give your answer correct to 3 significant figures."
             },
             {
                 "id": "learning",
-                "stem": "The score \\(x\\) of a learner on a skill test after \\(t\\) days of practice satisfies \\(\\dfrac{dx}{dt}={k|raw}({a|int}-x)\\), and \\(x=0\\) when \\(t=0\\). Find the score when \\(t={T|int}\\)."
+                "stem": "The score \\(x\\) of a learner on a skill test after \\(t\\) days of practice satisfies \\(\\dfrac{dx}{dt}={k|raw}({a|int}-x)\\), and \\(x=0\\) when \\(t=0\\). Find the score when \\(t={T|int}\\). Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {

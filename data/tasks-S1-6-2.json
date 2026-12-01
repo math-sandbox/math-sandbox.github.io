@@ -32,7 +32,7 @@
             "r": 3,
             "b": 5
         },
-        "stem": "A bag contains \\({r|int}\\) red counters and \\({b|int}\\) blue counters, \\({N|int}\\) counters in total. Two counters are taken at random without replacement. The random variable \\(X\\) is the number of red counters taken. Find \\(P(X=1)\\).",
+        "stem": "A bag contains \\({r|int}\\) red counters and \\({b|int}\\) blue counters, \\({N|int}\\) counters in total. Two counters are taken at random without replacement. The random variable \\(X\\) is the number of red counters taken. Find \\(P(X=1)\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "2*r*b/(N*M)",
             "format": "{A|sf3z}",
@@ -64,7 +64,7 @@
             },
             {
                 "id": "sweets",
-                "stem": "A jar holds \\({r|int}\\) red sweets and \\({b|int}\\) blue sweets. Ama takes two sweets at random, one after the other, without replacement. \\(X\\) is the number of red sweets she takes. Find \\(P(X=1)\\)."
+                "stem": "A jar holds \\({r|int}\\) red sweets and \\({b|int}\\) blue sweets. Ama takes two sweets at random, one after the other, without replacement. \\(X\\) is the number of red sweets she takes. Find \\(P(X=1)\\). Give your answer correct to 3 significant figures."
             },
             {
                 "id": "team",
@@ -122,7 +122,7 @@
             "n": 6,
             "s": 5
         },
-        "stem": "Two fair spinners each have sides numbered \\(1, 2, \\dots, {n|int}\\). Both are spun and \\(X\\) is the sum of the two scores. Find \\(P(X={s|int})\\).",
+        "stem": "Two fair spinners each have sides numbered \\(1, 2, \\dots, {n|int}\\). Both are spun and \\(X\\) is the sum of the two scores. Find \\(P(X={s|int})\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "w/N",
             "format": "{A|sf3z}",
@@ -154,11 +154,11 @@
             },
             {
                 "id": "dice",
-                "stem": "Two fair dice, each with faces numbered \\(1\\) to \\({n|int}\\), are thrown. \\(X\\) is the total score. Find \\(P(X={s|int})\\)."
+                "stem": "Two fair dice, each with faces numbered \\(1\\) to \\({n|int}\\), are thrown. \\(X\\) is the total score. Find \\(P(X={s|int})\\). Give your answer correct to 3 significant figures."
             },
             {
                 "id": "cards",
-                "stem": "Two fair spinners, each numbered from 1 to \\({n|int}\\), are spun together and the scores are added to give \\(X\\). What is the probability that \\(X={s|int}\\)?"
+                "stem": "Two fair spinners, each numbered from 1 to \\({n|int}\\), are spun together and the scores are added to give \\(X\\). What is the probability that \\(X={s|int}\\)? Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {
@@ -204,7 +204,7 @@
         "original": {
             "p": 0.6
         },
-        "stem": "A biased coin has \\(P(\\text{head})={p|num2}\\). The coin is tossed three times and \\(X\\) is the number of heads. Find \\(P(X=2)\\).",
+        "stem": "A biased coin has \\(P(\\text{head})={p|num2}\\). The coin is tossed three times and \\(X\\) is the number of heads. Find \\(P(X=2)\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "3*p*p*q",
             "format": "{A|sf3z}",
@@ -236,7 +236,7 @@
             },
             {
                 "id": "target",
-                "stem": "Each time Kofi shoots at a target, the probability that he hits it is \\({p|num2}\\), independently. He shoots three times and \\(X\\) is the number of hits. Find \\(P(X=2)\\)."
+                "stem": "Each time Kofi shoots at a target, the probability that he hits it is \\({p|num2}\\), independently. He shoots three times and \\(X\\) is the number of hits. Find \\(P(X=2)\\). Give your answer correct to 3 significant figures."
             },
             {
                 "id": "bus",

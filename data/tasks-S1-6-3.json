@@ -33,7 +33,7 @@
             "a": 2,
             "b": 5
         },
-        "stem": "The discrete random variable \\(X\\) takes the values 1, 2 and 3 only, with \\(P(X=1)={pa|num2}\\) and \\(P(X=2)={pb|num2}\\). Find \\(E(X)\\).",
+        "stem": "The discrete random variable \\(X\\) takes the values 1, 2 and 3 only, with \\(P(X=1)={pa|num2}\\) and \\(P(X=2)={pb|num2}\\). Find \\(E(X)\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "pa+2*pb+3*pc",
             "format": "{A|sf3z}",
@@ -73,11 +73,11 @@
             },
             {
                 "id": "game",
-                "stem": "In a game, the number of points \\(X\\) scored in one turn is 1, 2 or 3. \\(P(X=1)={pa|num2}\\) and \\(P(X=2)={pb|num2}\\). Find the expected number of points in one turn."
+                "stem": "In a game, the number of points \\(X\\) scored in one turn is 1, 2 or 3. \\(P(X=1)={pa|num2}\\) and \\(P(X=2)={pb|num2}\\). Find the expected number of points in one turn. Give your answer correct to 3 significant figures."
             },
             {
                 "id": "mean",
-                "stem": "\\(X\\) is a discrete random variable with possible values 1, 2, 3. Given \\(P(X=1)={pa|num2}\\) and \\(P(X=2)={pb|num2}\\), find the mean of \\(X\\)."
+                "stem": "\\(X\\) is a discrete random variable with possible values 1, 2, 3. Given \\(P(X=1)={pa|num2}\\) and \\(P(X=2)={pb|num2}\\), find the mean of \\(X\\). Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {
@@ -134,7 +134,7 @@
             "a": 3,
             "b": 4
         },
-        "stem": "The discrete random variable \\(X\\) has the probability distribution \\(P(X=0)={pa|num2}\\), \\(P(X=1)={pb|num2}\\), \\(P(X=2)={pc|num2}\\). Find \\(\\mathrm{Var}(X)\\).",
+        "stem": "The discrete random variable \\(X\\) has the probability distribution \\(P(X=0)={pa|num2}\\), \\(P(X=1)={pb|num2}\\), \\(P(X=2)={pc|num2}\\). Find \\(\\mathrm{Var}(X)\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "E2-E*E",
             "format": "{A|sf3z}",
@@ -174,11 +174,11 @@
             },
             {
                 "id": "cars",
-                "stem": "The number of cars \\(X\\) owned by a household is 0, 1 or 2, with probabilities \\({pa|num2}\\), \\({pb|num2}\\) and \\({pc|num2}\\) respectively. Find the variance of \\(X\\)."
+                "stem": "The number of cars \\(X\\) owned by a household is 0, 1 or 2, with probabilities \\({pa|num2}\\), \\({pb|num2}\\) and \\({pc|num2}\\) respectively. Find the variance of \\(X\\). Give your answer correct to 3 significant figures."
             },
             {
                 "id": "var",
-                "stem": "For the discrete random variable \\(X\\), \\(P(X=0)={pa|num2}\\), \\(P(X=1)={pb|num2}\\) and \\(P(X=2)={pc|num2}\\). Calculate \\(\\mathrm{Var}(X)\\)."
+                "stem": "For the discrete random variable \\(X\\), \\(P(X=0)={pa|num2}\\), \\(P(X=1)={pb|num2}\\) and \\(P(X=2)={pc|num2}\\). Calculate \\(\\mathrm{Var}(X)\\). Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {
@@ -232,7 +232,7 @@
             "c": 2,
             "p": 0.3
         },
-        "stem": "The discrete random variable \\(X\\) takes the values 0, 1 and 2 only. \\(P(X=0)={pc|num2}\\), \\(P(X=1)=p\\) and \\(P(X=2)=q\\). Given that \\(E(X)={E|num2}\\), find \\(p\\).",
+        "stem": "The discrete random variable \\(X\\) takes the values 0, 1 and 2 only. \\(P(X=0)={pc|num2}\\), \\(P(X=1)=p\\) and \\(P(X=2)=q\\). Given that \\(E(X)={E|num2}\\), find \\(p\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "2-c/5-E",
             "format": "{A|sf3z}",
@@ -272,11 +272,11 @@
             },
             {
                 "id": "goals",
-                "stem": "A player scores 0, 1 or 2 goals in a match with probabilities \\({pc|num2}\\), \\(p\\) and \\(q\\). The expected number of goals is \\({E|num2}\\). Find \\(p\\)."
+                "stem": "A player scores 0, 1 or 2 goals in a match with probabilities \\({pc|num2}\\), \\(p\\) and \\(q\\). The expected number of goals is \\({E|num2}\\). Find \\(p\\). Give your answer correct to 3 significant figures."
             },
             {
                 "id": "mean",
-                "stem": "\\(X\\) can be 0, 1 or 2. \\(P(X=0)={pc|num2}\\), \\(P(X=1)=p\\), \\(P(X=2)=q\\) and the mean of \\(X\\) is \\({E|num2}\\). Find the value of \\(p\\)."
+                "stem": "\\(X\\) can be 0, 1 or 2. \\(P(X=0)={pc|num2}\\), \\(P(X=1)=p\\), \\(P(X=2)=q\\) and the mean of \\(X\\) is \\({E|num2}\\). Find the value of \\(p\\). Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {

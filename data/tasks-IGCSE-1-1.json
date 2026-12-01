@@ -1,0 +1,340 @@
+[
+    {
+        "id": "IGCSE-1.1-QC1-gen",
+        "section": "IGCSE-1.1",
+        "kind": "generated",
+        "title": "Sum of the primes in a range",
+        "marks": 2,
+        "source": "Theory IGCSE-1.1 Quick check 1",
+        "params": [
+            {
+                "name": "i",
+                "min": 1,
+                "max": 19,
+                "step": 1
+            },
+            {
+                "name": "c",
+                "min": 1,
+                "max": 5,
+                "step": 1
+            },
+            {
+                "name": "d",
+                "min": 1,
+                "max": 5,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "P0": "[11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,101][i-1]",
+            "P1": "[11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,101][i]",
+            "P2": "[11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,101][i+1]",
+            "P3": "[11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,101][i+2]",
+            "L": "[11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,101][i]-c",
+            "U": "[11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,101][i+1]+d",
+            "A": "[11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,101][i]+[11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,101][i+1]"
+        },
+        "constraints": [
+            "c<P1-P0",
+            "d<P3-P2"
+        ],
+        "original": {
+            "i": 4,
+            "c": 1,
+            "d": 1
+        },
+        "stem": "Find the sum of the prime numbers that are greater than {L|int} and less than {U|int}.",
+        "answer": {
+            "expression": "P1+P2",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "S",
+                "text_tex": "Test each whole number greater than {L|int} and less than {U|int}: the only primes are {P1|int} and {P2|int}",
+                "result": "P1",
+                "format": "int",
+                "mark": "M1",
+                "note": "Even numbers and multiples of 3, 5 and 7 are not prime."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\({P1|int}+{P2|int}={A|int}\\)",
+                "result": "P1+P2",
+                "format": "int",
+                "mark": "A1",
+                "note": "Add the two primes."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: primes greater than 22 and less than 30 sum to 52"
+            },
+            {
+                "id": "club",
+                "stem": "A club gives members a number greater than {L|int} and less than {U|int}. Only prime numbers are used. Find the total of all the numbers that can be given."
+            },
+            {
+                "id": "list",
+                "stem": "Write down all the prime numbers between {L|int} and {U|int}, then find their sum."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-1.1"
+            ],
+            "topic": "Review of number concepts",
+            "chapter": "IGCSE-1",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-1-1.json",
+                "locator": "IGCSE-1.1-QC1-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-1.1-QC2-gen",
+        "section": "IGCSE-1.1",
+        "kind": "generated",
+        "title": "Two square numbers in a range",
+        "marks": 2,
+        "source": "Theory IGCSE-1.1 Quick check 2",
+        "params": [
+            {
+                "name": "k",
+                "min": 3,
+                "max": 13,
+                "step": 1
+            },
+            {
+                "name": "a",
+                "min": 1,
+                "max": 24,
+                "step": 1
+            },
+            {
+                "name": "b",
+                "min": 1,
+                "max": 28,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "L": "(k-1)**2+a",
+            "U": "(k+1)**2+b",
+            "S1": "k**2",
+            "S2": "(k+1)**2",
+            "A": "2*k+1"
+        },
+        "constraints": [
+            "a<=2*k-2",
+            "b<=2*k+2"
+        ],
+        "original": {
+            "k": 7,
+            "a": 4,
+            "b": 6
+        },
+        "stem": "There are exactly two square numbers that are greater than {L|int} and less than {U|int}. Find the difference between them.",
+        "answer": {
+            "expression": "2*k+1",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "S",
+                "text_tex": "The square numbers greater than {L|int} and less than {U|int} are {S1|int} and {S2|int}",
+                "result": "k**2",
+                "format": "int",
+                "mark": "M1",
+                "note": "Square consecutive integers until you pass the upper limit."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\({S2|int}-{S1|int}={A|int}\\)",
+                "result": "2*k+1",
+                "format": "int",
+                "mark": "A1",
+                "note": "Subtract the smaller square from the larger."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 49 and 64 between 40 and 70, difference 15"
+            },
+            {
+                "id": "tiles",
+                "stem": "A builder wants a square patio made of whole tiles, using more than {L|int} tiles but fewer than {U|int}. There are two possible square numbers of tiles. Find the difference between them."
+            },
+            {
+                "id": "list",
+                "stem": "List the square numbers between {L|int} and {U|int}. Find the larger one minus the smaller one."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-1.1"
+            ],
+            "topic": "Review of number concepts",
+            "chapter": "IGCSE-1",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-1-1.json",
+                "locator": "IGCSE-1.1-QC2-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-1.1-QC3-gen",
+        "section": "IGCSE-1.1",
+        "kind": "generated",
+        "title": "Reciprocal of a decimal",
+        "marks": 2,
+        "source": "Theory IGCSE-1.1 Quick check 3",
+        "params": [
+            {
+                "name": "j",
+                "min": 0,
+                "max": 8,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "n": "[2,4,5,8,10,20,25,40,50][j]",
+            "x": "1/[2,4,5,8,10,20,25,40,50][j]",
+            "A": "[2,4,5,8,10,20,25,40,50][j]"
+        },
+        "constraints": [],
+        "original": {
+            "j": 3
+        },
+        "stem": "Find the reciprocal of \\({x|raw}\\).",
+        "answer": {
+            "expression": "n",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "R",
+                "text_tex": "Reciprocal \\(=\\dfrac{{1}}{{{x|raw}}}\\)",
+                "result": "x",
+                "format": "raw",
+                "mark": "M1",
+                "note": "The reciprocal of a number is 1 divided by the number."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\(1\\div{x|raw}={A|int}\\)",
+                "result": "n",
+                "format": "int",
+                "mark": "A1",
+                "note": "Check: the number times its reciprocal is 1."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: the reciprocal of 0.125 is 8"
+            },
+            {
+                "id": "times",
+                "stem": "Find the number that you multiply \\({x|raw}\\) by to get 1."
+            },
+            {
+                "id": "frac",
+                "stem": "Write down the value of \\(\\dfrac{{1}}{{{x|raw}}}\\)."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-1.1"
+            ],
+            "topic": "Review of number concepts",
+            "chapter": "IGCSE-1",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-1-1.json",
+                "locator": "IGCSE-1.1-QC3-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-1.1-PP-0580-22-ON24-Q3",
+        "section": "IGCSE-1.1",
+        "kind": "pastpaper",
+        "title": "Natural, irrational and reciprocal",
+        "marks": 3,
+        "source": {
+            "paper": "0580/22/O/N/24 Q3",
+            "qp_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_w24_qp_22.pdf",
+            "ms_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_w24_ms_22.pdf",
+            "note": "Stem verbatim from the official QP; marks from the official MS. Question number checked against the QP."
+        },
+        "stem": "<p>\\(0.25\\)&emsp; \\(3.142\\)&emsp; \\(\\sqrt{3}\\)&emsp; \\(-3\\)&emsp; \\(24\\)&emsp; \\(-0.4\\)&emsp; \\(1.2\\)&emsp; \\(-\\tfrac{1}{4}\\)</p><p>Complete each statement with a number from the list.</p><p>.................... is a natural number.</p><p>.................... is an irrational number.</p><p>.................... is the reciprocal of 4. [3]</p>",
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-1.1"
+            ],
+            "topic": "Review of number concepts",
+            "chapter": "IGCSE-1",
+            "marks": 3,
+            "difficulty": "easy",
+            "type": "pp",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-1-1.json",
+                "locator": "IGCSE-1.1-PP-0580-22-ON24-Q3"
+            }
+        },
+        "marking": "manual",
+        "steps": [
+            {
+                "name": "s1",
+                "text_tex": "24 is a natural number",
+                "result": "None",
+                "format": "raw",
+                "mark": "B1",
+                "note": "Official MS: 24, B1."
+            },
+            {
+                "name": "s2",
+                "text_tex": "\\(\\sqrt{3}\\) is an irrational number",
+                "result": "None",
+                "format": "raw",
+                "mark": "B1",
+                "note": "Official MS: square root of 3, B1."
+            },
+            {
+                "name": "s3",
+                "text_tex": "0.25 is the reciprocal of 4",
+                "result": "None",
+                "format": "raw",
+                "mark": "B1",
+                "note": "Official MS: 0.25, B1."
+            }
+        ]
+    }
+]

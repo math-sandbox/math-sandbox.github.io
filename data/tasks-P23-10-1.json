@@ -38,7 +38,7 @@
             "y0": 4,
             "c": 2
         },
-        "stem": "The variables \\(x\\) and \\(y\\) satisfy \\(\\dfrac{dy}{dx}={k|raw}y\\), and \\(y={y0|int}\\) when \\(x=0\\). Find the value of \\(y\\) when \\(x={c|int}\\).",
+        "stem": "The variables \\(x\\) and \\(y\\) satisfy \\(\\dfrac{dy}{dx}={k|raw}y\\), and \\(y={y0|int}\\) when \\(x=0\\). Find the value of \\(y\\) when \\(x={c|int}\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "y0*math.pow(2.718281828459045,k*c)",
             "format": "{A|sf3z}",
@@ -70,11 +70,11 @@
             },
             {
                 "id": "bacteria",
-                "stem": "The number of bacteria \\(y\\) (in thousands) at time \\(x\\) hours satisfies \\(\\dfrac{dy}{dx}={k|raw}y\\), and \\(y={y0|int}\\) when \\(x=0\\). Treating \\(y\\) as continuous, find \\(y\\) when \\(x={c|int}\\)."
+                "stem": "The number of bacteria \\(y\\) (in thousands) at time \\(x\\) hours satisfies \\(\\dfrac{dy}{dx}={k|raw}y\\), and \\(y={y0|int}\\) when \\(x=0\\). Treating \\(y\\) as continuous, find \\(y\\) when \\(x={c|int}\\). Give your answer correct to 3 significant figures."
             },
             {
                 "id": "solve",
-                "stem": "Solve the differential equation \\(\\dfrac{dy}{dx}={k|raw}y\\), given that \\(y={y0|int}\\) when \\(x=0\\), and hence find \\(y\\) when \\(x={c|int}\\)."
+                "stem": "Solve the differential equation \\(\\dfrac{dy}{dx}={k|raw}y\\), given that \\(y={y0|int}\\) when \\(x=0\\), and hence find \\(y\\) when \\(x={c|int}\\). Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {
@@ -127,7 +127,7 @@
             "a": 3,
             "b": 4
         },
-        "stem": "The variables \\(x\\) and \\(y\\) satisfy \\(\\dfrac{dy}{dx}=\\dfrac{x}{y}\\), where \\(y\\gt 0\\), and \\(y={a|int}\\) when \\(x=0\\). Find the value of \\(y\\) when \\(x={b|int}\\).",
+        "stem": "The variables \\(x\\) and \\(y\\) satisfy \\(\\dfrac{dy}{dx}=\\dfrac{x}{y}\\), where \\(y\\gt 0\\), and \\(y={a|int}\\) when \\(x=0\\). Find the value of \\(y\\) when \\(x={b|int}\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "math.pow(a*a+b*b,0.5)",
             "format": "{A|sf3z}",
@@ -159,11 +159,11 @@
             },
             {
                 "id": "curve",
-                "stem": "A curve, with \\(y\\gt 0\\), has gradient \\(\\dfrac{x}{y}\\) at each point \\((x, y)\\) and passes through \\((0, {a|int})\\). Find the \\(y\\)-coordinate of the point on the curve where \\(x={b|int}\\)."
+                "stem": "A curve, with \\(y\\gt 0\\), has gradient \\(\\dfrac{x}{y}\\) at each point \\((x, y)\\) and passes through \\((0, {a|int})\\). Find the \\(y\\)-coordinate of the point on the curve where \\(x={b|int}\\). Give your answer correct to 3 significant figures."
             },
             {
                 "id": "solve",
-                "stem": "Given that \\(y\\dfrac{dy}{dx}=x\\), \\(y\\gt 0\\), and \\(y={a|int}\\) when \\(x=0\\), find \\(y\\) when \\(x={b|int}\\)."
+                "stem": "Given that \\(y\\dfrac{dy}{dx}=x\\), \\(y\\gt 0\\), and \\(y={a|int}\\) when \\(x=0\\), find \\(y\\) when \\(x={b|int}\\). Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {

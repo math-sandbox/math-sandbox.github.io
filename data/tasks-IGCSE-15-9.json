@@ -159,35 +159,35 @@
     "steps": [
       {
         "name": "P",
-        "text_tex": "Angle \\(CAB=32.0^\\circ\\) (to 3 s.f.).",
+        "text_tex": "(c)(i) \\(\\tan CAB=\\dfrac{5}{8}\\)",
         "result": "None",
         "format": "raw",
         "mark": "M1",
-        "note": "Official MS: 32.0[...], M1 for tan = 5/8 oe. Independent: tan CAB = 5/8, CAB = 32.005... degrees."
+        "note": "Official MS: M1 for tan[..] = 5/8 oe."
       },
       {
         "name": "A",
-        "text_tex": "(completes the value of angle \\(CAB\\)).",
+        "text_tex": "\\(CAB=\\tan^{-1}\\dfrac{5}{8}=32.0^\\circ\\)",
         "result": "None",
         "format": "raw",
         "mark": "A1",
-        "note": "Official MS A1 for 32.0[...]."
+        "note": "Official MS: 32.0[...], 2 marks. Independent: tan^-1(0.625) = 32.005..."
       },
       {
         "name": "Q",
-        "text_tex": "Angle \\(GAC=49.4^\\circ\\).",
+        "text_tex": "(c)(ii) \\(AC=\\sqrt{8^2+5^2}=\\sqrt{89}\\), \\(AG=\\sqrt{89+11^2}=\\sqrt{210}\\), so \\(\\sin GAC=\\dfrac{11}{\\sqrt{210}\\,}\\)",
         "result": "None",
         "format": "raw",
         "mark": "M1",
-        "note": "Official MS: 49.4 or 49.38 to 49.39, M1 for sin = 11 / their AG oe. Independent: AG = sqrt(210), sin GAC = 11/sqrt(210), GAC = 49.385... degrees."
+        "note": "Official MS: M1 for sin[..] = 11 / their AG oe."
       },
       {
         "name": "B",
-        "text_tex": "(completes the value of angle \\(GAC\\)).",
+        "text_tex": "\\(GAC=\\sin^{-1}\\dfrac{11}{\\sqrt{210}\\,}=49.4^\\circ\\)",
         "result": "None",
         "format": "raw",
         "mark": "A1",
-        "note": "Official MS A1 for 49.4 or 49.38 to 49.39."
+        "note": "Official MS: 49.4 or 49.38 to 49.39, 2 marks. Independent: sin^-1(11/14.4913...) = 49.385..."
       }
     ],
     "contexts": [

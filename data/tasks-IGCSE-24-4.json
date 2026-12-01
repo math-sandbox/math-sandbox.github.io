@@ -48,7 +48,7 @@
             "b": 4,
             "o": 2
         },
-        "stem": "A Venn diagram shows \\({a|int}\\) elements in \\(A\\) only, \\({i|int}\\) in \\(A\\cap B\\), \\({b|int}\\) in \\(B\\) only and \\({o|int}\\) outside \\(A\\cup B\\). An element is chosen at random from \\(A\\). Find the probability that it is also in \\(B\\).",
+        "stem": "A Venn diagram shows \\({a|int}\\) elements in \\(A\\) only, \\({i|int}\\) in \\(A\\cap B\\), \\({b|int}\\) in \\(B\\) only and \\({o|int}\\) outside \\(A\\cup B\\). An element is chosen at random from \\(A\\). Find the probability that it is also in \\(B\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "i/nA",
             "format": "{A|sf3z}",
@@ -80,11 +80,11 @@
             },
             {
                 "id": "films",
-                "stem": "In a group, \\({a|int}\\) people like films only, \\({i|int}\\) like films and music, \\({b|int}\\) like music only and \\({o|int}\\) like neither. A person is chosen at random from the people who like films. Find the probability that this person also likes music."
+                "stem": "In a group, \\({a|int}\\) people like films only, \\({i|int}\\) like films and music, \\({b|int}\\) like music only and \\({o|int}\\) like neither. A person is chosen at random from the people who like films. Find the probability that this person also likes music. Give your answer correct to 3 significant figures."
             },
             {
                 "id": "languages",
-                "stem": "Of some students, \\({a|int}\\) study French only, \\({i|int}\\) study French and Spanish, \\({b|int}\\) study Spanish only and \\({o|int}\\) study neither. One of the students who study French is picked at random. Find the probability that this student also studies Spanish."
+                "stem": "Of some students, \\({a|int}\\) study French only, \\({i|int}\\) study French and Spanish, \\({b|int}\\) study Spanish only and \\({o|int}\\) study neither. One of the students who study French is picked at random. Find the probability that this student also studies Spanish. Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {
@@ -139,7 +139,7 @@
             "r": 4,
             "g": 6
         },
-        "stem": "A bag contains \\({r|int}\\) red counters and \\({g|int}\\) green counters only. Two counters are taken at random without replacement. Find the probability that both counters are red.",
+        "stem": "A bag contains \\({r|int}\\) red counters and \\({g|int}\\) green counters only. Two counters are taken at random without replacement. Find the probability that both counters are red. Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "r*(r-1)/(N*N1)",
             "format": "{A|sf3z}",
@@ -171,11 +171,11 @@
             },
             {
                 "id": "pens",
-                "stem": "A box contains \\({r|int}\\) black pens and \\({g|int}\\) blue pens only. Two pens are chosen at random without replacement. Find the probability that both pens are black."
+                "stem": "A box contains \\({r|int}\\) black pens and \\({g|int}\\) blue pens only. Two pens are chosen at random without replacement. Find the probability that both pens are black. Give your answer correct to 3 significant figures."
             },
             {
                 "id": "sweets",
-                "stem": "A packet has \\({r|int}\\) strawberry sweets and \\({g|int}\\) lemon sweets. Mia eats two sweets chosen at random, one after the other. Find the probability that she eats two strawberry sweets."
+                "stem": "A packet has \\({r|int}\\) strawberry sweets and \\({g|int}\\) lemon sweets. Mia eats two sweets chosen at random, one after the other. Find the probability that she eats two strawberry sweets. Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {
@@ -230,7 +230,7 @@
             "r": 3,
             "g": 5
         },
-        "stem": "A bag contains \\({r|int}\\) red balls and \\({g|int}\\) white balls only. Two balls are taken at random without replacement. Find the probability that the two balls are different colours.",
+        "stem": "A bag contains \\({r|int}\\) red balls and \\({g|int}\\) white balls only. Two balls are taken at random without replacement. Find the probability that the two balls are different colours. Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "2*U",
             "format": "{A|sf3z}",
@@ -270,11 +270,11 @@
             },
             {
                 "id": "socks",
-                "stem": "A drawer contains \\({r|int}\\) grey socks and \\({g|int}\\) black socks. Two socks are taken out at random without replacement. Find the probability that they are different colours."
+                "stem": "A drawer contains \\({r|int}\\) grey socks and \\({g|int}\\) black socks. Two socks are taken out at random without replacement. Find the probability that they are different colours. Give your answer correct to 3 significant figures."
             },
             {
                 "id": "cards",
-                "stem": "A set of cards has \\({r|int}\\) red cards and \\({g|int}\\) blue cards. Two cards are dealt at random without replacement. Find the probability that one card is red and the other is blue."
+                "stem": "A set of cards has \\({r|int}\\) red cards and \\({g|int}\\) blue cards. Two cards are dealt at random without replacement. Find the probability that one card is red and the other is blue. Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {

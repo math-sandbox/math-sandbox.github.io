@@ -142,7 +142,7 @@
             "a": 2,
             "c": 2
         },
-        "stem": "Find the gradient of the curve \\(y=\\sqrt{{a|int}x+{b|int}}\\) at the point where \\(x={c|int}\\).",
+        "stem": "Find the gradient of the curve \\(y=\\sqrt{{a|int}x+{b|int}}\\) at the point where \\(x={c|int}\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "a/(2*k)",
             "format": "{A|sf3z}",
@@ -174,11 +174,11 @@
             },
             {
                 "id": "dydx",
-                "stem": "\\(y=\\sqrt{{a|int}x+{b|int}}\\). Find \\(\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}\\) when \\(x={c|int}\\)."
+                "stem": "\\(y=\\sqrt{{a|int}x+{b|int}}\\). Find \\(\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}\\) when \\(x={c|int}\\). Give your answer correct to 3 significant figures."
             },
             {
                 "id": "tan",
-                "stem": "Find the gradient of the tangent to \\(y=\\sqrt{{a|int}x+{b|int}}\\) at \\(x={c|int}\\)."
+                "stem": "Find the gradient of the tangent to \\(y=\\sqrt{{a|int}x+{b|int}}\\) at \\(x={c|int}\\). Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {
@@ -246,7 +246,7 @@
             "c": 1,
             "d": 1
         },
-        "stem": "Find the gradient of the curve \\(y=\\dfrac{{a|int}}{{b|int}x+{c|int}}\\) at the point where \\(x={d|int}\\).",
+        "stem": "Find the gradient of the curve \\(y=\\dfrac{{a|int}}{{b|int}x+{c|int}}\\) at the point where \\(x={d|int}\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "-k/(u*u)",
             "format": "{A|sf3z}",
@@ -278,11 +278,11 @@
             },
             {
                 "id": "dydx",
-                "stem": "Given \\(y=\\dfrac{{a|int}}{{b|int}x+{c|int}}\\), find \\(\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}\\) when \\(x={d|int}\\)."
+                "stem": "Given \\(y=\\dfrac{{a|int}}{{b|int}x+{c|int}}\\), find \\(\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}\\) when \\(x={d|int}\\). Give your answer correct to 3 significant figures."
             },
             {
                 "id": "slope",
-                "stem": "Find the gradient of \\(y=\\dfrac{{a|int}}{{b|int}x+{c|int}}\\) at \\(x={d|int}\\)."
+                "stem": "Find the gradient of \\(y=\\dfrac{{a|int}}{{b|int}x+{c|int}}\\) at \\(x={d|int}\\). Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {

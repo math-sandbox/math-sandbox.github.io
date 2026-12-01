@@ -1,0 +1,314 @@
+[
+    {
+        "id": "IGCSE-1.4-QC1-gen",
+        "section": "IGCSE-1.4",
+        "kind": "generated",
+        "title": "Difference between temperatures",
+        "marks": 2,
+        "source": "Theory IGCSE-1.4 Quick check 1",
+        "params": [
+            {
+                "name": "h",
+                "min": 2,
+                "max": 35,
+                "step": 1
+            },
+            {
+                "name": "c",
+                "min": 1,
+                "max": 30,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "A": "h+c"
+        },
+        "constraints": [],
+        "original": {
+            "h": 7,
+            "c": 12
+        },
+        "stem": "The highest temperature in a city one year was \\({h|int}\\,^\\circ\\)C and the lowest was \\(-{c|int}\\,^\\circ\\)C. Find the difference between these temperatures.",
+        "answer": {
+            "expression": "h+c",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "D",
+                "text_tex": "Difference \\(={h|int}-(-{c|int})\\)",
+                "result": "h",
+                "format": "int",
+                "mark": "M1",
+                "note": "Subtract the lowest value from the highest."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\(={h|int}+{c|int}={A|int}\\,^\\circ\\)C",
+                "result": "h+c",
+                "format": "int",
+                "mark": "A1",
+                "note": "Subtracting a negative number is adding."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 7 and minus 12 degrees, difference 19"
+            },
+            {
+                "id": "height",
+                "stem": "The top of a cliff is {h|int} m above sea level. A diver is {c|int} m below sea level. How many metres higher is the top of the cliff than the diver?"
+            },
+            {
+                "id": "line",
+                "stem": "On a number line, how many units apart are \\({h|int}\\) and \\(-{c|int}\\)?"
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-1.4"
+            ],
+            "topic": "Review of number concepts",
+            "chapter": "IGCSE-1",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-1-4.json",
+                "locator": "IGCSE-1.4-QC1-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-1.4-QC2-gen",
+        "section": "IGCSE-1.4",
+        "kind": "generated",
+        "title": "New position after a rise",
+        "marks": 2,
+        "source": "Theory IGCSE-1.4 Quick check 2",
+        "params": [
+            {
+                "name": "d",
+                "min": 12,
+                "max": 60,
+                "step": 1
+            },
+            {
+                "name": "r",
+                "min": 3,
+                "max": 40,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "A": "r-d"
+        },
+        "constraints": [
+            "r<d"
+        ],
+        "original": {
+            "d": 31,
+            "r": 13
+        },
+        "stem": "A diver is {d|int} m below the surface of the sea. She rises {r|int} m. Write her new position as a directed number of metres, taking above the surface as positive.",
+        "answer": {
+            "expression": "r-d",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "S",
+                "text_tex": "Start position: \\(-{d|int}\\)",
+                "result": "-d",
+                "format": "int",
+                "mark": "M1",
+                "note": "Below the surface is negative."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\(-{d|int}+{r|int}={A|int}\\)",
+                "result": "r-d",
+                "format": "int",
+                "mark": "A1",
+                "note": "Rising is adding."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 31 m below, rises 13 m, new position minus 18"
+            },
+            {
+                "id": "lift",
+                "stem": "A lift is at floor \\(-{d|int}\\) of a deep mine shaft, counting floors above ground as positive. It goes up {r|int} floors. Which floor is it on now?"
+            },
+            {
+                "id": "temp",
+                "stem": "The temperature in a freezer is \\(-{d|int}\\,^\\circ\\)C. The door is left open and the temperature rises by {r|int} degrees. Find the new temperature in degrees Celsius."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-1.4"
+            ],
+            "topic": "Review of number concepts",
+            "chapter": "IGCSE-1",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-1-4.json",
+                "locator": "IGCSE-1.4-QC2-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-1.4-QC3-gen",
+        "section": "IGCSE-1.4",
+        "kind": "generated",
+        "title": "Mixed operations with negatives",
+        "marks": 2,
+        "source": "Theory IGCSE-1.4 Quick check 3",
+        "params": [
+            {
+                "name": "a",
+                "min": 2,
+                "max": 12,
+                "step": 1
+            },
+            {
+                "name": "b",
+                "min": 2,
+                "max": 9,
+                "step": 1
+            },
+            {
+                "name": "c",
+                "min": 2,
+                "max": 20,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "P": "-a*b",
+            "A": "-a*b+c"
+        },
+        "constraints": [
+            "c!=a*b"
+        ],
+        "original": {
+            "a": 6,
+            "b": 4,
+            "c": 9
+        },
+        "stem": "Work out \\((-{a|int})\\times{b|int}-(-{c|int})\\).",
+        "answer": {
+            "expression": "-a*b+c",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "P",
+                "text_tex": "\\((-{a|int})\\times{b|int}={P|int}\\)",
+                "result": "-a*b",
+                "format": "int",
+                "mark": "M1",
+                "note": "Different signs give a negative product."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\({P|int}-(-{c|int})={P|int}+{c|int}={A|int}\\)",
+                "result": "-a*b+c",
+                "format": "int",
+                "mark": "A1",
+                "note": "Subtracting a negative number is adding."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: (minus 6) times 4 minus (minus 9) is minus 15"
+            },
+            {
+                "id": "plus",
+                "stem": "Without a calculator, work out \\({c|int}+(-{a|int})\\times{b|int}\\).",
+                "step_text": {
+                    "A": "\\({c|int}+({P|int})={A|int}\\)"
+                }
+            },
+            {
+                "id": "calc",
+                "stem": "Without a calculator, find the value of \\({b|int}\\times(-{a|int})-(-{c|int})\\)."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-1.4"
+            ],
+            "topic": "Review of number concepts",
+            "chapter": "IGCSE-1",
+            "marks": 2,
+            "difficulty": "medium",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-1-4.json",
+                "locator": "IGCSE-1.4-QC3-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-1.4-PP-0580-22-MJ24-Q1",
+        "section": "IGCSE-1.4",
+        "kind": "pastpaper",
+        "title": "Difference between temperatures",
+        "marks": 1,
+        "source": {
+            "paper": "0580/22/M/J/24 Q1",
+            "qp_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_s24_qp_22.pdf",
+            "ms_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_s24_ms_22.pdf",
+            "note": "Stem verbatim from the official QP; marks from the official MS. Question number checked against the QP."
+        },
+        "stem": "<p>The temperature at midnight is −4 °C.</p><p>The temperature at noon is 25 °C.</p><p>Work out the difference between these two temperatures. [1]</p>",
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-1.4"
+            ],
+            "topic": "Review of number concepts",
+            "chapter": "IGCSE-1",
+            "marks": 1,
+            "difficulty": "easy",
+            "type": "pp",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-1-4.json",
+                "locator": "IGCSE-1.4-PP-0580-22-MJ24-Q1"
+            }
+        },
+        "marking": "manual",
+        "steps": [
+            {
+                "name": "s1",
+                "text_tex": "\\(25-(-4)=29\\) °C",
+                "result": "None",
+                "format": "raw",
+                "mark": "B1",
+                "note": "Official MS: 29, 1 mark."
+            }
+        ]
+    }
+]

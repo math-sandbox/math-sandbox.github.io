@@ -9,8 +9,8 @@
     "params": [
       {
         "name": "n",
-        "min": 3,
-        "max": 11,
+        "min": 5,
+        "max": 13,
         "step": 2
       }
     ],
@@ -73,8 +73,8 @@
     "params": [
       {
         "name": "n",
-        "min": 3,
-        "max": 11,
+        "min": 5,
+        "max": 13,
         "step": 2
       }
     ],

@@ -154,7 +154,7 @@
     "original": {
       "n": 32
     },
-    "stem": "The angle between a tangent and a chord is \\({n|int}^\\circ\\). The chord is one equal side of an isosceles triangle whose two equal sides meet at a point on the circle. Find the angle, in degrees, at that point.",
+    "stem": "A tangent touches a circle at \\(C\\), and \\(CF\\) is a chord. The angle between the tangent and the chord \\(CF\\) is \\({n|int}^\\circ\\). Triangle \\(CFE\\) is inscribed in the circle, with \\(FC=FE\\). Find angle \\(EFC\\), in degrees.",
     "answer": {
       "expression": "180-2*n",
       "format": "{A|int}",
@@ -163,7 +163,7 @@
     "steps": [
       {
         "name": "A",
-        "text_tex": "By the alternate segment theorem both base angles are \\({n|int}^\\circ\\), so the remaining angle is \\({A|int}^\\circ\\).",
+        "text_tex": "By the alternate segment theorem, angle \\(CEF={n|int}^\\circ\\). Since \\(FC=FE\\), angle \\(FCE={n|int}^\\circ\\), so angle \\(EFC=180^\\circ-2\\times{n|int}^\\circ={A|int}^\\circ\\).",
         "result": "180-2*n",
         "format": "int",
         "mark": "A1",

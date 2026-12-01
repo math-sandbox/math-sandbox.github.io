@@ -38,7 +38,7 @@
             "y1": 20,
             "x2": 5
         },
-        "stem": "\\(y\\) is directly proportional to \\(x^2\\). When \\(x={x1|int}\\), \\(y={y1|int}\\). Find \\(y\\) when \\(x={x2|int}\\).",
+        "stem": "\\(y\\) is directly proportional to \\(x^2\\). When \\(x={x1|int}\\), \\(y={y1|int}\\). Find \\(y\\) when \\(x={x2|int}\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "K*x2*x2",
             "format": "{A|sf3z}",
@@ -70,11 +70,11 @@
             },
             {
                 "id": "area",
-                "stem": "The area \\(A\\) of a design is proportional to the square of its width \\(w\\). When \\(w={x1|int}\\), \\(A={y1|int}\\). Find \\(A\\) when \\(w={x2|int}\\)."
+                "stem": "The area \\(A\\) of a design is proportional to the square of its width \\(w\\). When \\(w={x1|int}\\), \\(A={y1|int}\\). Find \\(A\\) when \\(w={x2|int}\\). Give your answer correct to 3 significant figures."
             },
             {
                 "id": "vary",
-                "stem": "\\(y\\) varies directly as the square of \\(x\\), and \\(y={y1|int}\\) when \\(x={x1|int}\\). Calculate \\(y\\) when \\(x={x2|int}\\)."
+                "stem": "\\(y\\) varies directly as the square of \\(x\\), and \\(y={y1|int}\\) when \\(x={x1|int}\\). Calculate \\(y\\) when \\(x={x2|int}\\). Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {
@@ -134,7 +134,7 @@
             "y1": 9,
             "x2": 6
         },
-        "stem": "\\(y\\) is inversely proportional to \\(x\\). When \\(x={x1|int}\\), \\(y={y1|int}\\). Find \\(y\\) when \\(x={x2|int}\\).",
+        "stem": "\\(y\\) is inversely proportional to \\(x\\). When \\(x={x1|int}\\), \\(y={y1|int}\\). Find \\(y\\) when \\(x={x2|int}\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "K/x2",
             "format": "{A|sf3z}",
@@ -166,11 +166,11 @@
             },
             {
                 "id": "vary",
-                "stem": "\\(y\\) varies inversely as \\(x\\), and \\(y={y1|int}\\) when \\(x={x1|int}\\). Calculate \\(y\\) when \\(x={x2|int}\\)."
+                "stem": "\\(y\\) varies inversely as \\(x\\), and \\(y={y1|int}\\) when \\(x={x1|int}\\). Calculate \\(y\\) when \\(x={x2|int}\\). Give your answer correct to 3 significant figures."
             },
             {
                 "id": "pair",
-                "stem": "Given that \\(y\\) is inversely proportional to \\(x\\) and that \\(y={y1|int}\\) when \\(x={x1|int}\\), find the value of \\(y\\) when \\(x={x2|int}\\)."
+                "stem": "Given that \\(y\\) is inversely proportional to \\(x\\) and that \\(y={y1|int}\\) when \\(x={x1|int}\\), find the value of \\(y\\) when \\(x={x2|int}\\). Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {
@@ -230,7 +230,7 @@
             "y1": 5,
             "x2": 5
         },
-        "stem": "\\(y\\) is inversely proportional to the square of \\(x\\). When \\(x={x1|int}\\), \\(y={y1|int}\\). Find \\(y\\) when \\(x={x2|int}\\).",
+        "stem": "\\(y\\) is inversely proportional to the square of \\(x\\). When \\(x={x1|int}\\), \\(y={y1|int}\\). Find \\(y\\) when \\(x={x2|int}\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "K/(x2*x2)",
             "format": "{A|sf3z}",
@@ -262,11 +262,11 @@
             },
             {
                 "id": "light",
-                "stem": "The brightness \\(y\\) of a lamp is inversely proportional to the square of the distance \\(x\\) from the lamp. When \\(x={x1|int}\\), \\(y={y1|int}\\). Find \\(y\\) when \\(x={x2|int}\\)."
+                "stem": "The brightness \\(y\\) of a lamp is inversely proportional to the square of the distance \\(x\\) from the lamp. When \\(x={x1|int}\\), \\(y={y1|int}\\). Find \\(y\\) when \\(x={x2|int}\\). Give your answer correct to 3 significant figures."
             },
             {
                 "id": "vary",
-                "stem": "\\(y\\) varies inversely as \\(x^2\\). Given that \\(y={y1|int}\\) when \\(x={x1|int}\\), calculate \\(y\\) when \\(x={x2|int}\\)."
+                "stem": "\\(y\\) varies inversely as \\(x^2\\). Given that \\(y={y1|int}\\) when \\(x={x1|int}\\), calculate \\(y\\) when \\(x={x2|int}\\). Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {

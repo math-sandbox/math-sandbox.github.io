@@ -40,7 +40,7 @@
             "m": 5,
             "b": 3
         },
-        "stem": "A random sample of \\({n|int}\\) values of \\(X\\) gives \\(\\sum x={Sx|int}\\) and \\(\\sum x^2={Sxx|int}\\). Find an unbiased estimate of the population variance of \\(X\\).",
+        "stem": "A random sample of \\({n|int}\\) values of \\(X\\) gives \\(\\sum x={Sx|int}\\) and \\(\\sum x^2={Sxx|int}\\). Find an unbiased estimate of the population variance of \\(X\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "n/n1*(Sxx/n-(Sx/n)*(Sx/n))",
             "format": "{A|sf3z}",
@@ -72,11 +72,11 @@
             },
             {
                 "id": "heights",
-                "stem": "The heights \\(x\\) cm of a random sample of \\({n|int}\\) plants give \\(\\sum x={Sx|int}\\) and \\(\\sum x^2={Sxx|int}\\). Calculate an unbiased estimate of the variance of the heights of all such plants."
+                "stem": "The heights \\(x\\) cm of a random sample of \\({n|int}\\) plants give \\(\\sum x={Sx|int}\\) and \\(\\sum x^2={Sxx|int}\\). Calculate an unbiased estimate of the variance of the heights of all such plants. Give your answer correct to 3 significant figures."
             },
             {
                 "id": "est",
-                "stem": "From a random sample of size \\({n|int}\\), \\(\\sum x={Sx|int}\\) and \\(\\sum x^2={Sxx|int}\\). Find the unbiased estimate of \\(\\sigma^2\\)."
+                "stem": "From a random sample of size \\({n|int}\\), \\(\\sum x={Sx|int}\\) and \\(\\sum x^2={Sxx|int}\\). Find the unbiased estimate of \\(\\sigma^2\\). Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {
@@ -135,7 +135,7 @@
             "n": 40,
             "s": 24
         },
-        "stem": "A random sample of \\({n|int}\\) values of \\(X\\) gives \\(\\sum(x-{a|int})={s|int}\\). Find an unbiased estimate of the population mean of \\(X\\).",
+        "stem": "A random sample of \\({n|int}\\) values of \\(X\\) gives \\(\\sum(x-{a|int})={s|int}\\). Find an unbiased estimate of the population mean of \\(X\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "a+s/n",
             "format": "{A|sf3z}",
@@ -167,11 +167,11 @@
             },
             {
                 "id": "time",
-                "stem": "The times \\(x\\) minutes of \\({n|int}\\) randomly chosen journeys satisfy \\(\\sum(x-{a|int})={s|int}\\). Find an unbiased estimate of the mean journey time."
+                "stem": "The times \\(x\\) minutes of \\({n|int}\\) randomly chosen journeys satisfy \\(\\sum(x-{a|int})={s|int}\\). Find an unbiased estimate of the mean journey time. Give your answer correct to 3 significant figures."
             },
             {
                 "id": "coded",
-                "stem": "For a random sample of size \\({n|int}\\), \\(\\sum(x-{a|int})={s|int}\\). Calculate the unbiased estimate of \\(\\mu\\)."
+                "stem": "For a random sample of size \\({n|int}\\), \\(\\sum(x-{a|int})={s|int}\\). Calculate the unbiased estimate of \\(\\mu\\). Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {

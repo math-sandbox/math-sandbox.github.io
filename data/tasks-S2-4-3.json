@@ -174,7 +174,7 @@
   "original": {
    "a": 2
   },
-  "stem": "The continuous random variable \\(X\\) has probability density function \\(\\mathrm{f}(x)=\\dfrac{3x^2}{{a3|int}}\\) for \\(0\\le x\\le{a|int}\\), and \\(\\mathrm{f}(x)=0\\) otherwise. Find \\(\\mathrm{E}(X)\\).",
+  "stem": "The continuous random variable \\(X\\) has probability density function \\(\\mathrm{f}(x)=\\dfrac{3x^2}{{a3|int}}\\) for \\(0\\le x\\le{a|int}\\), and \\(\\mathrm{f}(x)=0\\) otherwise. Find \\(\\mathrm{E}(X)\\). Give your answer correct to 3 significant figures.",
   "answer": {
    "expression": "3*a/4",
    "format": "{E|sf3z}",
@@ -214,12 +214,12 @@
    },
    {
     "id": "time",
-    "stem": "The time \\(X\\) minutes has probability density function \\(\\mathrm{f}(x)=\\dfrac{3x^2}{{a3|int}}\\) for \\(0\\le x\\le{a|int}\\), and \\(\\mathrm{f}(x)=0\\) otherwise. Find \\(\\mathrm{E}(X)\\).",
+    "stem": "The time \\(X\\) minutes has probability density function \\(\\mathrm{f}(x)=\\dfrac{3x^2}{{a3|int}}\\) for \\(0\\le x\\le{a|int}\\), and \\(\\mathrm{f}(x)=0\\) otherwise. Find \\(\\mathrm{E}(X)\\). Give your answer correct to 3 significant figures.",
     "note": "time"
    },
    {
     "id": "length",
-    "stem": "The length \\(X\\) m has probability density function \\(\\mathrm{f}(x)=\\dfrac{3x^2}{{a3|int}}\\) for \\(0\\le x\\le{a|int}\\), and \\(\\mathrm{f}(x)=0\\) otherwise. Find \\(\\mathrm{E}(X)\\).",
+    "stem": "The length \\(X\\) m has probability density function \\(\\mathrm{f}(x)=\\dfrac{3x^2}{{a3|int}}\\) for \\(0\\le x\\le{a|int}\\), and \\(\\mathrm{f}(x)=0\\) otherwise. Find \\(\\mathrm{E}(X)\\). Give your answer correct to 3 significant figures.",
     "note": "length"
    }
   ]
@@ -248,7 +248,7 @@
   "original": {
    "a": 2
   },
-  "stem": "The continuous random variable \\(X\\) has probability density function \\(\\mathrm{f}(x)=\\dfrac{3x^2}{{a3|int}}\\) for \\(0\\le x\\le{a|int}\\), and \\(\\mathrm{f}(x)=0\\) otherwise. Find \\(\\mathrm{Var}(X)\\).",
+  "stem": "The continuous random variable \\(X\\) has probability density function \\(\\mathrm{f}(x)=\\dfrac{3x^2}{{a3|int}}\\) for \\(0\\le x\\le{a|int}\\), and \\(\\mathrm{f}(x)=0\\) otherwise. Find \\(\\mathrm{Var}(X)\\). Give your answer correct to 3 significant figures.",
   "answer": {
    "expression": "3*a*a/80",
    "format": "{E|sf3z}",
@@ -288,12 +288,12 @@
    },
    {
     "id": "time",
-    "stem": "The time \\(X\\) minutes has probability density function \\(\\mathrm{f}(x)=\\dfrac{3x^2}{{a3|int}}\\) for \\(0\\le x\\le{a|int}\\), and \\(\\mathrm{f}(x)=0\\) otherwise. Find \\(\\mathrm{Var}(X)\\).",
+    "stem": "The time \\(X\\) minutes has probability density function \\(\\mathrm{f}(x)=\\dfrac{3x^2}{{a3|int}}\\) for \\(0\\le x\\le{a|int}\\), and \\(\\mathrm{f}(x)=0\\) otherwise. Find \\(\\mathrm{Var}(X)\\). Give your answer correct to 3 significant figures.",
     "note": "time"
    },
    {
     "id": "length",
-    "stem": "The length \\(X\\) m has probability density function \\(\\mathrm{f}(x)=\\dfrac{3x^2}{{a3|int}}\\) for \\(0\\le x\\le{a|int}\\), and \\(\\mathrm{f}(x)=0\\) otherwise. Find \\(\\mathrm{Var}(X)\\).",
+    "stem": "The length \\(X\\) m has probability density function \\(\\mathrm{f}(x)=\\dfrac{3x^2}{{a3|int}}\\) for \\(0\\le x\\le{a|int}\\), and \\(\\mathrm{f}(x)=0\\) otherwise. Find \\(\\mathrm{Var}(X)\\). Give your answer correct to 3 significant figures.",
     "note": "length"
    }
   ]

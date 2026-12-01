@@ -1,0 +1,285 @@
+[
+    {
+        "id": "IGCSE-1.2-QC1-gen",
+        "section": "IGCSE-1.2",
+        "kind": "generated",
+        "title": "Counting multiples in a range",
+        "marks": 3,
+        "source": "Theory IGCSE-1.2 Quick check 1",
+        "params": [
+            {
+                "name": "k",
+                "min": 3,
+                "max": 13,
+                "step": 1
+            },
+            {
+                "name": "lo",
+                "min": 20,
+                "max": 90,
+                "step": 1
+            },
+            {
+                "name": "w",
+                "min": 30,
+                "max": 120,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "U": "lo+w",
+            "F": "k*math.floor(lo/k)+k",
+            "G": "k*math.floor((lo+w-1)/k)",
+            "A": "(k*math.floor((lo+w-1)/k)-(k*math.floor(lo/k)+k))/k+1"
+        },
+        "constraints": [
+            "lo%k!=0",
+            "(lo+w)%k!=0",
+            "k*math.floor((lo+w-1)/k)>=k*math.floor(lo/k)+2*k"
+        ],
+        "original": {
+            "k": 7,
+            "lo": 50,
+            "w": 50
+        },
+        "stem": "How many multiples of {k|int} are greater than {lo|int} and less than {U|int}?",
+        "answer": {
+            "expression": "(G-F)/k+1",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "F",
+                "text_tex": "First multiple greater than {lo|int}: \\({F|int}\\)",
+                "result": "k*math.floor(lo/k)+k",
+                "format": "int",
+                "mark": "M1",
+                "note": "Divide the lower limit by the number and go up to the next whole number."
+            },
+            {
+                "name": "G",
+                "text_tex": "Last multiple less than {U|int}: \\({G|int}\\)",
+                "result": "k*math.floor((lo+w-1)/k)",
+                "format": "int",
+                "mark": "M1",
+                "note": "Divide the upper limit by the number and go down to a whole number."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\(\\dfrac{{{G|int}-{F|int}}}{{{k|int}}}+1={A|int}\\)",
+                "result": "(G-F)/k+1",
+                "format": "int",
+                "mark": "A1",
+                "note": "Count the steps between the first and last multiple and add 1."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: multiples of 7 between 50 and 100, answer 7"
+            },
+            {
+                "id": "seats",
+                "stem": "In a theatre, every seat whose number is a multiple of {k|int} has a gift. How many seats numbered from {lo|int} to {U|int} have a gift?"
+            },
+            {
+                "id": "table",
+                "stem": "Count the numbers in the {k|int} times table that lie between {lo|int} and {U|int}."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-1.2"
+            ],
+            "topic": "Review of number concepts",
+            "chapter": "IGCSE-1",
+            "marks": 3,
+            "difficulty": "medium",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-1-2.json",
+                "locator": "IGCSE-1.2-QC1-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-1.2-QC2-gen",
+        "section": "IGCSE-1.2",
+        "kind": "generated",
+        "title": "Greatest equal length (HCF)",
+        "marks": 2,
+        "source": "Theory IGCSE-1.2 Quick check 2",
+        "params": [
+            {
+                "name": "h",
+                "min": 2,
+                "max": 15,
+                "step": 1
+            },
+            {
+                "name": "j",
+                "min": 0,
+                "max": 9,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "a": "h*[[2,3],[3,4],[2,5],[3,5],[4,5],[2,7],[3,7],[5,6],[4,7],[5,7]][j][0]",
+            "b": "h*[[2,3],[3,4],[2,5],[3,5],[4,5],[2,7],[3,7],[5,6],[4,7],[5,7]][j][1]",
+            "A": "h"
+        },
+        "constraints": [],
+        "original": {
+            "h": 12,
+            "j": 4
+        },
+        "stem": "Two lengths of rope are {a|int} m and {b|int} m long. Both are cut into pieces that all have the same length, with no rope left over. Find the greatest possible length of each piece.",
+        "answer": {
+            "expression": "h",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "T",
+                "text_tex": "Pieces must divide both lengths exactly, so find the HCF of {a|int} and {b|int}",
+                "result": "a",
+                "format": "int",
+                "mark": "M1",
+                "note": "Sharing into the largest equal parts is an HCF problem."
+            },
+            {
+                "name": "A",
+                "text_tex": "HCF \\(={A|int}\\), so each piece is {A|int} m",
+                "result": "h",
+                "format": "int",
+                "mark": "A1",
+                "note": "List the factors of both numbers and pick the highest common one."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: ropes 48 m and 60 m, pieces of 12 m"
+            },
+            {
+                "id": "pens",
+                "stem": "A teacher has {a|int} pens and {b|int} pencils. She makes identical packs that use all of the pens and pencils. What is the largest number of packs she can make?"
+            },
+            {
+                "id": "tiles",
+                "stem": "A rectangular floor measures {a|int} cm by {b|int} cm. It is covered exactly with square tiles, with no cutting. Find the largest possible side length of a tile, in centimetres."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-1.2"
+            ],
+            "topic": "Review of number concepts",
+            "chapter": "IGCSE-1",
+            "marks": 2,
+            "difficulty": "medium",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-1-2.json",
+                "locator": "IGCSE-1.2-QC2-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-1.2-QC3-gen",
+        "section": "IGCSE-1.2",
+        "kind": "generated",
+        "title": "Next time together (LCM)",
+        "marks": 2,
+        "source": "Theory IGCSE-1.2 Quick check 3",
+        "params": [
+            {
+                "name": "h",
+                "min": 1,
+                "max": 6,
+                "step": 1
+            },
+            {
+                "name": "j",
+                "min": 0,
+                "max": 9,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "a": "h*[[2,3],[3,4],[2,5],[3,5],[4,5],[2,7],[3,7],[5,6],[4,7],[5,7]][j][0]",
+            "b": "h*[[2,3],[3,4],[2,5],[3,5],[4,5],[2,7],[3,7],[5,6],[4,7],[5,7]][j][1]",
+            "A": "h*[[2,3],[3,4],[2,5],[3,5],[4,5],[2,7],[3,7],[5,6],[4,7],[5,7]][j][0]*[[2,3],[3,4],[2,5],[3,5],[4,5],[2,7],[3,7],[5,6],[4,7],[5,7]][j][1]"
+        },
+        "constraints": [
+            "h*[[2,3],[3,4],[2,5],[3,5],[4,5],[2,7],[3,7],[5,6],[4,7],[5,7]][j][0]>=4"
+        ],
+        "original": {
+            "h": 2,
+            "j": 8
+        },
+        "stem": "Two lights flash at the same moment. One flashes every {a|int} seconds and the other every {b|int} seconds. After how many seconds do they next flash at the same moment?",
+        "answer": {
+            "expression": "a*b/h",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "T",
+                "text_tex": "They flash together at common multiples, so find the LCM of {a|int} and {b|int}",
+                "result": "b",
+                "format": "int",
+                "mark": "M1",
+                "note": "Repeating events that happen together again is an LCM problem."
+            },
+            {
+                "name": "A",
+                "text_tex": "LCM \\(={A|int}\\), so after {A|int} seconds",
+                "result": "a*b/h",
+                "format": "int",
+                "mark": "A1",
+                "note": "List multiples of the larger number until one is also a multiple of the smaller number."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 8 and 14 seconds, next together after 56 seconds"
+            },
+            {
+                "id": "run",
+                "stem": "Two runners start together at the start line of a track. One completes a lap every {a|int} minutes and the other every {b|int} minutes. After how many minutes are they next at the start line together?"
+            },
+            {
+                "id": "buses",
+                "stem": "Bus A leaves a station every {a|int} minutes and bus B every {b|int} minutes. They both leave at 08:00. How many minutes later do they next leave together?"
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-1.2"
+            ],
+            "topic": "Review of number concepts",
+            "chapter": "IGCSE-1",
+            "marks": 2,
+            "difficulty": "medium",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-1-2.json",
+                "locator": "IGCSE-1.2-QC3-gen"
+            }
+        }
+    }
+]

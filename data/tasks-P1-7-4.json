@@ -127,7 +127,7 @@
             "a": 4,
             "c": 2
         },
-        "stem": "Given that \\(y=\\dfrac{{a|int}}{x}\\), find the value of \\(\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}\\) when \\(x={c|int}\\).",
+        "stem": "Given that \\(y=\\dfrac{{a|int}}{x}\\), find the value of \\(\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}\\) when \\(x={c|int}\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "k/(c*c*c)",
             "format": "{A|sf3z}",
@@ -159,11 +159,11 @@
             },
             {
                 "id": "rec",
-                "stem": "A curve has equation \\(y=\\dfrac{{a|int}}{x}\\). Find \\(\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}\\) at the point where \\(x={c|int}\\)."
+                "stem": "A curve has equation \\(y=\\dfrac{{a|int}}{x}\\). Find \\(\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}\\) at the point where \\(x={c|int}\\). Give your answer correct to 3 significant figures."
             },
             {
                 "id": "ff",
-                "stem": "\\(f(x)=\\dfrac{{a|int}}{x}\\). Find \\(f''({c|int})\\)."
+                "stem": "\\(f(x)=\\dfrac{{a|int}}{x}\\). Find \\(f''({c|int})\\). Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {
@@ -217,7 +217,7 @@
             "a": 8,
             "k": 2
         },
-        "stem": "Given that \\(y={a|int}\\sqrt{x}\\), find the value of \\(\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}\\) when \\(x={x0|int}\\).",
+        "stem": "Given that \\(y={a|int}\\sqrt{x}\\), find the value of \\(\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}\\) when \\(x={x0|int}\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "-q/(k*k*k)",
             "format": "{A|sf3z}",
@@ -249,11 +249,11 @@
             },
             {
                 "id": "root",
-                "stem": "A curve has equation \\(y={a|int}\\sqrt{x}\\). Find \\(\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}\\) when \\(x={x0|int}\\)."
+                "stem": "A curve has equation \\(y={a|int}\\sqrt{x}\\). Find \\(\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}\\) when \\(x={x0|int}\\). Give your answer correct to 3 significant figures."
             },
             {
                 "id": "ff",
-                "stem": "\\(f(x)={a|int}\\sqrt{x}\\). Evaluate \\(f''({x0|int})\\)."
+                "stem": "\\(f(x)={a|int}\\sqrt{x}\\). Evaluate \\(f''({x0|int})\\). Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {

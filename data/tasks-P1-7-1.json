@@ -142,7 +142,7 @@
             "k": 3,
             "b": 2
         },
-        "stem": "A curve has equation \\(y={a|int}\\sqrt{x}+{b|int}x^2\\). Find the gradient of the curve at the point where \\(x={x0|int}\\).",
+        "stem": "A curve has equation \\(y={a|int}\\sqrt{x}+{b|int}x^2\\). Find the gradient of the curve at the point where \\(x={x0|int}\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "a/(2*k)+2*b*x0",
             "format": "{A|sf3z}",
@@ -174,11 +174,11 @@
             },
             {
                 "id": "dydx",
-                "stem": "Given \\(y={a|int}\\sqrt{x}+{b|int}x^2\\), find \\(\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}\\) when \\(x={x0|int}\\)."
+                "stem": "Given \\(y={a|int}\\sqrt{x}+{b|int}x^2\\), find \\(\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}\\) when \\(x={x0|int}\\). Give your answer correct to 3 significant figures."
             },
             {
                 "id": "pt",
-                "stem": "Find the gradient of \\(y={a|int}\\sqrt{x}+{b|int}x^2\\) at \\(x={x0|int}\\)."
+                "stem": "Find the gradient of \\(y={a|int}\\sqrt{x}+{b|int}x^2\\) at \\(x={x0|int}\\). Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {

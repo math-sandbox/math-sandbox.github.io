@@ -189,7 +189,7 @@
    "b": 3,
    "k": 2
   },
-  "stem": "Find the \\(x\\)-coordinate of the stationary point of the curve \\(y=({a|int}x-{b|int})\\mathrm{{e}}^{{{k|int}x}}\\).",
+  "stem": "Find the \\(x\\)-coordinate of the stationary point of the curve \\(y=({a|int}x-{b|int})\\mathrm{{e}}^{{{k|int}x}}\\). Give your answer correct to 2 decimal places.",
   "answer": {
    "expression": "(k*b-a)/(k*a)",
    "format": "{X|num}",
@@ -236,7 +236,7 @@
    },
    {
     "id": "turning",
-    "stem": "The curve \\(y=({a|int}x-{b|int})\\mathrm{{e}}^{{{k|int}x}}\\) has one turning point. Find its \\(x\\)-coordinate.",
+    "stem": "The curve \\(y=({a|int}x-{b|int})\\mathrm{{e}}^{{{k|int}x}}\\) has one turning point. Find its \\(x\\)-coordinate. Give your answer correct to 2 decimal places.",
     "params": [
      {
       "name": "a",
@@ -260,7 +260,7 @@
    },
    {
     "id": "gradient-zero",
-    "stem": "Find the value of \\(x\\) for which the gradient of the curve \\(y=({a|int}x-{b|int})\\mathrm{{e}}^{{{k|int}x}}\\) is zero.",
+    "stem": "Find the value of \\(x\\) for which the gradient of the curve \\(y=({a|int}x-{b|int})\\mathrm{{e}}^{{{k|int}x}}\\) is zero. Give your answer correct to 2 decimal places.",
     "params": [
      {
       "name": "a",
@@ -315,7 +315,7 @@
    "n": 2,
    "k": 2
   },
-  "stem": "The curve \\(y=x^{{{n|int}}}\\mathrm{{e}}^{{-{k|int}x}}\\) has a stationary point with \\(x\\neq0\\). Find its \\(x\\)-coordinate.",
+  "stem": "The curve \\(y=x^{{{n|int}}}\\mathrm{{e}}^{{-{k|int}x}}\\) has a stationary point with \\(x\\neq0\\). Find its \\(x\\)-coordinate. Give your answer correct to 2 decimal places.",
   "answer": {
    "expression": "n/k",
    "format": "{X|num}",
@@ -354,7 +354,7 @@
    },
    {
     "id": "maximum",
-    "stem": "The curve \\(y=x^{{{n|int}}}\\mathrm{{e}}^{{-{k|int}x}}\\) has a maximum point for \\(x>0\\). Find its \\(x\\)-coordinate.",
+    "stem": "The curve \\(y=x^{{{n|int}}}\\mathrm{{e}}^{{-{k|int}x}}\\) has a maximum point for \\(x>0\\). Find its \\(x\\)-coordinate. Give your answer correct to 2 decimal places.",
     "params": [
      {
       "name": "n",
@@ -372,7 +372,7 @@
    },
    {
     "id": "gradient-zero",
-    "stem": "Find the positive value of \\(x\\) for which the gradient of \\(y=x^{{{n|int}}}\\mathrm{{e}}^{{-{k|int}x}}\\) is zero.",
+    "stem": "Find the positive value of \\(x\\) for which the gradient of \\(y=x^{{{n|int}}}\\mathrm{{e}}^{{-{k|int}x}}\\) is zero. Give your answer correct to 2 decimal places.",
     "params": [
      {
       "name": "n",

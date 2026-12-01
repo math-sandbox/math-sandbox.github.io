@@ -45,7 +45,7 @@
       "s": 1,
       "y0": 7
     },
-    "stem": "A curve has gradient \\(\\frac{\\mathrm{d}y}{\\mathrm{d}x}={k|int}\\mathrm{e}^{{a|int}x}\\) and passes through the point \\((0,\\,{y0|int})\\). The equation of the curve is \\(y=p\\mathrm{e}^{{a|int}x}+c\\). Find the value of the constant \\(c\\).",
+    "stem": "A curve has gradient \\(\\frac{\\mathrm{d}y}{\\mathrm{d}x}={k|int}\\mathrm{e}^{{a|int}x}\\) and passes through the point \\((0,\\,{y0|int})\\). The equation of the curve is \\(y=p\\mathrm{e}^{{a|int}x}+c\\). Find the value of the constant \\(c\\). Give your answer as an exact decimal.",
     "answer": {
       "expression": "y0-k/a",
       "format": "{c|raw}",
@@ -84,7 +84,7 @@
       },
       {
         "id": "quantity",
-        "stem": "A quantity \\(V\\) changes with time \\(t\\) so that \\(\\frac{\\mathrm{d}V}{\\mathrm{d}t}={k|int}\\mathrm{e}^{{a|int}t}\\), and \\(V={y0|int}\\) when \\(t=0\\). Writing \\(V=p\\mathrm{e}^{{a|int}t}+c\\), find the value of the constant \\(c\\).",
+        "stem": "A quantity \\(V\\) changes with time \\(t\\) so that \\(\\frac{\\mathrm{d}V}{\\mathrm{d}t}={k|int}\\mathrm{e}^{{a|int}t}\\), and \\(V={y0|int}\\) when \\(t=0\\). Writing \\(V=p\\mathrm{e}^{{a|int}t}+c\\), find the value of the constant \\(c\\). Give your answer as an exact decimal.",
         "params": [
           {
             "name": "k",
@@ -118,7 +118,7 @@
       },
       {
         "id": "function",
-        "stem": "A function f is such that \\(\\mathrm{f}'(x)={k|int}\\mathrm{e}^{{a|int}x}\\) and \\(\\mathrm{f}(0)={y0|int}\\). Writing \\(\\mathrm{f}(x)=p\\mathrm{e}^{{a|int}x}+c\\), find the value of the constant \\(c\\).",
+        "stem": "A function f is such that \\(\\mathrm{f}'(x)={k|int}\\mathrm{e}^{{a|int}x}\\) and \\(\\mathrm{f}(0)={y0|int}\\). Writing \\(\\mathrm{f}(x)=p\\mathrm{e}^{{a|int}x}+c\\), find the value of the constant \\(c\\). Give your answer as an exact decimal.",
         "step_text": {
           "p1": "\\(\\mathrm{f}(x)={q|raw}\\mathrm{e}^{{a|int}x}+c\\)",
           "m1": "\\(\\mathrm{f}(0)={q|raw}+c={y0|int}\\)"

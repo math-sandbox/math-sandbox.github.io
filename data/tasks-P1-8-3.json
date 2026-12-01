@@ -141,7 +141,7 @@
             },
             {
                 "id": "box",
-                "stem": "Squares of side \\(x\\) cm are removed from the corners of a \\({L|int}\\) cm by \\({L|int}\\) cm square of cardboard, and the remaining flaps are turned up to form an open box. Use differentiation to find the largest volume."
+                "stem": "Squares of side \\(x\\) cm are removed from the corners of a square of cardboard measuring \\({L|int}\\) cm by \\({L|int}\\) cm, and the remaining flaps are turned up to form an open box. Use differentiation to find the largest volume."
             }
         ],
         "tags": {

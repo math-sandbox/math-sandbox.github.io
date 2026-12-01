@@ -39,7 +39,7 @@
             "b": 3,
             "r": 2
         },
-        "stem": "The complex number \\(z\\) satisfies \\(\\lvert z-({a|int}+{b|int}\\mathrm{i})\\rvert ={r|int}\\). Find the least value of \\(\\lvert z\\rvert \\).",
+        "stem": "The complex number \\(z\\) satisfies \\(\\lvert z-({a|int}+{b|int}\\mathrm{i})\\rvert ={r|int}\\). Find the least value of \\(\\lvert z\\rvert \\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "math.pow(s,0.5)-r",
             "format": "{A|sf3z}",
@@ -71,11 +71,11 @@
             },
             {
                 "id": "circle",
-                "stem": "On an Argand diagram, the locus of \\(z\\) is given by \\(\\lvert z-({a|int}+{b|int}\\mathrm{i})\\rvert ={r|int}\\). Find the least distance of a point on the locus from the origin."
+                "stem": "On an Argand diagram, the locus of \\(z\\) is given by \\(\\lvert z-({a|int}+{b|int}\\mathrm{i})\\rvert ={r|int}\\). Find the least distance of a point on the locus from the origin. Give your answer correct to 3 significant figures."
             },
             {
                 "id": "sketch",
-                "stem": "Sketch the locus \\(\\lvert z-({a|int}+{b|int}\\mathrm{i})\\rvert ={r|int}\\) and hence find the minimum value of \\(\\lvert z\\rvert \\) for points on it."
+                "stem": "Sketch the locus \\(\\lvert z-({a|int}+{b|int}\\mathrm{i})\\rvert ={r|int}\\) and hence find the minimum value of \\(\\lvert z\\rvert \\) for points on it. Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {
@@ -135,7 +135,7 @@
             "b": 8,
             "r": 3
         },
-        "stem": "The complex number \\(z\\) satisfies \\(\\lvert z-({a|int}+{b|int}\\mathrm{i})\\rvert ={r|int}\\). Find the greatest value of \\(\\lvert z\\rvert \\).",
+        "stem": "The complex number \\(z\\) satisfies \\(\\lvert z-({a|int}+{b|int}\\mathrm{i})\\rvert ={r|int}\\). Find the greatest value of \\(\\lvert z\\rvert \\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "math.pow(s,0.5)+r",
             "format": "{A|sf3z}",
@@ -167,11 +167,11 @@
             },
             {
                 "id": "circle",
-                "stem": "Find the greatest distance from the origin of a point on the locus \\(\\lvert z-({a|int}+{b|int}\\mathrm{i})\\rvert ={r|int}\\)."
+                "stem": "Find the greatest distance from the origin of a point on the locus \\(\\lvert z-({a|int}+{b|int}\\mathrm{i})\\rvert ={r|int}\\). Give your answer correct to 3 significant figures."
             },
             {
                 "id": "max",
-                "stem": "For complex numbers \\(z\\) with \\(\\lvert z-({a|int}+{b|int}\\mathrm{i})\\rvert ={r|int}\\), find the maximum value of \\(\\lvert z\\rvert \\)."
+                "stem": "For complex numbers \\(z\\) with \\(\\lvert z-({a|int}+{b|int}\\mathrm{i})\\rvert ={r|int}\\), find the maximum value of \\(\\lvert z\\rvert \\). Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {
@@ -243,7 +243,7 @@
             "e": 2,
             "d": 4
         },
-        "stem": "The locus of \\(z\\) is given by \\(\\lvert z-({a|int}+{b|int}\\mathrm{i})\\rvert =\\lvert z-({c|int}+{d|int}\\mathrm{i})\\rvert \\). Find the real number \\(x\\) such that \\(z=x\\) lies on the locus.",
+        "stem": "The locus of \\(z\\) is given by \\(\\lvert z-({a|int}+{b|int}\\mathrm{i})\\rvert =\\lvert z-({c|int}+{d|int}\\mathrm{i})\\rvert \\). Find the real number \\(x\\) such that \\(z=x\\) lies on the locus. Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "nm/ca2",
             "format": "{A|sf3z}",
@@ -283,11 +283,11 @@
             },
             {
                 "id": "bisector",
-                "stem": "The perpendicular bisector of the points representing \\({a|int}+{b|int}\\mathrm{i}\\) and \\({c|int}+{d|int}\\mathrm{i}\\) on an Argand diagram meets the real axis at \\(P\\). Find the real number represented by \\(P\\)."
+                "stem": "The perpendicular bisector of the points representing \\({a|int}+{b|int}\\mathrm{i}\\) and \\({c|int}+{d|int}\\mathrm{i}\\) on an Argand diagram meets the real axis at \\(P\\). Find the real number represented by \\(P\\). Give your answer correct to 3 significant figures."
             },
             {
                 "id": "equal",
-                "stem": "Find the real value of \\(z\\) for which \\(\\lvert z-({a|int}+{b|int}\\mathrm{i})\\rvert =\\lvert z-({c|int}+{d|int}\\mathrm{i})\\rvert \\)."
+                "stem": "Find the real value of \\(z\\) for which \\(\\lvert z-({a|int}+{b|int}\\mathrm{i})\\rvert =\\lvert z-({c|int}+{d|int}\\mathrm{i})\\rvert \\). Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {

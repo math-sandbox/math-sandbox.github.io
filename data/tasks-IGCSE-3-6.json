@@ -1,0 +1,269 @@
+[
+    {
+        "id": "IGCSE-3.6-QC1-gen",
+        "section": "IGCSE-3.6",
+        "kind": "generated",
+        "title": "Greatest possible third side",
+        "marks": 2,
+        "source": "Theory IGCSE-3.6 Quick check 1",
+        "params": [
+            {
+                "name": "a",
+                "min": 2,
+                "max": 12,
+                "step": 1
+            },
+            {
+                "name": "b",
+                "min": 3,
+                "max": 15,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "T": "a+b",
+            "A": "a+b-1"
+        },
+        "constraints": [
+            "a<b"
+        ],
+        "original": {
+            "a": 5,
+            "b": 8
+        },
+        "stem": "Two sides of a triangle are {a|int} cm and {b|int} cm. The third side is a whole number of centimetres. Find the greatest possible length of the third side.",
+        "answer": {
+            "expression": "a+b-1",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "T",
+                "text_tex": "For the arcs to cross, the third side must be less than \\({a|int}+{b|int}={T|int}\\) cm",
+                "result": "a+b",
+                "format": "int",
+                "mark": "M1",
+                "note": "The two shorter sides must add up to more than the longest side."
+            },
+            {
+                "name": "A",
+                "text_tex": "Greatest whole number: \\({A|int}\\) cm",
+                "result": "a+b-1",
+                "format": "int",
+                "mark": "A1",
+                "note": "It must be strictly less than the sum."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 5 cm and 8 cm, greatest third side 12 cm"
+            },
+            {
+                "id": "sticks",
+                "stem": "Two sticks are {a|int} cm and {b|int} cm long. A third stick, a whole number of centimetres long, is used to make a triangle. Find the longest the third stick can be."
+            },
+            {
+                "id": "arcs",
+                "stem": "To construct a triangle, Ana draws a side and then arcs of radius {a|int} cm and {b|int} cm from its ends. The side she drew is a whole number of centimetres. What is the greatest length it can have for the arcs to cross?"
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-3.6"
+            ],
+            "topic": "Lines, angles and shapes",
+            "chapter": "IGCSE-3",
+            "marks": 2,
+            "difficulty": "medium",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-3-6.json",
+                "locator": "IGCSE-3.6-QC1-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-3.6-QC2-gen",
+        "section": "IGCSE-3.6",
+        "kind": "generated",
+        "title": "Perimeter of a constructed isosceles triangle",
+        "marks": 2,
+        "source": "Theory IGCSE-3.6 Quick check 2",
+        "params": [
+            {
+                "name": "bq",
+                "min": 20,
+                "max": 90,
+                "step": 1
+            },
+            {
+                "name": "sq",
+                "min": 25,
+                "max": 99,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "b": "bq/10",
+            "s": "sq/10",
+            "A": "(bq+2*sq)/10"
+        },
+        "constraints": [
+            "2*sq>bq",
+            "sq!=bq"
+        ],
+        "original": {
+            "bq": 40,
+            "sq": 65
+        },
+        "stem": "Lina constructs an isosceles triangle PQR with base \\(QR={b|raw}\\) cm and \\(PQ=PR={s|raw}\\) cm. Find its perimeter.",
+        "answer": {
+            "expression": "(bq+2*sq)/10",
+            "format": "{A|raw}",
+            "tolerance": 1e-06
+        },
+        "steps": [
+            {
+                "name": "E",
+                "text_tex": "Perimeter \\(={b|raw}+{s|raw}+{s|raw}\\)",
+                "result": "bq/10",
+                "format": "raw",
+                "mark": "M1",
+                "note": "Add all three sides; the two equal sides both count."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\(={A|raw}\\) cm",
+                "result": "(bq+2*sq)/10",
+                "format": "raw",
+                "mark": "A1",
+                "note": "Give the units."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: base 4 cm, equal sides 6.5 cm, perimeter 17 cm"
+            },
+            {
+                "id": "wire",
+                "stem": "A wire is bent into an isosceles triangle with base {b|raw} cm and two equal sides of {s|raw} cm. How long is the wire?"
+            },
+            {
+                "id": "frame",
+                "stem": "An isosceles triangle has two sides of {s|raw} cm and a base of {b|raw} cm. Find the total length of its sides."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-3.6"
+            ],
+            "topic": "Lines, angles and shapes",
+            "chapter": "IGCSE-3",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-3-6.json",
+                "locator": "IGCSE-3.6-QC2-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-3.6-QC3-gen",
+        "section": "IGCSE-3.6",
+        "kind": "generated",
+        "title": "Checking a construction with angles",
+        "marks": 2,
+        "source": "Theory IGCSE-3.6 Quick check 3",
+        "params": [
+            {
+                "name": "a",
+                "min": 30,
+                "max": 100,
+                "step": 1
+            },
+            {
+                "name": "b",
+                "min": 30,
+                "max": 100,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "T": "a+b",
+            "A": "180-a-b"
+        },
+        "constraints": [
+            "180-a-b>=15",
+            "a!=b"
+        ],
+        "original": {
+            "a": 58,
+            "b": 47
+        },
+        "stem": "Omar constructs a triangle and measures two of its angles as \\({a|int}^\\circ\\) and \\({b|int}^\\circ\\). What should the third angle measure, if his construction is accurate?",
+        "answer": {
+            "expression": "180-a-b",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "T",
+                "text_tex": "\\({a|int}^\\circ+{b|int}^\\circ={T|int}^\\circ\\)",
+                "result": "a+b",
+                "format": "int",
+                "mark": "M1",
+                "note": "Add the two measured angles."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\(180^\\circ-{T|int}^\\circ={A|int}^\\circ\\) (angle sum of a triangle)",
+                "result": "180-a-b",
+                "format": "int",
+                "mark": "A1",
+                "note": "The three angles add up to 180 degrees."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 58 and 47, third angle 75"
+            },
+            {
+                "id": "xyz",
+                "stem": "After constructing triangle XYZ, Mei measures angle \\(X={a|int}^\\circ\\) and angle \\(Y={b|int}^\\circ\\). Calculate the size angle Z should have."
+            },
+            {
+                "id": "logo",
+                "stem": "A logo is constructed as a triangle with two angles of \\({a|int}^\\circ\\) and \\({b|int}^\\circ\\). Find the third angle."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-3.6"
+            ],
+            "topic": "Lines, angles and shapes",
+            "chapter": "IGCSE-3",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-3-6.json",
+                "locator": "IGCSE-3.6-QC3-gen"
+            }
+        }
+    }
+]

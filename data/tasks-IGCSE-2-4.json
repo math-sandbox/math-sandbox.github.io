@@ -1,0 +1,470 @@
+[
+    {
+        "id": "IGCSE-2.4-QC1-gen",
+        "section": "IGCSE-2.4",
+        "kind": "generated",
+        "title": "Expanding a single bracket",
+        "marks": 2,
+        "source": "Theory IGCSE-2.4 Quick check 1",
+        "params": [
+            {
+                "name": "p",
+                "min": 2,
+                "max": 6,
+                "step": 1
+            },
+            {
+                "name": "q",
+                "min": 2,
+                "max": 6,
+                "step": 1
+            },
+            {
+                "name": "r",
+                "min": 1,
+                "max": 9,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "K": "p*q",
+            "N": "p*r",
+            "A": "-p*r"
+        },
+        "constraints": [],
+        "original": {
+            "p": 3,
+            "q": 2,
+            "r": 5
+        },
+        "stem": "Expand \\({p|int}x({q|int}x-{r|int})\\). Give your answer in the form \\(ax^2+bx\\) and write down \\(a\\) and \\(b\\).",
+        "answer": {
+            "parts": [
+                {
+                    "part": "a",
+                    "expression": "p*q",
+                    "format": "a = {K|int}",
+                    "accept_as": "integer"
+                },
+                {
+                    "part": "b",
+                    "expression": "-p*r",
+                    "format": "b = {A|int}",
+                    "accept_as": "integer"
+                }
+            ]
+        },
+        "steps": [
+            {
+                "name": "K",
+                "text_tex": "\\({p|int}x\\times{q|int}x={K|int}x^2\\)",
+                "result": "p*q",
+                "format": "int",
+                "mark": "M1",
+                "note": "Multiply the first term inside by the term outside."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\({p|int}x\\times(-{r|int})=-{N|int}x\\), so \\({K|int}x^2-{N|int}x\\)",
+                "result": "-p*r",
+                "format": "int",
+                "mark": "A1",
+                "note": "Then the second term, keeping the sign."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 6x^2 - 15x"
+            },
+            {
+                "id": "area",
+                "stem": "A rectangle has length \\(({q|int}x-{r|int})\\) cm and width \\({p|int}x\\) cm. Write its area in the form \\(ax^2+bx\\) and write down \\(a\\) and \\(b\\)."
+            },
+            {
+                "id": "remove",
+                "stem": "Remove the brackets from \\({p|int}x({q|int}x-{r|int})\\), writing the result as \\(ax^2+bx\\). State \\(a\\) and \\(b\\)."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-2.4"
+            ],
+            "topic": "Making sense of algebra",
+            "chapter": "IGCSE-2",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-2-4.json",
+                "locator": "IGCSE-2.4-QC1-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-2.4-QC2-gen",
+        "section": "IGCSE-2.4",
+        "kind": "generated",
+        "title": "Expand two brackets and add",
+        "marks": 3,
+        "source": "Theory IGCSE-2.4 Quick check 2",
+        "params": [
+            {
+                "name": "a",
+                "min": 2,
+                "max": 6,
+                "step": 1
+            },
+            {
+                "name": "b",
+                "min": 2,
+                "max": 6,
+                "step": 1
+            },
+            {
+                "name": "c",
+                "min": 1,
+                "max": 9,
+                "step": 1
+            },
+            {
+                "name": "d",
+                "min": 2,
+                "max": 6,
+                "step": 1
+            },
+            {
+                "name": "e",
+                "min": 1,
+                "max": 9,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "P": "a*b",
+            "Q": "a*c",
+            "R": "d*e",
+            "K": "a*b+d",
+            "A": "a*c-d*e"
+        },
+        "constraints": [
+            "a*c-d*e>0"
+        ],
+        "original": {
+            "a": 4,
+            "b": 3,
+            "c": 5,
+            "d": 2,
+            "e": 3
+        },
+        "stem": "Expand and simplify \\({a|int}({b|int}x+{c|int})+{d|int}(x-{e|int})\\). Give your answer in the form \\(kx+c\\) and write down \\(k\\) and \\(c\\).",
+        "answer": {
+            "parts": [
+                {
+                    "part": "k",
+                    "expression": "a*b+d",
+                    "format": "k = {K|int}",
+                    "accept_as": "integer"
+                },
+                {
+                    "part": "c",
+                    "expression": "a*c-d*e",
+                    "format": "c = {A|int}",
+                    "accept_as": "integer"
+                }
+            ]
+        },
+        "steps": [
+            {
+                "name": "E",
+                "text_tex": "\\({P|int}x+{Q|int}+{d|int}x-{R|int}\\)",
+                "result": "a*b",
+                "format": "int",
+                "mark": "M1",
+                "note": "Expand each bracket."
+            },
+            {
+                "name": "K",
+                "text_tex": "\\({P|int}x+{d|int}x={K|int}x\\)",
+                "result": "a*b+d",
+                "format": "int",
+                "mark": "A1",
+                "note": "Collect the x terms."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\({Q|int}-{R|int}={A|int}\\)",
+                "result": "a*c-d*e",
+                "format": "int",
+                "mark": "A1",
+                "note": "Collect the constants."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 14x + 14"
+            },
+            {
+                "id": "perim",
+                "stem": "Write \\({a|int}({b|int}x+{c|int})+{d|int}(x-{e|int})\\) without brackets in the form \\(kx+c\\). State \\(k\\) and \\(c\\)."
+            },
+            {
+                "id": "cost",
+                "stem": "The total cost, in dollars, of {a|int} boxes costing \\(({b|int}x+{c|int})\\) dollars and {d|int} bags costing \\((x-{e|int})\\) dollars is \\({a|int}({b|int}x+{c|int})+{d|int}(x-{e|int})\\). Simplify it to \\(kx+c\\) and write down \\(k\\) and \\(c\\)."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-2.4"
+            ],
+            "topic": "Making sense of algebra",
+            "chapter": "IGCSE-2",
+            "marks": 3,
+            "difficulty": "medium",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-2-4.json",
+                "locator": "IGCSE-2.4-QC2-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-2.4-QC3-gen",
+        "section": "IGCSE-2.4",
+        "kind": "generated",
+        "title": "Expand with a negative coefficient",
+        "marks": 3,
+        "source": "Theory IGCSE-2.4 Quick check 3",
+        "params": [
+            {
+                "name": "a",
+                "min": 2,
+                "max": 9,
+                "step": 1
+            },
+            {
+                "name": "b",
+                "min": 1,
+                "max": 9,
+                "step": 1
+            },
+            {
+                "name": "c",
+                "min": 2,
+                "max": 6,
+                "step": 1
+            },
+            {
+                "name": "d",
+                "min": 2,
+                "max": 4,
+                "step": 1
+            },
+            {
+                "name": "e",
+                "min": 1,
+                "max": 9,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "P": "a*b",
+            "Q": "c*d",
+            "R": "c*e",
+            "N": "c*d-a",
+            "A": "a*b+c*e",
+            "K": "a-c*d"
+        },
+        "constraints": [
+            "c*d-a>=2"
+        ],
+        "original": {
+            "a": 6,
+            "b": 3,
+            "c": 5,
+            "d": 2,
+            "e": 1
+        },
+        "stem": "Expand and simplify \\({a|int}(x+{b|int})-{c|int}({d|int}x-{e|int})\\). Give your answer in the form \\(kx+c\\) and write down \\(k\\) and \\(c\\).",
+        "answer": {
+            "parts": [
+                {
+                    "part": "k",
+                    "expression": "a-c*d",
+                    "format": "k = {K|int}",
+                    "accept_as": "integer"
+                },
+                {
+                    "part": "c",
+                    "expression": "a*b+c*e",
+                    "format": "c = {A|int}",
+                    "accept_as": "integer"
+                }
+            ]
+        },
+        "steps": [
+            {
+                "name": "E",
+                "text_tex": "\\({a|int}x+{P|int}-{Q|int}x+{R|int}\\)",
+                "result": "a*b",
+                "format": "int",
+                "mark": "M1",
+                "note": "Minus times minus is plus in the second bracket."
+            },
+            {
+                "name": "K",
+                "text_tex": "\\({a|int}x-{Q|int}x=-{N|int}x\\)",
+                "result": "a-c*d",
+                "format": "int",
+                "mark": "A1",
+                "note": "Collect the x terms."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\({P|int}+{R|int}={A|int}\\)",
+                "result": "a*b+c*e",
+                "format": "int",
+                "mark": "A1",
+                "note": "Collect the constants."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: -4x + 23"
+            },
+            {
+                "id": "take",
+                "stem": "Simplify \\({a|int}(x+{b|int})-{c|int}({d|int}x-{e|int})\\) to the form \\(kx+c\\), and write down \\(k\\) and \\(c\\)."
+            },
+            {
+                "id": "diff",
+                "stem": "Subtract \\({c|int}({d|int}x-{e|int})\\) from \\({a|int}(x+{b|int})\\). Write the result as \\(kx+c\\) and state \\(k\\) and \\(c\\)."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-2.4"
+            ],
+            "topic": "Making sense of algebra",
+            "chapter": "IGCSE-2",
+            "marks": 3,
+            "difficulty": "medium",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-2-4.json",
+                "locator": "IGCSE-2.4-QC3-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-2.4-PP-0580-22-FM17-Q1",
+        "section": "IGCSE-2.4",
+        "kind": "pastpaper",
+        "title": "Expand two brackets and simplify",
+        "marks": 2,
+        "source": {
+            "paper": "0580/22/F/M/17 Q1",
+            "qp_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_m17_qp_22.pdf",
+            "ms_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_m17_ms_22.pdf",
+            "note": "Stem verbatim from the official QP; marks from the official MS. Question number checked against the QP."
+        },
+        "stem": "<p>Expand the brackets and simplify.</p><p>\\(4(5w+3)-2(w-1)\\) [2]</p>",
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-2.4"
+            ],
+            "topic": "Making sense of algebra",
+            "chapter": "IGCSE-2",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "pp",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-2-4.json",
+                "locator": "IGCSE-2.4-PP-0580-22-FM17-Q1"
+            }
+        },
+        "marking": "manual",
+        "steps": [
+            {
+                "name": "s1",
+                "text_tex": "\\(20w+12\\) and \\(-2w+2\\)",
+                "result": "None",
+                "format": "raw",
+                "mark": "M1",
+                "note": "Official MS: M1 for 20w + 12 or −2w + 2, or answer 18w + k or kw + 14."
+            },
+            {
+                "name": "s2",
+                "text_tex": "\\(18w+14\\)",
+                "result": "None",
+                "format": "raw",
+                "mark": "A1",
+                "note": "Official MS: 18w + 14 final answer, 2 marks."
+            }
+        ]
+    },
+    {
+        "id": "IGCSE-2.4-PP-0580-22-ON23-Q10",
+        "section": "IGCSE-2.4",
+        "kind": "pastpaper",
+        "title": "Expand and simplify",
+        "marks": 2,
+        "source": {
+            "paper": "0580/22/O/N/23 Q10",
+            "qp_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_w23_qp_22.pdf",
+            "ms_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_w23_ms_22.pdf",
+            "note": "Stem verbatim from the official QP; marks from the official MS. Question number checked against the QP."
+        },
+        "stem": "<p>Expand and simplify.</p><p>\\(2(t+w)+3(w-t)\\) [2]</p>",
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-2.4"
+            ],
+            "topic": "Making sense of algebra",
+            "chapter": "IGCSE-2",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "pp",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-2-4.json",
+                "locator": "IGCSE-2.4-PP-0580-22-ON23-Q10"
+            }
+        },
+        "marking": "manual",
+        "steps": [
+            {
+                "name": "s1",
+                "text_tex": "\\(2t+2w\\) and \\(3w-3t\\)",
+                "result": "None",
+                "format": "raw",
+                "mark": "B1",
+                "note": "Official MS: B1 for 2t + 2w or 3w − 3t, or for 5w − t seen then spoiled, or for 5w or −t in the final answer."
+            },
+            {
+                "name": "s2",
+                "text_tex": "\\(5w-t\\)",
+                "result": "None",
+                "format": "raw",
+                "mark": "B1",
+                "note": "Official MS: 5w − t final answer, 2 marks."
+            }
+        ]
+    }
+]

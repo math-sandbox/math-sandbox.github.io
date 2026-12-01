@@ -31,15 +31,15 @@ $$\int_{-\infty}^{x_r}\mathrm{f}(x)\,\mathrm{d}x=\frac{r}{100}.$$
 <p>Give answers exactly, or correct to 3 significant figures, unless a question asks for a different accuracy.</p>
 <div class="worked-example">
 <h4>Worked example 1: Median and interquartile range</h4>
-<p class="src">Book: Worked example 4.3, pp.84–85; Exercise 4B</p>
-<p>The continuous random variable \(X\) has PDF \(\mathrm{f}(x)=\dfrac{x}{8}\) for \(0\le x\le4\), and \(\mathrm{f}(x)=0\) otherwise. Find the median and the interquartile range of \(X\).</p>
+<p class="src">Book: Worked example 4.3, pp.84–85; Exercise 4B. New numbers, different from the quick checks.</p>
+<p>The continuous random variable \(X\) has probability density function \(\mathrm{f}(x)=\dfrac{x}{18}\) for \(0\le x\le 6\), and \(\mathrm{f}(x)=0\) otherwise. Find the median and the interquartile range of \(X\).</p>
 <ol class="steps">
-<li>Median: \(\displaystyle\int_0^{m}\dfrac{x}{8}\,\mathrm{d}x=\dfrac{m^2}{16}=\dfrac12\), so \(m^2=8\) and \(m=2\sqrt{2}\) (since \(m\gt 0\)) <span class="mark">M1 A1</span></li>
-<li>Lower quartile: \(\dfrac{q_1^2}{16}=\dfrac14\), so \(q_1^2=4\) and \(q_1=2\) <span class="mark">M1 A1</span></li>
-<li>Upper quartile: \(\dfrac{q_3^2}{16}=\dfrac34\), so \(q_3^2=12\) and \(q_3=2\sqrt{3}\) <span class="mark">A1</span></li>
-<li>\(\mathrm{IQR}=2\sqrt{3}-2\approx1.46\) (3 s.f.) <span class="mark">A1</span></li>
+<li>\(\displaystyle\int_0^{m}\dfrac{x}{18}\,\mathrm{d}x=\dfrac{m^2}{36}=\dfrac{1}{2}\) <span class="mark">M1</span></li>
+<li>\(m^2=18\), so \(m=3\sqrt{2}=4.24\) (3 s.f.). <span class="mark">A1</span></li>
+<li>Lower quartile: \(\dfrac{q^2}{36}\) \(=\dfrac{1}{4}\), so \(q_1=3\). Upper quartile: \(\dfrac{q^2}{36}\) \(=\dfrac{3}{4}\), so \(q_3=\sqrt{27}=3\sqrt{3}\). <span class="mark">M1 A1</span></li>
+<li>Interquartile range \(=3\sqrt{3}-3=2.20\) (3 s.f.). <span class="mark">A1</span></li>
 </ol>
-<p class="final"><strong>Answer:</strong> median \(2\sqrt{2}\approx2.83\); IQR \(2\sqrt{3}-2\approx1.46\)</p>
+<p class="final"><strong>Answer:</strong> median \(4.24\), interquartile range \(2.20\)</p>
 </div>
 <div class="worked-example">
 <h4>Worked example 2: A quadratic equation for the median</h4>
@@ -55,14 +55,14 @@ $$\int_{-\infty}^{x_r}\mathrm{f}(x)\,\mathrm{d}x=\frac{r}{100}.$$
 </div>
 <div class="worked-example">
 <h4>Worked example 3: A piecewise PDF</h4>
-<p class="src">Book: Worked example 4.5, p.86</p>
-<p>The continuous random variable \(X\) has PDF \(\mathrm{f}(x)=\dfrac{x}{6}\) for \(0\le x\le2\), \(\mathrm{f}(x)=\dfrac13\) for \(2\le x\le4\), and \(\mathrm{f}(x)=0\) otherwise. Find the median of \(X\).</p>
+<p class="src">Book: Worked example 4.5, p.86. New numbers, different from the quick checks.</p>
+<p>The continuous random variable \(X\) has probability density function \(\mathrm{f}(x)=\dfrac{x}{8}\) for \(0\le x\le 2\), \(\mathrm{f}(x)=\dfrac{1}{4}\) for \(2\lt x\le 5\), and \(\mathrm{f}(x)=0\) otherwise. Find the median of \(X\).</p>
 <ol class="steps">
-<li>Area on \(0\le x\le2\): \(\displaystyle\int_0^2\dfrac{x}{6}\,\mathrm{d}x=\dfrac{4}{12}=\dfrac13\lt \dfrac12\), so the median lies in the second piece <span class="mark">M1 A1</span></li>
-<li>\(\dfrac13+\displaystyle\int_2^{m}\dfrac13\,\mathrm{d}x=\dfrac12\), so \(\dfrac13(m-2)=\dfrac16\) <span class="mark">M1</span></li>
-<li>\(m-2=\dfrac12\), hence \(m=\dfrac52=2.5\) <span class="mark">A1</span></li>
+<li>\(\displaystyle\int_0^{2}\dfrac{x}{8}\,\mathrm{d}x=\dfrac{4}{16}=\dfrac{1}{4}\lt\dfrac{1}{2}\), so the median is in the second piece. <span class="mark">M1</span></li>
+<li>\(\dfrac{1}{4}+\dfrac{m-2}{4}\) \(=\dfrac{1}{2}\) <span class="mark">M1</span></li>
+<li>\(m=3\). <span class="mark">A1</span></li>
 </ol>
-<p class="final"><strong>Answer:</strong> \(2.5\)</p>
+<p class="final"><strong>Answer:</strong> \(3\)</p>
 </div>
 <h3>Quick checks</h3>
 <div class="quick-check">

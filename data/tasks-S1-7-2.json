@@ -32,7 +32,7 @@
             "p": 0.3,
             "r": 4
         },
-        "stem": "The random variable \\(X\\) has the distribution \\(\\mathrm{Geo}({p|raw})\\). Find \\(P(X={r|int})\\).",
+        "stem": "The random variable \\(X\\) has the distribution \\(\\mathrm{Geo}({p|raw})\\). Find \\(P(X={r|int})\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "math.pow(q,m)*p",
             "format": "{A|sf3z}",
@@ -68,7 +68,7 @@
             },
             {
                 "id": "spinner",
-                "stem": "A spinner lands on red with probability \\({p|raw}\\) on each spin, independently of other spins. It is spun until it first lands on red. Find the probability that the first red is obtained on spin number \\({r|int}\\)."
+                "stem": "A spinner lands on red with probability \\({p|raw}\\) on each spin, independently of other spins. It is spun until it first lands on red. Find the probability that the first red is obtained on spin number \\({r|int}\\). Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {
@@ -121,7 +121,7 @@
             "p": 0.25,
             "r": 5
         },
-        "stem": "The random variable \\(X\\) has the distribution \\(\\mathrm{Geo}({p|raw})\\). Find \\(P(X\\gt {r|int})\\).",
+        "stem": "The random variable \\(X\\) has the distribution \\(\\mathrm{Geo}({p|raw})\\). Find \\(P(X\\gt {r|int})\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "math.pow(q,r)",
             "format": "{A|sf3z}",
@@ -153,11 +153,11 @@
             },
             {
                 "id": "machine",
-                "stem": "On any day, the probability that a certain machine breaks down is \\({p|raw}\\), independently of other days. Find the probability that the machine has not broken down by the end of day \\({r|int}\\)."
+                "stem": "On any day, the probability that a certain machine breaks down is \\({p|raw}\\), independently of other days. Find the probability that the machine has not broken down by the end of day \\({r|int}\\). Give your answer correct to 3 significant figures."
             },
             {
                 "id": "puzzle",
-                "stem": "Each time Mia attempts a puzzle, the probability that she solves it is \\({p|raw}\\), independently of other attempts. She keeps trying until she solves it. Find the probability that she needs more than \\({r|int}\\) attempts."
+                "stem": "Each time Mia attempts a puzzle, the probability that she solves it is \\({p|raw}\\), independently of other attempts. She keeps trying until she solves it. Find the probability that she needs more than \\({r|int}\\) attempts. Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {
@@ -210,7 +210,7 @@
             "k": 6,
             "r": 3
         },
-        "stem": "A fair spinner has \\({k|int}\\) equal sectors numbered 1 to \\({k|int}\\). It is spun repeatedly until a 1 is obtained. Find the probability that a 1 is obtained in at most \\({r|int}\\) spins.",
+        "stem": "A fair spinner has \\({k|int}\\) equal sectors numbered 1 to \\({k|int}\\). It is spun repeatedly until a 1 is obtained. Find the probability that a 1 is obtained in at most \\({r|int}\\) spins. Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "1-math.pow(k1/k,r)",
             "format": "{A|sf3z}",
@@ -242,11 +242,11 @@
             },
             {
                 "id": "geo",
-                "stem": "The random variable \\(X\\) has the distribution \\(\\mathrm{Geo}\\bigl(\\tfrac{1}{{k|int}}\\bigr)\\). Find \\(P(X\\le {r|int})\\)."
+                "stem": "The random variable \\(X\\) has the distribution \\(\\mathrm{Geo}\\bigl(\\tfrac{1}{{k|int}}\\bigr)\\). Find \\(P(X\\le {r|int})\\). Give your answer correct to 3 significant figures."
             },
             {
                 "id": "computer",
-                "stem": "Every second a computer chooses a whole number from 1 to \\({k|int}\\) at random, each number being equally likely. Find the probability that the number 1 is chosen for the first time within the first \\({r|int}\\) seconds."
+                "stem": "Every second a computer chooses a whole number from 1 to \\({k|int}\\) at random, each number being equally likely. Find the probability that the number 1 is chosen for the first time within the first \\({r|int}\\) seconds. Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {

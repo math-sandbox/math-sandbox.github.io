@@ -115,13 +115,14 @@
     "derived": {
       "A": "d",
       "p": "1",
-      "q": "1+2*d"
+      "q": "1+2*d",
+      "M": "d+1"
     },
     "constraints": [],
     "original": {
       "d": 3
     },
-    "stem": "The four values 1, 1, \\({q|int}\\) and \\({q|int}\\) have mean \\({d|int}+1\\). Find the standard deviation of these values.",
+    "stem": "The four values 1, 1, \\({q|int}\\) and \\({q|int}\\) have mean \\({M|int}\\). Find the standard deviation of these values.",
     "answer": {
       "expression": "d",
       "format": "{A|int}",
@@ -160,51 +161,51 @@
     "steps": [
       {
         "name": "M",
-        "text_tex": "The mean age of all 24 cars is \\(4.02\\) years.",
+        "text_tex": "(i) \\(\\bar{x}=\\dfrac{3.6\\times 9+64}{24}\\)",
         "result": "None",
         "format": "raw",
         "mark": "M1",
-        "note": "Official MS: M1 for (3.6 times 9 + 64)/24. Independent: (32.4+64)/24=96.4/24=4.0166...=4.02 years."
+        "note": "Official MS: M1 for (3.6 × 9 + 64)/24, multiplying by 9, adding 64 and dividing by 24."
       },
       {
         "name": "A",
-        "text_tex": "(completes the mean 4.02 years).",
+        "text_tex": "\\(=\\dfrac{96.4}{24}=4.02\\) years",
         "result": "None",
         "format": "raw",
         "mark": "A1",
-        "note": "Official MS A1, 4.02 years."
+        "note": "Official MS: A1, 4.02 years. Independent: 96.4/24 = 4.0166... = 4.02."
       },
       {
         "name": "S",
-        "text_tex": "\\(\\Sigma x_A^2=150\\).",
+        "text_tex": "(ii) \\(\\dfrac{\\Sigma x_A^2}{9}-3.6^2=1.925^2\\)",
         "result": "None",
         "format": "raw",
         "mark": "M1",
-        "note": "Official MS: M1 attempt to find Sigma x_A^2 using the correct variance formula. From Sigma x_A^2 / 9 - 3.6^2 = 1.925^2."
+        "note": "Official MS: M1, attempt to find Sigma x_A^2 using the correct variance formula."
       },
       {
         "name": "T",
-        "text_tex": "(completes \\(\\Sigma x_A^2=150\\)).",
+        "text_tex": "\\(\\Sigma x_A^2=9\\left(1.925^2+3.6^2\\right)=150\\)",
         "result": "None",
         "format": "raw",
         "mark": "A1",
-        "note": "Official MS A1, Sigma x_A^2=150."
+        "note": "Official MS: A1, Sigma x_A^2 = 150. Independent: 9(3.705625 + 12.96) = 149.99... = 150."
       },
       {
         "name": "U",
-        "text_tex": "The standard deviation of all 24 cars is \\(2.19\\).",
+        "text_tex": "\\(\\sigma^2=\\dfrac{150+352}{24}-4.017^2=4.780\\)",
         "result": "None",
         "format": "raw",
         "mark": "M1",
-        "note": "Official MS: M1 using 352 + their 150 in the correct variance formula. Independent: 502/24 - (96.4/24)^2 leads to sd=2.19."
+        "note": "Official MS: M1, using 352 + their 150 in the correct variance formula: (150.0 + 352)/24 - 4.017^2 = 4.780."
       },
       {
         "name": "B",
-        "text_tex": "(completes the standard deviation 2.19).",
+        "text_tex": "\\(\\sigma=\\sqrt{4.780}=2.19\\)",
         "result": "None",
         "format": "raw",
         "mark": "A1",
-        "note": "Official MS A1, 2.19."
+        "note": "Official MS: A1, sd = 2.19."
       }
     ],
     "contexts": [

@@ -24,7 +24,7 @@
         "original": {
             "n": 4
         },
-        "stem": "The discrete random variable \\(X\\) takes the values \\(1, 2, \\dots, {n|int}\\) only, and \\(P(X=x)=kx\\). Find the value of \\(k\\).",
+        "stem": "The discrete random variable \\(X\\) takes only the integer values from \\(1\\) to \\({n|int}\\) inclusive, and \\(P(X=x)=kx\\). Find the value of \\(k\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "1/T",
             "format": "{A|sf3z}",
@@ -34,7 +34,7 @@
         "steps": [
             {
                 "name": "K",
-                "text_tex": "The probabilities add up to 1: \\(k(1+2+\\dots+{n|int})=1\\), so \\({T|int}k=1\\)",
+                "text_tex": "The probabilities add up to 1: \\(k\\displaystyle\\sum_{x=1}^{{n|int}}x=1\\), so \\({T|int}k=1\\)",
                 "result": "T",
                 "format": "int",
                 "mark": "M1",
@@ -56,11 +56,11 @@
             },
             {
                 "id": "prop",
-                "stem": "A random variable \\(X\\) can take only the values \\(1, 2, \\dots, {n|int}\\). The probability that \\(X=x\\) is proportional to \\(x\\), so \\(P(X=x)=kx\\). Find \\(k\\)."
+                "stem": "A random variable \\(X\\) can take only the integer values from \\(1\\) to \\({n|int}\\) inclusive. The probability that \\(X=x\\) is proportional to \\(x\\), so \\(P(X=x)=kx\\). Find \\(k\\). Give your answer correct to 3 significant figures."
             },
             {
                 "id": "spin",
-                "stem": "A biased spinner shows a whole number from 1 to \\({n|int}\\). The probability that it shows \\(x\\) is \\(kx\\). Find the constant \\(k\\)."
+                "stem": "A biased spinner shows a whole number from 1 to \\({n|int}\\). The probability that it shows \\(x\\) is \\(kx\\). Find the constant \\(k\\). Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {
@@ -123,7 +123,7 @@
             "b": 35,
             "c": 30
         },
-        "stem": "The discrete random variable \\(X\\) takes the values 0, 1, 2 and 3 only. \\(P(X=0)={pa|num2}\\), \\(P(X=1)={pb|num2}\\) and \\(P(X=2)={pc|num2}\\). Find \\(P(X=3)\\).",
+        "stem": "The discrete random variable \\(X\\) takes the values 0, 1, 2 and 3 only. \\(P(X=0)={pa|num2}\\), \\(P(X=1)={pb|num2}\\) and \\(P(X=2)={pc|num2}\\). Find \\(P(X=3)\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "1-s",
             "format": "{A|sf3z}",
@@ -155,11 +155,11 @@
             },
             {
                 "id": "goals",
-                "stem": "The number of goals \\(X\\) scored by a team in a match is never more than 3. \\(P(X=0)={pa|num2}\\), \\(P(X=1)={pb|num2}\\) and \\(P(X=2)={pc|num2}\\). Find the probability that the team scores 3 goals."
+                "stem": "The number of goals \\(X\\) scored by a team in a match is never more than 3. \\(P(X=0)={pa|num2}\\), \\(P(X=1)={pb|num2}\\) and \\(P(X=2)={pc|num2}\\). Find the probability that the team scores 3 goals. Give your answer correct to 3 significant figures."
             },
             {
                 "id": "left",
-                "stem": "For a discrete random variable \\(X\\) with possible values 0, 1, 2, 3, the first three probabilities are \\({pa|num2}\\), \\({pb|num2}\\) and \\({pc|num2}\\). What is \\(P(X=3)\\)?"
+                "stem": "For a discrete random variable \\(X\\) with possible values 0, 1, 2, 3, the first three probabilities are \\({pa|num2}\\), \\({pb|num2}\\) and \\({pc|num2}\\). What is \\(P(X=3)\\)? Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {
@@ -206,7 +206,7 @@
         "original": {
             "n": 3
         },
-        "stem": "The discrete random variable \\(X\\) takes the values \\(1, 2, \\dots, {n|int}\\) only, and \\(P(X=x)=kx^2\\). Find \\(P(X={n|int})\\).",
+        "stem": "The discrete random variable \\(X\\) takes only the integer values from \\(1\\) to \\({n|int}\\) inclusive, and \\(P(X=x)=kx^2\\). Find \\(P(X={n|int})\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "N/T",
             "format": "{A|sf3z}",
@@ -216,7 +216,7 @@
         "steps": [
             {
                 "name": "K",
-                "text_tex": "\\(k(1^2+2^2+\\dots+{n|int}^2)=1\\), so \\({T|int}k=1\\) and \\(k=\\dfrac{1}{{T|int}}\\)",
+                "text_tex": "\\(k\\displaystyle\\sum_{x=1}^{{n|int}}x^2=1\\), so \\({T|int}k=1\\) and \\(k=\\dfrac{1}{{T|int}}\\)",
                 "result": "T",
                 "format": "int",
                 "mark": "M1",
@@ -238,11 +238,11 @@
             },
             {
                 "id": "die",
-                "stem": "A biased die-like counter shows a whole number from 1 to \\({n|int}\\), and the probability of showing \\(x\\) is \\(kx^2\\). Find the probability that it shows \\({n|int}\\)."
+                "stem": "A biased die-like counter shows a whole number from 1 to \\({n|int}\\), and the probability of showing \\(x\\) is \\(kx^2\\). Find the probability that it shows \\({n|int}\\). Give your answer correct to 3 significant figures."
             },
             {
                 "id": "sq",
-                "stem": "For \\(x=1, 2, \\dots, {n|int}\\), the probability that the discrete random variable \\(X\\) equals \\(x\\) is proportional to \\(x^2\\). Find \\(P(X={n|int})\\)."
+                "stem": "For each integer \\(x\\) from \\(1\\) to \\({n|int}\\), the probability that the discrete random variable \\(X\\) equals \\(x\\) is proportional to \\(x^2\\). Find \\(P(X={n|int})\\). Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {

@@ -1,17 +1,17 @@
 {
-  "generated": "2026-11-27",
+  "generated": "2026-12-01",
   "note": "Index only. Task text lives in the source files listed on each record.",
   "stats": {
-    "total": 2038,
+    "total": 2204,
     "byCourse": {
-      "IGCSE": 525,
+      "IGCSE": 691,
       "AS": 791,
       "A2": 722
     },
     "byType": {
-      "pp": 263,
-      "fixed": 991,
-      "generator": 784
+      "pp": 274,
+      "fixed": 1086,
+      "generator": 844
     },
     "mergedDuplicates": 9,
     "igcseP4SelfContained": 23,
@@ -38,28 +38,39 @@
     "IGCSE-21.4-PP-0580-21-MJ18-Q17": "0580/21/M/J/18 Q17",
     "IGCSE-24.4-PP-0580-21-MJ18-Q20": "0580/21/M/J/18 Q20",
     "IGCSE-21.6-PP-0580-21-MJ20-Q16": "0580/21/M/J/20 Q16",
+    "IGCSE-1.3-PP-0580-21-MJ22-Q6": "0580/21/M/J/22 Q6",
     "IGCSE-22.1-PP-0580-21-MJ25-Q18": "0580/21/M/J/25 Q18",
     "IGCSE-23.3-PP-0580-21-MJ25-Q8": "0580/21/M/J/25 Q8",
     "IGCSE-24.3-PP-0580-21-ON16-Q22": "0580/21/O/N/16 Q22",
     "IGCSE-23.2-PP-0580-21-ON17-Q16": "0580/21/O/N/17 Q16",
     "IGCSE-22.3-PP-0580-21-ON19-Q24": "0580/21/O/N/19 Q24",
+    "IGCSE-3.4-PP-0580-21-ON20-Q12": "0580/21/O/N/20 Q12",
     "IGCSE-23.1-PP-0580-21-ON25-Q5": "0580/21/O/N/25 Q5",
+    "IGCSE-2.4-PP-0580-22-FM17-Q1": "0580/22/F/M/17 Q1",
+    "IGCSE-1.7-PP-0580-22-FM17-Q3": "0580/22/F/M/17 Q3",
     "IGCSE-13.3-PP-0580-22-FM20-Q18": "0580/22/F/M/20 Q18",
     "IGCSE-21.1-PP-0580-22-FM21-Q2": "0580/22/F/M/21 Q2",
     "IGCSE-22.1-PP-0580-22-FM22-Q18": "0580/22/F/M/22 Q18",
     "IGCSE-21.3-PP-0580-22-FM24-Q14": "0580/22/F/M/24 Q14",
     "IGCSE-21.2-PP-0580-22-MJ16-Q7": "0580/22/M/J/16 Q7",
+    "IGCSE-4.3-PP-0580-22-MJ22-Q2": "0580/22/M/J/22 Q2",
     "IGCSE-23.3-PP-0580-22-MJ23-Q9": "0580/22/M/J/23 Q9",
+    "IGCSE-1.4-PP-0580-22-MJ24-Q1": "0580/22/M/J/24 Q1",
     "IGCSE-24.4-PP-0580-22-MJ24-Q23": "0580/22/M/J/24 Q23",
     "IGCSE-24.4-PP-0580-22-ON16-Q15": "0580/22/O/N/16 Q15",
+    "IGCSE-4.3-PP-0580-22-ON19-Q6": "0580/22/O/N/19 Q6",
     "IGCSE-15.2-PP-0580-22-ON19-Q8": "0580/22/O/N/19 Q8",
     "IGCSE-21.1-PP-0580-22-ON20-Q12": "0580/22/O/N/20 Q12",
     "IGCSE-21.5-PP-0580-22-ON22-Q5": "0580/22/O/N/22 Q5",
+    "IGCSE-2.4-PP-0580-22-ON23-Q10": "0580/22/O/N/23 Q10",
     "IGCSE-21.6-PP-0580-22-ON23-Q22": "0580/22/O/N/23 Q22",
+    "IGCSE-3.2-PP-0580-22-ON24-Q2": "0580/22/O/N/24 Q2",
+    "IGCSE-1.1-PP-0580-22-ON24-Q3": "0580/22/O/N/24 Q3",
     "IGCSE-22.3-PP-0580-23-MJ17-Q12": "0580/23/M/J/17 Q12",
     "IGCSE-23.2-PP-0580-23-MJ21-Q10": "0580/23/M/J/21 Q10",
     "IGCSE-21.4-PP-0580-23-MJ21-Q18": "0580/23/M/J/21 Q18",
     "IGCSE-23.1-PP-0580-23-MJ23-Q8": "0580/23/M/J/23 Q8",
+    "IGCSE-1.3-PP-0580-23-MJ25-Q8": "0580/23/M/J/25 Q8",
     "IGCSE-21.5-PP-0580-23-ON12-Q3": "0580/23/O/N/12 Q3",
     "IGCSE-18.4-PP-0580-23-ON21-Q22": "0580/23/O/N/21 Q22",
     "IGCSE-15.6-PP-0580-23-ON21-Q24": "0580/23/O/N/21 Q24",
@@ -291,8 +302,8 @@
     "QC1": "S2-6.4-q1",
     "QC2": "S2-6.4-q2",
     "QC3": "S2-6.4-q3",
-    "WE1": "S2-6.4-we1",
     "WE2": "S2-6.4-we2",
+    "WE1": "S2-6.4-we1",
     "IGCSE-1-0": "IGCSE-14.1-g0",
     "IGCSE-1-1": "IGCSE-14.1-g1",
     "IGCSE-1-2": "IGCSE-14.1-g2",
@@ -557,6 +568,31 @@
       }
     },
     {
+      "id": "0580/21/M/J/22 Q6",
+      "aliases": [
+        "IGCSE-1.3-PP-0580-21-MJ22-Q6"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.3"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "pp",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-1.3-PP-0580-21-MJ22::write n as a product of its prime factors",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-1-3.json",
+        "locator": "IGCSE-1.3-PP-0580-21-MJ22-Q6",
+        "paper": "0580/21/M/J/22 Q6"
+      }
+    },
+    {
       "id": "0580/21/M/J/25 Q18",
       "aliases": [
         "IGCSE-22.1-PP-0580-21-MJ25-Q18"
@@ -682,6 +718,31 @@
       }
     },
     {
+      "id": "0580/21/O/N/20 Q12",
+      "aliases": [
+        "IGCSE-3.4-PP-0580-21-ON20-Q12"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-3.4"
+      ],
+      "topic": "Lines, angles and shapes",
+      "chapter": "IGCSE-3",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "pp",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-3.4-PP-0580-21-ON20::the interior angle of a regular polygon with n sides is n work out the value of ",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-3-4.json",
+        "locator": "IGCSE-3.4-PP-0580-21-ON20-Q12",
+        "paper": "0580/21/O/N/20 Q12"
+      }
+    },
+    {
       "id": "0580/21/O/N/25 Q5",
       "aliases": [
         "IGCSE-23.1-PP-0580-21-ON25-Q5"
@@ -704,6 +765,56 @@
         "path": "data/tasks-IGCSE-23-1.json",
         "locator": "IGCSE-23.1-PP-0580-21-ON25-Q5",
         "paper": "0580/21/O/N/25 Q5"
+      }
+    },
+    {
+      "id": "0580/22/F/M/17 Q1",
+      "aliases": [
+        "IGCSE-2.4-PP-0580-22-FM17-Q1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-2.4"
+      ],
+      "topic": "Making sense of algebra",
+      "chapter": "IGCSE-2",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "pp",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-2.4-PP-0580-22-FM17::expand the brackets and simplify n nw n n w n",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-2-4.json",
+        "locator": "IGCSE-2.4-PP-0580-22-FM17-Q1",
+        "paper": "0580/22/F/M/17 Q1"
+      }
+    },
+    {
+      "id": "0580/22/F/M/17 Q3",
+      "aliases": [
+        "IGCSE-1.7-PP-0580-22-FM17-Q3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.7"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "pp",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-1.7-PP-0580-22-FM17::without using your calculator and by rounding each number correct to n significa",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-1-7.json",
+        "locator": "IGCSE-1.7-PP-0580-22-FM17-Q3",
+        "paper": "0580/22/F/M/17 Q3"
       }
     },
     {
@@ -832,6 +943,31 @@
       }
     },
     {
+      "id": "0580/22/M/J/22 Q2",
+      "aliases": [
+        "IGCSE-4.3-PP-0580-22-MJ22-Q2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-4.3"
+      ],
+      "topic": "Collecting, organising and displaying data",
+      "chapter": "IGCSE-4",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "pp",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-4.3-PP-0580-22-MJ22::thibault records the number of cars of each colour in a car park colour number o",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-4-3.json",
+        "locator": "IGCSE-4.3-PP-0580-22-MJ22-Q2",
+        "paper": "0580/22/M/J/22 Q2"
+      }
+    },
+    {
       "id": "0580/22/M/J/23 Q9",
       "aliases": [
         "IGCSE-23.3-PP-0580-22-MJ23-Q9"
@@ -854,6 +990,31 @@
         "path": "data/tasks-IGCSE-23-3.json",
         "locator": "IGCSE-23.3-PP-0580-22-MJ23-Q9",
         "paper": "0580/22/M/J/23 Q9"
+      }
+    },
+    {
+      "id": "0580/22/M/J/24 Q1",
+      "aliases": [
+        "IGCSE-1.4-PP-0580-22-MJ24-Q1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.4"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "pp",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-1.4-PP-0580-22-MJ24::the temperature at midnight is n c the temperature at noon is n c work out the d",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-1-4.json",
+        "locator": "IGCSE-1.4-PP-0580-22-MJ24-Q1",
+        "paper": "0580/22/M/J/24 Q1"
       }
     },
     {
@@ -904,6 +1065,31 @@
         "path": "data/tasks-IGCSE-24-4.json",
         "locator": "IGCSE-24.4-PP-0580-22-ON16-Q15",
         "paper": "0580/22/O/N/16 Q15"
+      }
+    },
+    {
+      "id": "0580/22/O/N/19 Q6",
+      "aliases": [
+        "IGCSE-4.3-PP-0580-22-ON19-Q6"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-4.3"
+      ],
+      "topic": "Collecting, organising and displaying data",
+      "chapter": "IGCSE-4",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "pp",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-4.3-PP-0580-22-ON19::the table shows how children in ivan s class travel to school travel to school n",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-4-3.json",
+        "locator": "IGCSE-4.3-PP-0580-22-ON19-Q6",
+        "paper": "0580/22/O/N/19 Q6"
       }
     },
     {
@@ -982,6 +1168,31 @@
       }
     },
     {
+      "id": "0580/22/O/N/23 Q10",
+      "aliases": [
+        "IGCSE-2.4-PP-0580-22-ON23-Q10"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-2.4"
+      ],
+      "topic": "Making sense of algebra",
+      "chapter": "IGCSE-2",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "pp",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-2.4-PP-0580-22-ON23::expand and simplify n t w n w t",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-2-4.json",
+        "locator": "IGCSE-2.4-PP-0580-22-ON23-Q10",
+        "paper": "0580/22/O/N/23 Q10"
+      }
+    },
+    {
       "id": "0580/22/O/N/23 Q22",
       "aliases": [
         "IGCSE-21.6-PP-0580-22-ON23-Q22"
@@ -1004,6 +1215,56 @@
         "path": "data/tasks-IGCSE-21-6.json",
         "locator": "IGCSE-21.6-PP-0580-22-ON23-Q22",
         "paper": "0580/22/O/N/23 Q22"
+      }
+    },
+    {
+      "id": "0580/22/O/N/24 Q2",
+      "aliases": [
+        "IGCSE-3.2-PP-0580-22-ON24-Q2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-3.2"
+      ],
+      "topic": "Lines, angles and shapes",
+      "chapter": "IGCSE-3",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "pp",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-3.2-PP-0580-22-ON24::the diagram shows an isosceles triangle isosceles triangle isosceles triangle wi",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-3-2.json",
+        "locator": "IGCSE-3.2-PP-0580-22-ON24-Q2",
+        "paper": "0580/22/O/N/24 Q2"
+      }
+    },
+    {
+      "id": "0580/22/O/N/24 Q3",
+      "aliases": [
+        "IGCSE-1.1-PP-0580-22-ON24-Q3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.1"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "pp",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-1.1-PP-0580-22-ON24::n n emsp n n emsp n emsp n emsp n emsp n n emsp n n emsp n n complete each state",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-1-1.json",
+        "locator": "IGCSE-1.1-PP-0580-22-ON24-Q3",
+        "paper": "0580/22/O/N/24 Q3"
       }
     },
     {
@@ -1104,6 +1365,31 @@
         "path": "data/tasks-IGCSE-23-1.json",
         "locator": "IGCSE-23.1-PP-0580-23-MJ23-Q8",
         "paper": "0580/23/M/J/23 Q8"
+      }
+    },
+    {
+      "id": "0580/23/M/J/25 Q8",
+      "aliases": [
+        "IGCSE-1.3-PP-0580-23-MJ25-Q8"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.3"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 4,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "pp",
+      "has_markscheme": true,
+      "structured": true,
+      "family": "IGCSE-1.3-PP-0580-23-MJ25::write n as a product of its prime factors find the highest common factor hcf of ",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-1-3.json",
+        "locator": "IGCSE-1.3-PP-0580-23-MJ25-Q8",
+        "paper": "0580/23/M/J/25 Q8"
       }
     },
     {
@@ -6770,6 +7056,1122 @@
         "path": "data/tasks-IGCSE-15-8.json",
         "locator": "IGCSE-15.8-PP-0580-22-MJ23-Q17",
         "paper": "Find the included angle from the area"
+      }
+    },
+    {
+      "id": "IGCSE-1.1-q1",
+      "aliases": [
+        "QC1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.1"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC1::find the sum of the prime numbers that are greater than n and less than n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-1.1.html",
+        "locator": "QC1"
+      }
+    },
+    {
+      "id": "IGCSE-1.1-q2",
+      "aliases": [
+        "QC2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.1"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC2::there are exactly two square numbers that are greater than n and less than n fin",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-1.1.html",
+        "locator": "QC2"
+      }
+    },
+    {
+      "id": "IGCSE-1.1-q3",
+      "aliases": [
+        "QC3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.1"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC3::find the reciprocal of n n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-1.1.html",
+        "locator": "QC3"
+      }
+    },
+    {
+      "id": "IGCSE-1.1-QC1-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.1"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-1.1::find the sum of the prime numbers that are greater than l int and less than u in",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-1-1.json",
+        "locator": "IGCSE-1.1-QC1-gen"
+      }
+    },
+    {
+      "id": "IGCSE-1.1-QC2-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.1"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-1.1::there are exactly two square numbers that are greater than l int and less than u",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-1-1.json",
+        "locator": "IGCSE-1.1-QC2-gen"
+      }
+    },
+    {
+      "id": "IGCSE-1.1-QC3-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.1"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-1.1::find the reciprocal of x raw",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-1-1.json",
+        "locator": "IGCSE-1.1-QC3-gen"
+      }
+    },
+    {
+      "id": "IGCSE-1.1-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.1"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 4,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": true,
+      "family": "WE2::state whether each number is rational or irrational a n n b n c n d",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-1.1.html",
+        "locator": "WE2"
+      }
+    },
+    {
+      "id": "IGCSE-1.2-q1",
+      "aliases": [
+        "QC1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.2"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC1::how many multiples of n are greater than n and less than n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-1.2.html",
+        "locator": "QC1"
+      }
+    },
+    {
+      "id": "IGCSE-1.2-q2",
+      "aliases": [
+        "QC2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.2"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC2::two lengths of rope are n m and n m long both are cut into pieces that all have ",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-1.2.html",
+        "locator": "QC2"
+      }
+    },
+    {
+      "id": "IGCSE-1.2-q3",
+      "aliases": [
+        "QC3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.2"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC3::two lights flash at the same moment one flashes every n seconds and the other ev",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-1.2.html",
+        "locator": "QC3"
+      }
+    },
+    {
+      "id": "IGCSE-1.2-QC1-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.2"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-1.2::how many multiples of k int are greater than lo int and less than u int",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-1-2.json",
+        "locator": "IGCSE-1.2-QC1-gen"
+      }
+    },
+    {
+      "id": "IGCSE-1.2-QC2-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.2"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-1.2::two lengths of rope are a int m and b int m long both are cut into pieces that a",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-1-2.json",
+        "locator": "IGCSE-1.2-QC2-gen"
+      }
+    },
+    {
+      "id": "IGCSE-1.2-QC3-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.2"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-1.2::two lights flash at the same moment one flashes every a int seconds and the othe",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-1-2.json",
+        "locator": "IGCSE-1.2-QC3-gen"
+      }
+    },
+    {
+      "id": "IGCSE-1.2-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.2"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE1::find the lowest common multiple of n and n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-1.2.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "IGCSE-1.2-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.2"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::find the highest common factor of n and n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-1.2.html",
+        "locator": "WE2"
+      }
+    },
+    {
+      "id": "IGCSE-1.3-q1",
+      "aliases": [
+        "QC1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.3"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC1::find the largest prime factor of n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-1.3.html",
+        "locator": "QC1"
+      }
+    },
+    {
+      "id": "IGCSE-1.3-q2",
+      "aliases": [
+        "QC2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.3"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC2::use prime factors to find the highest common factor of n and n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-1.3.html",
+        "locator": "QC2"
+      }
+    },
+    {
+      "id": "IGCSE-1.3-q3",
+      "aliases": [
+        "QC3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.3"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC3::use prime factors to find the lowest common multiple of n and n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-1.3.html",
+        "locator": "QC3"
+      }
+    },
+    {
+      "id": "IGCSE-1.3-QC1-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.3"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-1.3::find the largest prime factor of n int",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-1-3.json",
+        "locator": "IGCSE-1.3-QC1-gen"
+      }
+    },
+    {
+      "id": "IGCSE-1.3-QC2-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.3"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-1.3::use prime factors to find the highest common factor of a int and b int",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-1-3.json",
+        "locator": "IGCSE-1.3-QC2-gen"
+      }
+    },
+    {
+      "id": "IGCSE-1.3-QC3-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.3"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-1.3::use prime factors to find the lowest common multiple of a int and b int",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-1-3.json",
+        "locator": "IGCSE-1.3-QC3-gen"
+      }
+    },
+    {
+      "id": "IGCSE-1.3-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.3"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE1::write n as a product of its prime factors",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-1.3.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "IGCSE-1.3-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.3"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 4,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": true,
+      "family": "WE2::find a the hcf and b the lcm of n and n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-1.3.html",
+        "locator": "WE2"
+      }
+    },
+    {
+      "id": "IGCSE-1.4-q1",
+      "aliases": [
+        "QC1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.4"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC1::the highest temperature in a city one year was n c and the lowest was n c find t",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-1.4.html",
+        "locator": "QC1"
+      }
+    },
+    {
+      "id": "IGCSE-1.4-q3",
+      "aliases": [
+        "QC3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.4"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC3::work out n n n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-1.4.html",
+        "locator": "QC3"
+      }
+    },
+    {
+      "id": "IGCSE-1.4-QC1-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.4"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-1.4::the highest temperature in a city one year was h int c and the lowest was c int ",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-1-4.json",
+        "locator": "IGCSE-1.4-QC1-gen"
+      }
+    },
+    {
+      "id": "IGCSE-1.4-QC3-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.4"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-1.4::work out a int b int c int",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-1-4.json",
+        "locator": "IGCSE-1.4-QC3-gen"
+      }
+    },
+    {
+      "id": "IGCSE-1.4-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.4"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE1::at n a m the temperature was n c by noon it had risen by n degrees by n p m it h",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-1.4.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "IGCSE-1.4-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.4"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 4,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": true,
+      "family": "WE2::work out a n n b n n n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-1.4.html",
+        "locator": "WE2"
+      }
+    },
+    {
+      "id": "IGCSE-1.5-q1",
+      "aliases": [
+        "QC1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.5"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC1::without using a calculator find n n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-1.5.html",
+        "locator": "QC1"
+      }
+    },
+    {
+      "id": "IGCSE-1.5-q2",
+      "aliases": [
+        "QC2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.5"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC2::n n n n n n n k find k",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-1.5.html",
+        "locator": "QC2"
+      }
+    },
+    {
+      "id": "IGCSE-1.5-q3",
+      "aliases": [
+        "QC3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.5"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC3::find the value of n n n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-1.5.html",
+        "locator": "QC3"
+      }
+    },
+    {
+      "id": "IGCSE-1.5-QC1-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.5"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-1.5::without using a calculator find n int",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-1-5.json",
+        "locator": "IGCSE-1.5-QC1-gen"
+      }
+    },
+    {
+      "id": "IGCSE-1.5-QC2-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.5"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-1.5::p int a int p int b int p int c int p int k find k",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-1-5.json",
+        "locator": "IGCSE-1.5-QC2-gen"
+      }
+    },
+    {
+      "id": "IGCSE-1.5-QC3-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.5"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-1.5::find the value of n int m int n int",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-1-5.json",
+        "locator": "IGCSE-1.5-QC3-gen"
+      }
+    },
+    {
+      "id": "IGCSE-1.5-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.5"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE1::without using a calculator find n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-1.5.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "IGCSE-1.5-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.5"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::simplify n n n n n n give your answer as a whole number",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-1.5.html",
+        "locator": "WE2"
+      }
+    },
+    {
+      "id": "IGCSE-1.6-q1",
+      "aliases": [
+        "QC1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.6"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC1::work out n n n n n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-1.6.html",
+        "locator": "QC1"
+      }
+    },
+    {
+      "id": "IGCSE-1.6-q2",
+      "aliases": [
+        "QC2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.6"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC2::work out n n n n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-1.6.html",
+        "locator": "QC2"
+      }
+    },
+    {
+      "id": "IGCSE-1.6-q3",
+      "aliases": [
+        "QC3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.6"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC3::use a calculator to work out n n n n n n n n n give your answer correct to n sig",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-1.6.html",
+        "locator": "QC3"
+      }
+    },
+    {
+      "id": "IGCSE-1.6-QC1-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.6"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-1.6::work out a int b int c int d int e int",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-1-6.json",
+        "locator": "IGCSE-1.6-QC1-gen"
+      }
+    },
+    {
+      "id": "IGCSE-1.6-QC2-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.6"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-1.6::work out a int b int c int d int",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-1-6.json",
+        "locator": "IGCSE-1.6-QC2-gen"
+      }
+    },
+    {
+      "id": "IGCSE-1.6-QC3-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.6"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-1.6::use a calculator to work out x raw n y raw u raw v raw give your answer correct ",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-1-6.json",
+        "locator": "IGCSE-1.6-QC3-gen"
+      }
+    },
+    {
+      "id": "IGCSE-1.6-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.6"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE1::work out n n n n n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-1.6.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "IGCSE-1.6-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.6"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::work out n n n n n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-1.6.html",
+        "locator": "WE2"
+      }
+    },
+    {
+      "id": "IGCSE-1.7-q3",
+      "aliases": [
+        "QC3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.7"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC3::by rounding each number to n significant figure estimate the value of n n n n n ",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-1.7.html",
+        "locator": "QC3"
+      }
+    },
+    {
+      "id": "IGCSE-1.7-QC3-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.7"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-1.7::by rounding each number to n significant figure estimate the value of a raw b ra",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-1-7.json",
+        "locator": "IGCSE-1.7-QC3-gen"
+      }
+    },
+    {
+      "id": "IGCSE-1.7-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-1.7"
+      ],
+      "topic": "Review of number concepts",
+      "chapter": "IGCSE-1",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::by rounding each number to n significant figure estimate the value of n n n n n ",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-1.7.html",
+        "locator": "WE2"
       }
     },
     {
@@ -14291,6 +15693,888 @@
       }
     },
     {
+      "id": "IGCSE-2.1-q1",
+      "aliases": [
+        "QC1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-2.1"
+      ],
+      "topic": "Making sense of algebra",
+      "chapter": "IGCSE-2",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC1::a pen costs p cents a pencil costs n cents less than a pen write an expression f",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-2.1.html",
+        "locator": "QC1"
+      }
+    },
+    {
+      "id": "IGCSE-2.1-q2",
+      "aliases": [
+        "QC2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-2.1"
+      ],
+      "topic": "Making sense of algebra",
+      "chapter": "IGCSE-2",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC2::ming is m years old her father is n years older than n times her age write an ex",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-2.1.html",
+        "locator": "QC2"
+      }
+    },
+    {
+      "id": "IGCSE-2.1-q3",
+      "aliases": [
+        "QC3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-2.1"
+      ],
+      "topic": "Making sense of algebra",
+      "chapter": "IGCSE-2",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC3::sara has x sweets tom has n more sweets than sara lee has twice as many sweets a",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-2.1.html",
+        "locator": "QC3"
+      }
+    },
+    {
+      "id": "IGCSE-2.1-QC1-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-2.1"
+      ],
+      "topic": "Making sense of algebra",
+      "chapter": "IGCSE-2",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-2.1::a pen costs p cents a pencil costs c int cents less than a pen write an expressi",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-2-1.json",
+        "locator": "IGCSE-2.1-QC1-gen"
+      }
+    },
+    {
+      "id": "IGCSE-2.1-QC2-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-2.1"
+      ],
+      "topic": "Making sense of algebra",
+      "chapter": "IGCSE-2",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-2.1::ming is m years old her father is d int years older than k int times her age wri",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-2-1.json",
+        "locator": "IGCSE-2.1-QC2-gen"
+      }
+    },
+    {
+      "id": "IGCSE-2.1-QC3-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-2.1"
+      ],
+      "topic": "Making sense of algebra",
+      "chapter": "IGCSE-2",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-2.1::sara has x sweets tom has c int more sweets than sara lee has k int times as man",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-2-1.json",
+        "locator": "IGCSE-2.1-QC3-gen"
+      }
+    },
+    {
+      "id": "IGCSE-2.2-q1",
+      "aliases": [
+        "QC1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-2.2"
+      ],
+      "topic": "Making sense of algebra",
+      "chapter": "IGCSE-2",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC1::find the value of nx n nx when x n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-2.2.html",
+        "locator": "QC1"
+      }
+    },
+    {
+      "id": "IGCSE-2.2-q2",
+      "aliases": [
+        "QC2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-2.2"
+      ],
+      "topic": "Making sense of algebra",
+      "chapter": "IGCSE-2",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC2::find the value of y n x n x n when x n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-2.2.html",
+        "locator": "QC2"
+      }
+    },
+    {
+      "id": "IGCSE-2.2-q3",
+      "aliases": [
+        "QC3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-2.2"
+      ],
+      "topic": "Making sense of algebra",
+      "chapter": "IGCSE-2",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC3::find the value of na b c when a n b n and c n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-2.2.html",
+        "locator": "QC3"
+      }
+    },
+    {
+      "id": "IGCSE-2.2-QC1-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-2.2"
+      ],
+      "topic": "Making sense of algebra",
+      "chapter": "IGCSE-2",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-2.2::find the value of p int x n q int x when x s int",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-2-2.json",
+        "locator": "IGCSE-2.2-QC1-gen"
+      }
+    },
+    {
+      "id": "IGCSE-2.2-QC2-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-2.2"
+      ],
+      "topic": "Making sense of algebra",
+      "chapter": "IGCSE-2",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-2.2::find the value of y a int x b int x n when x c int",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-2-2.json",
+        "locator": "IGCSE-2.2-QC2-gen"
+      }
+    },
+    {
+      "id": "IGCSE-2.2-QC3-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-2.2"
+      ],
+      "topic": "Making sense of algebra",
+      "chapter": "IGCSE-2",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-2.2::find the value of na b c when a a int b e int and c c int",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-2-2.json",
+        "locator": "IGCSE-2.2-QC3-gen"
+      }
+    },
+    {
+      "id": "IGCSE-2.2-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-2.2"
+      ],
+      "topic": "Making sense of algebra",
+      "chapter": "IGCSE-2",
+      "marks": 4,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": true,
+      "family": "WE1::given that a n and b n evaluate a na nb b na nb",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-2.2.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "IGCSE-2.2-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-2.2"
+      ],
+      "topic": "Making sense of algebra",
+      "chapter": "IGCSE-2",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::the perimeter of a rectangle is p n l w find p when l n n cm and w n cm",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-2.2.html",
+        "locator": "WE2"
+      }
+    },
+    {
+      "id": "IGCSE-2.3-q1",
+      "aliases": [
+        "QC1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-2.3"
+      ],
+      "topic": "Making sense of algebra",
+      "chapter": "IGCSE-2",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC1::simplify na nb na nb give your answer in the form pa qb and write down the value",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-2.3.html",
+        "locator": "QC1"
+      }
+    },
+    {
+      "id": "IGCSE-2.3-q2",
+      "aliases": [
+        "QC2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-2.3"
+      ],
+      "topic": "Making sense of algebra",
+      "chapter": "IGCSE-2",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC2::the sides of a triangle are nx n cm nx n cm and nx n cm write an expression for ",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-2.3.html",
+        "locator": "QC2"
+      }
+    },
+    {
+      "id": "IGCSE-2.3-q3",
+      "aliases": [
+        "QC3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-2.3"
+      ],
+      "topic": "Making sense of algebra",
+      "chapter": "IGCSE-2",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC3::simplify nx ny n nx ny n give your answer in the form kx my n and write down k m",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-2.3.html",
+        "locator": "QC3"
+      }
+    },
+    {
+      "id": "IGCSE-2.3-QC1-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-2.3"
+      ],
+      "topic": "Making sense of algebra",
+      "chapter": "IGCSE-2",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-2.3::simplify mn int a nn int b mn int a nn int b give your answer in the form pa qb ",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-2-3.json",
+        "locator": "IGCSE-2.3-QC1-gen"
+      }
+    },
+    {
+      "id": "IGCSE-2.3-QC2-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-2.3"
+      ],
+      "topic": "Making sense of algebra",
+      "chapter": "IGCSE-2",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-2.3::the sides of a triangle are an int x bn int cm an int x bn int cm and an int x b",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-2-3.json",
+        "locator": "IGCSE-2.3-QC2-gen"
+      }
+    },
+    {
+      "id": "IGCSE-2.3-QC3-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-2.3"
+      ],
+      "topic": "Making sense of algebra",
+      "chapter": "IGCSE-2",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-2.3::simplify a int x p int y q int b int x r int y s int give your answer in the for",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-2-3.json",
+        "locator": "IGCSE-2.3-QC3-gen"
+      }
+    },
+    {
+      "id": "IGCSE-2.3-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-2.3"
+      ],
+      "topic": "Making sense of algebra",
+      "chapter": "IGCSE-2",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE1::simplify nx ny nx y nxy",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-2.3.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "IGCSE-2.3-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-2.3"
+      ],
+      "topic": "Making sense of algebra",
+      "chapter": "IGCSE-2",
+      "marks": 4,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": true,
+      "family": "WE2::simplify a nab nb b nx ny nxy",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-2.3.html",
+        "locator": "WE2"
+      }
+    },
+    {
+      "id": "IGCSE-2.4-q1",
+      "aliases": [
+        "QC1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-2.4"
+      ],
+      "topic": "Making sense of algebra",
+      "chapter": "IGCSE-2",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC1::expand nx nx n give your answer in the form ax n bx and write down a and b",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-2.4.html",
+        "locator": "QC1"
+      }
+    },
+    {
+      "id": "IGCSE-2.4-q2",
+      "aliases": [
+        "QC2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-2.4"
+      ],
+      "topic": "Making sense of algebra",
+      "chapter": "IGCSE-2",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC2::expand and simplify n nx n n x n give your answer in the form kx c and write dow",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-2.4.html",
+        "locator": "QC2"
+      }
+    },
+    {
+      "id": "IGCSE-2.4-q3",
+      "aliases": [
+        "QC3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-2.4"
+      ],
+      "topic": "Making sense of algebra",
+      "chapter": "IGCSE-2",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC3::expand and simplify n x n n nx n give your answer in the form kx c and write dow",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-2.4.html",
+        "locator": "QC3"
+      }
+    },
+    {
+      "id": "IGCSE-2.4-QC1-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-2.4"
+      ],
+      "topic": "Making sense of algebra",
+      "chapter": "IGCSE-2",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-2.4::expand p int x q int x r int give your answer in the form ax n bx and write down",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-2-4.json",
+        "locator": "IGCSE-2.4-QC1-gen"
+      }
+    },
+    {
+      "id": "IGCSE-2.4-QC2-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-2.4"
+      ],
+      "topic": "Making sense of algebra",
+      "chapter": "IGCSE-2",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-2.4::expand and simplify a int b int x c int d int x e int give your answer in the fo",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-2-4.json",
+        "locator": "IGCSE-2.4-QC2-gen"
+      }
+    },
+    {
+      "id": "IGCSE-2.4-QC3-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-2.4"
+      ],
+      "topic": "Making sense of algebra",
+      "chapter": "IGCSE-2",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-2.4::expand and simplify a int x b int c int d int x e int give your answer in the fo",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-2-4.json",
+        "locator": "IGCSE-2.4-QC3-gen"
+      }
+    },
+    {
+      "id": "IGCSE-2.4-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-2.4"
+      ],
+      "topic": "Making sense of algebra",
+      "chapter": "IGCSE-2",
+      "marks": 4,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": true,
+      "family": "WE1::expand a n nx n b nx x ny",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-2.4.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "IGCSE-2.4-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-2.4"
+      ],
+      "topic": "Making sense of algebra",
+      "chapter": "IGCSE-2",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::expand and simplify n nx n n x n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-2.4.html",
+        "locator": "WE2"
+      }
+    },
+    {
+      "id": "IGCSE-2.5-q1",
+      "aliases": [
+        "QC1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-2.5"
+      ],
+      "topic": "Making sense of algebra",
+      "chapter": "IGCSE-2",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC1::simplify nx ny n n give your answer in the form kx my n and write down k m and n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-2.5.html",
+        "locator": "QC1"
+      }
+    },
+    {
+      "id": "IGCSE-2.5-q2",
+      "aliases": [
+        "QC2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-2.5"
+      ],
+      "topic": "Making sense of algebra",
+      "chapter": "IGCSE-2",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC2::find the value of x when n n x n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-2.5.html",
+        "locator": "QC2"
+      }
+    },
+    {
+      "id": "IGCSE-2.5-q3",
+      "aliases": [
+        "QC3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-2.5"
+      ],
+      "topic": "Making sense of algebra",
+      "chapter": "IGCSE-2",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC3::simplify nx n n n give your answer in the form kx m and write down k and m",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-2.5.html",
+        "locator": "QC3"
+      }
+    },
+    {
+      "id": "IGCSE-2.5-QC1-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-2.5"
+      ],
+      "topic": "Making sense of algebra",
+      "chapter": "IGCSE-2",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-2.5::simplify a int x p int y q int n int give your answer in the form kx my n and wr",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-2-5.json",
+        "locator": "IGCSE-2.5-QC1-gen"
+      }
+    },
+    {
+      "id": "IGCSE-2.5-QC2-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-2.5"
+      ],
+      "topic": "Making sense of algebra",
+      "chapter": "IGCSE-2",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-2.5::find the value of x when k int b int x n int",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-2-5.json",
+        "locator": "IGCSE-2.5-QC2-gen"
+      }
+    },
+    {
+      "id": "IGCSE-2.5-QC3-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-2.5"
+      ],
+      "topic": "Making sense of algebra",
+      "chapter": "IGCSE-2",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-2.5::simplify c int x e int p int q int give your answer in the form kx m and write d",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-2-5.json",
+        "locator": "IGCSE-2.5-QC3-gen"
+      }
+    },
+    {
+      "id": "IGCSE-2.5-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-2.5"
+      ],
+      "topic": "Making sense of algebra",
+      "chapter": "IGCSE-2",
+      "marks": 4,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": true,
+      "family": "WE1::simplify a nx ny n nx ny b na nb n na nb",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-2.5.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "IGCSE-2.5-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-2.5"
+      ],
+      "topic": "Making sense of algebra",
+      "chapter": "IGCSE-2",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": true,
+      "family": "WE2::a write nx n with a positive index b find x when n x n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-2.5.html",
+        "locator": "WE2"
+      }
+    },
+    {
       "id": "IGCSE-20.1-q1",
       "aliases": [
         "QC1"
@@ -17493,6 +19777,1608 @@
       "source": {
         "kind": "theory",
         "path": "content/theory/IGCSE-24.4.html",
+        "locator": "WE2"
+      }
+    },
+    {
+      "id": "IGCSE-3.1-q1",
+      "aliases": [
+        "QC1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-3.1"
+      ],
+      "topic": "Lines, angles and shapes",
+      "chapter": "IGCSE-3",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC1::two angles on a straight line are nx and nx n find x",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-3.1.html",
+        "locator": "QC1"
+      }
+    },
+    {
+      "id": "IGCSE-3.1-q2",
+      "aliases": [
+        "QC2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-3.1"
+      ],
+      "topic": "Lines, angles and shapes",
+      "chapter": "IGCSE-3",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC2::two parallel lines are cut by a transversal a pair of corresponding angles are n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-3.1.html",
+        "locator": "QC2"
+      }
+    },
+    {
+      "id": "IGCSE-3.1-q3",
+      "aliases": [
+        "QC3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-3.1"
+      ],
+      "topic": "Lines, angles and shapes",
+      "chapter": "IGCSE-3",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC3::angle abc is n find the size of the reflex angle abc",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-3.1.html",
+        "locator": "QC3"
+      }
+    },
+    {
+      "id": "IGCSE-3.1-QC1-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-3.1"
+      ],
+      "topic": "Lines, angles and shapes",
+      "chapter": "IGCSE-3",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-3.1::two angles on a straight line are p int x and q int x c int find x",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-3-1.json",
+        "locator": "IGCSE-3.1-QC1-gen"
+      }
+    },
+    {
+      "id": "IGCSE-3.1-QC2-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-3.1"
+      ],
+      "topic": "Lines, angles and shapes",
+      "chapter": "IGCSE-3",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-3.1::two parallel lines are cut by a transversal a pair of corresponding angles are k",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-3-1.json",
+        "locator": "IGCSE-3.1-QC2-gen"
+      }
+    },
+    {
+      "id": "IGCSE-3.1-QC3-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-3.1"
+      ],
+      "topic": "Lines, angles and shapes",
+      "chapter": "IGCSE-3",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-3.1::angle abc is a int find the size of the reflex angle abc",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-3-1.json",
+        "locator": "IGCSE-3.1-QC3-gen"
+      }
+    },
+    {
+      "id": "IGCSE-3.1-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-3.1"
+      ],
+      "topic": "Lines, angles and shapes",
+      "chapter": "IGCSE-3",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE1::two straight lines cross find the angles a b and c give reasons",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-3.1.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "IGCSE-3.1-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-3.1"
+      ],
+      "topic": "Lines, angles and shapes",
+      "chapter": "IGCSE-3",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::ab cd find p q and r give reasons",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-3.1.html",
+        "locator": "WE2"
+      }
+    },
+    {
+      "id": "IGCSE-3.2-q1",
+      "aliases": [
+        "QC1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-3.2"
+      ],
+      "topic": "Lines, angles and shapes",
+      "chapter": "IGCSE-3",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC1::an isosceles triangle has base angles of n find the third angle",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-3.2.html",
+        "locator": "QC1"
+      }
+    },
+    {
+      "id": "IGCSE-3.2-q2",
+      "aliases": [
+        "QC2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-3.2"
+      ],
+      "topic": "Lines, angles and shapes",
+      "chapter": "IGCSE-3",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC2::an exterior angle of a triangle is n one of the opposite interior angles is n fi",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-3.2.html",
+        "locator": "QC2"
+      }
+    },
+    {
+      "id": "IGCSE-3.2-q3",
+      "aliases": [
+        "QC3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-3.2"
+      ],
+      "topic": "Lines, angles and shapes",
+      "chapter": "IGCSE-3",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC3::the angles of a triangle are x x n and nx find x",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-3.2.html",
+        "locator": "QC3"
+      }
+    },
+    {
+      "id": "IGCSE-3.2-QC1-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-3.2"
+      ],
+      "topic": "Lines, angles and shapes",
+      "chapter": "IGCSE-3",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-3.2::an isosceles triangle has base angles of b int find the third angle",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-3-2.json",
+        "locator": "IGCSE-3.2-QC1-gen"
+      }
+    },
+    {
+      "id": "IGCSE-3.2-QC2-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-3.2"
+      ],
+      "topic": "Lines, angles and shapes",
+      "chapter": "IGCSE-3",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-3.2::an exterior angle of a triangle is e int one of the opposite interior angles is ",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-3-2.json",
+        "locator": "IGCSE-3.2-QC2-gen"
+      }
+    },
+    {
+      "id": "IGCSE-3.2-QC3-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-3.2"
+      ],
+      "topic": "Lines, angles and shapes",
+      "chapter": "IGCSE-3",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-3.2::the angles of a triangle are x x d int and k int x find x",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-3-2.json",
+        "locator": "IGCSE-3.2-QC3-gen"
+      }
+    },
+    {
+      "id": "IGCSE-3.2-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-3.2"
+      ],
+      "topic": "Lines, angles and shapes",
+      "chapter": "IGCSE-3",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE1::ab ac and angle bac n bcd is a straight line find x and y give reasons",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-3.2.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "IGCSE-3.2-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-3.2"
+      ],
+      "topic": "Lines, angles and shapes",
+      "chapter": "IGCSE-3",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": true,
+      "family": "WE2::in triangle pqr angle p n and angle q n side qr is extended to s find a angle pr",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-3.2.html",
+        "locator": "WE2"
+      }
+    },
+    {
+      "id": "IGCSE-3.3-q1",
+      "aliases": [
+        "QC1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-3.3"
+      ],
+      "topic": "Lines, angles and shapes",
+      "chapter": "IGCSE-3",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC1::three angles of a quadrilateral are n n and n find the fourth angle",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-3.3.html",
+        "locator": "QC1"
+      }
+    },
+    {
+      "id": "IGCSE-3.3-q2",
+      "aliases": [
+        "QC2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-3.3"
+      ],
+      "topic": "Lines, angles and shapes",
+      "chapter": "IGCSE-3",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC2::abcd is a parallelogram angle a n find angle b",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-3.3.html",
+        "locator": "QC2"
+      }
+    },
+    {
+      "id": "IGCSE-3.3-q3",
+      "aliases": [
+        "QC3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-3.3"
+      ],
+      "topic": "Lines, angles and shapes",
+      "chapter": "IGCSE-3",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC3::the angles of a quadrilateral are nx nx nx and n find x",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-3.3.html",
+        "locator": "QC3"
+      }
+    },
+    {
+      "id": "IGCSE-3.3-QC1-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-3.3"
+      ],
+      "topic": "Lines, angles and shapes",
+      "chapter": "IGCSE-3",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-3.3::three angles of a quadrilateral are a int b int and c int find the fourth angle",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-3-3.json",
+        "locator": "IGCSE-3.3-QC1-gen"
+      }
+    },
+    {
+      "id": "IGCSE-3.3-QC2-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-3.3"
+      ],
+      "topic": "Lines, angles and shapes",
+      "chapter": "IGCSE-3",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-3.3::abcd is a parallelogram angle a a int find angle b",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-3-3.json",
+        "locator": "IGCSE-3.3-QC2-gen"
+      }
+    },
+    {
+      "id": "IGCSE-3.3-QC3-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-3.3"
+      ],
+      "topic": "Lines, angles and shapes",
+      "chapter": "IGCSE-3",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-3.3::the angles of a quadrilateral are p int x q int x r int x and s int find x",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-3-3.json",
+        "locator": "IGCSE-3.3-QC3-gen"
+      }
+    },
+    {
+      "id": "IGCSE-3.3-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-3.3"
+      ],
+      "topic": "Lines, angles and shapes",
+      "chapter": "IGCSE-3",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE1::abcd is a parallelogram with angle a n find angles b c and d give reasons",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-3.3.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "IGCSE-3.3-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-3.3"
+      ],
+      "topic": "Lines, angles and shapes",
+      "chapter": "IGCSE-3",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::find x",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-3.3.html",
+        "locator": "WE2"
+      }
+    },
+    {
+      "id": "IGCSE-3.4-q1",
+      "aliases": [
+        "QC1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-3.4"
+      ],
+      "topic": "Lines, angles and shapes",
+      "chapter": "IGCSE-3",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC1::find the size of each interior angle of a regular n sided polygon",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-3.4.html",
+        "locator": "QC1"
+      }
+    },
+    {
+      "id": "IGCSE-3.4-q2",
+      "aliases": [
+        "QC2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-3.4"
+      ],
+      "topic": "Lines, angles and shapes",
+      "chapter": "IGCSE-3",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC2::each exterior angle of a regular polygon is n how many sides does it have",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-3.4.html",
+        "locator": "QC2"
+      }
+    },
+    {
+      "id": "IGCSE-3.4-q3",
+      "aliases": [
+        "QC3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-3.4"
+      ],
+      "topic": "Lines, angles and shapes",
+      "chapter": "IGCSE-3",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC3::a hexagon has five angles of n find the sixth angle",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-3.4.html",
+        "locator": "QC3"
+      }
+    },
+    {
+      "id": "IGCSE-3.4-QC1-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-3.4"
+      ],
+      "topic": "Lines, angles and shapes",
+      "chapter": "IGCSE-3",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-3.4::find the size of each interior angle of a regular n int sided polygon",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-3-4.json",
+        "locator": "IGCSE-3.4-QC1-gen"
+      }
+    },
+    {
+      "id": "IGCSE-3.4-QC2-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-3.4"
+      ],
+      "topic": "Lines, angles and shapes",
+      "chapter": "IGCSE-3",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-3.4::each exterior angle of a regular polygon is e int how many sides does it have",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-3-4.json",
+        "locator": "IGCSE-3.4-QC2-gen"
+      }
+    },
+    {
+      "id": "IGCSE-3.4-QC3-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-3.4"
+      ],
+      "topic": "Lines, angles and shapes",
+      "chapter": "IGCSE-3",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-3.4::a polygon has n int sides m int of its angles are each k int find the other angl",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-3-4.json",
+        "locator": "IGCSE-3.4-QC3-gen"
+      }
+    },
+    {
+      "id": "IGCSE-3.4-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-3.4"
+      ],
+      "topic": "Lines, angles and shapes",
+      "chapter": "IGCSE-3",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE1::find the sum of the interior angles of a nonagon and the size of each interior a",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-3.4.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "IGCSE-3.4-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-3.4"
+      ],
+      "topic": "Lines, angles and shapes",
+      "chapter": "IGCSE-3",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::a polygon has an angle sum of n how many sides does it have",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-3.4.html",
+        "locator": "WE2"
+      }
+    },
+    {
+      "id": "IGCSE-3.5-q1",
+      "aliases": [
+        "QC1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-3.5"
+      ],
+      "topic": "Lines, angles and shapes",
+      "chapter": "IGCSE-3",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC1::o is the centre of a circle a and b are points on the circle and angle aob n fin",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-3.5.html",
+        "locator": "QC1"
+      }
+    },
+    {
+      "id": "IGCSE-3.5-q2",
+      "aliases": [
+        "QC2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-3.5"
+      ],
+      "topic": "Lines, angles and shapes",
+      "chapter": "IGCSE-3",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC2::a circle is divided into three sectors the angles at the centre of two of the se",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-3.5.html",
+        "locator": "QC2"
+      }
+    },
+    {
+      "id": "IGCSE-3.5-q3",
+      "aliases": [
+        "QC3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-3.5"
+      ],
+      "topic": "Lines, angles and shapes",
+      "chapter": "IGCSE-3",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC3::the longest chord of a circle is n n cm find the radius of the circle",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-3.5.html",
+        "locator": "QC3"
+      }
+    },
+    {
+      "id": "IGCSE-3.5-QC1-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-3.5"
+      ],
+      "topic": "Lines, angles and shapes",
+      "chapter": "IGCSE-3",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-3.5::o is the centre of a circle a and b are points on the circle and angle aob t int",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-3-5.json",
+        "locator": "IGCSE-3.5-QC1-gen"
+      }
+    },
+    {
+      "id": "IGCSE-3.5-QC2-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-3.5"
+      ],
+      "topic": "Lines, angles and shapes",
+      "chapter": "IGCSE-3",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-3.5::a circle is divided into three sectors the angles at the centre of two of the se",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-3-5.json",
+        "locator": "IGCSE-3.5-QC2-gen"
+      }
+    },
+    {
+      "id": "IGCSE-3.5-QC3-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-3.5"
+      ],
+      "topic": "Lines, angles and shapes",
+      "chapter": "IGCSE-3",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-3.5::the longest chord of a circle is d raw cm find the radius of the circle",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-3-5.json",
+        "locator": "IGCSE-3.5-QC3-gen"
+      }
+    },
+    {
+      "id": "IGCSE-3.5-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-3.5"
+      ],
+      "topic": "Lines, angles and shapes",
+      "chapter": "IGCSE-3",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE1::o is the centre of a circle a and b are points on the circle and angle aob n fin",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-3.5.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "IGCSE-3.5-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-3.5"
+      ],
+      "topic": "Lines, angles and shapes",
+      "chapter": "IGCSE-3",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": true,
+      "family": "WE2::a circle has centre o and radius n n cm pq is a diameter and rs is a chord that ",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-3.5.html",
+        "locator": "WE2"
+      }
+    },
+    {
+      "id": "IGCSE-3.6-q1",
+      "aliases": [
+        "QC1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-3.6"
+      ],
+      "topic": "Lines, angles and shapes",
+      "chapter": "IGCSE-3",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC1::two sides of a triangle are n cm and n cm the third side is a whole number of ce",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-3.6.html",
+        "locator": "QC1"
+      }
+    },
+    {
+      "id": "IGCSE-3.6-q2",
+      "aliases": [
+        "QC2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-3.6"
+      ],
+      "topic": "Lines, angles and shapes",
+      "chapter": "IGCSE-3",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC2::lina constructs an isosceles triangle pqr with base qr n cm and pq pr n n cm fin",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-3.6.html",
+        "locator": "QC2"
+      }
+    },
+    {
+      "id": "IGCSE-3.6-q3",
+      "aliases": [
+        "QC3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-3.6"
+      ],
+      "topic": "Lines, angles and shapes",
+      "chapter": "IGCSE-3",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC3::omar constructs a triangle and measures two of its angles as n and n what should",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-3.6.html",
+        "locator": "QC3"
+      }
+    },
+    {
+      "id": "IGCSE-3.6-QC1-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-3.6"
+      ],
+      "topic": "Lines, angles and shapes",
+      "chapter": "IGCSE-3",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-3.6::two sides of a triangle are a int cm and b int cm the third side is a whole numb",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-3-6.json",
+        "locator": "IGCSE-3.6-QC1-gen"
+      }
+    },
+    {
+      "id": "IGCSE-3.6-QC2-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-3.6"
+      ],
+      "topic": "Lines, angles and shapes",
+      "chapter": "IGCSE-3",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-3.6::lina constructs an isosceles triangle pqr with base qr b raw cm and pq pr s raw ",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-3-6.json",
+        "locator": "IGCSE-3.6-QC2-gen"
+      }
+    },
+    {
+      "id": "IGCSE-3.6-QC3-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-3.6"
+      ],
+      "topic": "Lines, angles and shapes",
+      "chapter": "IGCSE-3",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-3.6::omar constructs a triangle and measures two of its angles as a int and b int wha",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-3-6.json",
+        "locator": "IGCSE-3.6-QC3-gen"
+      }
+    },
+    {
+      "id": "IGCSE-3.6-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-3.6"
+      ],
+      "topic": "Lines, angles and shapes",
+      "chapter": "IGCSE-3",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE1::construct triangle abc with ab n cm bc n cm and ca n cm use a ruler and compasse",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-3.6.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "IGCSE-3.6-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-3.6"
+      ],
+      "topic": "Lines, angles and shapes",
+      "chapter": "IGCSE-3",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::explain why it is not possible to construct a triangle with sides n cm n cm and ",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-3.6.html",
+        "locator": "WE2"
+      }
+    },
+    {
+      "id": "IGCSE-4.1-q1",
+      "aliases": [
+        "QC1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-4.1"
+      ],
+      "topic": "Collecting, organising and displaying data",
+      "chapter": "IGCSE-4",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC1::a questionnaire has n questions n of them collect categorical data and the rest ",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-4.1.html",
+        "locator": "QC1"
+      }
+    },
+    {
+      "id": "IGCSE-4.1-q2",
+      "aliases": [
+        "QC2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-4.1"
+      ],
+      "topic": "Collecting, organising and displaying data",
+      "chapter": "IGCSE-4",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC2::maya collects primary data by tossing a coin n times she gets n heads how many t",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-4.1.html",
+        "locator": "QC2"
+      }
+    },
+    {
+      "id": "IGCSE-4.1-q3",
+      "aliases": [
+        "QC3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-4.1"
+      ],
+      "topic": "Collecting, organising and displaying data",
+      "chapter": "IGCSE-4",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC3::hana surveys n students about how they travel to school n of them walk how many ",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-4.1.html",
+        "locator": "QC3"
+      }
+    },
+    {
+      "id": "IGCSE-4.1-QC1-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-4.1"
+      ],
+      "topic": "Collecting, organising and displaying data",
+      "chapter": "IGCSE-4",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-4.1::a questionnaire has t int questions c int of them collect categorical data and t",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-4-1.json",
+        "locator": "IGCSE-4.1-QC1-gen"
+      }
+    },
+    {
+      "id": "IGCSE-4.1-QC2-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-4.1"
+      ],
+      "topic": "Collecting, organising and displaying data",
+      "chapter": "IGCSE-4",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-4.1::maya collects primary data by tossing a coin n int times she gets h int heads ho",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-4-1.json",
+        "locator": "IGCSE-4.1-QC2-gen"
+      }
+    },
+    {
+      "id": "IGCSE-4.1-QC3-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-4.1"
+      ],
+      "topic": "Collecting, organising and displaying data",
+      "chapter": "IGCSE-4",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-4.1::hana surveys n int students about how they travel to school p int of them walk h",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-4-1.json",
+        "locator": "IGCSE-4.1-QC3-gen"
+      }
+    },
+    {
+      "id": "IGCSE-4.1-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-4.1"
+      ],
+      "topic": "Collecting, organising and displaying data",
+      "chapter": "IGCSE-4",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": true,
+      "family": "WE2::kofi wants to answer the question do students in my class spend more time on hom",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-4.1.html",
+        "locator": "WE2"
+      }
+    },
+    {
+      "id": "IGCSE-4.2-q1",
+      "aliases": [
+        "QC1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-4.2"
+      ],
+      "topic": "Collecting, organising and displaying data",
+      "chapter": "IGCSE-4",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC1::a frequency table shows the favourite drinks of n students water n juice n milk ",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-4.2.html",
+        "locator": "QC1"
+      }
+    },
+    {
+      "id": "IGCSE-4.2-q2",
+      "aliases": [
+        "QC2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-4.2"
+      ],
+      "topic": "Collecting, organising and displaying data",
+      "chapter": "IGCSE-4",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC2::in an ordered stem and leaf diagram with key n n represents n the first entry is",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-4.2.html",
+        "locator": "QC2"
+      }
+    },
+    {
+      "id": "IGCSE-4.2-q3",
+      "aliases": [
+        "QC3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-4.2"
+      ],
+      "topic": "Collecting, organising and displaying data",
+      "chapter": "IGCSE-4",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC3::n students were asked if they play a sport n of the students are boys n of the g",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-4.2.html",
+        "locator": "QC3"
+      }
+    },
+    {
+      "id": "IGCSE-4.2-QC1-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-4.2"
+      ],
+      "topic": "Collecting, organising and displaying data",
+      "chapter": "IGCSE-4",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-4.2::a frequency table shows the favourite drinks of n int students water a int juice",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-4-2.json",
+        "locator": "IGCSE-4.2-QC1-gen"
+      }
+    },
+    {
+      "id": "IGCSE-4.2-QC2-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-4.2"
+      ],
+      "topic": "Collecting, organising and displaying data",
+      "chapter": "IGCSE-4",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-4.2::in an ordered stem and leaf diagram with key n n represents n the first entry is",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-4-2.json",
+        "locator": "IGCSE-4.2-QC2-gen"
+      }
+    },
+    {
+      "id": "IGCSE-4.2-QC3-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-4.2"
+      ],
+      "topic": "Collecting, organising and displaying data",
+      "chapter": "IGCSE-4",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-4.2::t int students were asked if they play a sport b int of the students are boys gp",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-4-2.json",
+        "locator": "IGCSE-4.2-QC3-gen"
+      }
+    },
+    {
+      "id": "IGCSE-4.3-q1",
+      "aliases": [
+        "QC1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-4.3"
+      ],
+      "topic": "Collecting, organising and displaying data",
+      "chapter": "IGCSE-4",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC1::in a pictogram one symbol represents n cars a row shows n and a half symbols how",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-4.3.html",
+        "locator": "QC1"
+      }
+    },
+    {
+      "id": "IGCSE-4.3-q2",
+      "aliases": [
+        "QC2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-4.3"
+      ],
+      "topic": "Collecting, organising and displaying data",
+      "chapter": "IGCSE-4",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC2::in a survey of n people n chose rugby find the angle of the rugby sector in a pi",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-4.3.html",
+        "locator": "QC2"
+      }
+    },
+    {
+      "id": "IGCSE-4.3-q3",
+      "aliases": [
+        "QC3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-4.3"
+      ],
+      "topic": "Collecting, organising and displaying data",
+      "chapter": "IGCSE-4",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC3::a pie chart shows how n people travel to work the sector for bus has an angle of",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-4.3.html",
+        "locator": "QC3"
+      }
+    },
+    {
+      "id": "IGCSE-4.3-QC1-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-4.3"
+      ],
+      "topic": "Collecting, organising and displaying data",
+      "chapter": "IGCSE-4",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-4.3::in a pictogram one symbol represents k int cars a row shows f int whole symbols ",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-4-3.json",
+        "locator": "IGCSE-4.3-QC1-gen"
+      }
+    },
+    {
+      "id": "IGCSE-4.3-QC2-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-4.3"
+      ],
+      "topic": "Collecting, organising and displaying data",
+      "chapter": "IGCSE-4",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-4.3::in a survey of n int people f int chose rugby find the angle of the rugby sector",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-4-3.json",
+        "locator": "IGCSE-4.3-QC2-gen"
+      }
+    },
+    {
+      "id": "IGCSE-4.3-QC3-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-4.3"
+      ],
+      "topic": "Collecting, organising and displaying data",
+      "chapter": "IGCSE-4",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-4.3::a pie chart shows how n int people travel to work the sector for bus has an angl",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-4-3.json",
+        "locator": "IGCSE-4.3-QC3-gen"
+      }
+    },
+    {
+      "id": "IGCSE-4.3-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-4.3"
+      ],
+      "topic": "Collecting, organising and displaying data",
+      "chapter": "IGCSE-4",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE1::n students chose their favourite fruit apple n banana n mango n orange n work ou",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-4.3.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "IGCSE-4.3-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-4.3"
+      ],
+      "topic": "Collecting, organising and displaying data",
+      "chapter": "IGCSE-4",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": true,
+      "family": "WE2::use the dual bar chart of rainy days above a in which month was the difference b",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-4.3.html",
         "locator": "WE2"
       }
     },

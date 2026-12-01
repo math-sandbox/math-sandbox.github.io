@@ -47,7 +47,7 @@
             "s": 4,
             "d": 12
         },
-        "stem": "In the past, a variable had mean \\({mu|int}\\) and standard deviation \\({s|int}\\). A random sample of \\({n|int}\\) values has mean \\({xb|raw}\\). Find the value of the test statistic for a test of \\(\\mathrm{H}_0\\colon\\mu={mu|int}\\).",
+        "stem": "In the past, a variable had mean \\({mu|int}\\) and standard deviation \\({s|int}\\). A random sample of \\({n|int}\\) values has mean \\({xb|raw}\\). Find the value of the test statistic for a test of \\(\\mathrm{H}_0\\colon\\mu={mu|int}\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "d/10*k/s",
             "format": "{A|sf3z}",
@@ -79,11 +79,11 @@
             },
             {
                 "id": "bolts",
-                "stem": "The lengths of bolts made by a machine had mean \\({mu|int}\\) mm and standard deviation \\({s|int}\\) mm. After the machine was serviced, a random sample of \\({n|int}\\) bolts had mean length \\({xb|raw}\\) mm. Find the value of the test statistic for a test of whether the mean length has increased, assuming the standard deviation is unchanged."
+                "stem": "The lengths of bolts made by a machine had mean \\({mu|int}\\) mm and standard deviation \\({s|int}\\) mm. After the machine was serviced, a random sample of \\({n|int}\\) bolts had mean length \\({xb|raw}\\) mm. Find the value of the test statistic for a test of whether the mean length has increased, assuming the standard deviation is unchanged. Give your answer correct to 3 significant figures."
             },
             {
                 "id": "times",
-                "stem": "Reaction times have standard deviation \\({s|int}\\) ms. A researcher tests \\(\\mathrm{H}_0\\colon\\mu={mu|int}\\) against \\(\\mathrm{H}_1\\colon\\mu\\gt {mu|int}\\) using a random sample of \\({n|int}\\) times with mean \\({xb|raw}\\) ms. Calculate the test statistic \\(z\\)."
+                "stem": "Reaction times have standard deviation \\({s|int}\\) ms. A researcher tests \\(\\mathrm{H}_0\\colon\\mu={mu|int}\\) against \\(\\mathrm{H}_1\\colon\\mu\\gt {mu|int}\\) using a random sample of \\({n|int}\\) times with mean \\({xb|raw}\\) ms. Calculate the test statistic \\(z\\). Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {
@@ -258,7 +258,7 @@
             "s": 6,
             "d": 15
         },
-        "stem": "A random sample of \\({n|int}\\) values from a population with standard deviation \\({s|int}\\) has sum \\({T|raw}\\). Find the value of the test statistic for a test of \\(\\mathrm{H}_0\\colon\\mu={mu|int}\\) against \\(\\mathrm{H}_1\\colon\\mu\\lt {mu|int}\\).",
+        "stem": "A random sample of \\({n|int}\\) values from a population with standard deviation \\({s|int}\\) has sum \\({T|raw}\\). Find the value of the test statistic for a test of \\(\\mathrm{H}_0\\colon\\mu={mu|int}\\) against \\(\\mathrm{H}_1\\colon\\mu\\lt {mu|int}\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "(T/n-mu)*k/s",
             "format": "{A|sf3z}",
@@ -290,11 +290,11 @@
             },
             {
                 "id": "battery",
-                "stem": "The lifetimes of a type of battery had mean \\({mu|int}\\) hours and standard deviation \\({s|int}\\) hours. For a random sample of \\({n|int}\\) batteries of a new design, the total lifetime was \\({T|raw}\\) hours. Find the test statistic for a test of whether the mean lifetime has decreased."
+                "stem": "The lifetimes of a type of battery had mean \\({mu|int}\\) hours and standard deviation \\({s|int}\\) hours. For a random sample of \\({n|int}\\) batteries of a new design, the total lifetime was \\({T|raw}\\) hours. Find the test statistic for a test of whether the mean lifetime has decreased. Give your answer correct to 3 significant figures."
             },
             {
                 "id": "fish",
-                "stem": "The masses of fish in a lake have standard deviation \\({s|int}\\) g. A biologist tests whether the mean mass is less than \\({mu|int}\\) g. A random sample of \\({n|int}\\) fish has total mass \\({T|raw}\\) g. Calculate the test statistic \\(z\\)."
+                "stem": "The masses of fish in a lake have standard deviation \\({s|int}\\) g. A biologist tests whether the mean mass is less than \\({mu|int}\\) g. A random sample of \\({n|int}\\) fish has total mass \\({T|raw}\\) g. Calculate the test statistic \\(z\\). Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {

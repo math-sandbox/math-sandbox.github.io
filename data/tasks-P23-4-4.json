@@ -38,7 +38,7 @@
       "b": 1,
       "p": 1
     },
-    "stem": "Find the gradient of the curve \\(y=\\ln({a|int}x+{b|int})\\) at the point where \\(x={p|int}\\).",
+    "stem": "Find the gradient of the curve \\(y=\\ln({a|int}x+{b|int})\\) at the point where \\(x={p|int}\\). Give your answer correct to 3 significant figures.",
     "answer": {
       "expression": "a/(a*p+b)",
       "format": "{G|raw}",
@@ -70,14 +70,14 @@
       },
       {
         "id": "function",
-        "stem": "Find the value of \\(\\mathrm{f}'({p|int})\\) where \\(\\mathrm{f}(x)=\\ln({a|int}x+{b|int})\\).",
+        "stem": "Find the value of \\(\\mathrm{f}'({p|int})\\) where \\(\\mathrm{f}(x)=\\ln({a|int}x+{b|int})\\). Give your answer correct to 3 significant figures.",
         "step_text": {
           "F": "\\(\\mathrm{f}'(x)=\\dfrac{{a|int}}{{a|int}x+{b|int}}\\)"
         }
       },
       {
         "id": "tangent",
-        "stem": "A curve has equation \\(y=\\ln({a|int}x+{b|int})\\). Find the gradient of the tangent at the point where \\(x={p|int}\\).",
+        "stem": "A curve has equation \\(y=\\ln({a|int}x+{b|int})\\). Find the gradient of the tangent at the point where \\(x={p|int}\\). Give your answer correct to 3 significant figures.",
         "step_text": {}
       }
     ]
@@ -175,7 +175,7 @@
       "a": 2,
       "b": 5
     },
-    "stem": "Find the gradient of the curve \\(y=\\ln({b|int}-{a|int}x)\\) at the point where \\(x=0\\).",
+    "stem": "Find the gradient of the curve \\(y=\\ln({b|int}-{a|int}x)\\) at the point where \\(x=0\\). Give your answer correct to 3 significant figures.",
     "answer": {
       "expression": "-a/b",
       "format": "{G|raw}",
@@ -207,14 +207,14 @@
       },
       {
         "id": "function",
-        "stem": "Find the value of \\(\\mathrm{f}'(0)\\) where \\(\\mathrm{f}(x)=\\ln({b|int}-{a|int}x)\\).",
+        "stem": "Find the value of \\(\\mathrm{f}'(0)\\) where \\(\\mathrm{f}(x)=\\ln({b|int}-{a|int}x)\\). Give your answer correct to 3 significant figures.",
         "step_text": {
           "F": "\\(\\mathrm{f}'(x)=\\dfrac{-{a|int}}{{b|int}-{a|int}x}\\)"
         }
       },
       {
         "id": "tangent",
-        "stem": "A curve has equation \\(y=\\ln({b|int}-{a|int}x)\\). Find the gradient of the tangent at the point where \\(x=0\\).",
+        "stem": "A curve has equation \\(y=\\ln({b|int}-{a|int}x)\\). Find the gradient of the tangent at the point where \\(x=0\\). Give your answer correct to 3 significant figures.",
         "step_text": {}
       }
     ]

@@ -240,7 +240,7 @@
     "original": {
       "c": 2
     },
-    "stem": "The continuous random variable \\(X\\) has probability density function \\(\\mathrm{f}(x)=\\dfrac{2x}{{den|int}}\\) for \\(0\\le x\\le{c|int}\\), \\(\\mathrm{f}(x)=\\dfrac13\\) for \\({c|int}\\le x\\le{R|int}\\), and \\(\\mathrm{f}(x)=0\\) otherwise. Find the median of \\(X\\).",
+    "stem": "The continuous random variable \\(X\\) has probability density function \\(\\mathrm{f}(x)=\\dfrac{2x}{{den|int}}\\) for \\(0\\le x\\le{c|int}\\), \\(\\mathrm{f}(x)=\\dfrac13\\) for \\({c|int}\\le x\\le{R|int}\\), and \\(\\mathrm{f}(x)=0\\) otherwise. Find the median of \\(X\\). Give your answer as an exact decimal.",
     "answer": {
       "expression": "c+0.5",
       "format": "{M|raw}",
@@ -287,12 +287,12 @@
       },
       {
         "id": "time",
-        "stem": "The time, \\(X\\) minutes, has probability density function \\(\\mathrm{f}(x)=\\dfrac{2x}{{den|int}}\\) for \\(0\\le x\\le{c|int}\\), \\(\\mathrm{f}(x)=\\dfrac13\\) for \\({c|int}\\le x\\le{R|int}\\), and \\(\\mathrm{f}(x)=0\\) otherwise. Find the median of \\(X\\).",
+        "stem": "The time, \\(X\\) minutes, has probability density function \\(\\mathrm{f}(x)=\\dfrac{2x}{{den|int}}\\) for \\(0\\le x\\le{c|int}\\), \\(\\mathrm{f}(x)=\\dfrac13\\) for \\({c|int}\\le x\\le{R|int}\\), and \\(\\mathrm{f}(x)=0\\) otherwise. Find the median of \\(X\\). Give your answer as an exact decimal.",
         "step_text": {}
       },
       {
         "id": "distance",
-        "stem": "The continuous random variable \\(X\\) models a distance, in kilometres, and has probability density function \\(\\mathrm{f}(x)=\\dfrac{2x}{{den|int}}\\) for \\(0\\le x\\le{c|int}\\), \\(\\mathrm{f}(x)=\\dfrac13\\) for \\({c|int}\\le x\\le{R|int}\\), and \\(\\mathrm{f}(x)=0\\) otherwise. Find the median of \\(X\\).",
+        "stem": "The continuous random variable \\(X\\) models a distance, in kilometres, and has probability density function \\(\\mathrm{f}(x)=\\dfrac{2x}{{den|int}}\\) for \\(0\\le x\\le{c|int}\\), \\(\\mathrm{f}(x)=\\dfrac13\\) for \\({c|int}\\le x\\le{R|int}\\), and \\(\\mathrm{f}(x)=0\\) otherwise. Find the median of \\(X\\). Give your answer as an exact decimal.",
         "step_text": {}
       }
     ]

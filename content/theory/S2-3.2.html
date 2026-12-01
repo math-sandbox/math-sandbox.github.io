@@ -12,18 +12,27 @@ The same idea applies to a sum of independent copies of a single random variable
 <img src="assets/S2-3.2-independent.svg" alt="Two independent random variables combined into a sum"/>
 <figcaption>Independence is needed for the variance of a sum, but not for the mean of a sum.</figcaption>
 </figure>
-<div class="worked-example"><h4>Worked example 1</h4>
-<p class="src">Book: printed pp.56-60. New integer numbers.</p>
-<p>\(X\) has mean 5 and variance 4. \(Y\) is independent of \(X\) and has mean 3 and variance 2. Find \(\operatorname{E}(X+Y)\).</p>
+<div class="worked-example">
+<h4>Worked example 1: The difference of two independent variables</h4>
+<p class="src">Book: printed pp.56-60. New numbers, different from the quick checks.</p>
+<p>The independent random variables \(X\) and \(Y\) have \(\operatorname{E}(X)=12\), \(\operatorname{Var}(X)=9\), \(\operatorname{E}(Y)=7\) and \(\operatorname{Var}(Y)=4\). Find \(\operatorname{E}(X-Y)\) and \(\operatorname{Var}(X-Y)\).</p>
 <ol class="steps">
-<li>\(\operatorname{E}(X+Y)=5+3=8\). <span class="mark">A1</span></li>
-</ol></div>
-<div class="worked-example"><h4>Worked example 2</h4>
-<p class="src">Book: printed pp.56-60. New integer numbers.</p>
-<p>With the same \(X\) and \(Y\) as in Worked example 1, find \(\operatorname{Var}(2X-Y)\).</p>
+<li>\(\operatorname{E}(X-Y)\) \(=12-7\) \(=5\). <span class="mark">A1</span></li>
+<li>\(\operatorname{Var}(X-Y)\) \(=\operatorname{Var}(X)\) \(+\operatorname{Var}(Y)\) \(=9+4\) \(=13\). Variances add, even for a difference. <span class="mark">M1 A1</span></li>
+</ol>
+<p class="final"><strong>Answer:</strong> \(5\) and \(13\)</p>
+</div>
+<div class="worked-example">
+<h4>Worked example 2: Three observations or three times one observation</h4>
+<p class="src">Book: printed pp.56-60. New numbers, different from the quick checks.</p>
+<p>The random variable \(X\) has mean \(10\) and variance \(3\). \(X_1\), \(X_2\) and \(X_3\) are independent observations of \(X\). Compare \(X_1+X_2+X_3\) with \(3X\).</p>
 <ol class="steps">
-<li>\(\operatorname{Var}(2X-Y)=4\times 4+1\times 2=18\). <span class="mark">A1</span></li>
-</ol></div>
+<li>\(\operatorname{E}(X_1+X_2+X_3)\) \(=30\) and \(\operatorname{E}(3X)=30\). <span class="mark">B1</span></li>
+<li>\(\operatorname{Var}(X_1+X_2+X_3)\) \(=3+3+3\) \(=9\). <span class="mark">M1 A1</span></li>
+<li>\(\operatorname{Var}(3X)\) \(=3^2\times 3\) \(=27\), so the two are different random variables. <span class="mark">A1</span></li>
+</ol>
+<p class="final"><strong>Answer:</strong> means both \(30\); variances \(9\) and \(27\)</p>
+</div>
 <h3>Common mistakes</h3><ul>
 <li>Writing \(\operatorname{Var}(X-Y)=\operatorname{Var}(X)-\operatorname{Var}(Y)\). The coefficient of \(\operatorname{Var}(Y)\) is still squared, so it is added.</li>
 <li>Using \(\operatorname{Var}(4X)=4\operatorname{Var}(X)\) instead of \(16\operatorname{Var}(X)\), or treating a sum of four independent copies as if it were \(4X\).</li>

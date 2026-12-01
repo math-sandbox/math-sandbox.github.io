@@ -30,7 +30,7 @@
             "c": 50,
             "R": 5
         },
-        "stem": "The volume of a spherical balloon is increasing at a constant rate of \\({c|int}\\) cm\\(^3\\) per second. Find the rate at which the radius is increasing when the radius is \\({R|int}\\) cm.",
+        "stem": "The volume of a spherical balloon is increasing at a constant rate of \\({c|int}\\) cm\\(^3\\) per second. Find the rate at which the radius is increasing when the radius is \\({R|int}\\) cm. Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "c/(4*3.141592653589793*R*R)",
             "format": "{A|sf3z}",
@@ -62,11 +62,11 @@
             },
             {
                 "id": "bubble",
-                "stem": "A spherical bubble grows so that its volume increases at \\({c|int}\\) cm\\(^3\\) per second. Find the rate of increase of its radius at the instant when the radius is \\({R|int}\\) cm."
+                "stem": "A spherical bubble grows so that its volume increases at \\({c|int}\\) cm\\(^3\\) per second. Find the rate of increase of its radius at the instant when the radius is \\({R|int}\\) cm. Give your answer correct to 3 significant figures."
             },
             {
                 "id": "snowball",
-                "stem": "Snow is added to a spherical snowball so that its volume increases at a rate of \\({c|int}\\) cm\\(^3\\) per second. Find \\(\\dfrac{dr}{dt}\\) when \\(r={R|int}\\)."
+                "stem": "Snow is added to a spherical snowball so that its volume increases at a rate of \\({c|int}\\) cm\\(^3\\) per second. Find \\(\\dfrac{dr}{dt}\\) when \\(r={R|int}\\). Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {
@@ -118,7 +118,7 @@
             "c": 3,
             "R": 10
         },
-        "stem": "The radius of a circular ripple increases at a constant rate of \\({c|int}\\) cm per second. Find the rate at which the area of the circle is increasing when the radius is \\({R|int}\\) cm.",
+        "stem": "The radius of a circular ripple increases at a constant rate of \\({c|int}\\) cm per second. Find the rate at which the area of the circle is increasing when the radius is \\({R|int}\\) cm. Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "2*3.141592653589793*R*c",
             "format": "{A|sf3z}",
@@ -150,11 +150,11 @@
             },
             {
                 "id": "oil",
-                "stem": "A circular patch of oil spreads so that its radius increases at \\({c|int}\\) cm per second. Find the rate of increase of its area when the radius is \\({R|int}\\) cm."
+                "stem": "A circular patch of oil spreads so that its radius increases at \\({c|int}\\) cm per second. Find the rate of increase of its area when the radius is \\({R|int}\\) cm. Give your answer correct to 3 significant figures."
             },
             {
                 "id": "disc",
-                "stem": "A metal disc is heated so that its radius increases at a rate of \\({c|int}\\) cm per second. Find \\(\\dfrac{dA}{dt}\\) at the instant when \\(r={R|int}\\) cm."
+                "stem": "A metal disc is heated so that its radius increases at a rate of \\({c|int}\\) cm per second. Find \\(\\dfrac{dA}{dt}\\) at the instant when \\(r={R|int}\\) cm. Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {
@@ -206,7 +206,7 @@
             "x": 4,
             "c": 0.2
         },
-        "stem": "The edges of a cube are increasing at a constant rate of \\({c|raw}\\) cm per second. Find the rate at which the volume is increasing when the edge length is \\({x|int}\\) cm.",
+        "stem": "The edges of a cube are increasing at a constant rate of \\({c|raw}\\) cm per second. Find the rate at which the volume is increasing when the edge length is \\({x|int}\\) cm. Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "3*x*x*c",
             "format": "{A|sf3z}",
@@ -238,11 +238,11 @@
             },
             {
                 "id": "ice",
-                "stem": "A cube of metal expands when heated so that each edge increases at \\({c|raw}\\) cm per second. Find the rate of increase of its volume when each edge is \\({x|int}\\) cm long."
+                "stem": "A cube of metal expands when heated so that each edge increases at \\({c|raw}\\) cm per second. Find the rate of increase of its volume when each edge is \\({x|int}\\) cm long. Give your answer correct to 3 significant figures."
             },
             {
                 "id": "crystal",
-                "stem": "A crystal in the shape of a cube grows so that its edge length increases at \\({c|raw}\\) cm per second. Find \\(\\dfrac{dV}{dt}\\) when the edge length is \\({x|int}\\) cm."
+                "stem": "A crystal in the shape of a cube grows so that its edge length increases at \\({c|raw}\\) cm per second. Find \\(\\dfrac{dV}{dt}\\) when the edge length is \\({x|int}\\) cm. Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {

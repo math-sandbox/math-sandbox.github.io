@@ -28,7 +28,7 @@
       "a": 0.42,
       "b": 0.35
     },
-    "stem": "Events \\(A\\) and \\(B\\) are mutually exclusive, with \\(\\mathrm{P}(A)={a|raw}\\) and \\(\\mathrm{P}(B)={b|raw}\\).\n(a) Find \\(\\mathrm{P}(A\\cup B)\\).\n(b) Find the probability that neither \\(A\\) nor \\(B\\) occurs.",
+    "stem": "Events \\(A\\) and \\(B\\) are mutually exclusive, with \\(\\mathrm{P}(A)={a|raw}\\) and \\(\\mathrm{P}(B)={b|raw}\\).\n(a) Find \\(\\mathrm{P}(A\\cup B)\\).\n(b) Find the probability that neither \\(A\\) nor \\(B\\) occurs. Give your answers as exact decimals.",
     "answer": {
       "parts": [
         {
@@ -85,7 +85,7 @@
       },
       {
         "id": "balls",
-        "stem": "A ball is taken at random from a bag of coloured balls. The probability that it is red is {a|raw} and the probability that it is green is {b|raw}.\n(a) Find the probability that the ball is red or green.\n(b) Find the probability that the ball is neither red nor green.",
+        "stem": "A ball is taken at random from a bag of coloured balls. The probability that it is red is {a|raw} and the probability that it is green is {b|raw}.\n(a) Find the probability that the ball is red or green.\n(b) Find the probability that the ball is neither red nor green. Give your answers as exact decimals.",
         "step_text": {
           "U": "(a) \\({a|raw}+{b|raw}={U|raw}\\)"
         }
@@ -130,7 +130,7 @@
       "b": 0.5,
       "u": 0.8
     },
-    "stem": "Events \\(A\\) and \\(B\\) are such that \\(\\mathrm{P}(A)={a|raw}\\), \\(\\mathrm{P}(B)={b|raw}\\) and \\(\\mathrm{P}(A\\cup B)={u|raw}\\). Find \\(\\mathrm{P}(A\\cap B)\\).",
+    "stem": "Events \\(A\\) and \\(B\\) are such that \\(\\mathrm{P}(A)={a|raw}\\), \\(\\mathrm{P}(B)={b|raw}\\) and \\(\\mathrm{P}(A\\cup B)={u|raw}\\). Find \\(\\mathrm{P}(A\\cap B)\\). Give your answer as an exact decimal.",
     "answer": {
       "expression": "a+b-u",
       "format": "{I|raw}",
@@ -161,14 +161,14 @@
       },
       {
         "id": "survey",
-        "stem": "In a survey, the proportion of people who own a bicycle is {a|raw}, the proportion who own a car is {b|raw}, and the proportion who own a bicycle or a car or both is {u|raw}. Find the proportion who own both a bicycle and a car.",
+        "stem": "In a survey, the proportion of people who own a bicycle is {a|raw}, the proportion who own a car is {b|raw}, and the proportion who own a bicycle or a car or both is {u|raw}. Find the proportion who own both a bicycle and a car. Give your answer as an exact decimal.",
         "step_text": {
           "Im": "\\(\\mathrm{P(both)}={a|raw}+{b|raw}-{u|raw}\\)"
         }
       },
       {
         "id": "languages",
-        "stem": "One student is chosen at random from a school. The probability that the student studies French is {a|raw}, the probability that the student studies Spanish is {b|raw}, and the probability that the student studies French or Spanish or both is {u|raw}. Find the probability that the student studies both languages.",
+        "stem": "One student is chosen at random from a school. The probability that the student studies French is {a|raw}, the probability that the student studies Spanish is {b|raw}, and the probability that the student studies French or Spanish or both is {u|raw}. Find the probability that the student studies both languages. Give your answer as an exact decimal.",
         "step_text": {
           "Im": "\\(\\mathrm{P(both)}={a|raw}+{b|raw}-{u|raw}\\)"
         }
@@ -608,7 +608,7 @@
       "m": 13,
       "f": 3
     },
-    "stem": "In a group of {N|int} teenagers, {m|int} of the {M|int} males watch a certain television programme and {f|int} of the {F|int} females watch it. Find the probability that a person chosen at random from the group is either female or watches the programme or both.",
+    "stem": "In a group of {N|int} teenagers, {m|int} of the {M|int} males watch a certain television programme and {f|int} of the {F|int} females watch it. Find the probability that a person chosen at random from the group is either female or watches the programme or both. Give your answer correct to 3 significant figures.",
     "answer": {
       "expression": "(F+m)/N",
       "format": "\\(\\dfrac{{c|int}}{{N|int}}\\approx{E|sf3z}\\)",
@@ -656,7 +656,7 @@
       },
       {
         "id": "club",
-        "stem": "A club has {N|int} members: {M|int} adults and {F|int} children. {m|int} of the adults and {f|int} of the children play chess. Find the probability that a member chosen at random is either a child or plays chess or both.",
+        "stem": "A club has {N|int} members: {M|int} adults and {F|int} children. {m|int} of the adults and {f|int} of the children play chess. Find the probability that a member chosen at random is either a child or plays chess or both. Give your answer correct to 3 significant figures.",
         "step_text": {
           "PF": "\\(\\mathrm{P(child)}=\\dfrac{{F|int}}{{N|int}}\\)",
           "cm": "Children: \\({F|int}\\); adults who play chess: \\({m|int}\\). These groups do not overlap."
@@ -664,7 +664,7 @@
       },
       {
         "id": "company",
-        "stem": "A company has {M|int} office staff and {F|int} factory staff. {m|int} of the office staff and {f|int} of the factory staff cycle to work. One of the {N|int} employees is chosen at random. Find the probability that the employee chosen either works in the factory or cycles to work or both.",
+        "stem": "A company has {M|int} office staff and {F|int} factory staff. {m|int} of the office staff and {f|int} of the factory staff cycle to work. One of the {N|int} employees is chosen at random. Find the probability that the employee chosen either works in the factory or cycles to work or both. Give your answer correct to 3 significant figures.",
         "params": [
           {
             "name": "M",

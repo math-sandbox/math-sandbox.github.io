@@ -181,7 +181,7 @@
    "s": 2,
    "k": 1
   },
-  "stem": "Find the gradient of the curve \\(y=({p|int}x+{q|int})\\sqrt{{x+{c|int}}}\\) at the point where \\(x={k|int}\\).",
+  "stem": "Find the gradient of the curve \\(y=({p|int}x+{q|int})\\sqrt{{x+{c|int}}}\\) at the point where \\(x={k|int}\\). Give your answer correct to 2 decimal places.",
   "answer": {
    "expression": "p*s+(p*k+q)/(2*s)",
    "format": "{G|num}",
@@ -228,7 +228,7 @@
    },
    {
     "id": "tangent",
-    "stem": "Find the gradient of the tangent to the curve \\(y=({p|int}x+{q|int})\\sqrt{{x+{c|int}}}\\) at the point on the curve where \\(x={k|int}\\).",
+    "stem": "Find the gradient of the tangent to the curve \\(y=({p|int}x+{q|int})\\sqrt{{x+{c|int}}}\\) at the point on the curve where \\(x={k|int}\\). Give your answer correct to 2 decimal places.",
     "params": [
      {
       "name": "p",
@@ -258,7 +258,7 @@
    },
    {
     "id": "value",
-    "stem": "Given that \\(y=({p|int}x+{q|int})\\sqrt{{x+{c|int}}}\\), find the value of \\(\\dfrac{{\\mathrm{{d}}y}}{{\\mathrm{{d}}x}}\\) when \\(x={k|int}\\).",
+    "stem": "Given that \\(y=({p|int}x+{q|int})\\sqrt{{x+{c|int}}}\\), find the value of \\(\\dfrac{{\\mathrm{{d}}y}}{{\\mathrm{{d}}x}}\\) when \\(x={k|int}\\). Give your answer correct to 2 decimal places.",
     "params": [
      {
       "name": "p",

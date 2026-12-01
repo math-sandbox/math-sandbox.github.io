@@ -31,7 +31,7 @@
             "a": 12,
             "r": 0.25
         },
-        "stem": "A geometric progression has first term \\({a|int}\\) and common ratio \\({r|num2}\\). Find the sum to infinity.",
+        "stem": "A geometric progression has first term \\({a|int}\\) and common ratio \\({r|num2}\\). Find the sum to infinity. Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "a/D",
             "format": "{A|sf3z}",
@@ -63,11 +63,11 @@
             },
             {
                 "id": "series",
-                "stem": "Find the sum to infinity of the geometric series whose first term is \\({a|int}\\) and whose common ratio is \\({r|num2}\\)."
+                "stem": "Find the sum to infinity of the geometric series whose first term is \\({a|int}\\) and whose common ratio is \\({r|num2}\\). Give your answer correct to 3 significant figures."
             },
             {
                 "id": "each",
-                "stem": "A geometric progression has first term \\({a|int}\\). Each term is \\({r|num2}\\) times the term before it. Find the sum of all the terms of the progression."
+                "stem": "A geometric progression has first term \\({a|int}\\). Each term is \\({r|num2}\\) times the term before it. Find the sum of all the terms of the progression. Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {
@@ -120,7 +120,7 @@
             "a": 10,
             "d": 15
         },
-        "stem": "A geometric progression has first term \\({a|int}\\) and sum to infinity \\({T|int}\\). Find the common ratio.",
+        "stem": "A geometric progression has first term \\({a|int}\\) and sum to infinity \\({T|int}\\). Find the common ratio. Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "d/T",
             "format": "{A|sf3z}",
@@ -152,11 +152,11 @@
             },
             {
                 "id": "given",
-                "stem": "The sum to infinity of a geometric progression is \\({T|int}\\) and its first term is \\({a|int}\\). Find the common ratio of the progression."
+                "stem": "The sum to infinity of a geometric progression is \\({T|int}\\) and its first term is \\({a|int}\\). Find the common ratio of the progression. Give your answer correct to 3 significant figures."
             },
             {
                 "id": "conv",
-                "stem": "A convergent geometric progression has first term \\({a|int}\\). The sum of all its terms is \\({T|int}\\). Find its common ratio."
+                "stem": "A convergent geometric progression has first term \\({a|int}\\). The sum of all its terms is \\({T|int}\\). Find its common ratio. Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {
@@ -209,7 +209,7 @@
             "T": 40,
             "r": 0.75
         },
-        "stem": "A geometric progression has common ratio \\({r|num2}\\) and sum to infinity \\({T|int}\\). Find the first term.",
+        "stem": "A geometric progression has common ratio \\({r|num2}\\) and sum to infinity \\({T|int}\\). Find the first term. Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "T*D",
             "format": "{A|sf3z}",
@@ -241,11 +241,11 @@
             },
             {
                 "id": "first",
-                "stem": "The sum to infinity of a geometric progression is \\({T|int}\\) and the common ratio is \\({r|num2}\\). Find the first term of the progression."
+                "stem": "The sum to infinity of a geometric progression is \\({T|int}\\) and the common ratio is \\({r|num2}\\). Find the first term of the progression. Give your answer correct to 3 significant figures."
             },
             {
                 "id": "series",
-                "stem": "An infinite geometric series has common ratio \\({r|num2}\\) and its sum is \\({T|int}\\). What is the first term of the series?"
+                "stem": "An infinite geometric series has common ratio \\({r|num2}\\) and its sum is \\({T|int}\\). What is the first term of the series? Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {

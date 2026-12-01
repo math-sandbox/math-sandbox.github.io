@@ -24,7 +24,7 @@
         "original": {
             "pc": 30
         },
-        "stem": "On a tree diagram, the two branches for whether a train is late at a station have probabilities \\({p|raw}\\) (late) and \\(x\\) (not late). Find \\(x\\).",
+        "stem": "On a tree diagram, the two branches for whether a train is late at a station have probabilities \\({p|raw}\\) (late) and \\(x\\) (not late). Find \\(x\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "(100-pc)/100",
             "format": "{A|sf3z}",
@@ -56,11 +56,11 @@
             },
             {
                 "id": "rain",
-                "stem": "The probability that it rains on a given day is \\({p|raw}\\). On a tree diagram, find the probability written on the branch for 'no rain'."
+                "stem": "The probability that it rains on a given day is \\({p|raw}\\). On a tree diagram, find the probability written on the branch for 'no rain'. Give your answer correct to 3 significant figures."
             },
             {
                 "id": "spinner",
-                "stem": "A biased spinner lands on red with probability \\({p|raw}\\); otherwise it lands on blue. Write down the probability on the 'blue' branch of a tree diagram."
+                "stem": "A biased spinner lands on red with probability \\({p|raw}\\); otherwise it lands on blue. Write down the probability on the 'blue' branch of a tree diagram. Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {
@@ -97,9 +97,9 @@
             },
             {
                 "name": "k",
-                "min": 2,
+                "min": 4,
                 "max": 8,
-                "step": 1
+                "step": 2
             }
         ],
         "derived": {
@@ -112,7 +112,7 @@
             "m": 2,
             "k": 6
         },
-        "stem": "A spinner with \\({m|int}\\) equal sections is spun and then a fair dice with \\({k|int}\\) faces is rolled. A tree diagram is drawn to show all the possible outcomes. How many outcomes are there at the end of the tree?",
+        "stem": "A spinner with \\({m|int}\\) equal sections is spun and then a fair \\({k|int}\\)-sided dice is rolled. A tree diagram is drawn to show all the possible outcomes. How many outcomes are there at the end of the tree?",
         "answer": {
             "expression": "m*k",
             "format": "{A|int}",

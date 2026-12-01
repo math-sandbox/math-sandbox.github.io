@@ -1,0 +1,313 @@
+[
+    {
+        "id": "IGCSE-3.4-QC1-gen",
+        "section": "IGCSE-3.4",
+        "kind": "generated",
+        "title": "Interior angle of a regular polygon",
+        "marks": 2,
+        "source": "Theory IGCSE-3.4 Quick check 1",
+        "params": [
+            {
+                "name": "j",
+                "min": 0,
+                "max": 11,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "n": "[5,6,8,9,10,12,15,18,20,24,30,36][j]",
+            "E": "360/[5,6,8,9,10,12,15,18,20,24,30,36][j]",
+            "A": "180-360/[5,6,8,9,10,12,15,18,20,24,30,36][j]"
+        },
+        "constraints": [],
+        "original": {
+            "j": 5
+        },
+        "stem": "Find the size of each interior angle of a regular {n|int}-sided polygon.",
+        "answer": {
+            "expression": "180-E",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "E",
+                "text_tex": "Exterior angle \\(=360^\\circ\\div{n|int}={E|int}^\\circ\\)",
+                "result": "360/n",
+                "format": "int",
+                "mark": "M1",
+                "note": "Exterior angles of a polygon add up to 360 degrees."
+            },
+            {
+                "name": "A",
+                "text_tex": "Interior angle \\(=180^\\circ-{E|int}^\\circ={A|int}^\\circ\\)",
+                "result": "180-360/n",
+                "format": "int",
+                "mark": "A1",
+                "note": "Interior and exterior angles are on a straight line."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: regular 12-gon, 150 degrees"
+            },
+            {
+                "id": "sum",
+                "stem": "A regular polygon has {n|int} sides. Use the angle sum \\((n-2)\\times180^\\circ\\) to find the size of one interior angle."
+            },
+            {
+                "id": "tile",
+                "stem": "A designer uses tiles in the shape of a regular polygon with {n|int} sides. What is the size of each angle inside a tile?"
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-3.4"
+            ],
+            "topic": "Lines, angles and shapes",
+            "chapter": "IGCSE-3",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-3-4.json",
+                "locator": "IGCSE-3.4-QC1-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-3.4-QC2-gen",
+        "section": "IGCSE-3.4",
+        "kind": "generated",
+        "title": "Number of sides from an exterior angle",
+        "marks": 2,
+        "source": "Theory IGCSE-3.4 Quick check 2",
+        "params": [
+            {
+                "name": "j",
+                "min": 0,
+                "max": 11,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "e": "[10,12,15,18,20,24,30,36,40,45,60,72][j]",
+            "A": "360/[10,12,15,18,20,24,30,36,40,45,60,72][j]",
+            "I": "180-[10,12,15,18,20,24,30,36,40,45,60,72][j]"
+        },
+        "constraints": [],
+        "original": {
+            "j": 5
+        },
+        "stem": "Each exterior angle of a regular polygon is \\({e|int}^\\circ\\). How many sides does it have?",
+        "answer": {
+            "expression": "360/e",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "E",
+                "text_tex": "The exterior angles add up to \\(360^\\circ\\), so \\(n\\times{e|int}=360\\)",
+                "result": "e",
+                "format": "int",
+                "mark": "M1",
+                "note": "Use the exterior angle sum."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\(n=360\\div{e|int}={A|int}\\)",
+                "result": "360/e",
+                "format": "int",
+                "mark": "A1",
+                "note": "Divide."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: exterior angle 24, 15 sides"
+            },
+            {
+                "id": "interior",
+                "stem": "Each interior angle of a regular polygon is \\({I|int}^\\circ\\). How many sides does the polygon have?"
+            },
+            {
+                "id": "turn",
+                "stem": "A robot walks around a regular polygon, turning through \\({e|int}^\\circ\\) at each corner. How many sides does the polygon have?"
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-3.4"
+            ],
+            "topic": "Lines, angles and shapes",
+            "chapter": "IGCSE-3",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-3-4.json",
+                "locator": "IGCSE-3.4-QC2-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-3.4-QC3-gen",
+        "section": "IGCSE-3.4",
+        "kind": "generated",
+        "title": "Missing angle of a polygon",
+        "marks": 3,
+        "source": "Theory IGCSE-3.4 Quick check 3",
+        "params": [
+            {
+                "name": "j",
+                "min": 0,
+                "max": 3,
+                "step": 1
+            },
+            {
+                "name": "k",
+                "min": 95,
+                "max": 160,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "n": "[5,6,7,8][j]",
+            "m": "[5,6,7,8][j]-1",
+            "S": "([5,6,7,8][j]-2)*180",
+            "A": "([5,6,7,8][j]-2)*180-([5,6,7,8][j]-1)*k",
+            "P": "([5,6,7,8][j]-1)*k"
+        },
+        "constraints": [
+            "([5,6,7,8][j]-2)*180-([5,6,7,8][j]-1)*k>=40",
+            "([5,6,7,8][j]-2)*180-([5,6,7,8][j]-1)*k<=175",
+            "([5,6,7,8][j]-2)*180-([5,6,7,8][j]-1)*k!=k"
+        ],
+        "original": {
+            "j": 1,
+            "k": 118
+        },
+        "stem": "A polygon has {n|int} sides. {m|int} of its angles are each \\({k|int}^\\circ\\). Find the other angle.",
+        "answer": {
+            "expression": "S-m*k",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "S",
+                "text_tex": "Angle sum \\(=(n-2)\\times180^\\circ\\) with \\(n={n|int}\\), so the sum is \\({S|int}^\\circ\\)",
+                "result": "(n-2)*180",
+                "format": "int",
+                "mark": "M1",
+                "note": "Use the interior angle sum formula."
+            },
+            {
+                "name": "P",
+                "text_tex": "\\({m|int}\\times{k|int}^\\circ={P|int}^\\circ\\)",
+                "result": "m*k",
+                "format": "int",
+                "mark": "M1",
+                "note": "Total of the equal angles."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\({S|int}^\\circ-{P|int}^\\circ={A|int}^\\circ\\)",
+                "result": "S-m*k",
+                "format": "int",
+                "mark": "A1",
+                "note": "Subtract."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: hexagon with five angles of 118, sixth angle 130"
+            },
+            {
+                "id": "garden",
+                "stem": "A garden has {n|int} straight edges. At {m|int} of its corners the angle is \\({k|int}^\\circ\\). Find the angle at the last corner."
+            },
+            {
+                "id": "frame",
+                "stem": "A frame is a polygon with {n|int} sides. All but one of its interior angles measure \\({k|int}^\\circ\\). Work out the remaining interior angle."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-3.4"
+            ],
+            "topic": "Lines, angles and shapes",
+            "chapter": "IGCSE-3",
+            "marks": 3,
+            "difficulty": "medium",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-3-4.json",
+                "locator": "IGCSE-3.4-QC3-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-3.4-PP-0580-21-ON20-Q12",
+        "section": "IGCSE-3.4",
+        "kind": "pastpaper",
+        "title": "Number of sides of a regular polygon",
+        "marks": 2,
+        "source": {
+            "paper": "0580/21/O/N/20 Q12",
+            "qp_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_w20_qp_21.pdf",
+            "ms_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_w20_ms_21.pdf",
+            "note": "Stem verbatim from the official QP; marks from the official MS. Question number checked against the QP."
+        },
+        "stem": "<p>The interior angle of a regular polygon with \\(n\\) sides is \\(156^\\circ\\).</p><p>Work out the value of \\(n\\). [2]</p>",
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-3.4"
+            ],
+            "topic": "Lines, angles and shapes",
+            "chapter": "IGCSE-3",
+            "marks": 2,
+            "difficulty": "medium",
+            "type": "pp",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-3-4.json",
+                "locator": "IGCSE-3.4-PP-0580-21-ON20-Q12"
+            }
+        },
+        "marking": "manual",
+        "steps": [
+            {
+                "name": "s1",
+                "text_tex": "\\(\\dfrac{360}{180-156}\\) or \\(\\dfrac{180(n-2)}{n}=156\\)",
+                "result": "None",
+                "format": "raw",
+                "mark": "M1",
+                "note": "Official MS: M1 for 360/(180 − 156) or 180(n − 2)/n = 156 oe."
+            },
+            {
+                "name": "s2",
+                "text_tex": "\\(n=15\\)",
+                "result": "None",
+                "format": "raw",
+                "mark": "A1",
+                "note": "Official MS: 15, 2 marks."
+            }
+        ]
+    }
+]

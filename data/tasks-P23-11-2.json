@@ -149,7 +149,7 @@
             "c": 1,
             "d": 2
         },
-        "stem": "Given that \\(z={a|int}+{b|int}\\mathrm{i}\\) and \\(w={c|int}+{d|int}\\mathrm{i}\\), find the real part of \\(\\dfrac{z}{w}\\).",
+        "stem": "Given that \\(z={a|int}+{b|int}\\mathrm{i}\\) and \\(w={c|int}+{d|int}\\mathrm{i}\\), find the real part of \\(\\dfrac{z}{w}\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "num/den",
             "format": "{A|sf3z}",
@@ -189,11 +189,11 @@
             },
             {
                 "id": "divide",
-                "stem": "Express \\(\\dfrac{{a|int}+{b|int}\\mathrm{i} }{{c|int}+{d|int}\\mathrm{i} }\\) in the form \\(x+\\mathrm{i}y\\), and give the value of \\(x\\)."
+                "stem": "Express \\(\\dfrac{{a|int}+{b|int}\\mathrm{i} }{{c|int}+{d|int}\\mathrm{i} }\\) in the form \\(x+\\mathrm{i}y\\), and give the value of \\(x\\). Give your answer correct to 3 significant figures."
             },
             {
                 "id": "showing",
-                "stem": "Showing your working, find the real part of \\(\\dfrac{{a|int}+{b|int}\\mathrm{i} }{{c|int}+{d|int}\\mathrm{i} }\\)."
+                "stem": "Showing your working, find the real part of \\(\\dfrac{{a|int}+{b|int}\\mathrm{i} }{{c|int}+{d|int}\\mathrm{i} }\\). Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {

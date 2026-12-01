@@ -1,0 +1,276 @@
+[
+    {
+        "id": "IGCSE-3.1-QC1-gen",
+        "section": "IGCSE-3.1",
+        "kind": "generated",
+        "title": "Angles on a straight line",
+        "marks": 2,
+        "source": "Theory IGCSE-3.1 Quick check 1",
+        "params": [
+            {
+                "name": "p",
+                "min": 2,
+                "max": 5,
+                "step": 1
+            },
+            {
+                "name": "q",
+                "min": 2,
+                "max": 5,
+                "step": 1
+            },
+            {
+                "name": "x",
+                "min": 10,
+                "max": 40,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "c": "180-(p+q)*x",
+            "K": "p+q",
+            "A": "x",
+            "R": "(p+q)*x"
+        },
+        "constraints": [
+            "180-(p+q)*x>=5"
+        ],
+        "original": {
+            "p": 2,
+            "q": 3,
+            "x": 33
+        },
+        "stem": "Two angles on a straight line are \\({p|int}x^\\circ\\) and \\(({q|int}x+{c|int})^\\circ\\). Find \\(x\\).",
+        "answer": {
+            "expression": "x",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "E",
+                "text_tex": "\\({p|int}x+{q|int}x+{c|int}=180\\) (angles on a straight line), so \\({K|int}x={R|int}\\)",
+                "result": "p+q",
+                "format": "int",
+                "mark": "M1",
+                "note": "Angles on a straight line add up to 180 degrees."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\(x={R|int}\\div{K|int}={A|int}\\)",
+                "result": "x",
+                "format": "int",
+                "mark": "A1",
+                "note": "Divide by the coefficient of x."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 2x and 3x + 15 on a straight line, x = 33"
+            },
+            {
+                "id": "point",
+                "stem": "Angles of \\({p|int}x^\\circ\\), \\(({q|int}x+{c|int})^\\circ\\) and \\(180^\\circ\\) make a full turn round a point. Find \\(x\\)."
+            },
+            {
+                "id": "supp",
+                "stem": "The angles \\({p|int}x^\\circ\\) and \\(({q|int}x+{c|int})^\\circ\\) are supplementary. Find the value of \\(x\\)."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-3.1"
+            ],
+            "topic": "Lines, angles and shapes",
+            "chapter": "IGCSE-3",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-3-1.json",
+                "locator": "IGCSE-3.1-QC1-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-3.1-QC2-gen",
+        "section": "IGCSE-3.1",
+        "kind": "generated",
+        "title": "Corresponding angles with algebra",
+        "marks": 2,
+        "source": "Theory IGCSE-3.1 Quick check 2",
+        "params": [
+            {
+                "name": "k",
+                "min": 2,
+                "max": 6,
+                "step": 1
+            },
+            {
+                "name": "x",
+                "min": 8,
+                "max": 40,
+                "step": 1
+            },
+            {
+                "name": "c",
+                "min": 2,
+                "max": 30,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "V": "k*x+c",
+            "R": "k*x",
+            "A": "x"
+        },
+        "constraints": [
+            "k*x+c<180",
+            "k*x+c!=90"
+        ],
+        "original": {
+            "k": 3,
+            "x": 35,
+            "c": 10
+        },
+        "stem": "Two parallel lines are cut by a transversal. A pair of corresponding angles are \\(({k|int}x+{c|int})^\\circ\\) and \\({V|int}^\\circ\\). Find \\(x\\).",
+        "answer": {
+            "expression": "x",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "E",
+                "text_tex": "\\({k|int}x+{c|int}={V|int}\\) (corresponding angles are equal), so \\({k|int}x={R|int}\\)",
+                "result": "k*x",
+                "format": "int",
+                "mark": "M1",
+                "note": "Corresponding angles are equal."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\(x={A|int}\\)",
+                "result": "x",
+                "format": "int",
+                "mark": "A1",
+                "note": "Solve the equation."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 3x + 10 = 115, x = 35"
+            },
+            {
+                "id": "alt",
+                "stem": "Two parallel lines are cut by a transversal. A pair of alternate angles are \\(({k|int}x+{c|int})^\\circ\\) and \\({V|int}^\\circ\\). Find \\(x\\)."
+            },
+            {
+                "id": "vert",
+                "stem": "Two straight lines cross. A pair of vertically opposite angles are \\(({k|int}x+{c|int})^\\circ\\) and \\({V|int}^\\circ\\). Find \\(x\\)."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-3.1"
+            ],
+            "topic": "Lines, angles and shapes",
+            "chapter": "IGCSE-3",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-3-1.json",
+                "locator": "IGCSE-3.1-QC2-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-3.1-QC3-gen",
+        "section": "IGCSE-3.1",
+        "kind": "generated",
+        "title": "Reflex angle",
+        "marks": 2,
+        "source": "Theory IGCSE-3.1 Quick check 3",
+        "params": [
+            {
+                "name": "a",
+                "min": 5,
+                "max": 175,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "A": "360-a"
+        },
+        "constraints": [
+            "a!=90"
+        ],
+        "original": {
+            "a": 37
+        },
+        "stem": "Angle ABC is \\({a|int}^\\circ\\). Find the size of the reflex angle ABC.",
+        "answer": {
+            "expression": "360-a",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "E",
+                "text_tex": "Angles round a point add up to \\(360^\\circ\\)",
+                "result": "a",
+                "format": "int",
+                "mark": "M1",
+                "note": "The reflex angle and the angle add up to 360 degrees."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\(360^\\circ-{a|int}^\\circ={A|int}^\\circ\\)",
+                "result": "360-a",
+                "format": "int",
+                "mark": "A1",
+                "note": "Subtract from 360."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 37 degrees, reflex angle 323 degrees"
+            },
+            {
+                "id": "protractor",
+                "stem": "Using a \\(180^\\circ\\) protractor, Ravi measures the non-reflex angle PQR as \\({a|int}^\\circ\\). Work out the reflex angle PQR."
+            },
+            {
+                "id": "turn",
+                "stem": "A door turns through \\({a|int}^\\circ\\) one way. How many degrees is the angle the other way round to make a full turn?"
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-3.1"
+            ],
+            "topic": "Lines, angles and shapes",
+            "chapter": "IGCSE-3",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-3-1.json",
+                "locator": "IGCSE-3.1-QC3-gen"
+            }
+        }
+    }
+]

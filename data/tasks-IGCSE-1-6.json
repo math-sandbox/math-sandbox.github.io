@@ -1,0 +1,334 @@
+[
+    {
+        "id": "IGCSE-1.6-QC1-gen",
+        "section": "IGCSE-1.6",
+        "kind": "generated",
+        "title": "Order of operations without brackets",
+        "marks": 2,
+        "source": "Theory IGCSE-1.6 Quick check 1",
+        "params": [
+            {
+                "name": "a",
+                "min": 2,
+                "max": 20,
+                "step": 1
+            },
+            {
+                "name": "b",
+                "min": 2,
+                "max": 9,
+                "step": 1
+            },
+            {
+                "name": "c",
+                "min": 2,
+                "max": 9,
+                "step": 1
+            },
+            {
+                "name": "e",
+                "min": 2,
+                "max": 9,
+                "step": 1
+            },
+            {
+                "name": "q",
+                "min": 2,
+                "max": 9,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "d": "e*q",
+            "P": "b*c",
+            "A": "a+b*c-q"
+        },
+        "constraints": [
+            "e!=q"
+        ],
+        "original": {
+            "a": 7,
+            "b": 3,
+            "c": 6,
+            "e": 4,
+            "q": 5
+        },
+        "stem": "Work out \\({a|int}+{b|int}\\times{c|int}-{d|int}\\div{e|int}\\).",
+        "answer": {
+            "expression": "a+b*c-q",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "P",
+                "text_tex": "Multiply and divide first: \\({b|int}\\times{c|int}={P|int}\\) and \\({d|int}\\div{e|int}={q|int}\\)",
+                "result": "b*c",
+                "format": "int",
+                "mark": "M1",
+                "note": "Division and multiplication come before addition and subtraction."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\({a|int}+{P|int}-{q|int}={A|int}\\)",
+                "result": "a+b*c-q",
+                "format": "int",
+                "mark": "A1",
+                "note": "Then add and subtract from left to right."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 7 + 3 times 6 minus 20 divided by 4 is 20"
+            },
+            {
+                "id": "pack",
+                "stem": "Find the value of \\({b|int}\\times{c|int}+{a|int}-{d|int}\\div{e|int}\\)."
+            },
+            {
+                "id": "check",
+                "stem": "Without a calculator, find the value of \\({a|int}+{b|int}\\times{c|int}-{d|int}\\div{e|int}\\)."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-1.6"
+            ],
+            "topic": "Review of number concepts",
+            "chapter": "IGCSE-1",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-1-6.json",
+                "locator": "IGCSE-1.6-QC1-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-1.6-QC2-gen",
+        "section": "IGCSE-1.6",
+        "kind": "generated",
+        "title": "Brackets inside brackets",
+        "marks": 2,
+        "source": "Theory IGCSE-1.6 Quick check 2",
+        "params": [
+            {
+                "name": "a",
+                "min": 30,
+                "max": 99,
+                "step": 1
+            },
+            {
+                "name": "b",
+                "min": 2,
+                "max": 9,
+                "step": 1
+            },
+            {
+                "name": "c",
+                "min": 8,
+                "max": 20,
+                "step": 1
+            },
+            {
+                "name": "d",
+                "min": 1,
+                "max": 7,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "I": "c-d",
+            "J": "b*(c-d)",
+            "A": "a-b*(c-d)"
+        },
+        "constraints": [
+            "c>d"
+        ],
+        "original": {
+            "a": 60,
+            "b": 4,
+            "c": 11,
+            "d": 6
+        },
+        "stem": "Work out \\({a|int}-[{b|int}\\times({c|int}-{d|int})]\\).",
+        "answer": {
+            "expression": "a-b*(c-d)",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "I",
+                "text_tex": "Innermost bracket: \\({c|int}-{d|int}={I|int}\\), then \\({b|int}\\times{I|int}={J|int}\\)",
+                "result": "b*(c-d)",
+                "format": "int",
+                "mark": "M1",
+                "note": "Work from the innermost grouping symbols outwards."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\({a|int}-{J|int}={A|int}\\)",
+                "result": "a-b*(c-d)",
+                "format": "int",
+                "mark": "A1",
+                "note": "The answer may be negative."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 60 minus [4 times (11 minus 6)] is 40"
+            },
+            {
+                "id": "word",
+                "stem": "Subtract the product of {b|int} and the difference between {c|int} and {d|int} from {a|int}."
+            },
+            {
+                "id": "eval",
+                "stem": "Find the value of \\({a|int}-[{b|int}\\times({c|int}-{d|int})]\\), showing each step."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-1.6"
+            ],
+            "topic": "Review of number concepts",
+            "chapter": "IGCSE-1",
+            "marks": 2,
+            "difficulty": "medium",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-1-6.json",
+                "locator": "IGCSE-1.6-QC2-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-1.6-QC3-gen",
+        "section": "IGCSE-1.6",
+        "kind": "generated",
+        "title": "Calculator with a fraction bar",
+        "marks": 3,
+        "source": "Theory IGCSE-1.6 Quick check 3",
+        "params": [
+            {
+                "name": "p",
+                "min": 31,
+                "max": 89,
+                "step": 1
+            },
+            {
+                "name": "q",
+                "min": 11,
+                "max": 60,
+                "step": 1
+            },
+            {
+                "name": "r",
+                "min": 11,
+                "max": 40,
+                "step": 1
+            },
+            {
+                "name": "s",
+                "min": 11,
+                "max": 40,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "x": "p/10",
+            "y": "q/10",
+            "u": "r/10",
+            "v": "s/10",
+            "T": "(p/10)**2-q/10",
+            "B": "r/10+s/10",
+            "A": "((p/10)**2-q/10)/(r/10+s/10)"
+        },
+        "constraints": [
+            "p%10!=0",
+            "q%10!=0",
+            "r%10!=0",
+            "s%10!=0"
+        ],
+        "original": {
+            "p": 64,
+            "q": 51,
+            "r": 23,
+            "s": 18
+        },
+        "stem": "Use a calculator to work out \\(\\dfrac{{{x|raw}^2-{y|raw}}}{{{u|raw}+{v|raw}}}\\). Give your answer correct to 3 significant figures.",
+        "answer": {
+            "expression": "((p/10)**2-q/10)/(r/10+s/10)",
+            "format": "{A|sf3z}",
+            "accept_as": "sf",
+            "sf": 3
+        },
+        "steps": [
+            {
+                "name": "T",
+                "text_tex": "Top: \\({x|raw}^2-{y|raw}={T|raw}\\)",
+                "result": "(p/10)**2-q/10",
+                "format": "raw",
+                "mark": "M1",
+                "note": "Square first, then subtract."
+            },
+            {
+                "name": "B",
+                "text_tex": "Bottom: \\({u|raw}+{v|raw}={B|raw}\\)",
+                "result": "r/10+s/10",
+                "format": "raw",
+                "mark": "M1",
+                "note": "Work out the bottom separately or use brackets on the calculator."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\({T|raw}\\div{B|raw}={A|sf3z}\\) (3 s.f.)",
+                "result": "((p/10)**2-q/10)/(r/10+s/10)",
+                "format": "sf3z",
+                "mark": "A1",
+                "note": "Round only at the end."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: (6.4 squared minus 5.1) divided by (2.3 + 1.8) is 8.75 to 3 s.f."
+            },
+            {
+                "id": "keys",
+                "stem": "Write down the calculator keys you would press, using brackets, and then work out \\(\\dfrac{{{x|raw}^2-{y|raw}}}{{{u|raw}+{v|raw}}}\\). Give your answer correct to 3 significant figures."
+            },
+            {
+                "id": "rate",
+                "stem": "An engineer works out \\(\\dfrac{{{x|raw}^2-{y|raw}}}{{{u|raw}+{v|raw}}}\\) to check a design. Find the value, correct to 3 significant figures."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-1.6"
+            ],
+            "topic": "Review of number concepts",
+            "chapter": "IGCSE-1",
+            "marks": 3,
+            "difficulty": "medium",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-1-6.json",
+                "locator": "IGCSE-1.6-QC3-gen"
+            }
+        }
+    }
+]

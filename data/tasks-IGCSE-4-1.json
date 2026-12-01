@@ -1,0 +1,275 @@
+[
+    {
+        "id": "IGCSE-4.1-QC1-gen",
+        "section": "IGCSE-4.1",
+        "kind": "generated",
+        "title": "Types of question in a questionnaire",
+        "marks": 2,
+        "source": "Theory IGCSE-4.1 Quick check 1",
+        "params": [
+            {
+                "name": "t",
+                "min": 8,
+                "max": 20,
+                "step": 1
+            },
+            {
+                "name": "c",
+                "min": 2,
+                "max": 6,
+                "step": 1
+            },
+            {
+                "name": "d",
+                "min": 2,
+                "max": 6,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "n": "t-c",
+            "A": "t-c-d"
+        },
+        "constraints": [
+            "t-c-d>=1"
+        ],
+        "original": {
+            "t": 11,
+            "c": 4,
+            "d": 3
+        },
+        "stem": "A questionnaire has {t|int} questions. {c|int} of them collect categorical data and the rest collect numerical data. {d|int} of the numerical questions collect discrete data. How many of the questions collect continuous data?",
+        "answer": {
+            "expression": "t-c-d",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "N",
+                "text_tex": "Numerical questions: \\({t|int}-{c|int}={n|int}\\)",
+                "result": "t-c",
+                "format": "int",
+                "mark": "M1",
+                "note": "Numerical data is either discrete or continuous."
+            },
+            {
+                "name": "A",
+                "text_tex": "Continuous questions: \\({n|int}-{d|int}={A|int}\\)",
+                "result": "t-c-d",
+                "format": "int",
+                "mark": "A1",
+                "note": "Subtract the discrete ones."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 11 questions, 4 categorical, 3 discrete, 4 continuous"
+            },
+            {
+                "id": "survey",
+                "stem": "Of the {t|int} questions on a survey form, {c|int} ask for categorical answers. Of the numerical questions, {d|int} ask for counts. The others ask for measurements. How many ask for measurements?"
+            },
+            {
+                "id": "science",
+                "stem": "A science project records {t|int} variables. {c|int} are categorical; the others are numerical. {d|int} of the numerical variables are discrete. How many of the variables are continuous?"
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-4.1"
+            ],
+            "topic": "Collecting, organising and displaying data",
+            "chapter": "IGCSE-4",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-4-1.json",
+                "locator": "IGCSE-4.1-QC1-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-4.1-QC2-gen",
+        "section": "IGCSE-4.1",
+        "kind": "generated",
+        "title": "Results of a coin experiment",
+        "marks": 2,
+        "source": "Theory IGCSE-4.1 Quick check 2",
+        "params": [
+            {
+                "name": "n",
+                "min": 40,
+                "max": 200,
+                "step": 10
+            },
+            {
+                "name": "h",
+                "min": 15,
+                "max": 110,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "A": "n-h"
+        },
+        "constraints": [
+            "h<n",
+            "n-h>=10",
+            "h*2!=n"
+        ],
+        "original": {
+            "n": 100,
+            "h": 46
+        },
+        "stem": "Maya collects primary data by tossing a coin {n|int} times. She gets {h|int} heads. How many tails does she get?",
+        "answer": {
+            "expression": "n-h",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "E",
+                "text_tex": "Each toss gives a head or a tail, so heads + tails \\(={n|int}\\)",
+                "result": "n",
+                "format": "int",
+                "mark": "M1",
+                "note": "The two results make up all the tosses."
+            },
+            {
+                "name": "A",
+                "text_tex": "Tails \\(={n|int}-{h|int}={A|int}\\)",
+                "result": "n-h",
+                "format": "int",
+                "mark": "A1",
+                "note": "Subtract."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 100 tosses, 46 heads, 54 tails"
+            },
+            {
+                "id": "switch",
+                "stem": "Leo counts {n|int} cars passing his school. {h|int} of them are electric and the rest are not. How many are not electric?"
+            },
+            {
+                "id": "yesno",
+                "stem": "In a survey, {n|int} people answer a yes/no question. {h|int} answer yes. How many answer no?"
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-4.1"
+            ],
+            "topic": "Collecting, organising and displaying data",
+            "chapter": "IGCSE-4",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-4-1.json",
+                "locator": "IGCSE-4.1-QC2-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-4.1-QC3-gen",
+        "section": "IGCSE-4.1",
+        "kind": "generated",
+        "title": "Number in a survey from a percentage",
+        "marks": 2,
+        "source": "Theory IGCSE-4.1 Quick check 3",
+        "params": [
+            {
+                "name": "j",
+                "min": 0,
+                "max": 5,
+                "step": 1
+            },
+            {
+                "name": "k",
+                "min": 1,
+                "max": 19,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "N": "[20,40,60,80,100,200][j]",
+            "p": "5*k",
+            "A": "[20,40,60,80,100,200][j]*5*k/100"
+        },
+        "constraints": [
+            "k!=10"
+        ],
+        "original": {
+            "j": 3,
+            "k": 7
+        },
+        "stem": "Hana surveys {N|int} students about how they travel to school. {p|int}% of them walk. How many of the students walk?",
+        "answer": {
+            "expression": "N*p/100",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "E",
+                "text_tex": "\\(\\dfrac{{{p|int}}}{{100}}\\times{N|int}\\)",
+                "result": "p/100",
+                "format": "raw",
+                "mark": "M1",
+                "note": "Find the percentage of the total."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\(={A|int}\\) students",
+                "result": "N*p/100",
+                "format": "int",
+                "mark": "A1",
+                "note": "The answer is a count, so it is a whole number."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 35% of 80 = 28"
+            },
+            {
+                "id": "pets",
+                "stem": "In a survey of {N|int} households, {p|int}% have a pet. How many households have a pet?"
+            },
+            {
+                "id": "online",
+                "stem": "A school asks {N|int} parents to fill in a questionnaire online. {p|int}% reply. How many parents reply?"
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-4.1"
+            ],
+            "topic": "Collecting, organising and displaying data",
+            "chapter": "IGCSE-4",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-4-1.json",
+                "locator": "IGCSE-4.1-QC3-gen"
+            }
+        }
+    }
+]

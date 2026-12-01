@@ -188,35 +188,19 @@
     "steps": [
       {
         "name": "B1",
-        "text_tex": "The discriminant is \\(11^2-4\\times 4\\times(-300)=121+4800=4921\\).",
+        "text_tex": "\\(x=\\dfrac{-11\\pm\\sqrt{11^2-4\\times 4\\times(-300)}\\,}{2\\times 4}=\\dfrac{-11\\pm\\sqrt{4921}\\,}{8}\\)",
         "result": "None",
         "format": "raw",
-        "mark": "B1",
-        "note": "MS: B1 for 11^2-4(4)(-300) or better, as part of the B2 for a correct substitution into the formula."
+        "mark": "B2",
+        "note": "Official MS: B2 for (-11 ± sqrt(11^2 - 4 × 4 × -300)) / (2 × 4); B1 for 11^2 - 4(4)(-300) or better, or for (-11 + q)/(2 × 4) or (-11 - q)/(2 × 4)."
       },
       {
         "name": "B2",
-        "text_tex": "So \\(x=(-11\\pm\\sqrt{4921})/8\\).",
+        "text_tex": "\\(x=-10.14\\) and \\(x=7.39\\)",
         "result": "None",
         "format": "raw",
-        "mark": "B1",
-        "note": "MS: B2 for the full substitution (-11 plus or minus the square root) over 2 times 4. The two B1s together make this B2."
-      },
-      {
-        "name": "B3",
-        "text_tex": "The roots, to 2 decimal places, are \\(-10.14\\) and \\(7.39\\).",
-        "result": "None",
-        "format": "raw",
-        "mark": "B1",
-        "note": "MS: B2 for -10.14 and 7.39, B1 for each; SC1 for rounded or truncated nearby values listed in the MS."
-      },
-      {
-        "name": "A",
-        "text_tex": "Independent check: \\(\\sqrt{4921}=70.1498\\ldots\\), so \\((-11+70.1498\\ldots)/8=7.3937\\ldots=7.39\\) and \\((-11-70.1498\\ldots)/8=-10.1437\\ldots=-10.14\\), both to 2 decimal places.",
-        "result": "None",
-        "format": "raw",
-        "mark": "B1",
-        "note": "The official roots are -10.14 and 7.39. The last mark completes the official B2 for the two rounded answers."
+        "mark": "B2",
+        "note": "Official MS: B2 for -10.14 and 7.39, B1 for each; or SC1 for final answers -10.1 or -10.144 to -10.143 and 7.4 or 7.393 to 7.394, or -10.14 and 7.39 seen in working, or for -7.39 and 10.14 as final answer. Independent: sqrt(4921) = 70.1498..., (-11 + 70.1498...)/8 = 7.3937..., (-11 - 70.1498...)/8 = -10.1437..."
       }
     ]
   }

@@ -32,7 +32,7 @@
       "r": 5,
       "k": 2
     },
-    "stem": "A circle has radius \\(({r|int})\\). Find the arc length that subtends an angle of \\(({k|int})\\) radians at the centre.",
+    "stem": "A circle has radius \\({r|int}\\). Find the arc length that subtends an angle of \\({k|int}\\) rad at the centre.",
     "answer": {
       "expression": "r*k",
       "format": "{A|int}",
@@ -55,7 +55,7 @@
       },
       {
         "id": "worded",
-        "stem": "Find the length of an arc of a circle of radius \\(({r|int})\\) that subtends an angle of \\(({k|int})\\) radians at the centre."
+        "stem": "Find the length of an arc of a circle of radius \\({r|int}\\) that subtends an angle of \\({k|int}\\) rad at the centre."
       }
     ]
   },
@@ -92,7 +92,7 @@
       "r": 5,
       "k": 2
     },
-    "stem": "A circle has radius \\(({r|int})\\). Find the area of a sector with angle \\(({k|int})\\) radians.",
+    "stem": "A circle has radius \\({r|int}\\). Find the area of a sector with angle \\({k|int}\\) rad.",
     "answer": {
       "expression": "0.5*r*r*k",
       "format": "{A|int}",
@@ -115,7 +115,7 @@
       },
       {
         "id": "worded",
-        "stem": "Find the area of a sector of radius \\(({r|int})\\) and angle \\(({k|int})\\) radians."
+        "stem": "Find the area of a sector of radius \\({r|int}\\) and angle \\({k|int}\\) rad."
       }
     ]
   },
@@ -151,7 +151,7 @@
       "r": 6,
       "k": 1
     },
-    "stem": "A sector has radius \\(({r|int})\\) and angle \\(({k|int})\\) radians. Find the perimeter of the sector.",
+    "stem": "A sector has radius \\({r|int}\\) and angle \\({k|int}\\) rad. Find the perimeter of the sector.",
     "answer": {
       "expression": "r*(2+k)",
       "format": "{A|int}",
@@ -174,7 +174,7 @@
       },
       {
         "id": "worded",
-        "stem": "Find the perimeter of a sector of radius \\(({r|int})\\) and angle \\(({k|int})\\) radians."
+        "stem": "Find the perimeter of a sector of radius \\({r|int}\\) and angle \\({k|int}\\) rad."
       }
     ]
   },

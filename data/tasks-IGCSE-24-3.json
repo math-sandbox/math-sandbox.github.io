@@ -153,7 +153,7 @@
             "b": 2,
             "o": 1
         },
-        "stem": "A Venn diagram shows \\({a|int}\\) elements in \\(A\\) only, \\({i|int}\\) in \\(A\\cap B\\), \\({b|int}\\) in \\(B\\) only and \\({o|int}\\) outside \\(A\\cup B\\). An element is chosen at random. Find the probability that it is an element of \\(A'\\cap B\\).",
+        "stem": "A Venn diagram shows \\({a|int}\\) elements in \\(A\\) only, \\({i|int}\\) in \\(A\\cap B\\), \\({b|int}\\) in \\(B\\) only and \\({o|int}\\) outside \\(A\\cup B\\). An element is chosen at random. Find the probability that it is an element of \\(A'\\cap B\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "b/N",
             "format": "{A|sf3z}",
@@ -185,11 +185,11 @@
             },
             {
                 "id": "sport",
-                "stem": "In a group, \\({a|int}\\) people play football only, \\({i|int}\\) play football and tennis, \\({b|int}\\) play tennis only and \\({o|int}\\) play neither. One person is chosen at random. Find the probability that this person plays tennis but not football."
+                "stem": "In a group, \\({a|int}\\) people play football only, \\({i|int}\\) play football and tennis, \\({b|int}\\) play tennis only and \\({o|int}\\) play neither. One person is chosen at random. Find the probability that this person plays tennis but not football. Give your answer correct to 3 significant figures."
             },
             {
                 "id": "music",
-                "stem": "Of a group of students, \\({a|int}\\) learn guitar only, \\({i|int}\\) learn guitar and drums, \\({b|int}\\) learn drums only and \\({o|int}\\) learn neither. A student is picked at random. Find the probability that the student learns drums and not guitar."
+                "stem": "Of a group of students, \\({a|int}\\) learn guitar only, \\({i|int}\\) learn guitar and drums, \\({b|int}\\) learn drums only and \\({o|int}\\) learn neither. A student is picked at random. Find the probability that the student learns drums and not guitar. Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {
@@ -259,7 +259,7 @@
             "b": 8,
             "o": 5
         },
-        "stem": "A Venn diagram shows \\({a|int}\\) elements in \\(A\\) only, \\({i|int}\\) in \\(A\\cap B\\), \\({b|int}\\) in \\(B\\) only and \\({o|int}\\) outside \\(A\\cup B\\). An element is chosen at random. Find \\(P(A\\cup B)\\).",
+        "stem": "A Venn diagram shows \\({a|int}\\) elements in \\(A\\) only, \\({i|int}\\) in \\(A\\cap B\\), \\({b|int}\\) in \\(B\\) only and \\({o|int}\\) outside \\(A\\cup B\\). An element is chosen at random. Find \\(P(A\\cup B)\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "u/N",
             "format": "{A|sf3z}",
@@ -291,11 +291,11 @@
             },
             {
                 "id": "sport",
-                "stem": "In a class, \\({a|int}\\) students play football only, \\({i|int}\\) play football and tennis, \\({b|int}\\) play tennis only and \\({o|int}\\) play neither. A student is chosen at random. Find the probability that the student plays football or tennis or both."
+                "stem": "In a class, \\({a|int}\\) students play football only, \\({i|int}\\) play football and tennis, \\({b|int}\\) play tennis only and \\({o|int}\\) play neither. A student is chosen at random. Find the probability that the student plays football or tennis or both. Give your answer correct to 3 significant figures."
             },
             {
                 "id": "languages",
-                "stem": "Of a group of people, \\({a|int}\\) speak Lao only, \\({i|int}\\) speak Lao and Thai, \\({b|int}\\) speak Thai only and \\({o|int}\\) speak neither. A person is chosen at random. Find the probability that the person speaks at least one of the two languages."
+                "stem": "Of a group of people, \\({a|int}\\) speak Lao only, \\({i|int}\\) speak Lao and Thai, \\({b|int}\\) speak Thai only and \\({o|int}\\) speak neither. A person is chosen at random. Find the probability that the person speaks at least one of the two languages. Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {

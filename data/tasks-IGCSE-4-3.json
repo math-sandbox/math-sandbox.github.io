@@ -1,0 +1,382 @@
+[
+    {
+        "id": "IGCSE-4.3-QC1-gen",
+        "section": "IGCSE-4.3",
+        "kind": "generated",
+        "title": "Reading a pictogram",
+        "marks": 2,
+        "source": "Theory IGCSE-4.3 Quick check 1",
+        "params": [
+            {
+                "name": "j",
+                "min": 0,
+                "max": 5,
+                "step": 1
+            },
+            {
+                "name": "f",
+                "min": 2,
+                "max": 7,
+                "step": 1
+            },
+            {
+                "name": "q",
+                "min": 1,
+                "max": 3,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "k": "[4,6,8,12,20,40][j]",
+            "nu": "[1,1,3][q-1]",
+            "de": "[4,2,4][q-1]",
+            "w": "f+q/4",
+            "A": "[4,6,8,12,20,40][j]*(f+q/4)"
+        },
+        "constraints": [
+            "[4,6,8,12,20,40][j]*q%4==0"
+        ],
+        "original": {
+            "j": 1,
+            "f": 3,
+            "q": 2
+        },
+        "stem": "In a pictogram, one symbol represents {k|int} cars. A row shows {f|int} whole symbols and \\(\\tfrac{{{nu|int}}}{{{de|int}}}\\) of a symbol. How many cars does the row represent?",
+        "answer": {
+            "expression": "k*w",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "W",
+                "text_tex": "Number of symbols: \\({f|int}+\\tfrac{{{nu|int}}}{{{de|int}}}={w|raw}\\)",
+                "result": "w",
+                "format": "raw",
+                "mark": "M1",
+                "note": "Part of a symbol is that fraction of the key."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\({w|raw}\\times{k|int}={A|int}\\) cars",
+                "result": "k*w",
+                "format": "int",
+                "mark": "A1",
+                "note": "Multiply by the key."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: key 6 cars, 3 and a half symbols, 21 cars"
+            },
+            {
+                "id": "books",
+                "stem": "A pictogram shows books borrowed from a library. One symbol stands for {k|int} books. The row for Monday has {f|int} whole symbols and \\(\\tfrac{{{nu|int}}}{{{de|int}}}\\) of a symbol. How many books were borrowed on Monday?"
+            },
+            {
+                "id": "fish",
+                "stem": "In a pictogram of fish caught, the key is: one symbol = {k|int} fish. One boat has {f|int} whole symbols and \\(\\tfrac{{{nu|int}}}{{{de|int}}}\\) of a symbol. How many fish did it catch?"
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-4.3"
+            ],
+            "topic": "Collecting, organising and displaying data",
+            "chapter": "IGCSE-4",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-4-3.json",
+                "locator": "IGCSE-4.3-QC1-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-4.3-QC2-gen",
+        "section": "IGCSE-4.3",
+        "kind": "generated",
+        "title": "Sector angle for a pie chart",
+        "marks": 2,
+        "source": "Theory IGCSE-4.3 Quick check 2",
+        "params": [
+            {
+                "name": "j",
+                "min": 0,
+                "max": 9,
+                "step": 1
+            },
+            {
+                "name": "f",
+                "min": 2,
+                "max": 17,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "N": "[18,20,24,30,36,40,45,60,72,90][j]",
+            "u": "360/[18,20,24,30,36,40,45,60,72,90][j]",
+            "A": "f*360/[18,20,24,30,36,40,45,60,72,90][j]"
+        },
+        "constraints": [
+            "f<[18,20,24,30,36,40,45,60,72,90][j]",
+            "f*2!=[18,20,24,30,36,40,45,60,72,90][j]"
+        ],
+        "original": {
+            "j": 3,
+            "f": 7
+        },
+        "stem": "In a survey of {N|int} people, {f|int} chose rugby. Find the angle of the rugby sector in a pie chart.",
+        "answer": {
+            "expression": "f*u",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "U",
+                "text_tex": "Each person is \\(360^\\circ\\div{N|int}={u|int}^\\circ\\)",
+                "result": "u",
+                "format": "int",
+                "mark": "M1",
+                "note": "The whole circle stands for the total frequency."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\({f|int}\\times{u|int}^\\circ={A|int}^\\circ\\)",
+                "result": "f*u",
+                "format": "int",
+                "mark": "A1",
+                "note": "Multiply by the frequency."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 7 out of 30, angle 84 degrees"
+            },
+            {
+                "id": "fruit",
+                "stem": "{N|int} students chose a favourite fruit and {f|int} of them chose mango. Work out the angle for mango on a pie chart."
+            },
+            {
+                "id": "frac",
+                "stem": "A pie chart is drawn for {N|int} cars. {f|int} of the cars are red. What angle should the red sector have?"
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-4.3"
+            ],
+            "topic": "Collecting, organising and displaying data",
+            "chapter": "IGCSE-4",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-4-3.json",
+                "locator": "IGCSE-4.3-QC2-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-4.3-QC3-gen",
+        "section": "IGCSE-4.3",
+        "kind": "generated",
+        "title": "Frequency from a pie chart angle",
+        "marks": 2,
+        "source": "Theory IGCSE-4.3 Quick check 3",
+        "params": [
+            {
+                "name": "j",
+                "min": 0,
+                "max": 7,
+                "step": 1
+            },
+            {
+                "name": "c",
+                "min": 3,
+                "max": 60,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "N": "[24,36,40,60,72,90,120,180][j]",
+            "a": "c*360/[24,36,40,60,72,90,120,180][j]",
+            "A": "c"
+        },
+        "constraints": [
+            "c<[24,36,40,60,72,90,120,180][j]",
+            "c*360/[24,36,40,60,72,90,120,180][j]<300",
+            "c*360/[24,36,40,60,72,90,120,180][j]!=180",
+            "c*360/[24,36,40,60,72,90,120,180][j]!=90"
+        ],
+        "original": {
+            "j": 4,
+            "c": 23
+        },
+        "stem": "A pie chart shows how {N|int} people travel to work. The sector for “bus” has an angle of \\({a|int}^\\circ\\). How many people travel by bus?",
+        "answer": {
+            "expression": "a*N/360",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "E",
+                "text_tex": "\\(\\dfrac{{{a|int}}}{{360}}\\times{N|int}\\)",
+                "result": "a/360",
+                "format": "raw",
+                "mark": "M1",
+                "note": "The angle over 360 is the fraction of the total."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\(={A|int}\\) people",
+                "result": "a*N/360",
+                "format": "int",
+                "mark": "A1",
+                "note": "Give a whole number of people."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 72 people, angle 115 degrees, 23 people"
+            },
+            {
+                "id": "holiday",
+                "stem": "A pie chart shows where {N|int} families went on holiday. The sector for “beach” has an angle of \\({a|int}^\\circ\\). How many families went to the beach?"
+            },
+            {
+                "id": "sales",
+                "stem": "A shop sold {N|int} drinks in a day. On a pie chart, the angle for orange juice is \\({a|int}^\\circ\\). How many orange juices were sold?"
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-4.3"
+            ],
+            "topic": "Collecting, organising and displaying data",
+            "chapter": "IGCSE-4",
+            "marks": 2,
+            "difficulty": "medium",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-4-3.json",
+                "locator": "IGCSE-4.3-QC3-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-4.3-PP-0580-22-MJ22-Q2",
+        "section": "IGCSE-4.3",
+        "kind": "pastpaper",
+        "title": "Sector angle for a pie chart",
+        "marks": 2,
+        "source": {
+            "paper": "0580/22/M/J/22 Q2",
+            "qp_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_s22_qp_22.pdf",
+            "ms_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_s22_ms_22.pdf",
+            "note": "Stem verbatim from the official QP (table set out vertically / diagram redrawn to fit narrow screens); marks from the official MS. Question number checked against the QP."
+        },
+        "stem": "<p>Thibault records the number of cars of each colour in a car park.</p><table><thead><tr><th>Colour</th><th>Number of cars</th></tr></thead><tbody><tr><td>Black</td><td>8</td></tr><tr><td>White</td><td>5</td></tr><tr><td>Silver</td><td>4</td></tr><tr><td>Red</td><td>3</td></tr></tbody></table><p>He draws a pie chart to show this information.</p><p>Calculate the sector angle for the red cars. [2]</p>",
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-4.3"
+            ],
+            "topic": "Collecting, organising and displaying data",
+            "chapter": "IGCSE-4",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "pp",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-4-3.json",
+                "locator": "IGCSE-4.3-PP-0580-22-MJ22-Q2"
+            }
+        },
+        "marking": "manual",
+        "steps": [
+            {
+                "name": "s1",
+                "text_tex": "\\(\\dfrac{3}{8+5+4+3}\\times360\\)",
+                "result": "None",
+                "format": "raw",
+                "mark": "M1",
+                "note": "Official MS: M1 for 360/(8 + 5 + 4 + 3) × 3 or 3/(8 + 5 + 4 + 3) × 360 oe."
+            },
+            {
+                "name": "s2",
+                "text_tex": "\\(54^\\circ\\)",
+                "result": "None",
+                "format": "raw",
+                "mark": "A1",
+                "note": "Official MS: 54, 2 marks."
+            }
+        ]
+    },
+    {
+        "id": "IGCSE-4.3-PP-0580-22-ON19-Q6",
+        "section": "IGCSE-4.3",
+        "kind": "pastpaper",
+        "title": "Sector angle from a table",
+        "marks": 2,
+        "source": {
+            "paper": "0580/22/O/N/19 Q6",
+            "qp_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_w19_qp_22.pdf",
+            "ms_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_w19_ms_22.pdf",
+            "note": "Stem verbatim from the official QP (table set out vertically / diagram redrawn to fit narrow screens); marks from the official MS. Question number checked against the QP."
+        },
+        "stem": "<p>The table shows how children in Ivan’s class travel to school.</p><table><thead><tr><td><strong>Travel to school</strong></td><td><strong>Number of children</strong></td></tr></thead><tbody><tr><td>Walk</td><td>12</td></tr><tr><td>Car</td><td>7</td></tr><tr><td>Bicycle</td><td>9</td></tr><tr><td>Bus</td><td>4</td></tr></tbody></table><p>Ivan wants to draw a pie chart to show this information.</p><p>Find the sector angle for children who walk to school. [2]</p>",
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-4.3"
+            ],
+            "topic": "Collecting, organising and displaying data",
+            "chapter": "IGCSE-4",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "pp",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-4-3.json",
+                "locator": "IGCSE-4.3-PP-0580-22-ON19-Q6"
+            }
+        },
+        "marking": "manual",
+        "steps": [
+            {
+                "name": "s1",
+                "text_tex": "\\(\\dfrac{12}{12+7+9+4}\\times360\\)",
+                "result": "None",
+                "format": "raw",
+                "mark": "M1",
+                "note": "Official MS: M1 for 12/(12 + 7 + 9 + 4) × 360."
+            },
+            {
+                "name": "s2",
+                "text_tex": "\\(135^\\circ\\)",
+                "result": "None",
+                "format": "raw",
+                "mark": "A1",
+                "note": "Official MS: 135, 2 marks."
+            }
+        ]
+    }
+]

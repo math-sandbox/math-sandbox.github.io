@@ -39,7 +39,7 @@
       "b": 5,
       "c": 9
     },
-    "stem": "Solve \\(\\lvert {a|int}x-{b|int}\\rvert={c|int}\\). Give the larger root.",
+    "stem": "Solve \\(\\lvert {a|int}x-{b|int}\\rvert={c|int}\\). Give the larger root. Give your answer correct to 3 significant figures.",
     "answer": {
       "expression": "(b+c)/a",
       "format": "{E|sf3z}",
@@ -71,12 +71,12 @@
       },
       {
         "id": "letter",
-        "stem": "Solve \\(\\lvert {a|int}u-{b|int}\\rvert={c|int}\\). Give the larger root.",
+        "stem": "Solve \\(\\lvert {a|int}u-{b|int}\\rvert={c|int}\\). Give the larger root. Give your answer correct to 3 significant figures.",
         "note": "unknown u"
       },
       {
         "id": "worded",
-        "stem": "Find the larger solution of the equation \\(\\lvert {a|int}x-{b|int}\\rvert={c|int}\\).",
+        "stem": "Find the larger solution of the equation \\(\\lvert {a|int}x-{b|int}\\rvert={c|int}\\). Give your answer correct to 3 significant figures.",
         "note": "worded as find the larger solution"
       }
     ]
@@ -123,7 +123,7 @@
       "p": 1,
       "q": 5
     },
-    "stem": "Solve \\(\\lvert {a|int}x+{p|int}\\rvert=\\lvert x-{q|int}\\rvert\\). Give the sum of the two roots.",
+    "stem": "Solve \\(\\lvert {a|int}x+{p|int}\\rvert=\\lvert x-{q|int}\\rvert\\). Give the sum of the two roots. Give your answer correct to 3 significant figures.",
     "answer": {
       "expression": "-(p+q)/(a-1)+(q-p)/(a+1)",
       "format": "{E|sf3z}",
@@ -155,12 +155,12 @@
       },
       {
         "id": "letter",
-        "stem": "Solve \\(\\lvert {a|int}u+{p|int}\\rvert=\\lvert u-{q|int}\\rvert\\). Give the sum of the two roots.",
+        "stem": "Solve \\(\\lvert {a|int}u+{p|int}\\rvert=\\lvert u-{q|int}\\rvert\\). Give the sum of the two roots. Give your answer correct to 3 significant figures.",
         "note": "unknown u"
       },
       {
         "id": "worded",
-        "stem": "Find the sum of the solutions of \\(\\lvert {a|int}x+{p|int}\\rvert=\\lvert x-{q|int}\\rvert\\).",
+        "stem": "Find the sum of the solutions of \\(\\lvert {a|int}x+{p|int}\\rvert=\\lvert x-{q|int}\\rvert\\). Give your answer correct to 3 significant figures.",
         "note": "worded as find the sum"
       }
     ]
@@ -209,7 +209,7 @@
       "c": 3,
       "d": 2
     },
-    "stem": "Solve \\(\\lvert x-{b|int}\\rvert={c|int}x-{d|int}\\). Give the only valid root.",
+    "stem": "Solve \\(\\lvert x-{b|int}\\rvert={c|int}x-{d|int}\\). Give the only valid root. Give your answer correct to 3 significant figures.",
     "answer": {
       "expression": "(b+d)/(1+c)",
       "format": "{E|sf3z}",
@@ -249,12 +249,12 @@
       },
       {
         "id": "letter",
-        "stem": "Solve \\(\\lvert u-{b|int}\\rvert={c|int}u-{d|int}\\). Give the only valid root.",
+        "stem": "Solve \\(\\lvert u-{b|int}\\rvert={c|int}u-{d|int}\\). Give the only valid root. Give your answer correct to 3 significant figures.",
         "note": "unknown u"
       },
       {
         "id": "worded",
-        "stem": "Find the only solution of \\(\\lvert x-{b|int}\\rvert={c|int}x-{d|int}\\).",
+        "stem": "Find the only solution of \\(\\lvert x-{b|int}\\rvert={c|int}x-{d|int}\\). Give your answer correct to 3 significant figures.",
         "note": "worded as find the only solution"
       }
     ]

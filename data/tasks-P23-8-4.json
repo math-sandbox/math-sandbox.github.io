@@ -33,7 +33,7 @@
             "a": 1,
             "c": 1
         },
-        "stem": "Use the substitution \\(u=x^2+{c|int}\\) to find the value of \\(\\displaystyle\\int_0^{ {a|int} }2x(x^2+{c|int})^3\\,\\mathrm{d}x\\).",
+        "stem": "Use the substitution \\(u=x^2+{c|int}\\) to find the value of \\(\\displaystyle\\int_0^{ {a|int} }2x(x^2+{c|int})^3\\,\\mathrm{d}x\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "(U4-C4)/4",
             "format": "{A|sf3z}",
@@ -65,11 +65,11 @@
             },
             {
                 "id": "eval",
-                "stem": "By using the substitution \\(u=x^2+{c|int}\\), evaluate \\(\\displaystyle\\int_0^{ {a|int} }2x(x^2+{c|int})^3\\,\\mathrm{d}x\\)."
+                "stem": "By using the substitution \\(u=x^2+{c|int}\\), evaluate \\(\\displaystyle\\int_0^{ {a|int} }2x(x^2+{c|int})^3\\,\\mathrm{d}x\\). Give your answer correct to 3 significant figures."
             },
             {
                 "id": "area",
-                "stem": "Using \\(u=x^2+{c|int}\\), find the area under the curve \\(y=2x(x^2+{c|int})^3\\) between \\(x=0\\) and \\(x={a|int}\\)."
+                "stem": "Using \\(u=x^2+{c|int}\\), find the area under the curve \\(y=2x(x^2+{c|int})^3\\) between \\(x=0\\) and \\(x={a|int}\\). Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {

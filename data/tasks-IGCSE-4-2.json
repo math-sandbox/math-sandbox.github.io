@@ -1,0 +1,306 @@
+[
+    {
+        "id": "IGCSE-4.2-QC1-gen",
+        "section": "IGCSE-4.2",
+        "kind": "generated",
+        "title": "Missing frequency",
+        "marks": 2,
+        "source": "Theory IGCSE-4.2 Quick check 1",
+        "params": [
+            {
+                "name": "a",
+                "min": 4,
+                "max": 20,
+                "step": 1
+            },
+            {
+                "name": "b",
+                "min": 4,
+                "max": 20,
+                "step": 1
+            },
+            {
+                "name": "c",
+                "min": 4,
+                "max": 20,
+                "step": 1
+            },
+            {
+                "name": "x",
+                "min": 2,
+                "max": 20,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "N": "a+b+c+x",
+            "K": "a+b+c",
+            "A": "x"
+        },
+        "constraints": [
+            "a!=b",
+            "x!=c"
+        ],
+        "original": {
+            "a": 12,
+            "b": 9,
+            "c": 7,
+            "x": 12
+        },
+        "stem": "A frequency table shows the favourite drinks of {N|int} students: water {a|int}, juice {b|int}, milk \\(x\\), tea {c|int}. Find \\(x\\).",
+        "answer": {
+            "expression": "x",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "K",
+                "text_tex": "Known frequencies: \\({a|int}+{b|int}+{c|int}={K|int}\\)",
+                "result": "a+b+c",
+                "format": "int",
+                "mark": "M1",
+                "note": "The frequencies add up to the total."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\(x={N|int}-{K|int}={A|int}\\)",
+                "result": "x",
+                "format": "int",
+                "mark": "A1",
+                "note": "Subtract from the total."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: total 40, missing frequency 12"
+            },
+            {
+                "id": "cars",
+                "stem": "A student records the colours of {N|int} cars: white {a|int}, black {b|int}, red \\(x\\) and silver {c|int}. Find \\(x\\)."
+            },
+            {
+                "id": "scores",
+                "stem": "A dice is rolled {N|int} times. The frequency table shows: 1 or 2 came up {a|int} times, 3 or 4 came up {b|int} times, 5 came up {c|int} times and 6 came up \\(x\\) times. Find \\(x\\)."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-4.2"
+            ],
+            "topic": "Collecting, organising and displaying data",
+            "chapter": "IGCSE-4",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-4-2.json",
+                "locator": "IGCSE-4.2-QC1-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-4.2-QC2-gen",
+        "section": "IGCSE-4.2",
+        "kind": "generated",
+        "title": "Range from a stem-and-leaf diagram",
+        "marks": 2,
+        "source": "Theory IGCSE-4.2 Quick check 2",
+        "params": [
+            {
+                "name": "s1",
+                "min": 1,
+                "max": 3,
+                "step": 1
+            },
+            {
+                "name": "l1",
+                "min": 0,
+                "max": 9,
+                "step": 1
+            },
+            {
+                "name": "s2",
+                "min": 4,
+                "max": 8,
+                "step": 1
+            },
+            {
+                "name": "l2",
+                "min": 0,
+                "max": 9,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "lo": "10*s1+l1",
+            "hi": "10*s2+l2",
+            "A": "10*s2+l2-10*s1-l1"
+        },
+        "constraints": [
+            "l1!=l2"
+        ],
+        "original": {
+            "s1": 1,
+            "l1": 4,
+            "s2": 5,
+            "l2": 2
+        },
+        "stem": "In an ordered stem-and-leaf diagram with key \\(3\\mid5\\) represents 35, the first entry is \\({s1|int}\\mid{l1|int}\\) and the last entry is \\({s2|int}\\mid{l2|int}\\). Find the range of the data.",
+        "answer": {
+            "expression": "hi-lo",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "V",
+                "text_tex": "Smallest value {lo|int}, largest value {hi|int}",
+                "result": "hi",
+                "format": "int",
+                "mark": "M1",
+                "note": "Use the key: stem is tens, leaf is units."
+            },
+            {
+                "name": "A",
+                "text_tex": "Range \\(={hi|int}-{lo|int}={A|int}\\)",
+                "result": "hi-lo",
+                "format": "int",
+                "mark": "A1",
+                "note": "Range = largest − smallest."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 14 to 52, range 38"
+            },
+            {
+                "id": "fish",
+                "stem": "An ordered stem-and-leaf diagram shows the lengths of fish in cm (key \\(2\\mid6\\) represents 26 cm). The first entry is \\({s1|int}\\mid{l1|int}\\) and the last entry is \\({s2|int}\\mid{l2|int}\\). Find the difference between the longest and shortest fish, in cm."
+            },
+            {
+                "id": "pulse",
+                "stem": "Pulse rates are shown in an ordered stem-and-leaf diagram (key \\(7\\mid2\\) represents 72 beats per minute). The lowest entry is \\({s1|int}\\mid{l1|int}\\) and the highest entry is \\({s2|int}\\mid{l2|int}\\). Find the range of the pulse rates."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-4.2"
+            ],
+            "topic": "Collecting, organising and displaying data",
+            "chapter": "IGCSE-4",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-4-2.json",
+                "locator": "IGCSE-4.2-QC2-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-4.2-QC3-gen",
+        "section": "IGCSE-4.2",
+        "kind": "generated",
+        "title": "Missing value in a two-way table",
+        "marks": 2,
+        "source": "Theory IGCSE-4.2 Quick check 3",
+        "params": [
+            {
+                "name": "T",
+                "min": 60,
+                "max": 200,
+                "step": 10
+            },
+            {
+                "name": "B",
+                "min": 20,
+                "max": 120,
+                "step": 1
+            },
+            {
+                "name": "gp",
+                "min": 5,
+                "max": 80,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "G": "T-B",
+            "A": "T-B-gp"
+        },
+        "constraints": [
+            "T-B>=20",
+            "T-B-gp>=3",
+            "T-B-gp!=gp"
+        ],
+        "original": {
+            "T": 120,
+            "B": 70,
+            "gp": 30
+        },
+        "stem": "{T|int} students were asked if they play a sport. {B|int} of the students are boys. {gp|int} of the girls play a sport. How many girls do not play a sport?",
+        "answer": {
+            "expression": "T-B-gp",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "G",
+                "text_tex": "Girls: \\({T|int}-{B|int}={G|int}\\)",
+                "result": "T-B",
+                "format": "int",
+                "mark": "M1",
+                "note": "Use the total of the table."
+            },
+            {
+                "name": "A",
+                "text_tex": "Girls who do not play: \\({G|int}-{gp|int}={A|int}\\)",
+                "result": "T-B-gp",
+                "format": "int",
+                "mark": "A1",
+                "note": "Use the row total for girls."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 120 students, 70 boys, 30 girls play, 20 do not"
+            },
+            {
+                "id": "glasses",
+                "stem": "In a two-way table for {T|int} people, {B|int} are adults and the rest are children. {gp|int} of the children wear glasses. How many children do not wear glasses?"
+            },
+            {
+                "id": "lunch",
+                "stem": "A school has {T|int} students in Grade 9. {B|int} bring a packed lunch and the rest buy lunch. {gp|int} of those who buy lunch choose the hot meal. How many of those who buy lunch do not choose the hot meal?"
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-4.2"
+            ],
+            "topic": "Collecting, organising and displaying data",
+            "chapter": "IGCSE-4",
+            "marks": 2,
+            "difficulty": "medium",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-4-2.json",
+                "locator": "IGCSE-4.2-QC3-gen"
+            }
+        }
+    }
+]

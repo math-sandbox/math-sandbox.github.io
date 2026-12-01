@@ -23,7 +23,7 @@
     "original": {
       "n": 4
     },
-    "stem": "How many planes of symmetry does a pyramid have if its base is a regular {n|int}-sided polygon and the triangular faces are congruent?",
+    "stem": "How many planes of symmetry does a pyramid have if its base is a regular {n|int}-sided polygon, its triangular faces are congruent, and its slant edges are longer than its base edges?",
     "answer": {
       "expression": "n",
       "format": "{A|int}",

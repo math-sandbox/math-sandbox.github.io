@@ -10,18 +10,28 @@ A probability such as \(\operatorname{P}(aX+bY&lt;k)\) is then found by standard
 <img src="assets/S2-3.3-normal.svg" alt="A normal curve with its mean marked"/>
 <figcaption>A linear combination of independent normal random variables is itself normal, so probabilities are read from the standard normal table after standardising.</figcaption>
 </figure>
-<div class="worked-example"><h4>Worked example 1</h4>
-<p class="src">Book: printed pp.61-63. New integer numbers.</p>
-<p>\(X\sim\operatorname{N}(6, 4)\) and \(Y\sim\operatorname{N}(2, 5)\) are independent. Find \(\operatorname{E}(3X-Y)\).</p>
+<div class="worked-example">
+<h4>Worked example 1: Comparing two normal variables</h4>
+<p class="src">Book: printed pp.61-63. New numbers, different from the quick checks.</p>
+<p>The independent random variables \(X\sim\mathrm{N}(20,9)\) and \(Y\sim\mathrm{N}(15,16)\). Find \(\mathrm{P}(X\gt Y)\).</p>
 <ol class="steps">
-<li>\(\operatorname{E}(3X-Y)=3\times 6-2=16\). <span class="mark">A1</span></li>
-</ol></div>
-<div class="worked-example"><h4>Worked example 2</h4>
-<p class="src">Book: printed pp.61-63. New integer numbers.</p>
-<p>With the same \(X\) and \(Y\), find \(\operatorname{Var}(3X-Y)\).</p>
+<li>\(X-Y\) \(\sim\mathrm{N}(20-15,\ 9+16)\) \(=\mathrm{N}(5,25)\). <span class="mark">M1 A1</span></li>
+<li>\(\mathrm{P}(X-Y\gt 0)\) \(=\mathrm{P}\left(Z\gt\dfrac{0-5}{5}\right)\) \(=\mathrm{P}(Z\gt -1)\). <span class="mark">M1</span></li>
+<li>\(=\Phi(1)=0.841\) (3 s.f.). <span class="mark">A1</span></li>
+</ol>
+<p class="final"><strong>Answer:</strong> \(0.841\)</p>
+</div>
+<div class="worked-example">
+<h4>Worked example 2: The total of several items</h4>
+<p class="src">Book: printed pp.61-63. New numbers, different from the quick checks.</p>
+<p>The mass of an apple is normally distributed with mean \(150\) g and variance \(100\) g\(^2\). Find the probability that the total mass of \(6\) randomly chosen apples is less than \(880\) g.</p>
 <ol class="steps">
-<li>\(\operatorname{Var}(3X-Y)=9\times 4+5=41\). <span class="mark">A1</span></li>
-</ol></div>
+<li>\(T\) \(=X_1+\dots+X_6\) \(\sim\mathrm{N}(6\times 150,\ 6\times 100)\) \(=\mathrm{N}(900,600)\). <span class="mark">M1 A1</span></li>
+<li>\(\mathrm{P}(T\lt 880)\) \(=\Phi\left(\dfrac{880-900}{\sqrt{600}}\right)\) \(=\Phi(-0.8165)\). <span class="mark">M1</span></li>
+<li>\(=1-0.7929=0.207\) (3 s.f.). <span class="mark">A1</span></li>
+</ol>
+<p class="final"><strong>Answer:</strong> \(0.207\)</p>
+</div>
 <h3>Common mistakes</h3><ul>
 <li>Using \(\operatorname{Var}(3X-Y)=3\operatorname{Var}(X)-\operatorname{Var}(Y)\) instead of \(9\operatorname{Var}(X)+\operatorname{Var}(Y)\).</li>
 <li>Standardising a probability without first finding both the mean and the variance of the linear combination.</li>

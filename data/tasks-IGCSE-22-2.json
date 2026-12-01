@@ -240,7 +240,7 @@
             "c": 8,
             "j": 2
         },
-        "stem": "Make \\(p\\) the subject of the formula \\(rp+{a|int}={b|int}p+{c|int}r\\). Then find \\(p\\) when \\(r={r|int}\\).",
+        "stem": "Make \\(p\\) the subject of the formula \\(rp+{a|int}={b|int}p+{c|int}r\\). Then find \\(p\\) when \\(r={r|int}\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "N/D",
             "format": "{A|sf3z}",
@@ -272,11 +272,11 @@
             },
             {
                 "id": "form",
-                "stem": "The formula \\(rp+{a|int}={b|int}p+{c|int}r\\) connects \\(p\\) and \\(r\\). Rearrange it to make \\(p\\) the subject and use it to find \\(p\\) when \\(r={r|int}\\)."
+                "stem": "The formula \\(rp+{a|int}={b|int}p+{c|int}r\\) connects \\(p\\) and \\(r\\). Rearrange it to make \\(p\\) the subject and use it to find \\(p\\) when \\(r={r|int}\\). Give your answer correct to 3 significant figures."
             },
             {
                 "id": "twice",
-                "stem": "\\(p\\) appears on both sides of \\(rp+{a|int}={b|int}p+{c|int}r\\). Make \\(p\\) the subject, then calculate \\(p\\) for \\(r={r|int}\\)."
+                "stem": "\\(p\\) appears on both sides of \\(rp+{a|int}={b|int}p+{c|int}r\\). Make \\(p\\) the subject, then calculate \\(p\\) for \\(r={r|int}\\). Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {

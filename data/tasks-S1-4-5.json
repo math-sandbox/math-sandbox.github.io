@@ -33,7 +33,7 @@
       "a": 24,
       "b": 60
     },
-    "stem": "Given that \\(\\mathrm{P}(A\\cap B)={pa|raw}\\) and \\(\\mathrm{P}(B)={pb|raw}\\), find \\(\\mathrm{P}(A\\text{ given }B)\\).",
+    "stem": "Given that \\(\\mathrm{P}(A\\cap B)={pa|raw}\\) and \\(\\mathrm{P}(B)={pb|raw}\\), find \\(\\mathrm{P}(A\\text{ given }B)\\). Give your answer correct to 3 significant figures.",
     "answer": {
       "expression": "a/b",
       "format": "{E|sf3z}",
@@ -65,12 +65,12 @@
       },
       {
         "id": "events",
-        "stem": "Given that \\(\\mathrm{P}(C\\cap D)={pa|raw}\\) and \\(\\mathrm{P}(D)={pb|raw}\\), find \\(\\mathrm{P}(C\\text{ given }D)\\).",
+        "stem": "Given that \\(\\mathrm{P}(C\\cap D)={pa|raw}\\) and \\(\\mathrm{P}(D)={pb|raw}\\), find \\(\\mathrm{P}(C\\text{ given }D)\\). Give your answer correct to 3 significant figures.",
         "note": "event letters C, D"
       },
       {
         "id": "tests",
-        "stem": "Given that \\(\\mathrm{P}(X\\cap Y)={pa|raw}\\) and \\(\\mathrm{P}(Y)={pb|raw}\\), find \\(\\mathrm{P}(X\\text{ given }Y)\\).",
+        "stem": "Given that \\(\\mathrm{P}(X\\cap Y)={pa|raw}\\) and \\(\\mathrm{P}(Y)={pb|raw}\\), find \\(\\mathrm{P}(X\\text{ given }Y)\\). Give your answer correct to 3 significant figures.",
         "note": "event letters X, Y"
       }
     ]
@@ -110,7 +110,7 @@
       "r": 4,
       "b": 6
     },
-    "stem": "Two counters are selected at random, without replacement, from a bag containing {r|int} red counters and {b|int} blue counters. Find the probability that both counters are red.",
+    "stem": "Two counters are selected at random, without replacement, from a bag containing {r|int} red counters and {b|int} blue counters. Find the probability that both counters are red. Give your answer correct to 3 significant figures.",
     "answer": {
       "expression": "r/n * r1/n1",
       "format": "\\(\\dfrac{{r|int}}{{n|int}}\\times\\dfrac{{r1|int}}{{n1|int}}\\approx{E|sf3z}\\)",
@@ -150,12 +150,12 @@
       },
       {
         "id": "sweets",
-        "stem": "Two sweets are selected at random, without replacement, from a bag containing {r|int} toffee sweets and {b|int} mint sweets. Find the probability that both sweets are toffee.",
+        "stem": "Two sweets are selected at random, without replacement, from a bag containing {r|int} toffee sweets and {b|int} mint sweets. Find the probability that both sweets are toffee. Give your answer correct to 3 significant figures.",
         "note": "toffee/mint"
       },
       {
         "id": "tickets",
-        "stem": "Two tickets are drawn at random, without replacement, from a box containing {r|int} winning tickets and {b|int} blank tickets. Find the probability that both tickets are winning tickets.",
+        "stem": "Two tickets are drawn at random, without replacement, from a box containing {r|int} winning tickets and {b|int} blank tickets. Find the probability that both tickets are winning tickets. Give your answer correct to 3 significant figures.",
         "note": "tickets"
       }
     ]

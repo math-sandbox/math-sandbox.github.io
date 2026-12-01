@@ -62,7 +62,7 @@
             "b2": -1,
             "b3": 5
         },
-        "stem": "The points \\(A\\) and \\(B\\) have position vectors \\(\\begin{pmatrix}{a1|int}\\\\{a2|int}\\\\{a3|int}\\end{pmatrix}\\) and \\(\\begin{pmatrix}{b1|int}\\\\{b2|int}\\\\{b3|int}\\end{pmatrix}\\). Find the distance \\(AB\\).",
+        "stem": "The points \\(A\\) and \\(B\\) have position vectors \\(\\begin{pmatrix}{a1|int}\\\\{a2|int}\\\\{a3|int}\\end{pmatrix}\\) and \\(\\begin{pmatrix}{b1|int}\\\\{b2|int}\\\\{b3|int}\\end{pmatrix}\\). Find the distance \\(AB\\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "math.pow(N,0.5)",
             "format": "{A|sf3z}",
@@ -94,11 +94,11 @@
             },
             {
                 "id": "pts",
-                "stem": "Relative to an origin \\(O\\), \\(\\overrightarrow{OA}=\\begin{pmatrix}{a1|int}\\\\{a2|int}\\\\{a3|int}\\end{pmatrix}\\) and \\(\\overrightarrow{OB}=\\begin{pmatrix}{b1|int}\\\\{b2|int}\\\\{b3|int}\\end{pmatrix}\\). Find \\(\\lvert \\overrightarrow{AB}\\rvert \\)."
+                "stem": "Relative to an origin \\(O\\), \\(\\overrightarrow{OA}=\\begin{pmatrix}{a1|int}\\\\{a2|int}\\\\{a3|int}\\end{pmatrix}\\) and \\(\\overrightarrow{OB}=\\begin{pmatrix}{b1|int}\\\\{b2|int}\\\\{b3|int}\\end{pmatrix}\\). Find \\(\\lvert \\overrightarrow{AB}\\rvert \\). Give your answer correct to 3 significant figures."
             },
             {
                 "id": "len",
-                "stem": "Find the length of the line segment joining the points with position vectors \\(\\begin{pmatrix}{a1|int}\\\\{a2|int}\\\\{a3|int}\\end{pmatrix}\\) and \\(\\begin{pmatrix}{b1|int}\\\\{b2|int}\\\\{b3|int}\\end{pmatrix}\\)."
+                "stem": "Find the length of the line segment joining the points with position vectors \\(\\begin{pmatrix}{a1|int}\\\\{a2|int}\\\\{a3|int}\\end{pmatrix}\\) and \\(\\begin{pmatrix}{b1|int}\\\\{b2|int}\\\\{b3|int}\\end{pmatrix}\\). Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {
@@ -182,7 +182,7 @@
             "b2": 0,
             "b3": 6
         },
-        "stem": "The points \\(A\\) and \\(B\\) have position vectors \\(\\begin{pmatrix}{a1|int}\\\\{a2|int}\\\\{a3|int}\\end{pmatrix}\\) and \\(\\begin{pmatrix}{b1|int}\\\\{b2|int}\\\\{b3|int}\\end{pmatrix}\\). \\(M\\) is the midpoint of \\(AB\\). Find \\(OM\\), the distance of \\(M\\) from the origin.",
+        "stem": "The points \\(A\\) and \\(B\\) have position vectors \\(\\begin{pmatrix}{a1|int}\\\\{a2|int}\\\\{a3|int}\\end{pmatrix}\\) and \\(\\begin{pmatrix}{b1|int}\\\\{b2|int}\\\\{b3|int}\\end{pmatrix}\\). \\(M\\) is the midpoint of \\(AB\\). Find \\(OM\\), the distance of \\(M\\) from the origin. Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "math.pow(N,0.5)",
             "format": "{A|sf3z}",
@@ -214,11 +214,11 @@
             },
             {
                 "id": "mid",
-                "stem": "Relative to the origin \\(O\\), \\(\\overrightarrow{OA}=\\begin{pmatrix}{a1|int}\\\\{a2|int}\\\\{a3|int}\\end{pmatrix}\\) and \\(\\overrightarrow{OB}=\\begin{pmatrix}{b1|int}\\\\{b2|int}\\\\{b3|int}\\end{pmatrix}\\). Find the magnitude of the position vector of the midpoint of \\(AB\\)."
+                "stem": "Relative to the origin \\(O\\), \\(\\overrightarrow{OA}=\\begin{pmatrix}{a1|int}\\\\{a2|int}\\\\{a3|int}\\end{pmatrix}\\) and \\(\\overrightarrow{OB}=\\begin{pmatrix}{b1|int}\\\\{b2|int}\\\\{b3|int}\\end{pmatrix}\\). Find the magnitude of the position vector of the midpoint of \\(AB\\). Give your answer correct to 3 significant figures."
             },
             {
                 "id": "om",
-                "stem": "\\(M\\) is the midpoint of the line joining \\(A\\) \\(\\begin{pmatrix}{a1|int}\\\\{a2|int}\\\\{a3|int}\\end{pmatrix}\\) and \\(B\\) \\(\\begin{pmatrix}{b1|int}\\\\{b2|int}\\\\{b3|int}\\end{pmatrix}\\). Calculate \\(\\lvert \\overrightarrow{OM}\\rvert \\)."
+                "stem": "\\(M\\) is the midpoint of the line joining \\(A\\) \\(\\begin{pmatrix}{a1|int}\\\\{a2|int}\\\\{a3|int}\\end{pmatrix}\\) and \\(B\\) \\(\\begin{pmatrix}{b1|int}\\\\{b2|int}\\\\{b3|int}\\end{pmatrix}\\). Calculate \\(\\lvert \\overrightarrow{OM}\\rvert \\). Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {
@@ -302,7 +302,7 @@
             "b2": -4,
             "b3": 2
         },
-        "stem": "Relative to an origin \\(O\\), \\(\\overrightarrow{OA}=\\begin{pmatrix}{a1|int}\\\\{a2|int}\\\\{a3|int}\\end{pmatrix}\\) and \\(\\overrightarrow{OB}=\\begin{pmatrix}{b1|int}\\\\{b2|int}\\\\{b3|int}\\end{pmatrix}\\). The point \\(C\\) is such that \\(\\overrightarrow{AB}=\\overrightarrow{BC}\\). Find \\(\\lvert \\overrightarrow{OC}\\rvert \\).",
+        "stem": "Relative to an origin \\(O\\), \\(\\overrightarrow{OA}=\\begin{pmatrix}{a1|int}\\\\{a2|int}\\\\{a3|int}\\end{pmatrix}\\) and \\(\\overrightarrow{OB}=\\begin{pmatrix}{b1|int}\\\\{b2|int}\\\\{b3|int}\\end{pmatrix}\\). The point \\(C\\) is such that \\(\\overrightarrow{AB}=\\overrightarrow{BC}\\). Find \\(\\lvert \\overrightarrow{OC}\\rvert \\). Give your answer correct to 3 significant figures.",
         "answer": {
             "expression": "math.pow(N,0.5)",
             "format": "{A|sf3z}",
@@ -334,11 +334,11 @@
             },
             {
                 "id": "mid",
-                "stem": "\\(B\\) is the midpoint of \\(AC\\). Given \\(\\overrightarrow{OA}=\\begin{pmatrix}{a1|int}\\\\{a2|int}\\\\{a3|int}\\end{pmatrix}\\) and \\(\\overrightarrow{OB}=\\begin{pmatrix}{b1|int}\\\\{b2|int}\\\\{b3|int}\\end{pmatrix}\\), find the distance of \\(C\\) from the origin."
+                "stem": "\\(B\\) is the midpoint of \\(AC\\). Given \\(\\overrightarrow{OA}=\\begin{pmatrix}{a1|int}\\\\{a2|int}\\\\{a3|int}\\end{pmatrix}\\) and \\(\\overrightarrow{OB}=\\begin{pmatrix}{b1|int}\\\\{b2|int}\\\\{b3|int}\\end{pmatrix}\\), find the distance of \\(C\\) from the origin. Give your answer correct to 3 significant figures."
             },
             {
                 "id": "ext",
-                "stem": "The line segment \\(AB\\) is extended to \\(C\\) so that \\(BC=AB\\). With \\(\\overrightarrow{OA}=\\begin{pmatrix}{a1|int}\\\\{a2|int}\\\\{a3|int}\\end{pmatrix}\\) and \\(\\overrightarrow{OB}=\\begin{pmatrix}{b1|int}\\\\{b2|int}\\\\{b3|int}\\end{pmatrix}\\), find \\(OC\\)."
+                "stem": "The line segment \\(AB\\) is extended to \\(C\\) so that \\(BC=AB\\). With \\(\\overrightarrow{OA}=\\begin{pmatrix}{a1|int}\\\\{a2|int}\\\\{a3|int}\\end{pmatrix}\\) and \\(\\overrightarrow{OB}=\\begin{pmatrix}{b1|int}\\\\{b2|int}\\\\{b3|int}\\end{pmatrix}\\), find \\(OC\\). Give your answer correct to 3 significant figures."
             }
         ],
         "tags": {
