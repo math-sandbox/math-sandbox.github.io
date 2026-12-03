@@ -1,0 +1,311 @@
+[
+  {
+    "id": "IGCSE-11.3-QC1-gen",
+    "section": "IGCSE-11.3",
+    "kind": "generated",
+    "title": "Corresponding length, integer scale factor",
+    "marks": 2,
+    "source": "Theory IGCSE-11.3 Quick check 1",
+    "params": [
+      {
+        "name": "k",
+        "min": 2,
+        "max": 8,
+        "step": 1
+      },
+      {
+        "name": "a",
+        "min": 3,
+        "max": 12,
+        "step": 1
+      }
+    ],
+    "derived": {
+      "A": "a*k"
+    },
+    "constraints": [
+      "a!=k"
+    ],
+    "original": {
+      "k": 4,
+      "a": 5
+    },
+    "stem": "Two similar shapes have a scale factor of {k|int} from the smaller to the larger. A length on the smaller shape is {a|int} cm. Find the corresponding length on the larger shape, in centimetres.",
+    "answer": {
+      "expression": "a*k",
+      "format": "{A|int}",
+      "accept_as": "integer"
+    },
+    "steps": [
+      {
+        "name": "M",
+        "text_tex": "Corresponding lengths are multiplied by the scale factor {k|int}",
+        "result": "k",
+        "format": "int",
+        "mark": "M1",
+        "note": "The scale factor of lengths multiplies every corresponding length."
+      },
+      {
+        "name": "A",
+        "text_tex": "\\({a|int}\\times{k|int}={A|int}\\)",
+        "result": "a*k",
+        "format": "int",
+        "mark": "A1",
+        "note": "The corresponding length on the larger shape."
+      }
+    ],
+    "contexts": [
+      {
+        "id": "default",
+        "note": "Includes the original: scale factor 4 and length 5 cm, image 20 cm"
+      },
+      {
+        "id": "len",
+        "stem": "The scale factor of two similar shapes, smaller to larger, is {k|int}. A length of {a|int} cm on the smaller shape corresponds to \\(x\\) cm on the larger. Find \\(x\\)."
+      },
+      {
+        "id": "enl",
+        "stem": "Enlarge a length of {a|int} cm by a scale factor of {k|int}."
+      }
+    ],
+    "tags": {
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-11.3"
+      ],
+      "topic": "Pythagoras' theorem and similar shapes",
+      "chapter": "IGCSE-11",
+      "marks": 2,
+      "difficulty": "easy",
+      "type": "generator",
+      "has_markscheme": true,
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-11-3.json",
+        "locator": "IGCSE-11.3-QC1-gen"
+      }
+    }
+  },
+  {
+    "id": "IGCSE-11.3-QC2-gen",
+    "section": "IGCSE-11.3",
+    "kind": "generated",
+    "title": "Area of a similar shape (Extended)",
+    "marks": 2,
+    "source": "Theory IGCSE-11.3 Quick check 2",
+    "params": [
+      {
+        "name": "k",
+        "min": 2,
+        "max": 6,
+        "step": 1
+      },
+      {
+        "name": "s",
+        "min": 4,
+        "max": 15,
+        "step": 1
+      }
+    ],
+    "derived": {
+      "A": "s*k*k",
+      "K2": "k*k"
+    },
+    "constraints": [],
+    "original": {
+      "k": 3,
+      "s": 8
+    },
+    "stem": "(Extended) Two similar shapes have a length scale factor of {k|int} from the smaller to the larger. The area of the smaller shape is {s|int} cm\\(^2\\). Find the area of the larger shape, in cm\\(^2\\).",
+    "answer": {
+      "expression": "s*k*k",
+      "format": "{A|int}",
+      "accept_as": "integer"
+    },
+    "steps": [
+      {
+        "name": "M",
+        "text_tex": "The area scale factor is \\({k|int}^2={K2|int}\\)",
+        "result": "k*k",
+        "format": "int",
+        "mark": "M1",
+        "note": "The area scale factor is the square of the length scale factor."
+      },
+      {
+        "name": "A",
+        "text_tex": "\\({s|int}\\times{K2|int}={A|int}\\)",
+        "result": "s*k*k",
+        "format": "int",
+        "mark": "A1",
+        "note": "Multiply the smaller area by the area scale factor."
+      }
+    ],
+    "contexts": [
+      {
+        "id": "default",
+        "note": "Extended. Includes the original: length scale factor 3 and area 8 cm^2, image 72 cm^2"
+      },
+      {
+        "id": "area",
+        "stem": "(Extended) Similar shapes have length scale factor {k|int}. The smaller area is {s|int} cm\\(^2\\). Work out the larger area."
+      },
+      {
+        "id": "sq",
+        "stem": "(Extended) A shape of area {s|int} cm\\(^2\\) is enlarged by a length scale factor of {k|int}. Find the area of the image."
+      }
+    ],
+    "tags": {
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-11.3"
+      ],
+      "topic": "Pythagoras' theorem and similar shapes",
+      "chapter": "IGCSE-11",
+      "marks": 2,
+      "difficulty": "medium",
+      "type": "generator",
+      "has_markscheme": true,
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-11-3.json",
+        "locator": "IGCSE-11.3-QC2-gen"
+      }
+    }
+  },
+  {
+    "id": "IGCSE-11.3-QC3-gen",
+    "section": "IGCSE-11.3",
+    "kind": "generated",
+    "title": "Volume of a similar solid (Extended)",
+    "marks": 2,
+    "source": "Theory IGCSE-11.3 Quick check 3",
+    "params": [
+      {
+        "name": "k",
+        "min": 2,
+        "max": 5,
+        "step": 1
+      },
+      {
+        "name": "v",
+        "min": 4,
+        "max": 16,
+        "step": 1
+      }
+    ],
+    "derived": {
+      "A": "v*k*k*k",
+      "K3": "k*k*k"
+    },
+    "constraints": [],
+    "original": {
+      "k": 2,
+      "v": 15
+    },
+    "stem": "(Extended) Two similar solids have a length scale factor of {k|int} from the smaller to the larger. The volume of the smaller solid is {v|int} cm\\(^3\\). Find the volume of the larger solid, in cm\\(^3\\).",
+    "answer": {
+      "expression": "v*k*k*k",
+      "format": "{A|int}",
+      "accept_as": "integer"
+    },
+    "steps": [
+      {
+        "name": "M",
+        "text_tex": "The volume scale factor is \\({k|int}^3={K3|int}\\)",
+        "result": "k*k*k",
+        "format": "int",
+        "mark": "M1",
+        "note": "The volume scale factor is the cube of the length scale factor."
+      },
+      {
+        "name": "A",
+        "text_tex": "\\({v|int}\\times{K3|int}={A|int}\\)",
+        "result": "v*k*k*k",
+        "format": "int",
+        "mark": "A1",
+        "note": "Multiply the smaller volume by the volume scale factor."
+      }
+    ],
+    "contexts": [
+      {
+        "id": "default",
+        "note": "Extended. Includes the original: length scale factor 2 and volume 15 cm^3, image 120 cm^3"
+      },
+      {
+        "id": "vol",
+        "stem": "(Extended) Similar solids have length scale factor {k|int}. The smaller volume is {v|int} cm\\(^3\\). Work out the larger volume."
+      },
+      {
+        "id": "cube",
+        "stem": "(Extended) A solid of volume {v|int} cm\\(^3\\) is enlarged by a length scale factor of {k|int}. Find the volume of the image."
+      }
+    ],
+    "tags": {
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-11.3"
+      ],
+      "topic": "Pythagoras' theorem and similar shapes",
+      "chapter": "IGCSE-11",
+      "marks": 2,
+      "difficulty": "medium",
+      "type": "generator",
+      "has_markscheme": true,
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-11-3.json",
+        "locator": "IGCSE-11.3-QC3-gen"
+      }
+    }
+  },
+  {
+    "id": "IGCSE-11.3-PP-0580-23-MJ13-Q6",
+    "section": "IGCSE-11.3",
+    "kind": "pastpaper",
+    "title": "Radius of a similar cone from volumes (Extended)",
+    "marks": 3,
+    "source": {
+      "paper": "0580/23/M/J/13 Q6",
+      "qp_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_s13_qp_23.pdf",
+      "ms_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_s13_ms_23.pdf",
+      "note": "Stem verbatim from the official QP; marks from the official MS. Question number checked against the QP."
+    },
+    "stem": "<p>The volumes of two similar cones are \\(36\\pi\\) cm\\(^3\\) and \\(288\\pi\\) cm\\(^3\\).</p><p>The base radius of the smaller cone is 3 cm.</p><p>Calculate the base radius of the larger cone. [3]</p>",
+    "tags": {
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-11.3"
+      ],
+      "topic": "Pythagoras' theorem and similar shapes",
+      "chapter": "IGCSE-11",
+      "marks": 3,
+      "difficulty": "medium",
+      "type": "pp",
+      "has_markscheme": true,
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-11-3.json",
+        "locator": "IGCSE-11.3-PP-0580-23-MJ13-Q6"
+      }
+    },
+    "marking": "manual",
+    "steps": [
+      {
+        "name": "s1",
+        "text_tex": "Scale factor of lengths is the cube root of (288 pi)/(36 pi) = 2",
+        "result": "None",
+        "format": "raw",
+        "mark": "M2",
+        "note": "Official MS: M2 for 3 × cube root of (288π / 36π), or M1 for 3 × cube root of (288π/36π) written without the cube root, or the cube root without the 3."
+      },
+      {
+        "name": "s2",
+        "text_tex": "\\(6\\) cm",
+        "result": "None",
+        "format": "raw",
+        "mark": "A1",
+        "note": "Official MS: 6, 3 marks."
+      }
+    ]
+  }
+]

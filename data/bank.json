@@ -1,19 +1,19 @@
 {
-  "generated": "2026-12-01",
+  "generated": "2026-12-03",
   "note": "Index only. Task text lives in the source files listed on each record.",
   "stats": {
-    "total": 2360,
+    "total": 2484,
     "byCourse": {
-      "IGCSE": 818,
+      "IGCSE": 942,
       "AS": 802,
       "A2": 740
     },
     "byType": {
-      "pp": 291,
-      "fixed": 1181,
-      "generator": 888
+      "pp": 305,
+      "fixed": 1243,
+      "generator": 936
     },
-    "mergedDuplicates": 6,
+    "mergedDuplicates": 16,
     "igcseP4SelfContained": 23,
     "igcseP4ByChapter": {
       "IGCSE-18": 5,
@@ -31,12 +31,24 @@
     "IGCSE-15.9-QC3-gen": "IGCSE-15.9-QC1-gen",
     "IGCSE-16.1-QC3-gen": "IGCSE-16.1-QC2-gen",
     "P23-3.5-QC2-gen": "P23-3.5-QC1-gen",
+    "IGCSE-11.2-q2": "IGCSE-11.2-we2",
+    "IGCSE-12.1-q1": "IGCSE-12.1-we1",
+    "IGCSE-12.1-q2": "IGCSE-12.1-we2",
+    "IGCSE-12.2-q1": "IGCSE-12.2-we1",
+    "IGCSE-12.2-q2": "IGCSE-12.2-we2",
+    "IGCSE-12.3-q1": "IGCSE-12.3-we1",
+    "IGCSE-12.3-q2": "IGCSE-12.3-we2",
+    "IGCSE-12.4-q2": "IGCSE-12.4-we2",
+    "IGCSE-9.4-q1": "IGCSE-9.4-we1",
+    "IGCSE-9.4-q2": "IGCSE-9.4-we2",
     "IGCSE-6.2-PP-0580-21-MJ12-Q3": "0580/21/M/J/12 Q3",
     "IGCSE-6.1-PP-0580-21-MJ14-Q3": "0580/21/M/J/14 Q3",
+    "IGCSE-9.1-PP-0580-21-MJ16-Q15": "0580/21/M/J/16 Q15",
     "IGCSE-24.2-PP-0580-21-MJ16-Q19": "0580/21/M/J/16 Q19",
     "IGCSE-21.4-PP-0580-21-MJ18-Q17": "0580/21/M/J/18 Q17",
     "IGCSE-24.4-PP-0580-21-MJ18-Q20": "0580/21/M/J/18 Q20",
     "IGCSE-5.3-PP-0580-21-MJ19-Q1": "0580/21/M/J/19 Q1",
+    "IGCSE-10.2-PP-0580-21-MJ19-Q15": "0580/21/M/J/19 Q15",
     "IGCSE-21.6-PP-0580-21-MJ20-Q16": "0580/21/M/J/20 Q16",
     "IGCSE-1.3-PP-0580-21-MJ22-Q6": "0580/21/M/J/22 Q6",
     "IGCSE-22.1-PP-0580-21-MJ25-Q18": "0580/21/M/J/25 Q18",
@@ -46,15 +58,23 @@
     "IGCSE-22.3-PP-0580-21-ON19-Q24": "0580/21/O/N/19 Q24",
     "IGCSE-3.4-PP-0580-21-ON20-Q12": "0580/21/O/N/20 Q12",
     "IGCSE-5.2-PP-0580-21-ON21-Q7": "0580/21/O/N/21 Q7",
+    "IGCSE-12.5-PP-0580-21-ON25-Q13": "0580/21/O/N/25 Q13",
     "IGCSE-23.1-PP-0580-21-ON25-Q5": "0580/21/O/N/25 Q5",
     "IGCSE-2.4-PP-0580-22-FM17-Q1": "0580/22/F/M/17 Q1",
     "IGCSE-1.7-PP-0580-22-FM17-Q3": "0580/22/F/M/17 Q3",
+    "IGCSE-9.2-PP-0580-22-FM17-Q6": "0580/22/F/M/17 Q6",
     "IGCSE-5.4-PP-0580-22-FM18-Q2": "0580/22/F/M/18 Q2",
+    "IGCSE-10.1-PP-0580-22-FM20-Q17": "0580/22/F/M/20 Q17",
     "IGCSE-13.3-PP-0580-22-FM20-Q18": "0580/22/F/M/20 Q18",
+    "IGCSE-12.3-PP-0580-22-FM20-Q6": "0580/22/F/M/20 Q6",
     "IGCSE-21.1-PP-0580-22-FM21-Q2": "0580/22/F/M/21 Q2",
     "IGCSE-22.1-PP-0580-22-FM22-Q18": "0580/22/F/M/22 Q18",
+    "IGCSE-10.1-PP-0580-22-FM22-Q5": "0580/22/F/M/22 Q5",
     "IGCSE-21.3-PP-0580-22-FM24-Q14": "0580/22/F/M/24 Q14",
+    "IGCSE-9.4-PP-0580-22-FM24-Q16": "0580/22/F/M/24 Q16",
+    "IGCSE-12.4-PP-0580-22-FM24-Q17": "0580/22/F/M/24 Q17",
     "IGCSE-6.2-PP-0580-22-MJ13-Q2": "0580/22/M/J/13 Q2",
+    "IGCSE-9.1-PP-0580-22-MJ15-Q8": "0580/22/M/J/15 Q8",
     "IGCSE-21.2-PP-0580-22-MJ16-Q7": "0580/22/M/J/16 Q7",
     "IGCSE-5.2-PP-0580-22-MJ18-Q6": "0580/22/M/J/18 Q6",
     "IGCSE-8.1-PP-0580-22-MJ21-Q1": "0580/22/M/J/21 Q1",
@@ -64,9 +84,11 @@
     "IGCSE-23.3-PP-0580-22-MJ23-Q9": "0580/22/M/J/23 Q9",
     "IGCSE-1.4-PP-0580-22-MJ24-Q1": "0580/22/M/J/24 Q1",
     "IGCSE-24.4-PP-0580-22-MJ24-Q23": "0580/22/M/J/24 Q23",
+    "IGCSE-9.3-PP-0580-22-MJ25-Q18": "0580/22/M/J/25 Q18",
     "IGCSE-7.1-PP-0580-22-ON13-Q3": "0580/22/O/N/13 Q3",
     "IGCSE-7.3-PP-0580-22-ON13-Q8": "0580/22/O/N/13 Q8",
     "IGCSE-24.4-PP-0580-22-ON16-Q15": "0580/22/O/N/16 Q15",
+    "IGCSE-12.1-PP-0580-22-ON19-Q5": "0580/22/O/N/19 Q5",
     "IGCSE-4.3-PP-0580-22-ON19-Q6": "0580/22/O/N/19 Q6",
     "IGCSE-15.2-PP-0580-22-ON19-Q8": "0580/22/O/N/19 Q8",
     "IGCSE-21.1-PP-0580-22-ON20-Q12": "0580/22/O/N/20 Q12",
@@ -76,7 +98,9 @@
     "IGCSE-3.2-PP-0580-22-ON24-Q2": "0580/22/O/N/24 Q2",
     "IGCSE-1.1-PP-0580-22-ON24-Q3": "0580/22/O/N/24 Q3",
     "IGCSE-5.3-PP-0580-23-MJ10-Q5": "0580/23/M/J/10 Q5",
+    "IGCSE-11.3-PP-0580-23-MJ13-Q6": "0580/23/M/J/13 Q6",
     "IGCSE-5.4-PP-0580-23-MJ13-Q9": "0580/23/M/J/13 Q9",
+    "IGCSE-11.4-PP-0580-23-MJ14-Q7": "0580/23/M/J/14 Q7",
     "IGCSE-22.3-PP-0580-23-MJ17-Q12": "0580/23/M/J/17 Q12",
     "IGCSE-8.3-PP-0580-23-MJ17-Q6": "0580/23/M/J/17 Q6",
     "IGCSE-8.1-PP-0580-23-MJ18-Q7": "0580/23/M/J/18 Q7",
@@ -318,6 +342,11 @@
     "QC3": "S2-6.4-q3",
     "WE2": "S2-6.4-we2",
     "WE1": "S2-6.4-we1",
+    "IGCSE-9-0": "IGCSE-10.1-g0",
+    "IGCSE-9-1": "IGCSE-10.1-g1",
+    "IGCSE-9-2": "IGCSE-10.1-g2",
+    "IGCSE-9-3": "IGCSE-10.1-g3",
+    "IGCSE-9-4": "IGCSE-10.1-g4",
     "IGCSE-1-0": "IGCSE-14.1-g0",
     "IGCSE-1-1": "IGCSE-14.1-g1",
     "IGCSE-1-2": "IGCSE-14.1-g2",
@@ -537,6 +566,31 @@
       }
     },
     {
+      "id": "0580/21/M/J/16 Q15",
+      "aliases": [
+        "IGCSE-9.1-PP-0580-21-MJ16-Q15"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.1"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "pp",
+      "has_markscheme": true,
+      "structured": true,
+      "family": "IGCSE-9.1-PP-0580-21-MJ16::n n n n n a find the next term in this sequence b find the nth term of the seque",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-9-1.json",
+        "locator": "IGCSE-9.1-PP-0580-21-MJ16-Q15",
+        "paper": "0580/21/M/J/16 Q15"
+      }
+    },
+    {
       "id": "0580/21/M/J/16 Q19",
       "aliases": [
         "IGCSE-24.2-PP-0580-21-MJ16-Q19"
@@ -634,6 +688,31 @@
         "path": "data/tasks-IGCSE-5-3.json",
         "locator": "IGCSE-5.3-PP-0580-21-MJ19-Q1",
         "paper": "0580/21/M/J/19 Q1"
+      }
+    },
+    {
+      "id": "0580/21/M/J/19 Q15",
+      "aliases": [
+        "IGCSE-10.2-PP-0580-21-MJ19-Q15"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-10.2"
+      ],
+      "topic": "Straight lines and quadratic equations",
+      "chapter": "IGCSE-10",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "pp",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-10.2-PP-0580-21-MJ19::expand and simplify x n x n nx x n",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-10-2.json",
+        "locator": "IGCSE-10.2-PP-0580-21-MJ19-Q15",
+        "paper": "0580/21/M/J/19 Q15"
       }
     },
     {
@@ -862,6 +941,31 @@
       }
     },
     {
+      "id": "0580/21/O/N/25 Q13",
+      "aliases": [
+        "IGCSE-12.5-PP-0580-21-ON25-Q13"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-12.5"
+      ],
+      "topic": "Averages and measures of spread",
+      "chapter": "IGCSE-12",
+      "marks": 4,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "pp",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-12.5-PP-0580-21-ON25::these are rahul s n test scores n n n n n x n n x n the mean of these scores is ",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-12-5.json",
+        "locator": "IGCSE-12.5-PP-0580-21-ON25-Q13",
+        "paper": "0580/21/O/N/25 Q13"
+      }
+    },
+    {
       "id": "0580/21/O/N/25 Q5",
       "aliases": [
         "IGCSE-23.1-PP-0580-21-ON25-Q5"
@@ -937,6 +1041,31 @@
       }
     },
     {
+      "id": "0580/22/F/M/17 Q6",
+      "aliases": [
+        "IGCSE-9.2-PP-0580-22-FM17-Q6"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.2"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "pp",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-9.2-PP-0580-22-FM17::write the recurring decimal n n n as a fraction show all your working",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-9-2.json",
+        "locator": "IGCSE-9.2-PP-0580-22-FM17-Q6",
+        "paper": "0580/22/F/M/17 Q6"
+      }
+    },
+    {
       "id": "0580/22/F/M/18 Q2",
       "aliases": [
         "IGCSE-5.4-PP-0580-22-FM18-Q2"
@@ -962,6 +1091,31 @@
       }
     },
     {
+      "id": "0580/22/F/M/20 Q17",
+      "aliases": [
+        "IGCSE-10.1-PP-0580-22-FM20-Q17"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-10.1"
+      ],
+      "topic": "Straight lines and quadratic equations",
+      "chapter": "IGCSE-10",
+      "marks": 4,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "pp",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-10.1-PP-0580-22-FM20::a is the point n n and b is the point n n find the equation of the line perpendi",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-10-1.json",
+        "locator": "IGCSE-10.1-PP-0580-22-FM20-Q17",
+        "paper": "0580/22/F/M/20 Q17"
+      }
+    },
+    {
       "id": "0580/22/F/M/20 Q18",
       "aliases": [
         "IGCSE-13.3-PP-0580-22-FM20-Q18"
@@ -984,6 +1138,31 @@
         "path": "data/tasks-IGCSE-13-3.json",
         "locator": "IGCSE-13.3-PP-0580-22-FM20-Q18",
         "paper": "0580/22/F/M/20 Q18"
+      }
+    },
+    {
+      "id": "0580/22/F/M/20 Q6",
+      "aliases": [
+        "IGCSE-12.3-PP-0580-22-FM20-Q6"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-12.3"
+      ],
+      "topic": "Averages and measures of spread",
+      "chapter": "IGCSE-12",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "pp",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-12.3-PP-0580-22-FM20::the table shows the marks scored by n students in a test mark frequency n n n n ",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-12-3.json",
+        "locator": "IGCSE-12.3-PP-0580-22-FM20-Q6",
+        "paper": "0580/22/F/M/20 Q6"
       }
     },
     {
@@ -1037,6 +1216,31 @@
       }
     },
     {
+      "id": "0580/22/F/M/22 Q5",
+      "aliases": [
+        "IGCSE-10.1-PP-0580-22-FM22-Q5"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-10.1"
+      ],
+      "topic": "Straight lines and quadratic equations",
+      "chapter": "IGCSE-10",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "pp",
+      "has_markscheme": true,
+      "structured": true,
+      "family": "IGCSE-10.1-PP-0580-22-FM22::the equation of a line is y nx n a write down the gradient of the line y nx n b ",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-10-1.json",
+        "locator": "IGCSE-10.1-PP-0580-22-FM22-Q5",
+        "paper": "0580/22/F/M/22 Q5"
+      }
+    },
+    {
       "id": "0580/22/F/M/24 Q14",
       "aliases": [
         "IGCSE-21.3-PP-0580-22-FM24-Q14"
@@ -1062,6 +1266,56 @@
       }
     },
     {
+      "id": "0580/22/F/M/24 Q16",
+      "aliases": [
+        "IGCSE-9.4-PP-0580-22-FM24-Q16"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.4"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "pp",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-9.4-PP-0580-22-FM24::x is an integer e x n x n p x x is an even number q x x is a multiple of n blank",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-9-4.json",
+        "locator": "IGCSE-9.4-PP-0580-22-FM24-Q16",
+        "paper": "0580/22/F/M/24 Q16"
+      }
+    },
+    {
+      "id": "0580/22/F/M/24 Q17",
+      "aliases": [
+        "IGCSE-12.4-PP-0580-22-FM24-Q17"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-12.4"
+      ],
+      "topic": "Averages and measures of spread",
+      "chapter": "IGCSE-12",
+      "marks": 4,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "pp",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-12.4-PP-0580-22-FM24::the height of each of n people is measured the table shows the results height h ",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-12-4.json",
+        "locator": "IGCSE-12.4-PP-0580-22-FM24-Q17",
+        "paper": "0580/22/F/M/24 Q17"
+      }
+    },
+    {
       "id": "0580/22/M/J/13 Q2",
       "aliases": [
         "IGCSE-6.2-PP-0580-22-MJ13-Q2"
@@ -1084,6 +1338,31 @@
         "path": "data/tasks-IGCSE-6-2.json",
         "locator": "IGCSE-6.2-PP-0580-22-MJ13-Q2",
         "paper": "0580/22/M/J/13 Q2"
+      }
+    },
+    {
+      "id": "0580/22/M/J/15 Q8",
+      "aliases": [
+        "IGCSE-9.1-PP-0580-22-MJ15-Q8"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.1"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "pp",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-9.1-PP-0580-22-MJ15::n n n n n find the nth term of this sequence",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-9-1.json",
+        "locator": "IGCSE-9.1-PP-0580-22-MJ15-Q8",
+        "paper": "0580/22/M/J/15 Q8"
       }
     },
     {
@@ -1312,6 +1591,31 @@
       }
     },
     {
+      "id": "0580/22/M/J/25 Q18",
+      "aliases": [
+        "IGCSE-9.3-PP-0580-22-MJ25-Q18"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.3"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 4,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "pp",
+      "has_markscheme": true,
+      "structured": true,
+      "family": "IGCSE-9.3-PP-0580-22-MJ25::rationalise the denominator n n give your answer in its simplest form n n n n n ",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-9-3.json",
+        "locator": "IGCSE-9.3-PP-0580-22-MJ25-Q18",
+        "paper": "0580/22/M/J/25 Q18"
+      }
+    },
+    {
       "id": "0580/22/O/N/13 Q3",
       "aliases": [
         "IGCSE-7.1-PP-0580-22-ON13-Q3"
@@ -1384,6 +1688,31 @@
         "path": "data/tasks-IGCSE-24-4.json",
         "locator": "IGCSE-24.4-PP-0580-22-ON16-Q15",
         "paper": "0580/22/O/N/16 Q15"
+      }
+    },
+    {
+      "id": "0580/22/O/N/19 Q5",
+      "aliases": [
+        "IGCSE-12.1-PP-0580-22-ON19-Q5"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-12.1"
+      ],
+      "topic": "Averages and measures of spread",
+      "chapter": "IGCSE-12",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "pp",
+      "has_markscheme": true,
+      "structured": true,
+      "family": "IGCSE-12.1-PP-0580-22-ON19::the mass correct to the nearest kilogram of each of n parcels is shown below n n",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-12-1.json",
+        "locator": "IGCSE-12.1-PP-0580-22-ON19-Q5",
+        "paper": "0580/22/O/N/19 Q5"
       }
     },
     {
@@ -1612,6 +1941,31 @@
       }
     },
     {
+      "id": "0580/23/M/J/13 Q6",
+      "aliases": [
+        "IGCSE-11.3-PP-0580-23-MJ13-Q6"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-11.3"
+      ],
+      "topic": "Pythagoras' theorem and similar shapes",
+      "chapter": "IGCSE-11",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "pp",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-11.3-PP-0580-23-MJ13::the volumes of two similar cones are n cm n and n cm n the base radius of the sm",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-11-3.json",
+        "locator": "IGCSE-11.3-PP-0580-23-MJ13-Q6",
+        "paper": "0580/23/M/J/13 Q6"
+      }
+    },
+    {
       "id": "0580/23/M/J/13 Q9",
       "aliases": [
         "IGCSE-5.4-PP-0580-23-MJ13-Q9"
@@ -1634,6 +1988,31 @@
         "path": "data/tasks-IGCSE-5-4.json",
         "locator": "IGCSE-5.4-PP-0580-23-MJ13-Q9",
         "paper": "0580/23/M/J/13 Q9"
+      }
+    },
+    {
+      "id": "0580/23/M/J/14 Q7",
+      "aliases": [
+        "IGCSE-11.4-PP-0580-23-MJ14-Q7"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-11.4"
+      ],
+      "topic": "Pythagoras' theorem and similar shapes",
+      "chapter": "IGCSE-11",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "pp",
+      "has_markscheme": true,
+      "structured": true,
+      "family": "IGCSE-11.4-PP-0580-23-MJ14::these two triangles are congruent two congruent triangles two congruent triangle",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-11-4.json",
+        "locator": "IGCSE-11.4-PP-0580-23-MJ14-Q7",
+        "paper": "0580/23/M/J/14 Q7"
       }
     },
     {
@@ -8615,6 +8994,1885 @@
       "source": {
         "kind": "theory",
         "path": "content/theory/IGCSE-1.7.html",
+        "locator": "WE2"
+      }
+    },
+    {
+      "id": "IGCSE-10.1-g0",
+      "aliases": [
+        "IGCSE-9-0"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-10.1"
+      ],
+      "topic": "Straight lines and quadratic equations",
+      "chapter": "IGCSE-10",
+      "marks": 3,
+      "difficulty": "easy",
+      "difficulty_estimated": false,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "gen:IGCSE-9-0",
+      "source": {
+        "kind": "generator",
+        "path": "assets/generators.js",
+        "locator": "IGCSE-9-0",
+        "review_block": "IGCSE 10.1"
+      }
+    },
+    {
+      "id": "IGCSE-10.1-g1",
+      "aliases": [
+        "IGCSE-9-1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-10.1"
+      ],
+      "topic": "Straight lines and quadratic equations",
+      "chapter": "IGCSE-10",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": false,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "gen:IGCSE-9-1",
+      "source": {
+        "kind": "generator",
+        "path": "assets/generators.js",
+        "locator": "IGCSE-9-1",
+        "review_block": "IGCSE 10.1"
+      }
+    },
+    {
+      "id": "IGCSE-10.1-g2",
+      "aliases": [
+        "IGCSE-9-2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-10.1"
+      ],
+      "topic": "Straight lines and quadratic equations",
+      "chapter": "IGCSE-10",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "gen:IGCSE-9-2",
+      "source": {
+        "kind": "generator",
+        "path": "assets/generators.js",
+        "locator": "IGCSE-9-2",
+        "review_block": "IGCSE 10.1"
+      }
+    },
+    {
+      "id": "IGCSE-10.1-g3",
+      "aliases": [
+        "IGCSE-9-3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-10.1"
+      ],
+      "topic": "Straight lines and quadratic equations",
+      "chapter": "IGCSE-10",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "gen:IGCSE-9-3",
+      "source": {
+        "kind": "generator",
+        "path": "assets/generators.js",
+        "locator": "IGCSE-9-3",
+        "review_block": "IGCSE 10.1"
+      }
+    },
+    {
+      "id": "IGCSE-10.1-g4",
+      "aliases": [
+        "IGCSE-9-4"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-10.1"
+      ],
+      "topic": "Straight lines and quadratic equations",
+      "chapter": "IGCSE-10",
+      "marks": 7,
+      "difficulty": "hard",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": true,
+      "family": "gen:IGCSE-9-4",
+      "source": {
+        "kind": "generator",
+        "path": "assets/generators.js",
+        "locator": "IGCSE-9-4",
+        "review_block": "IGCSE 10.1"
+      }
+    },
+    {
+      "id": "IGCSE-10.1-q1",
+      "aliases": [
+        "QC1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-10.1"
+      ],
+      "topic": "Straight lines and quadratic equations",
+      "chapter": "IGCSE-10",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC1::a line passes through n n and n n find its gradient",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-10.1.html",
+        "locator": "QC1"
+      }
+    },
+    {
+      "id": "IGCSE-10.1-q2",
+      "aliases": [
+        "QC2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-10.1"
+      ],
+      "topic": "Straight lines and quadratic equations",
+      "chapter": "IGCSE-10",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC2::the equation of a line is y nx n write down the gradient m and the y intercept c",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-10.1.html",
+        "locator": "QC2"
+      }
+    },
+    {
+      "id": "IGCSE-10.1-q3",
+      "aliases": [
+        "QC3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-10.1"
+      ],
+      "topic": "Straight lines and quadratic equations",
+      "chapter": "IGCSE-10",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC3::extended a line has gradient n find the gradient of a line perpendicular to it a",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-10.1.html",
+        "locator": "QC3"
+      }
+    },
+    {
+      "id": "IGCSE-10.1-QC1-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-10.1"
+      ],
+      "topic": "Straight lines and quadratic equations",
+      "chapter": "IGCSE-10",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-10.1::a line passes through xn int yn int and xn int yn int find its gradient",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-10-1.json",
+        "locator": "IGCSE-10.1-QC1-gen"
+      }
+    },
+    {
+      "id": "IGCSE-10.1-QC2-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-10.1"
+      ],
+      "topic": "Straight lines and quadratic equations",
+      "chapter": "IGCSE-10",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-10.1::the equation of a line is y m int x c int write down the gradient m and the y in",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-10-1.json",
+        "locator": "IGCSE-10.1-QC2-gen"
+      }
+    },
+    {
+      "id": "IGCSE-10.1-QC3-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-10.1"
+      ],
+      "topic": "Straight lines and quadratic equations",
+      "chapter": "IGCSE-10",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-10.1::a line has gradient m int find the gradient of a line perpendicular to it as a f",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-10-1.json",
+        "locator": "IGCSE-10.1-QC3-gen"
+      }
+    },
+    {
+      "id": "IGCSE-10.1-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-10.1"
+      ],
+      "topic": "Straight lines and quadratic equations",
+      "chapter": "IGCSE-10",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE1::a find its gradient",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-10.1.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "IGCSE-10.1-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-10.1"
+      ],
+      "topic": "Straight lines and quadratic equations",
+      "chapter": "IGCSE-10",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::find the equation of the line that is perpendicular to y nx n and passes through",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-10.1.html",
+        "locator": "WE2"
+      }
+    },
+    {
+      "id": "IGCSE-10.2-q1",
+      "aliases": [
+        "QC1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-10.2"
+      ],
+      "topic": "Straight lines and quadratic equations",
+      "chapter": "IGCSE-10",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC1::expand and simplify x n x n write the coefficient of x and the constant term in ",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-10.2.html",
+        "locator": "QC1"
+      }
+    },
+    {
+      "id": "IGCSE-10.2-q2",
+      "aliases": [
+        "QC2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-10.2"
+      ],
+      "topic": "Straight lines and quadratic equations",
+      "chapter": "IGCSE-10",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC2::factorise x n x n as x p x q with p q write down p and q",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-10.2.html",
+        "locator": "QC2"
+      }
+    },
+    {
+      "id": "IGCSE-10.2-q3",
+      "aliases": [
+        "QC3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-10.2"
+      ],
+      "topic": "Straight lines and quadratic equations",
+      "chapter": "IGCSE-10",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC3::solve x n x n n write the two roots in increasing order r then s",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-10.2.html",
+        "locator": "QC3"
+      }
+    },
+    {
+      "id": "IGCSE-10.2-QC1-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-10.2"
+      ],
+      "topic": "Straight lines and quadratic equations",
+      "chapter": "IGCSE-10",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-10.2::expand and simplify x u int x v int the result is x n bx c write down b and c",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-10-2.json",
+        "locator": "IGCSE-10.2-QC1-gen"
+      }
+    },
+    {
+      "id": "IGCSE-10.2-QC2-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-10.2"
+      ],
+      "topic": "Straight lines and quadratic equations",
+      "chapter": "IGCSE-10",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-10.2::factorise x n s int x pr int as x p x q with p q write down p and q",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-10-2.json",
+        "locator": "IGCSE-10.2-QC2-gen"
+      }
+    },
+    {
+      "id": "IGCSE-10.2-QC3-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-10.2"
+      ],
+      "topic": "Straight lines and quadratic equations",
+      "chapter": "IGCSE-10",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-10.2::solve x n su int x pr int n write the two roots in increasing order r then s",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-10-2.json",
+        "locator": "IGCSE-10.2-QC3-gen"
+      }
+    },
+    {
+      "id": "IGCSE-10.2-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-10.2"
+      ],
+      "topic": "Straight lines and quadratic equations",
+      "chapter": "IGCSE-10",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE1::expand and simplify x n x n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-10.2.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "IGCSE-10.2-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-10.2"
+      ],
+      "topic": "Straight lines and quadratic equations",
+      "chapter": "IGCSE-10",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::a factorise x n x n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-10.2.html",
+        "locator": "WE2"
+      }
+    },
+    {
+      "id": "IGCSE-11.1-q1",
+      "aliases": [
+        "QC1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-11.1"
+      ],
+      "topic": "Pythagoras' theorem and similar shapes",
+      "chapter": "IGCSE-11",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC1::a right angled triangle has shorter sides n cm and n cm find the hypotenuse in c",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-11.1.html",
+        "locator": "QC1"
+      }
+    },
+    {
+      "id": "IGCSE-11.1-q2",
+      "aliases": [
+        "QC2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-11.1"
+      ],
+      "topic": "Pythagoras' theorem and similar shapes",
+      "chapter": "IGCSE-11",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC2::a right angled triangle has hypotenuse n cm and one shorter side n cm find the o",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-11.1.html",
+        "locator": "QC2"
+      }
+    },
+    {
+      "id": "IGCSE-11.1-q3",
+      "aliases": [
+        "QC3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-11.1"
+      ],
+      "topic": "Pythagoras' theorem and similar shapes",
+      "chapter": "IGCSE-11",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC3::a path runs n m east and then n m north find the straight line distance back to ",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-11.1.html",
+        "locator": "QC3"
+      }
+    },
+    {
+      "id": "IGCSE-11.1-QC1-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-11.1"
+      ],
+      "topic": "Pythagoras' theorem and similar shapes",
+      "chapter": "IGCSE-11",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-11.1::a right angled triangle has shorter sides x int cm and y int cm find the hypoten",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-11-1.json",
+        "locator": "IGCSE-11.1-QC1-gen"
+      }
+    },
+    {
+      "id": "IGCSE-11.1-QC2-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-11.1"
+      ],
+      "topic": "Pythagoras' theorem and similar shapes",
+      "chapter": "IGCSE-11",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-11.1::a right angled triangle has hypotenuse c int cm and one shorter side b int cm fi",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-11-1.json",
+        "locator": "IGCSE-11.1-QC2-gen"
+      }
+    },
+    {
+      "id": "IGCSE-11.1-QC3-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-11.1"
+      ],
+      "topic": "Pythagoras' theorem and similar shapes",
+      "chapter": "IGCSE-11",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-11.1::a path runs x int m east and then y int m north find the straight line distance ",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-11-1.json",
+        "locator": "IGCSE-11.1-QC3-gen"
+      }
+    },
+    {
+      "id": "IGCSE-11.1-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-11.1"
+      ],
+      "topic": "Pythagoras' theorem and similar shapes",
+      "chapter": "IGCSE-11",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE1::a right angled triangle has shorter sides n cm and n cm find the hypotenuse",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-11.1.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "IGCSE-11.1-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-11.1"
+      ],
+      "topic": "Pythagoras' theorem and similar shapes",
+      "chapter": "IGCSE-11",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::a right angled triangle has hypotenuse n cm and one shorter side n cm find the o",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-11.1.html",
+        "locator": "WE2"
+      }
+    },
+    {
+      "id": "IGCSE-11.2-q1",
+      "aliases": [
+        "QC1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-11.2"
+      ],
+      "topic": "Pythagoras' theorem and similar shapes",
+      "chapter": "IGCSE-11",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC1::triangles abc and def are similar ab n cm corresponds to de n cm and ac n cm cor",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-11.2.html",
+        "locator": "QC1"
+      }
+    },
+    {
+      "id": "IGCSE-11.2-q3",
+      "aliases": [
+        "QC3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-11.2"
+      ],
+      "topic": "Pythagoras' theorem and similar shapes",
+      "chapter": "IGCSE-11",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC3::two similar triangles have a scale factor of n from the smaller to the larger a ",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-11.2.html",
+        "locator": "QC3"
+      }
+    },
+    {
+      "id": "IGCSE-11.2-QC1-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-11.2"
+      ],
+      "topic": "Pythagoras' theorem and similar shapes",
+      "chapter": "IGCSE-11",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-11.2::triangles abc and def are similar ab sa int cm corresponds to de la int cm and a",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-11-2.json",
+        "locator": "IGCSE-11.2-QC1-gen"
+      }
+    },
+    {
+      "id": "IGCSE-11.2-QC2-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-11.2"
+      ],
+      "topic": "Pythagoras' theorem and similar shapes",
+      "chapter": "IGCSE-11",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-11.2::two similar triangles have corresponding sides sa int cm and la int cm a side of",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-11-2.json",
+        "locator": "IGCSE-11.2-QC2-gen"
+      }
+    },
+    {
+      "id": "IGCSE-11.2-QC3-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-11.2"
+      ],
+      "topic": "Pythagoras' theorem and similar shapes",
+      "chapter": "IGCSE-11",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-11.2::two similar triangles have a scale factor of k int from the smaller to the large",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-11-2.json",
+        "locator": "IGCSE-11.2-QC3-gen"
+      }
+    },
+    {
+      "id": "IGCSE-11.2-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-11.2"
+      ],
+      "topic": "Pythagoras' theorem and similar shapes",
+      "chapter": "IGCSE-11",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE1::triangles abc and def are similar with a d and b e ab n cm de n cm and ac n cm f",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-11.2.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "IGCSE-11.2-we2",
+      "aliases": [
+        "WE2",
+        "QC2",
+        "IGCSE-11.2-q2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-11.2"
+      ],
+      "topic": "Pythagoras' theorem and similar shapes",
+      "chapter": "IGCSE-11",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::two similar triangles have corresponding sides n cm and n cm a side of n cm in t",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-11.2.html",
+        "locator": "WE2"
+      }
+    },
+    {
+      "id": "IGCSE-11.3-q1",
+      "aliases": [
+        "QC1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-11.3"
+      ],
+      "topic": "Pythagoras' theorem and similar shapes",
+      "chapter": "IGCSE-11",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC1::two similar shapes have a scale factor of n from the smaller to the larger a len",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-11.3.html",
+        "locator": "QC1"
+      }
+    },
+    {
+      "id": "IGCSE-11.3-q2",
+      "aliases": [
+        "QC2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-11.3"
+      ],
+      "topic": "Pythagoras' theorem and similar shapes",
+      "chapter": "IGCSE-11",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC2::extended two similar shapes have a length scale factor of n from the smaller to ",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-11.3.html",
+        "locator": "QC2"
+      }
+    },
+    {
+      "id": "IGCSE-11.3-q3",
+      "aliases": [
+        "QC3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-11.3"
+      ],
+      "topic": "Pythagoras' theorem and similar shapes",
+      "chapter": "IGCSE-11",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC3::extended two similar solids have a length scale factor of n from the smaller to ",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-11.3.html",
+        "locator": "QC3"
+      }
+    },
+    {
+      "id": "IGCSE-11.3-QC1-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-11.3"
+      ],
+      "topic": "Pythagoras' theorem and similar shapes",
+      "chapter": "IGCSE-11",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-11.3::two similar shapes have a scale factor of k int from the smaller to the larger a",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-11-3.json",
+        "locator": "IGCSE-11.3-QC1-gen"
+      }
+    },
+    {
+      "id": "IGCSE-11.3-QC2-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-11.3"
+      ],
+      "topic": "Pythagoras' theorem and similar shapes",
+      "chapter": "IGCSE-11",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-11.3::extended two similar shapes have a length scale factor of k int from the smaller",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-11-3.json",
+        "locator": "IGCSE-11.3-QC2-gen"
+      }
+    },
+    {
+      "id": "IGCSE-11.3-QC3-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-11.3"
+      ],
+      "topic": "Pythagoras' theorem and similar shapes",
+      "chapter": "IGCSE-11",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-11.3::extended two similar solids have a length scale factor of k int from the smaller",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-11-3.json",
+        "locator": "IGCSE-11.3-QC3-gen"
+      }
+    },
+    {
+      "id": "IGCSE-11.3-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-11.3"
+      ],
+      "topic": "Pythagoras' theorem and similar shapes",
+      "chapter": "IGCSE-11",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE1::two similar shapes have a scale factor of n from the smaller to the larger a len",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-11.3.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "IGCSE-11.3-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-11.3"
+      ],
+      "topic": "Pythagoras' theorem and similar shapes",
+      "chapter": "IGCSE-11",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::extended two similar shapes have a length scale factor of n from the smaller to ",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-11.3.html",
+        "locator": "WE2"
+      }
+    },
+    {
+      "id": "IGCSE-11.4-q1",
+      "aliases": [
+        "QC1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-11.4"
+      ],
+      "topic": "Pythagoras' theorem and similar shapes",
+      "chapter": "IGCSE-11",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC1::triangles abc and def are congruent with a corresponding to d b to e and c to f ",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-11.4.html",
+        "locator": "QC1"
+      }
+    },
+    {
+      "id": "IGCSE-11.4-q2",
+      "aliases": [
+        "QC2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-11.4"
+      ],
+      "topic": "Pythagoras' theorem and similar shapes",
+      "chapter": "IGCSE-11",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC2::triangles pqr and xyz are congruent with p corresponding to x q to y and r to z ",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-11.4.html",
+        "locator": "QC2"
+      }
+    },
+    {
+      "id": "IGCSE-11.4-q3",
+      "aliases": [
+        "QC3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-11.4"
+      ],
+      "topic": "Pythagoras' theorem and similar shapes",
+      "chapter": "IGCSE-11",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC3::triangles abc and def are congruent with vertices corresponding in that order ba",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-11.4.html",
+        "locator": "QC3"
+      }
+    },
+    {
+      "id": "IGCSE-11.4-QC1-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-11.4"
+      ],
+      "topic": "Pythagoras' theorem and similar shapes",
+      "chapter": "IGCSE-11",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-11.4::triangles abc and def are congruent with a corresponding to d b to e and c to f ",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-11-4.json",
+        "locator": "IGCSE-11.4-QC1-gen"
+      }
+    },
+    {
+      "id": "IGCSE-11.4-QC2-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-11.4"
+      ],
+      "topic": "Pythagoras' theorem and similar shapes",
+      "chapter": "IGCSE-11",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-11.4::triangles pqr and xyz are congruent with p corresponding to x q to y and r to z ",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-11-4.json",
+        "locator": "IGCSE-11.4-QC2-gen"
+      }
+    },
+    {
+      "id": "IGCSE-11.4-QC3-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-11.4"
+      ],
+      "topic": "Pythagoras' theorem and similar shapes",
+      "chapter": "IGCSE-11",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-11.4::triangles abc and def are congruent with vertices corresponding in that order ba",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-11-4.json",
+        "locator": "IGCSE-11.4-QC3-gen"
+      }
+    },
+    {
+      "id": "IGCSE-11.4-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-11.4"
+      ],
+      "topic": "Pythagoras' theorem and similar shapes",
+      "chapter": "IGCSE-11",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE1::triangles abc and def are congruent with a corresponding to d b to e and c to f ",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-11.4.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "IGCSE-11.4-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-11.4"
+      ],
+      "topic": "Pythagoras' theorem and similar shapes",
+      "chapter": "IGCSE-11",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::triangles pqr and xyz are congruent with p corresponding to x q to y and r to z ",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-11.4.html",
+        "locator": "WE2"
+      }
+    },
+    {
+      "id": "IGCSE-12.1-q3",
+      "aliases": [
+        "QC3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-12.1"
+      ],
+      "topic": "Averages and measures of spread",
+      "chapter": "IGCSE-12",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC3::find the mode of n n n n n n and n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-12.1.html",
+        "locator": "QC3"
+      }
+    },
+    {
+      "id": "IGCSE-12.1-QC1-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-12.1"
+      ],
+      "topic": "Averages and measures of spread",
+      "chapter": "IGCSE-12",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-12.1::find the mean of nn int nn int nn int and nn int",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-12-1.json",
+        "locator": "IGCSE-12.1-QC1-gen"
+      }
+    },
+    {
+      "id": "IGCSE-12.1-QC2-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-12.1"
+      ],
+      "topic": "Averages and measures of spread",
+      "chapter": "IGCSE-12",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-12.1::find the median of nn int nn int nn int nn int and nn int",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-12-1.json",
+        "locator": "IGCSE-12.1-QC2-gen"
+      }
+    },
+    {
+      "id": "IGCSE-12.1-QC3-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-12.1"
+      ],
+      "topic": "Averages and measures of spread",
+      "chapter": "IGCSE-12",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-12.1::find the mode of nn int nn int nn int nn int nn int nn int and nn int",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-12-1.json",
+        "locator": "IGCSE-12.1-QC3-gen"
+      }
+    },
+    {
+      "id": "IGCSE-12.1-we1",
+      "aliases": [
+        "WE1",
+        "QC1",
+        "IGCSE-12.1-q1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-12.1"
+      ],
+      "topic": "Averages and measures of spread",
+      "chapter": "IGCSE-12",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE1::find the mean of n n n and n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-12.1.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "IGCSE-12.1-we2",
+      "aliases": [
+        "WE2",
+        "QC2",
+        "IGCSE-12.1-q2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-12.1"
+      ],
+      "topic": "Averages and measures of spread",
+      "chapter": "IGCSE-12",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::find the median of n n n n and n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-12.1.html",
+        "locator": "WE2"
+      }
+    },
+    {
+      "id": "IGCSE-12.2-q3",
+      "aliases": [
+        "QC3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-12.2"
+      ],
+      "topic": "Averages and measures of spread",
+      "chapter": "IGCSE-12",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC3::the range of set p is n and the range of set q is n how much larger is the range",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-12.2.html",
+        "locator": "QC3"
+      }
+    },
+    {
+      "id": "IGCSE-12.2-QC1-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-12.2"
+      ],
+      "topic": "Averages and measures of spread",
+      "chapter": "IGCSE-12",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-12.2::find the range of nn int nn int nn int nn int and nn int",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-12-2.json",
+        "locator": "IGCSE-12.2-QC1-gen"
+      }
+    },
+    {
+      "id": "IGCSE-12.2-QC2-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-12.2"
+      ],
+      "topic": "Averages and measures of spread",
+      "chapter": "IGCSE-12",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-12.2::class a has mean score a int class b has mean score b int how much larger is the",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-12-2.json",
+        "locator": "IGCSE-12.2-QC2-gen"
+      }
+    },
+    {
+      "id": "IGCSE-12.2-QC3-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-12.2"
+      ],
+      "topic": "Averages and measures of spread",
+      "chapter": "IGCSE-12",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-12.2::the range of set p is p int and the range of set q is q int how much larger is t",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-12-2.json",
+        "locator": "IGCSE-12.2-QC3-gen"
+      }
+    },
+    {
+      "id": "IGCSE-12.2-we1",
+      "aliases": [
+        "WE1",
+        "QC1",
+        "IGCSE-12.2-q1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-12.2"
+      ],
+      "topic": "Averages and measures of spread",
+      "chapter": "IGCSE-12",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE1::find the range of n n n n and n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-12.2.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "IGCSE-12.2-we2",
+      "aliases": [
+        "WE2",
+        "QC2",
+        "IGCSE-12.2-q2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-12.2"
+      ],
+      "topic": "Averages and measures of spread",
+      "chapter": "IGCSE-12",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::class a has mean score n class b has mean score n how much larger is the mean of",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-12.2.html",
+        "locator": "WE2"
+      }
+    },
+    {
+      "id": "IGCSE-12.3-q3",
+      "aliases": [
+        "QC3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-12.3"
+      ],
+      "topic": "Averages and measures of spread",
+      "chapter": "IGCSE-12",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC3::the values n n n and n have frequencies n n n and n find the range",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-12.3.html",
+        "locator": "QC3"
+      }
+    },
+    {
+      "id": "IGCSE-12.3-QC1-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-12.3"
+      ],
+      "topic": "Averages and measures of spread",
+      "chapter": "IGCSE-12",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-12.3::the values xn int xn int xn int and xn int have frequencies fn int fn int fn int",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-12-3.json",
+        "locator": "IGCSE-12.3-QC1-gen"
+      }
+    },
+    {
+      "id": "IGCSE-12.3-QC2-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-12.3"
+      ],
+      "topic": "Averages and measures of spread",
+      "chapter": "IGCSE-12",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-12.3::the values xn int xn int xn int and xn int have frequencies fn int fn int fn int",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-12-3.json",
+        "locator": "IGCSE-12.3-QC2-gen"
+      }
+    },
+    {
+      "id": "IGCSE-12.3-QC3-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-12.3"
+      ],
+      "topic": "Averages and measures of spread",
+      "chapter": "IGCSE-12",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-12.3::the values lo int xn int xn int and hi int have frequencies n n n and n find the",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-12-3.json",
+        "locator": "IGCSE-12.3-QC3-gen"
+      }
+    },
+    {
+      "id": "IGCSE-12.3-we1",
+      "aliases": [
+        "WE1",
+        "QC1",
+        "IGCSE-12.3-q1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-12.3"
+      ],
+      "topic": "Averages and measures of spread",
+      "chapter": "IGCSE-12",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE1::the values n n n and n have frequencies n n n and n find the mean",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-12.3.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "IGCSE-12.3-we2",
+      "aliases": [
+        "WE2",
+        "QC2",
+        "IGCSE-12.3-q2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-12.3"
+      ],
+      "topic": "Averages and measures of spread",
+      "chapter": "IGCSE-12",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::the values n n n and n have frequencies n n n and n write down the mode",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-12.3.html",
+        "locator": "WE2"
+      }
+    },
+    {
+      "id": "IGCSE-12.4-QC2-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-12.4"
+      ],
+      "topic": "Averages and measures of spread",
+      "chapter": "IGCSE-12",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-12.4::the classes ln int x rn int ln int x rn int and ln int x rn int have frequencies",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-12-4.json",
+        "locator": "IGCSE-12.4-QC2-gen"
+      }
+    },
+    {
+      "id": "IGCSE-12.4-we2",
+      "aliases": [
+        "WE2",
+        "QC2",
+        "IGCSE-12.4-q2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-12.4"
+      ],
+      "topic": "Averages and measures of spread",
+      "chapter": "IGCSE-12",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::the classes n x n n x n and n x n have frequencies n n and n the modal class is ",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-12.4.html",
+        "locator": "WE2"
+      }
+    },
+    {
+      "id": "IGCSE-12.5-q1",
+      "aliases": [
+        "QC1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-12.5"
+      ],
+      "topic": "Averages and measures of spread",
+      "chapter": "IGCSE-12",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC1::the n values n n n n n n n n n n and n are already in order using the nrd value ",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-12.5.html",
+        "locator": "QC1"
+      }
+    },
+    {
+      "id": "IGCSE-12.5-q2",
+      "aliases": [
+        "QC2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-12.5"
+      ],
+      "topic": "Averages and measures of spread",
+      "chapter": "IGCSE-12",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC2::the same ordered list n n n n n n n n n n n is used write down the lower quartil",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-12.5.html",
+        "locator": "QC2"
+      }
+    },
+    {
+      "id": "IGCSE-12.5-q3",
+      "aliases": [
+        "QC3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-12.5"
+      ],
+      "topic": "Averages and measures of spread",
+      "chapter": "IGCSE-12",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC3::the same ordered list n n n n n n n n n n n is used write down the upper quartil",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-12.5.html",
+        "locator": "QC3"
+      }
+    },
+    {
+      "id": "IGCSE-12.5-QC1-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-12.5"
+      ],
+      "topic": "Averages and measures of spread",
+      "chapter": "IGCSE-12",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-12.5::the n values vn int vn int vn int vn int vn int vn int vn int vn int vn int vn i",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-12-5.json",
+        "locator": "IGCSE-12.5-QC1-gen"
+      }
+    },
+    {
+      "id": "IGCSE-12.5-QC2-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-12.5"
+      ],
+      "topic": "Averages and measures of spread",
+      "chapter": "IGCSE-12",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-12.5::the n values vn int vn int vn int vn int vn int vn int vn int vn int vn int vn i",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-12-5.json",
+        "locator": "IGCSE-12.5-QC2-gen"
+      }
+    },
+    {
+      "id": "IGCSE-12.5-QC3-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-12.5"
+      ],
+      "topic": "Averages and measures of spread",
+      "chapter": "IGCSE-12",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-12.5::the n values vn int vn int vn int vn int vn int vn int vn int vn int vn int vn i",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-12-5.json",
+        "locator": "IGCSE-12.5-QC3-gen"
+      }
+    },
+    {
+      "id": "IGCSE-12.5-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-12.5"
+      ],
+      "topic": "Averages and measures of spread",
+      "chapter": "IGCSE-12",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE1::the n values n n n n n n n n n n and n are already in order find the lower quart",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-12.5.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "IGCSE-12.5-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-12.5"
+      ],
+      "topic": "Averages and measures of spread",
+      "chapter": "IGCSE-12",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::the n values n n n n n n n n n n and n are not in order write them in order and ",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-12.5.html",
         "locator": "WE2"
       }
     },
@@ -24388,6 +26646,706 @@
       "source": {
         "kind": "theory",
         "path": "content/theory/IGCSE-8.3.html",
+        "locator": "WE2"
+      }
+    },
+    {
+      "id": "IGCSE-9.1-q1",
+      "aliases": [
+        "QC1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.1"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC1::the first four terms of a sequence are n n n n find the next term",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-9.1.html",
+        "locator": "QC1"
+      }
+    },
+    {
+      "id": "IGCSE-9.1-q2",
+      "aliases": [
+        "QC2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.1"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC2::the first four terms of a sequence are n n n n the nth term is pn q write down t",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-9.1.html",
+        "locator": "QC2"
+      }
+    },
+    {
+      "id": "IGCSE-9.1-q3",
+      "aliases": [
+        "QC3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.1"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC3::extended find the nth term of the quadratic sequence n n n n n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-9.1.html",
+        "locator": "QC3"
+      }
+    },
+    {
+      "id": "IGCSE-9.1-QC1-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.1"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-9.1::the first four terms of a sequence are a int tn int tn int tn int find the next ",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-9-1.json",
+        "locator": "IGCSE-9.1-QC1-gen"
+      }
+    },
+    {
+      "id": "IGCSE-9.1-QC2-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.1"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-9.1::the first four terms of a sequence are un int un int un int un int the nth term ",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-9-1.json",
+        "locator": "IGCSE-9.1-QC2-gen"
+      }
+    },
+    {
+      "id": "IGCSE-9.1-QC3-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.1"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-9.1::the nth term of a quadratic sequence is n n c int find the n int th term",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-9-1.json",
+        "locator": "IGCSE-9.1-QC3-gen"
+      }
+    },
+    {
+      "id": "IGCSE-9.1-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.1"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE1::a find the nth term",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-9.1.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "IGCSE-9.1-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.1"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 3,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::find the nth term of the sequence n n n n n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-9.1.html",
+        "locator": "WE2"
+      }
+    },
+    {
+      "id": "IGCSE-9.2-q1",
+      "aliases": [
+        "QC1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.2"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC1::from the list n n n n n n how many of the numbers are irrational",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-9.2.html",
+        "locator": "QC1"
+      }
+    },
+    {
+      "id": "IGCSE-9.2-q2",
+      "aliases": [
+        "QC2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.2"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC2::write n n as a fraction p q in its lowest terms write down p and q",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-9.2.html",
+        "locator": "QC2"
+      }
+    },
+    {
+      "id": "IGCSE-9.2-q3",
+      "aliases": [
+        "QC3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.2"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC3::extended write the recurring decimal n n as a fraction p q in its lowest terms w",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-9.2.html",
+        "locator": "QC3"
+      }
+    },
+    {
+      "id": "IGCSE-9.2-QC1-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.2"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-9.2::from the list nn int nn int nn int nn int nn int and n n how many of the numbers",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-9-2.json",
+        "locator": "IGCSE-9.2-QC1-gen"
+      }
+    },
+    {
+      "id": "IGCSE-9.2-QC2-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.2"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-9.2::write dec raw as a fraction p q in its lowest terms write down p and q",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-9-2.json",
+        "locator": "IGCSE-9.2-QC2-gen"
+      }
+    },
+    {
+      "id": "IGCSE-9.2-QC3-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.2"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-9.2::write the recurring decimal n d int as a fraction p q in its lowest terms write ",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-9-2.json",
+        "locator": "IGCSE-9.2-QC3-gen"
+      }
+    },
+    {
+      "id": "IGCSE-9.2-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.2"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE1::from the list n n n n n n write down the irrational numbers",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-9.2.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "IGCSE-9.2-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.2"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::write n n n as a fraction in its lowest terms",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-9.2.html",
+        "locator": "WE2"
+      }
+    },
+    {
+      "id": "IGCSE-9.3-q1",
+      "aliases": [
+        "QC1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.3"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC1::extended simplify n in the form p q write down p and q",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-9.3.html",
+        "locator": "QC1"
+      }
+    },
+    {
+      "id": "IGCSE-9.3-q2",
+      "aliases": [
+        "QC2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.3"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC2::extended simplify n n n n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-9.3.html",
+        "locator": "QC2"
+      }
+    },
+    {
+      "id": "IGCSE-9.3-q3",
+      "aliases": [
+        "QC3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.3"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "QC3::extended rationalise the denominator of n n and simplify write the answer as p q",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-9.3.html",
+        "locator": "QC3"
+      }
+    },
+    {
+      "id": "IGCSE-9.3-QC1-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.3"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-9.3::simplify n where n n int in the form p q where q is square free write down p and",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-9-3.json",
+        "locator": "IGCSE-9.3-QC1-gen"
+      }
+    },
+    {
+      "id": "IGCSE-9.3-QC2-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.3"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-9.3::simplify a int n b int n write down the coefficient of n",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-9-3.json",
+        "locator": "IGCSE-9.3-QC2-gen"
+      }
+    },
+    {
+      "id": "IGCSE-9.3-QC3-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.3"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-9.3::rationalise the denominator of c int over the square root of b int and simplify ",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-9-3.json",
+        "locator": "IGCSE-9.3-QC3-gen"
+      }
+    },
+    {
+      "id": "IGCSE-9.3-we1",
+      "aliases": [
+        "WE1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.3"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE1::simplify n and n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-9.3.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "IGCSE-9.3-we2",
+      "aliases": [
+        "WE2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.3"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::rationalise the denominator and simplify n n",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-9.3.html",
+        "locator": "WE2"
+      }
+    },
+    {
+      "id": "IGCSE-9.4-q3",
+      "aliases": [
+        "QC3"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.4"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 1,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": true,
+      "family": "QC3::n a n n b n and n a b n find n a b",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-9.4.html",
+        "locator": "QC3"
+      }
+    },
+    {
+      "id": "IGCSE-9.4-QC1-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.4"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": true,
+      "family": "IGCSE-9.4::n a a int n b b int and n a b i int find n a b",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-9-4.json",
+        "locator": "IGCSE-9.4-QC1-gen"
+      }
+    },
+    {
+      "id": "IGCSE-9.4-QC2-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.4"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "IGCSE-9.4::n e e int and n a a int find n a",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-9-4.json",
+        "locator": "IGCSE-9.4-QC2-gen"
+      }
+    },
+    {
+      "id": "IGCSE-9.4-QC3-gen",
+      "aliases": [],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.4"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": true,
+      "family": "IGCSE-9.4::n a a int n b b int and n a b u int find n a b",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-9-4.json",
+        "locator": "IGCSE-9.4-QC3-gen"
+      }
+    },
+    {
+      "id": "IGCSE-9.4-we1",
+      "aliases": [
+        "WE1",
+        "QC1",
+        "IGCSE-9.4-q1"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.4"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": true,
+      "family": "WE1::n a n n b n and n a b n find n a b",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-9.4.html",
+        "locator": "WE1"
+      }
+    },
+    {
+      "id": "IGCSE-9.4-we2",
+      "aliases": [
+        "WE2",
+        "QC2",
+        "IGCSE-9.4-q2"
+      ],
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.4"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 2,
+      "difficulty": "easy",
+      "difficulty_estimated": true,
+      "type": "fixed",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "WE2::n e n and n a n find n a",
+      "source": {
+        "kind": "theory",
+        "path": "content/theory/IGCSE-9.4.html",
         "locator": "WE2"
       }
     },

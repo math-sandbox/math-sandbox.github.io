@@ -1,0 +1,338 @@
+[
+  {
+    "id": "IGCSE-9.3-QC1-gen",
+    "section": "IGCSE-9.3",
+    "kind": "generated",
+    "title": "Simplifying a surd (Extended)",
+    "marks": 2,
+    "source": "Theory IGCSE-9.3 Quick check 1",
+    "params": [
+      {
+        "name": "k",
+        "min": 2,
+        "max": 8,
+        "step": 1
+      },
+      {
+        "name": "m",
+        "min": 0,
+        "max": 5,
+        "step": 1
+      }
+    ],
+    "derived": {
+      "M": "[2,3,5,6,7,10][m]",
+      "N": "k*k*[2,3,5,6,7,10][m]",
+      "A": "k",
+      "B": "[2,3,5,6,7,10][m]"
+    },
+    "constraints": [],
+    "original": {
+      "k": 5,
+      "m": 0
+    },
+    "stem": "Simplify \\(\\sqrt{N}\\) where \\(N={N|int}\\), in the form \\(p\\sqrt{q}\\), where \\(q\\) is square-free. Write down \\(p\\) and \\(q\\).",
+    "answer": {
+      "parts": [
+        {
+          "part": "p",
+          "expression": "k",
+          "format": "p = {k|int}",
+          "accept_as": "integer"
+        },
+        {
+          "part": "q",
+          "expression": "[2,3,5,6,7,10][m]",
+          "format": "q = {B|int}",
+          "accept_as": "integer"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "name": "F",
+        "text_tex": "The square root of {N|int} simplifies to {k|int} root {B|int}.",
+        "result": "k",
+        "format": "int",
+        "mark": "M1",
+        "note": "Take out the square factor k squared."
+      },
+      {
+        "name": "A",
+        "text_tex": "So p={k|int} and q={B|int}.",
+        "result": "[2,3,5,6,7,10][m]",
+        "format": "int",
+        "mark": "A1",
+        "note": "q is square-free."
+      }
+    ],
+    "contexts": [
+      {
+        "id": "default",
+        "note": "Includes the original: sqrt(50)=5 sqrt(2)"
+      },
+      {
+        "id": "sim",
+        "stem": "Write the square root of {N|int} in the form p root q with q square-free, and give p and q."
+      },
+      {
+        "id": "exact",
+        "stem": "Write the square root of {N|int} in the form p root q with q square-free, and give p and q."
+      }
+    ],
+    "tags": {
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.3"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 2,
+      "difficulty": "easy",
+      "type": "generator",
+      "has_markscheme": true,
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-9-3.json",
+        "locator": "IGCSE-9.3-QC1-gen"
+      }
+    }
+  },
+  {
+    "id": "IGCSE-9.3-QC2-gen",
+    "section": "IGCSE-9.3",
+    "kind": "generated",
+    "title": "Collecting like surds (Extended)",
+    "marks": 1,
+    "source": "Theory IGCSE-9.3 Quick check 2",
+    "params": [
+      {
+        "name": "a",
+        "min": 2,
+        "max": 9,
+        "step": 1
+      },
+      {
+        "name": "b",
+        "min": 2,
+        "max": 9,
+        "step": 1
+      }
+    ],
+    "derived": {
+      "A": "a+b"
+    },
+    "constraints": [
+      "a!=b"
+    ],
+    "original": {
+      "a": 3,
+      "b": 5
+    },
+    "stem": "Simplify \\({a|int}\\sqrt{7}+{b|int}\\sqrt{7}\\). Write down the coefficient of \\(\\sqrt{7}\\).",
+    "answer": {
+      "expression": "a+b",
+      "format": "{A|int}",
+      "accept_as": "integer"
+    },
+    "steps": [
+      {
+        "name": "A",
+        "text_tex": "\\({a|int}\\sqrt{7}+{b|int}\\sqrt{7}={A|int}\\sqrt{7}\\), so the coefficient is {A|int}",
+        "result": "a+b",
+        "format": "int",
+        "mark": "B1",
+        "note": "Like surds: add the coefficients."
+      }
+    ],
+    "contexts": [
+      {
+        "id": "default",
+        "note": "Includes the original: 3sqrt(7)+5sqrt(7)=8sqrt(7)"
+      },
+      {
+        "id": "like",
+        "stem": "\\({a|int}\\sqrt{7}+{b|int}\\sqrt{7}\\) simplifies to \\(k\\sqrt{7}\\). Find \\(k\\)."
+      },
+      {
+        "id": "add",
+        "stem": "Work out the coefficient of \\(\\sqrt{7}\\) in \\({a|int}\\sqrt{7}+{b|int}\\sqrt{7}\\)."
+      }
+    ],
+    "tags": {
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.3"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 1,
+      "difficulty": "easy",
+      "type": "generator",
+      "has_markscheme": true,
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-9-3.json",
+        "locator": "IGCSE-9.3-QC2-gen"
+      }
+    }
+  },
+  {
+    "id": "IGCSE-9.3-QC3-gen",
+    "section": "IGCSE-9.3",
+    "kind": "generated",
+    "title": "Rationalising a denominator (Extended)",
+    "marks": 2,
+    "source": "Theory IGCSE-9.3 Quick check 3",
+    "params": [
+      {
+        "name": "j",
+        "min": 0,
+        "max": 9,
+        "step": 1
+      }
+    ],
+    "derived": {
+      "C": "[6,8,4,9,10,14,15,21,6,10][j]",
+      "B": "[3,2,2,3,5,7,5,7,2,2][j]",
+      "N": "[2,4,2,3,2,2,3,3,3,5][j]",
+      "Q": "[3,2,2,3,5,7,5,7,2,2][j]"
+    },
+    "constraints": [],
+    "original": {
+      "j": 0
+    },
+    "stem": "Rationalise the denominator of {C|int} over the square root of {B|int}, and simplify. Write the answer as p root q and give p and q.",
+    "answer": {
+      "parts": [
+        {
+          "part": "p",
+          "expression": "[2,4,2,3,2,2,3,3,3,5][j]",
+          "format": "p = {N|int}",
+          "accept_as": "integer"
+        },
+        {
+          "part": "q",
+          "expression": "[3,2,2,3,5,7,5,7,2,2][j]",
+          "format": "q = {Q|int}",
+          "accept_as": "integer"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "name": "M",
+        "text_tex": "Multiply the numerator and the denominator by the square root of {B|int}.",
+        "result": "[6,8,4,9,10,14,15,21,6,10][j]",
+        "format": "int",
+        "mark": "M1",
+        "note": "Multiply the numerator and the denominator by the surd."
+      },
+      {
+        "name": "A",
+        "text_tex": "This simplifies to {N|int} root {Q|int}, so p={N|int} and q={Q|int}.",
+        "result": "[3,2,2,3,5,7,5,7,2,2][j]",
+        "format": "int",
+        "mark": "A1",
+        "note": "Cancel a common factor of the integer parts if there is one."
+      }
+    ],
+    "contexts": [
+      {
+        "id": "default",
+        "note": "Includes the original: 6/sqrt(3)=2 sqrt(3)"
+      },
+      {
+        "id": "rat",
+        "stem": "Rationalise {C|int} divided by the square root of {B|int}. Give the simplified form p root q, and state p and q."
+      },
+      {
+        "id": "den",
+        "stem": "Rationalise {C|int} divided by the square root of {B|int}. Give the simplified form p root q, and state p and q."
+      }
+    ],
+    "tags": {
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.3"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 2,
+      "difficulty": "medium",
+      "type": "generator",
+      "has_markscheme": true,
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-9-3.json",
+        "locator": "IGCSE-9.3-QC3-gen"
+      }
+    }
+  },
+  {
+    "id": "IGCSE-9.3-PP-0580-22-MJ25-Q18",
+    "section": "IGCSE-9.3",
+    "kind": "pastpaper",
+    "title": "Rationalising and expanding surds (Extended)",
+    "marks": 4,
+    "source": {
+      "paper": "0580/22/M/J/25 Q18",
+      "qp_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_s25_qp_22.pdf",
+      "ms_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_s25_ms_22.pdf",
+      "note": "Stem verbatim from the official QP; marks from the official MS. Question number checked against the QP."
+    },
+    "stem": "<p>(a) Rationalise the denominator.</p><p>\\(9/\\sqrt{3}\\)</p><p>Give your answer in its simplest form. [2]</p><p>(b) \\((5-\\sqrt{2})(1+3\\sqrt{2})=c+k\\sqrt{2}\\)</p><p>Find the value of \\(c\\) and the value of \\(k\\). [2]</p>",
+    "tags": {
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.3"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 4,
+      "difficulty": "medium",
+      "type": "pp",
+      "has_markscheme": true,
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-9-3.json",
+        "locator": "IGCSE-9.3-PP-0580-22-MJ25-Q18"
+      }
+    },
+    "marking": "manual",
+    "steps": [
+      {
+        "name": "s1",
+        "text_tex": "(a) \\(9/\\sqrt{3}\\times \\sqrt{3}/\\sqrt{3}\\)",
+        "result": "None",
+        "format": "raw",
+        "mark": "M1",
+        "note": "Official MS: M1 for 9/√3 × √3/√3 oe."
+      },
+      {
+        "name": "s2",
+        "text_tex": "\\(3\\sqrt{3}\\)",
+        "result": "None",
+        "format": "raw",
+        "mark": "A1",
+        "note": "Official MS: 3√3 cao, 2 marks."
+      },
+      {
+        "name": "s3",
+        "text_tex": "(b) \\(c=-1\\)",
+        "result": "None",
+        "format": "raw",
+        "mark": "B1",
+        "note": "Official MS: B1 for c = –1, or for 3 correct terms from 5 + 15√2 − √2 − 3×2 oe."
+      },
+      {
+        "name": "s4",
+        "text_tex": "\\(k=14\\)",
+        "result": "None",
+        "format": "raw",
+        "mark": "B1",
+        "note": "Official MS: B1 for k = 14, 2 marks."
+      }
+    ]
+  }
+]

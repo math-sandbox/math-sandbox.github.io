@@ -1,0 +1,68 @@
+[
+  {
+    "section": "IGCSE-10.1",
+    "q": "QC1",
+    "answer": 3,
+    "accept_as": "integer"
+  },
+  {
+    "section": "IGCSE-10.1",
+    "q": "QC2a",
+    "answer": 3,
+    "accept_as": "integer"
+  },
+  {
+    "section": "IGCSE-10.1",
+    "q": "QC2b",
+    "answer": 1,
+    "accept_as": "integer"
+  },
+  {
+    "section": "IGCSE-10.1",
+    "q": "QC3a",
+    "answer": -1,
+    "accept_as": "integer"
+  },
+  {
+    "section": "IGCSE-10.1",
+    "q": "QC3b",
+    "answer": 2,
+    "accept_as": "integer"
+  },
+  {
+    "section": "IGCSE-10.2",
+    "q": "QC1a",
+    "answer": -3,
+    "accept_as": "integer"
+  },
+  {
+    "section": "IGCSE-10.2",
+    "q": "QC1b",
+    "answer": -28,
+    "accept_as": "integer"
+  },
+  {
+    "section": "IGCSE-10.2",
+    "q": "QC2a",
+    "answer": -4,
+    "accept_as": "integer"
+  },
+  {
+    "section": "IGCSE-10.2",
+    "q": "QC2b",
+    "answer": 3,
+    "accept_as": "integer"
+  },
+  {
+    "section": "IGCSE-10.2",
+    "q": "QC3a",
+    "answer": -3,
+    "accept_as": "integer"
+  },
+  {
+    "section": "IGCSE-10.2",
+    "q": "QC3b",
+    "answer": 4,
+    "accept_as": "integer"
+  }
+]

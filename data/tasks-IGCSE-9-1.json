@@ -1,0 +1,376 @@
+[
+  {
+    "id": "IGCSE-9.1-QC1-gen",
+    "section": "IGCSE-9.1",
+    "kind": "generated",
+    "title": "Next term of a linear sequence",
+    "marks": 2,
+    "source": "Theory IGCSE-9.1 Quick check 1",
+    "params": [
+      {
+        "name": "a",
+        "min": 2,
+        "max": 20,
+        "step": 1
+      },
+      {
+        "name": "d",
+        "min": -9,
+        "max": 9,
+        "step": 1
+      }
+    ],
+    "derived": {
+      "A": "a+4*d",
+      "T2": "a+d",
+      "T3": "a+2*d",
+      "T4": "a+3*d"
+    },
+    "constraints": [
+      "d!=0",
+      "d!=1",
+      "d!=-1",
+      "a+4*d!=0"
+    ],
+    "original": {
+      "a": 8,
+      "d": -3
+    },
+    "stem": "The first four terms of a sequence are {a|int}, {T2|int}, {T3|int}, {T4|int}. Find the next term.",
+    "answer": {
+      "expression": "a+4*d",
+      "format": "{A|int}",
+      "accept_as": "integer"
+    },
+    "steps": [
+      {
+        "name": "D",
+        "text_tex": "The common difference is {d|int}",
+        "result": "d",
+        "format": "int",
+        "mark": "M1",
+        "note": "Subtract a term from the next term."
+      },
+      {
+        "name": "A",
+        "text_tex": "The next term is {T4|int}+({d|int})={A|int}",
+        "result": "a+4*d",
+        "format": "int",
+        "mark": "A1",
+        "note": "Add the common difference once more."
+      }
+    ],
+    "contexts": [
+      {
+        "id": "default",
+        "note": "Includes the original: 8, 5, 2, -1, next term -4"
+      },
+      {
+        "id": "continue",
+        "stem": "A sequence begins {a|int}, {T2|int}, {T3|int}, {T4|int}, \\ldots Work out the 5th term."
+      },
+      {
+        "id": "follow",
+        "stem": "Write down the next term of the sequence {a|int}, {T2|int}, {T3|int}, {T4|int}."
+      }
+    ],
+    "tags": {
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.1"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 2,
+      "difficulty": "easy",
+      "type": "generator",
+      "has_markscheme": true,
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-9-1.json",
+        "locator": "IGCSE-9.1-QC1-gen"
+      }
+    }
+  },
+  {
+    "id": "IGCSE-9.1-QC2-gen",
+    "section": "IGCSE-9.1",
+    "kind": "generated",
+    "title": "nth term of a linear sequence",
+    "marks": 2,
+    "source": "Theory IGCSE-9.1 Quick check 2",
+    "params": [
+      {
+        "name": "p",
+        "min": 2,
+        "max": 9,
+        "step": 1
+      },
+      {
+        "name": "q",
+        "min": -12,
+        "max": 12,
+        "step": 1
+      }
+    ],
+    "derived": {
+      "A": "p",
+      "B": "q",
+      "U1": "p+q",
+      "U2": "2*p+q",
+      "U3": "3*p+q",
+      "U4": "4*p+q"
+    },
+    "constraints": [
+      "q!=0",
+      "p+q!=0"
+    ],
+    "original": {
+      "p": 3,
+      "q": 2
+    },
+    "stem": "The first four terms of a sequence are {U1|int}, {U2|int}, {U3|int}, {U4|int}. The nth term is \\(pn+q\\). Write down the values of \\(p\\) and \\(q\\).",
+    "answer": {
+      "parts": [
+        {
+          "part": "p",
+          "expression": "p",
+          "format": "p = {p|int}",
+          "accept_as": "integer"
+        },
+        {
+          "part": "q",
+          "expression": "q",
+          "format": "q = {q|int}",
+          "accept_as": "integer"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "name": "P",
+        "text_tex": "The common difference is {p|int}, so \\(p={p|int}\\)",
+        "result": "p",
+        "format": "int",
+        "mark": "M1",
+        "note": "The coefficient of n is the common difference."
+      },
+      {
+        "name": "A",
+        "text_tex": "The first term is {p|int}+q={U1|int}, so \\(q={q|int}\\)",
+        "result": "q",
+        "format": "int",
+        "mark": "A1",
+        "note": "Compare the first term with p + q."
+      }
+    ],
+    "contexts": [
+      {
+        "id": "default",
+        "note": "Includes the original: 5, 8, 11, 14 has nth term 3n+2"
+      },
+      {
+        "id": "rule",
+        "stem": "Find \\(p\\) and \\(q\\) so that the nth term of {U1|int}, {U2|int}, {U3|int}, {U4|int} is \\(pn+q\\)."
+      },
+      {
+        "id": "general",
+        "stem": "A linear sequence starts {U1|int}, {U2|int}, {U3|int}, {U4|int}. Write its nth term as \\(pn+q\\) and state \\(p\\) and \\(q\\)."
+      }
+    ],
+    "tags": {
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.1"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 2,
+      "difficulty": "easy",
+      "type": "generator",
+      "has_markscheme": true,
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-9-1.json",
+        "locator": "IGCSE-9.1-QC2-gen"
+      }
+    }
+  },
+  {
+    "id": "IGCSE-9.1-QC3-gen",
+    "section": "IGCSE-9.1",
+    "kind": "generated",
+    "title": "A term of a quadratic sequence (Extended)",
+    "marks": 2,
+    "source": "Theory IGCSE-9.1 Quick check 3",
+    "params": [
+      {
+        "name": "c",
+        "min": 1,
+        "max": 6,
+        "step": 1
+      },
+      {
+        "name": "n",
+        "min": 6,
+        "max": 12,
+        "step": 1
+      }
+    ],
+    "derived": {
+      "A": "n*n+c"
+    },
+    "constraints": [],
+    "original": {
+      "c": 1,
+      "n": 8
+    },
+    "stem": "The nth term of a quadratic sequence is \\(n^2+{c|int}\\). Find the {n|int}th term.",
+    "answer": {
+      "expression": "n*n+c",
+      "format": "{A|int}",
+      "accept_as": "integer"
+    },
+    "steps": [
+      {
+        "name": "S",
+        "text_tex": "Substitute \\(n={n|int}\\) into \\(n^2+{c|int}\\)",
+        "result": "n",
+        "format": "int",
+        "mark": "M1",
+        "note": "The position number replaces n."
+      },
+      {
+        "name": "A",
+        "text_tex": "\\({n|int}^2+{c|int}={A|int}\\)",
+        "result": "n*n+c",
+        "format": "int",
+        "mark": "A1",
+        "note": "Square n and then add c."
+      }
+    ],
+    "contexts": [
+      {
+        "id": "default",
+        "note": "Includes the original: n^2+1, 8th term 65"
+      },
+      {
+        "id": "eval",
+        "stem": "A quadratic sequence has nth term \\(n^2+{c|int}\\). Work out \\(T_{{{n|int}}}\\)."
+      },
+      {
+        "id": "value",
+        "stem": "If \\(T_n=n^2+{c|int}\\), find the term in position {n|int}."
+      }
+    ],
+    "tags": {
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.1"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 2,
+      "difficulty": "medium",
+      "type": "generator",
+      "has_markscheme": true,
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-9-1.json",
+        "locator": "IGCSE-9.1-QC3-gen"
+      }
+    }
+  },
+  {
+    "id": "IGCSE-9.1-PP-0580-21-MJ16-Q15",
+    "section": "IGCSE-9.1",
+    "kind": "pastpaper",
+    "title": "Next term and nth term of a linear sequence",
+    "marks": 3,
+    "source": {
+      "paper": "0580/21/M/J/16 Q15",
+      "qp_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_s16_qp_21.pdf",
+      "ms_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_s16_ms_21.pdf",
+      "note": "Stem verbatim from the official QP; marks from the official MS. Question number checked against the QP."
+    },
+    "stem": "<p>7, 5, 3, 1, –1, …</p><p>(a) Find the next term in this sequence. [1]</p><p>(b) Find the nth term of the sequence. [2]</p>",
+    "tags": {
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.1"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 3,
+      "difficulty": "easy",
+      "type": "pp",
+      "has_markscheme": true,
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-9-1.json",
+        "locator": "IGCSE-9.1-PP-0580-21-MJ16-Q15"
+      }
+    },
+    "marking": "manual",
+    "steps": [
+      {
+        "name": "s1",
+        "text_tex": "(a) \\(-3\\)",
+        "result": "None",
+        "format": "raw",
+        "mark": "B1",
+        "note": "Official MS: –3, 1 mark."
+      },
+      {
+        "name": "s2",
+        "text_tex": "(b) \\(9-2n\\)",
+        "result": "None",
+        "format": "raw",
+        "mark": "B2",
+        "note": "Official MS: 9 – 2n oe, 2 marks. B1 for –2n + k or dn + 9 where d ≠ 0."
+      }
+    ]
+  },
+  {
+    "id": "IGCSE-9.1-PP-0580-22-MJ15-Q8",
+    "section": "IGCSE-9.1",
+    "kind": "pastpaper",
+    "title": "nth term of a quadratic sequence (Extended)",
+    "marks": 2,
+    "source": {
+      "paper": "0580/22/M/J/15 Q8",
+      "qp_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_s15_qp_22.pdf",
+      "ms_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_s15_ms_22.pdf",
+      "note": "Stem verbatim from the official QP; marks from the official MS. Question number checked against the QP."
+    },
+    "stem": "<p>5, 11, 21, 35, 53, ...</p><p>Find the nth term of this sequence. [2]</p>",
+    "tags": {
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.1"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 2,
+      "difficulty": "medium",
+      "type": "pp",
+      "has_markscheme": true,
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-9-1.json",
+        "locator": "IGCSE-9.1-PP-0580-22-MJ15-Q8"
+      }
+    },
+    "marking": "manual",
+    "steps": [
+      {
+        "name": "s1",
+        "text_tex": "\\(2n^2+3\\)",
+        "result": "None",
+        "format": "raw",
+        "mark": "B2",
+        "note": "Official MS: 2n² + 3 oe final answer, 2 marks. M1 for a quadratic expression as final answer or 2n² + 3 oe in working."
+      }
+    ]
+  }
+]

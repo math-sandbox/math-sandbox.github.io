@@ -823,7 +823,8 @@
     "definition": "The event that A does not happen, written A′; P(A′) = 1 − P(A).",
     "sections": [
       "S1-4.1",
-      "IGCSE-24.3"
+      "IGCSE-24.3",
+      "IGCSE-9.4"
     ],
     "first_section": "S1-4.1",
     "type": "term",
@@ -921,7 +922,8 @@
       "S1-4.2",
       "S1-4.4",
       "IGCSE-24.3",
-      "IGCSE-24.4"
+      "IGCSE-24.4",
+      "IGCSE-9.4"
     ],
     "first_section": "S1-4.2",
     "type": "term",
@@ -935,7 +937,8 @@
     "definition": "A ∪ B: A or B or both.",
     "sections": [
       "S1-4.2",
-      "IGCSE-24.3"
+      "IGCSE-24.3",
+      "IGCSE-9.4"
     ],
     "first_section": "S1-4.2",
     "type": "term",
@@ -949,7 +952,8 @@
     "definition": "A ∩ B: both A and B.",
     "sections": [
       "S1-4.2",
-      "IGCSE-24.3"
+      "IGCSE-24.3",
+      "IGCSE-9.4"
     ],
     "first_section": "S1-4.2",
     "type": "term",
@@ -962,7 +966,8 @@
     "term": "empty set",
     "definition": "The set with no elements, written ∅.",
     "sections": [
-      "S1-4.2"
+      "S1-4.2",
+      "IGCSE-9.4"
     ],
     "first_section": "S1-4.2",
     "type": "term",
@@ -1446,7 +1451,8 @@
     "definition": "The slope of the tangent to a curve at a point; equal to dy/dx there.",
     "sections": [
       "P23-4.1",
-      "P23-4.2"
+      "P23-4.2",
+      "IGCSE-10.1"
     ],
     "first_section": "P23-4.1",
     "type": "term",
@@ -1714,7 +1720,8 @@
     "term": "y-intercept",
     "definition": "The point where a graph meets the y-axis. For y = ax² + bx + c it is the point (0, c).",
     "sections": [
-      "IGCSE-18.1"
+      "IGCSE-18.1",
+      "IGCSE-10.1"
     ],
     "first_section": "IGCSE-18.1",
     "type": "term",
@@ -2073,7 +2080,10 @@
     "term": "median",
     "definition": "The value m of a continuous random variable X for which the area under the PDF to the left of m is 1/2. Also called the 50th percentile.",
     "sections": [
-      "S2-4.2"
+      "S2-4.2",
+      "IGCSE-12.1",
+      "IGCSE-12.2",
+      "IGCSE-12.5"
     ],
     "first_section": "S2-4.2",
     "type": "term",
@@ -2100,7 +2110,8 @@
     "term": "lower quartile",
     "definition": "The 25th percentile of a continuous random variable: the value q1 such that P(X < q1) = 1/4.",
     "sections": [
-      "S2-4.2"
+      "S2-4.2",
+      "IGCSE-12.5"
     ],
     "first_section": "S2-4.2",
     "type": "term",
@@ -2113,7 +2124,8 @@
     "term": "upper quartile",
     "definition": "The 75th percentile of a continuous random variable: the value q3 such that P(X < q3) = 3/4.",
     "sections": [
-      "S2-4.2"
+      "S2-4.2",
+      "IGCSE-12.5"
     ],
     "first_section": "S2-4.2",
     "type": "term",
@@ -2126,7 +2138,8 @@
     "term": "interquartile range",
     "definition": "The difference IQR = q3 − q1 between the upper and lower quartiles of a continuous random variable.",
     "sections": [
-      "S2-4.2"
+      "S2-4.2",
+      "IGCSE-12.5"
     ],
     "first_section": "S2-4.2",
     "type": "term",
@@ -2316,7 +2329,8 @@
       "P1-1.4",
       "P1-1.5",
       "IGCSE-14.5",
-      "P23-11.4"
+      "P23-11.4",
+      "IGCSE-10.2"
     ],
     "first_section": "IGCSE-18.3",
     "type": "term",
@@ -2655,7 +2669,8 @@
       "P1-1.1",
       "P1-1.3",
       "P1-1.5",
-      "IGCSE-14.6"
+      "IGCSE-14.6",
+      "IGCSE-10.2"
     ],
     "first_section": "P1-1.1",
     "type": "term",
@@ -3839,7 +3854,9 @@
     "definition": "The value that occurs most often in a set of data. A list may have more than one mode, or no mode at all.",
     "first_section": "S1-2.1",
     "sections": [
-      "S1-2.1"
+      "S1-2.1",
+      "IGCSE-12.1",
+      "IGCSE-12.3"
     ]
   },
   {
@@ -3853,7 +3870,8 @@
     "definition": "In grouped data, the class with the highest frequency density. In a histogram it is the class with the tallest column.",
     "first_section": "S1-2.1",
     "sections": [
-      "S1-2.1"
+      "S1-2.1",
+      "IGCSE-12.4"
     ]
   },
   {
@@ -4216,7 +4234,9 @@
     "term": "hypotenuse",
     "definition": "The longest side of a right-angled triangle, opposite the right angle. Its length does not depend on which of the two acute angles is being used.",
     "sections": [
-      "IGCSE-15.3"
+      "IGCSE-15.3",
+      "IGCSE-11.1",
+      "IGCSE-11.4"
     ],
     "first_section": "IGCSE-15.3",
     "type": "term",
@@ -4573,7 +4593,8 @@
     "term": "perpendicular lines",
     "definition": "Lines that meet at a right angle. If their gradients are m1 and m2, then m1 times m2 equals -1.",
     "sections": [
-      "P1-3.2"
+      "P1-3.2",
+      "IGCSE-10.1"
     ],
     "first_section": "P1-3.2",
     "type": "term",
@@ -6134,7 +6155,8 @@
     "sections": [
       "IGCSE-22.1",
       "IGCSE-6.1",
-      "IGCSE-6.3"
+      "IGCSE-6.3",
+      "IGCSE-10.2"
     ],
     "first_section": "IGCSE-22.1",
     "type": "term",
@@ -6567,7 +6589,9 @@
     "definition": "The number by which every length is multiplied in an enlargement.",
     "sections": [
       "IGCSE-23.1",
-      "IGCSE-23.2"
+      "IGCSE-23.2",
+      "IGCSE-11.2",
+      "IGCSE-11.3"
     ],
     "first_section": "IGCSE-23.1",
     "type": "term",
@@ -6818,7 +6842,8 @@
     "term": "universal set",
     "definition": "The set of all the elements being considered, shown by the rectangle in a Venn diagram and written ℰ.",
     "sections": [
-      "IGCSE-24.3"
+      "IGCSE-24.3",
+      "IGCSE-9.4"
     ],
     "first_section": "IGCSE-24.3",
     "type": "term",
@@ -7132,7 +7157,8 @@
     "sections": [
       "IGCSE-1.1",
       "IGCSE-1.2",
-      "IGCSE-5.4"
+      "IGCSE-5.4",
+      "IGCSE-9.2"
     ],
     "first_section": "IGCSE-1.1",
     "type": "term",
@@ -7205,7 +7231,8 @@
     "term": "rational number",
     "definition": "A number that can be written as a fraction of two integers, such as 3, −0.5 or 2/7.",
     "sections": [
-      "IGCSE-1.1"
+      "IGCSE-1.1",
+      "IGCSE-9.2"
     ],
     "first_section": "IGCSE-1.1",
     "type": "term",
@@ -7219,7 +7246,8 @@
     "term": "irrational number",
     "definition": "A number that cannot be written as a fraction. Its decimal never ends and never repeats, for example √2 or π.",
     "sections": [
-      "IGCSE-1.1"
+      "IGCSE-1.1",
+      "IGCSE-9.2"
     ],
     "first_section": "IGCSE-1.1",
     "type": "term",
@@ -7618,7 +7646,8 @@
     "definition": "The number in front of the letters in a term. In 7x² the coefficient of x² is 7.",
     "sections": [
       "IGCSE-2.3",
-      "IGCSE-2.5"
+      "IGCSE-2.5",
+      "IGCSE-10.2"
     ],
     "first_section": "IGCSE-2.3",
     "type": "term",
@@ -7648,7 +7677,8 @@
     "sections": [
       "IGCSE-2.3",
       "IGCSE-2.4",
-      "IGCSE-6.1"
+      "IGCSE-6.1",
+      "IGCSE-10.2"
     ],
     "first_section": "IGCSE-2.3",
     "type": "term",
@@ -7678,7 +7708,8 @@
       "IGCSE-2.4",
       "IGCSE-6.1",
       "IGCSE-6.2",
-      "IGCSE-6.3"
+      "IGCSE-6.3",
+      "IGCSE-10.2"
     ],
     "first_section": "IGCSE-2.4",
     "type": "term",
@@ -7749,7 +7780,8 @@
     "term": "perpendicular",
     "definition": "At right angles (90°) to each other.",
     "sections": [
-      "IGCSE-3.1"
+      "IGCSE-3.1",
+      "IGCSE-10.1"
     ],
     "first_section": "IGCSE-3.1",
     "type": "term",
@@ -8290,7 +8322,8 @@
     "term": "frequency table",
     "definition": "A table that lists each value or category with its frequency.",
     "sections": [
-      "IGCSE-4.2"
+      "IGCSE-4.2",
+      "IGCSE-12.3"
     ],
     "first_section": "IGCSE-4.2",
     "type": "term",
@@ -8818,6 +8851,341 @@
     "match": [
       "sample space diagrams",
       "sample space diagram"
+    ]
+  },
+  {
+    "id": "sequence",
+    "term": "sequence",
+    "definition": "A list of numbers written in a given order, such as 3, 7, 11, 15, … . Each number is a term of the sequence.",
+    "sections": [
+      "IGCSE-9.1"
+    ],
+    "first_section": "IGCSE-9.1",
+    "type": "term",
+    "match": [
+      "sequences",
+      "sequence"
+    ]
+  },
+  {
+    "id": "nth-term",
+    "term": "nth term",
+    "definition": "A formula that gives the term of a sequence in position n, such as 3n + 1. Substituting n = 1, 2, 3, … produces the terms.",
+    "sections": [
+      "IGCSE-9.1"
+    ],
+    "first_section": "IGCSE-9.1",
+    "type": "term",
+    "match": [
+      "n th term",
+      "nth term"
+    ]
+  },
+  {
+    "id": "surd",
+    "term": "surd",
+    "definition": "An exact root that cannot be written as a whole number, such as √2 or √3. Surds can often be simplified, added or rationalised. (Extended)",
+    "sections": [
+      "IGCSE-9.3"
+    ],
+    "first_section": "IGCSE-9.3",
+    "type": "term",
+    "match": [
+      "surds",
+      "surd"
+    ]
+  },
+  {
+    "id": "recurring-decimal",
+    "term": "recurring decimal",
+    "definition": "A decimal in which one digit, or a block of digits, repeats forever, written with a dot over the repeating digit, such as 0.6 recurring = 2/3. (Extended)",
+    "sections": [
+      "IGCSE-9.2"
+    ],
+    "first_section": "IGCSE-9.2",
+    "type": "term",
+    "match": [
+      "recurring decimals",
+      "recurring decimal"
+    ]
+  },
+  {
+    "id": "set-of-objects",
+    "term": "set",
+    "definition": "A collection of objects, called elements or members, often written with curly brackets, such as {2, 4, 6}.",
+    "sections": [
+      "IGCSE-9.4"
+    ],
+    "first_section": "IGCSE-9.4",
+    "type": "term",
+    "match": [
+      "the set",
+      "a set",
+      "sets"
+    ]
+  },
+  {
+    "id": "pythagoras-theorem",
+    "term": "Pythagoras' theorem",
+    "definition": "In a right-angled triangle, a² + b² = c², where c is the hypotenuse (the side opposite the right angle).",
+    "sections": [
+      "IGCSE-11.1"
+    ],
+    "first_section": "IGCSE-11.1",
+    "type": "term",
+    "match": [
+      "Pythagoras' theorem",
+      "Pythagoras theorem"
+    ]
+  },
+  {
+    "id": "similar-shapes",
+    "term": "similar shapes",
+    "definition": "Shapes that have the same shape but may have different size. Corresponding angles are equal and corresponding sides are in the same ratio.",
+    "sections": [
+      "IGCSE-11.2",
+      "IGCSE-11.3",
+      "IGCSE-11.4"
+    ],
+    "first_section": "IGCSE-11.2",
+    "type": "term",
+    "match": [
+      "similar triangles",
+      "similar solids",
+      "similar shapes",
+      "similar"
+    ]
+  },
+  {
+    "id": "congruent-triangles",
+    "term": "congruent",
+    "definition": "The same shape and the same size. Corresponding sides of congruent triangles are equal and corresponding angles are equal.",
+    "sections": [
+      "IGCSE-11.4"
+    ],
+    "first_section": "IGCSE-11.4",
+    "type": "term",
+    "match": [
+      "congruent triangles",
+      "congruence",
+      "congruent"
+    ]
+  },
+  {
+    "id": "corresponding-sides",
+    "term": "corresponding sides",
+    "definition": "Sides that join corresponding vertices of similar or congruent shapes. In similar shapes they are in the same ratio; in congruent shapes they are equal.",
+    "sections": [
+      "IGCSE-11.2",
+      "IGCSE-11.4"
+    ],
+    "first_section": "IGCSE-11.2",
+    "type": "term",
+    "match": [
+      "corresponding sides",
+      "corresponding side"
+    ]
+  },
+  {
+    "id": "area-scale-factor",
+    "term": "area scale factor",
+    "definition": "When lengths are multiplied by k, areas are multiplied by k². (Extended)",
+    "sections": [
+      "IGCSE-11.3"
+    ],
+    "first_section": "IGCSE-11.3",
+    "type": "term",
+    "match": [
+      "area scale factors",
+      "area scale factor"
+    ]
+  },
+  {
+    "id": "volume-scale-factor",
+    "term": "volume scale factor",
+    "definition": "When lengths are multiplied by k, volumes are multiplied by k³. (Extended)",
+    "sections": [
+      "IGCSE-11.2",
+      "IGCSE-11.3"
+    ],
+    "first_section": "IGCSE-11.2",
+    "type": "term",
+    "match": [
+      "volume scale factors",
+      "volume scale factor"
+    ]
+  },
+  {
+    "id": "mean-of-a-list",
+    "term": "mean",
+    "definition": "The sum of a list of numbers divided by how many numbers there are. For a frequency table the mean is (Σxf) / (Σf).",
+    "sections": [
+      "IGCSE-12.1",
+      "IGCSE-12.2",
+      "IGCSE-12.3",
+      "IGCSE-12.4",
+      "IGCSE-12.5"
+    ],
+    "first_section": "IGCSE-12.1",
+    "type": "term",
+    "match": [
+      "mean score",
+      "the mean"
+    ]
+  },
+  {
+    "id": "range-of-a-list",
+    "term": "range",
+    "definition": "A measure of spread: the largest value minus the smallest value.",
+    "sections": [
+      "IGCSE-12.1",
+      "IGCSE-12.2",
+      "IGCSE-12.3",
+      "IGCSE-12.5"
+    ],
+    "first_section": "IGCSE-12.1",
+    "type": "term",
+    "match": [
+      "their range",
+      "the range",
+      "a range"
+    ]
+  },
+  {
+    "id": "estimated-mean",
+    "term": "estimated mean",
+    "definition": "An estimate of the mean from grouped data, found by using the midpoint of each class in place of the exact values: (Σmf) / (Σf).",
+    "sections": [
+      "IGCSE-12.4"
+    ],
+    "first_section": "IGCSE-12.4",
+    "type": "term",
+    "match": [
+      "estimated mean"
+    ]
+  },
+  {
+    "id": "term-to-term-rule",
+    "term": "term-to-term rule",
+    "definition": "A rule that tells you how to get from one term of a sequence to the next, such as “add 4”.",
+    "sections": [
+      "IGCSE-9.1"
+    ],
+    "first_section": "IGCSE-9.1",
+    "type": "term",
+    "match": [
+      "term-to-term rule",
+      "term to term rule"
+    ]
+  },
+  {
+    "id": "quadratic-sequence",
+    "term": "quadratic sequence",
+    "definition": "A sequence whose nth term has an n² term, such as n² + 3. Finding a quadratic nth term is an Extended skill.",
+    "sections": [
+      "IGCSE-9.1"
+    ],
+    "first_section": "IGCSE-9.1",
+    "type": "term",
+    "match": [
+      "quadratic sequences",
+      "quadratic sequence"
+    ]
+  },
+  {
+    "id": "terminating-decimal",
+    "term": "terminating decimal",
+    "definition": "A decimal that ends, such as 0.25 or 0.4, equivalent to a fraction whose denominator (in lowest terms) has only 2 or 5 as prime factors.",
+    "sections": [
+      "IGCSE-9.2"
+    ],
+    "first_section": "IGCSE-9.2",
+    "type": "term",
+    "match": [
+      "terminating decimals",
+      "terminating decimal"
+    ]
+  },
+  {
+    "id": "rationalise-a-surd",
+    "term": "rationalise",
+    "definition": "To rewrite a fraction with a surd in the denominator so that the denominator is a rational number, by multiplying numerator and denominator by a suitable surd. (Extended)",
+    "sections": [
+      "IGCSE-9.3"
+    ],
+    "first_section": "IGCSE-9.3",
+    "type": "term",
+    "match": [
+      "rationalising",
+      "rationalise"
+    ]
+  },
+  {
+    "id": "element-of-a-set",
+    "term": "element",
+    "definition": "An object that belongs to a set, also called a member. 3 is an element of {1, 3, 5}.",
+    "sections": [
+      "IGCSE-9.4"
+    ],
+    "first_section": "IGCSE-9.4",
+    "type": "term",
+    "match": [
+      "elements",
+      "element"
+    ]
+  },
+  {
+    "id": "subset",
+    "term": "subset",
+    "definition": "A set A is a subset of a set B if every element of A is also an element of B.",
+    "sections": [
+      "IGCSE-9.4"
+    ],
+    "first_section": "IGCSE-9.4",
+    "type": "term",
+    "match": [
+      "subsets",
+      "subset"
+    ]
+  },
+  {
+    "id": "quadratic-expression",
+    "term": "quadratic expression",
+    "definition": "An expression of the form ax² + bx + c, with a not zero, such as x² − 3x − 28.",
+    "sections": [
+      "IGCSE-10.2"
+    ],
+    "first_section": "IGCSE-10.2",
+    "type": "term",
+    "match": [
+      "quadratic expressions",
+      "quadratic expression"
+    ]
+  },
+  {
+    "id": "difference-of-two-squares",
+    "term": "difference of two squares",
+    "definition": "The identity x² − a² = (x − a)(x + a).",
+    "sections": [
+      "IGCSE-10.2"
+    ],
+    "first_section": "IGCSE-10.2",
+    "type": "term",
+    "match": [
+      "difference of two squares"
+    ]
+  },
+  {
+    "id": "grouped-data",
+    "term": "grouped data",
+    "definition": "Data organised into classes, such as 0 ≤ x < 10. The exact values inside each class are not known.",
+    "sections": [
+      "IGCSE-12.4"
+    ],
+    "first_section": "IGCSE-12.4",
+    "type": "term",
+    "match": [
+      "grouped data"
     ]
   }
 ]

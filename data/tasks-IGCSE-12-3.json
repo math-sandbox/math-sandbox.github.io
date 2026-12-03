@@ -1,0 +1,312 @@
+[
+  {
+    "id": "IGCSE-12.3-QC1-gen",
+    "section": "IGCSE-12.3",
+    "kind": "generated",
+    "title": "Mean from a frequency table",
+    "marks": 2,
+    "source": "Theory IGCSE-12.3 Quick check 1",
+    "params": [
+      {
+        "name": "j",
+        "min": 0,
+        "max": 6,
+        "step": 1
+      }
+    ],
+    "derived": {
+      "X1": "[2, 2, 1, 3, 4, 5, 6][j]",
+      "X2": "[3, 3, 2, 4, 5, 6, 7][j]",
+      "X3": "[4, 4, 3, 5, 6, 7, 8][j]",
+      "X4": "[5, 5, 4, 6, 7, 8, 9][j]",
+      "F1": "[4, 2, 6, 2, 2, 2, 2][j]",
+      "F2": "[3, 2, 2, 2, 2, 2, 2][j]",
+      "F3": "[2, 2, 2, 2, 2, 2, 2][j]",
+      "F4": "[1, 6, 2, 6, 6, 6, 6][j]",
+      "A": "[3, 4, 2, 5, 6, 7, 8][j]"
+    },
+    "constraints": [],
+    "original": {
+      "j": 0
+    },
+    "stem": "The values {X1|int}, {X2|int}, {X3|int} and {X4|int} have frequencies {F1|int}, {F2|int}, {F3|int} and {F4|int}. Find the mean.",
+    "answer": {
+      "expression": "[3, 4, 2, 5, 6, 7, 8][j]",
+      "format": "{A|int}",
+      "accept_as": "integer"
+    },
+    "steps": [
+      {
+        "name": "M",
+        "text_tex": "\\(\\sum f={F1|int}+{F2|int}+{F3|int}+{F4|int}\\) and \\(\\sum xf={X1|int}\\times{F1|int}+{X2|int}\\times{F2|int}+{X3|int}\\times{F3|int}+{X4|int}\\times{F4|int}\\)",
+        "result": "F1",
+        "format": "int",
+        "mark": "M1",
+        "note": "The mean is the sum of x f, divided by the sum of the frequencies."
+      },
+      {
+        "name": "A",
+        "text_tex": "The mean is \\({A|int}\\)",
+        "result": "[3, 4, 2, 5, 6, 7, 8][j]",
+        "format": "int",
+        "mark": "A1",
+        "note": "Divide the total of x f by the total frequency."
+      }
+    ],
+    "contexts": [
+      {
+        "id": "default",
+        "note": "Includes the original: values 2, 3, 4, 5 with frequencies 4, 3, 2, 1, mean 3"
+      },
+      {
+        "id": "freq",
+        "stem": "A frequency table lists the values {X1|int}, {X2|int}, {X3|int} and {X4|int} with frequencies {F1|int}, {F2|int}, {F3|int} and {F4|int}. Work out the mean."
+      },
+      {
+        "id": "avg",
+        "stem": "Find the mean of the data with values {X1|int}, {X2|int}, {X3|int}, {X4|int} and frequencies {F1|int}, {F2|int}, {F3|int}, {F4|int}."
+      }
+    ],
+    "tags": {
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-12.3"
+      ],
+      "topic": "Averages and measures of spread",
+      "chapter": "IGCSE-12",
+      "marks": 2,
+      "difficulty": "medium",
+      "type": "generator",
+      "has_markscheme": true,
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-12-3.json",
+        "locator": "IGCSE-12.3-QC1-gen"
+      }
+    }
+  },
+  {
+    "id": "IGCSE-12.3-QC2-gen",
+    "section": "IGCSE-12.3",
+    "kind": "generated",
+    "title": "Mode from a frequency table",
+    "marks": 1,
+    "source": "Theory IGCSE-12.3 Quick check 2",
+    "params": [
+      {
+        "name": "j",
+        "min": 0,
+        "max": 7,
+        "step": 1
+      }
+    ],
+    "derived": {
+      "X1": "[2, 2, 3, 1, 4, 8, 2, 3][j]",
+      "X2": "[3, 3, 4, 2, 5, 9, 4, 5][j]",
+      "X3": "[4, 4, 5, 3, 6, 10, 6, 7][j]",
+      "X4": "[5, 5, 6, 4, 7, 11, 8, 9][j]",
+      "F1": "[4, 1, 5, 7, 2, 1, 1, 1][j]",
+      "F2": "[3, 2, 2, 1, 1, 2, 5, 2][j]",
+      "F3": "[2, 3, 3, 2, 3, 3, 2, 1][j]",
+      "F4": "[1, 8, 1, 3, 1, 7, 1, 6][j]",
+      "A": "[2, 5, 3, 1, 6, 11, 4, 9][j]"
+    },
+    "constraints": [],
+    "original": {
+      "j": 0
+    },
+    "stem": "The values {X1|int}, {X2|int}, {X3|int} and {X4|int} have frequencies {F1|int}, {F2|int}, {F3|int} and {F4|int}. Write down the mode.",
+    "answer": {
+      "expression": "[2, 5, 3, 1, 6, 11, 4, 9][j]",
+      "format": "{A|int}",
+      "accept_as": "integer"
+    },
+    "steps": [
+      {
+        "name": "A",
+        "text_tex": "The mode is \\({A|int}\\)",
+        "result": "[2, 5, 3, 1, 6, 11, 4, 9][j]",
+        "format": "int",
+        "mark": "B1",
+        "note": "The mode is the value of x that has the largest frequency."
+      }
+    ],
+    "contexts": [
+      {
+        "id": "default",
+        "note": "Includes the original: values 2, 3, 4, 5 with frequencies 4, 3, 2, 1, mode 2"
+      },
+      {
+        "id": "mod",
+        "stem": "A frequency table lists the values {X1|int}, {X2|int}, {X3|int} and {X4|int} with frequencies {F1|int}, {F2|int}, {F3|int} and {F4|int}. Find the mode."
+      },
+      {
+        "id": "most",
+        "stem": "Which value is the mode for values {X1|int}, {X2|int}, {X3|int}, {X4|int} with frequencies {F1|int}, {F2|int}, {F3|int}, {F4|int}?"
+      }
+    ],
+    "tags": {
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-12.3"
+      ],
+      "topic": "Averages and measures of spread",
+      "chapter": "IGCSE-12",
+      "marks": 1,
+      "difficulty": "easy",
+      "type": "generator",
+      "has_markscheme": true,
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-12-3.json",
+        "locator": "IGCSE-12.3-QC2-gen"
+      }
+    }
+  },
+  {
+    "id": "IGCSE-12.3-QC3-gen",
+    "section": "IGCSE-12.3",
+    "kind": "generated",
+    "title": "Range from a frequency table",
+    "marks": 2,
+    "source": "Theory IGCSE-12.3 Quick check 3",
+    "params": [
+      {
+        "name": "lo",
+        "min": 1,
+        "max": 8,
+        "step": 1
+      },
+      {
+        "name": "w",
+        "min": 3,
+        "max": 9,
+        "step": 1
+      }
+    ],
+    "derived": {
+      "HI": "lo+w",
+      "A": "w",
+      "X2": "lo+1",
+      "X3": "lo+2"
+    },
+    "constraints": [],
+    "original": {
+      "lo": 2,
+      "w": 3
+    },
+    "stem": "The values {lo|int}, {X2|int}, {X3|int} and {HI|int} have frequencies 4, 3, 2 and 1. Find the range.",
+    "answer": {
+      "expression": "w",
+      "format": "{A|int}",
+      "accept_as": "integer"
+    },
+    "steps": [
+      {
+        "name": "M",
+        "text_tex": "The largest value is {HI|int} and the smallest value is {lo|int}",
+        "result": "lo",
+        "format": "int",
+        "mark": "M1",
+        "note": "The range uses the values of x, not the frequencies."
+      },
+      {
+        "name": "A",
+        "text_tex": "The range is \\({A|int}\\)",
+        "result": "w",
+        "format": "int",
+        "mark": "A1",
+        "note": "Subtract the smallest value from the largest value."
+      }
+    ],
+    "contexts": [
+      {
+        "id": "default",
+        "note": "Includes the original: values 2, 3, 4, 5, range 3"
+      },
+      {
+        "id": "spr",
+        "stem": "A frequency table lists the values {lo|int}, {X2|int}, {X3|int} and {HI|int} with frequencies 4, 3, 2 and 1. Work out the range."
+      },
+      {
+        "id": "gap",
+        "stem": "Find the range of the data with values {lo|int}, {X2|int}, {X3|int} and {HI|int}."
+      }
+    ],
+    "tags": {
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-12.3"
+      ],
+      "topic": "Averages and measures of spread",
+      "chapter": "IGCSE-12",
+      "marks": 2,
+      "difficulty": "easy",
+      "type": "generator",
+      "has_markscheme": true,
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-12-3.json",
+        "locator": "IGCSE-12.3-QC3-gen"
+      }
+    }
+  },
+  {
+    "id": "IGCSE-12.3-PP-0580-22-FM20-Q6",
+    "section": "IGCSE-12.3",
+    "kind": "pastpaper",
+    "title": "Mean from a frequency table",
+    "marks": 3,
+    "source": {
+      "paper": "0580/22/F/M/20 Q6",
+      "qp_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_m20_qp_22.pdf",
+      "ms_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_m20_ms_22.pdf",
+      "note": "Stem verbatim from the official QP (table re-laid out vertically to fit 320px); marks from the official MS. Question number checked against the QP."
+    },
+    "stem": "<p>The table shows the marks scored by 40 students in a test.</p><table><thead><tr><th>Mark</th><th>Frequency</th></tr></thead><tbody><tr><td>5</td><td>8</td></tr><tr><td>6</td><td>5</td></tr><tr><td>7</td><td>11</td></tr><tr><td>8</td><td>7</td></tr><tr><td>9</td><td>5</td></tr><tr><td>10</td><td>4</td></tr></tbody></table><p>Calculate the mean mark. [3]</p>",
+    "tags": {
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-12.3"
+      ],
+      "topic": "Averages and measures of spread",
+      "chapter": "IGCSE-12",
+      "marks": 3,
+      "difficulty": "easy",
+      "type": "pp",
+      "has_markscheme": true,
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-12-3.json",
+        "locator": "IGCSE-12.3-PP-0580-22-FM20-Q6"
+      }
+    },
+    "marking": "manual",
+    "steps": [
+      {
+        "name": "s1",
+        "text_tex": "\\(5\\times8=40\\), \\(6\\times5=30\\), \\(7\\times11=77\\), \\(8\\times7=56\\), \\(9\\times5=45\\) and \\(10\\times4=40\\), totalling 288",
+        "result": "None",
+        "format": "raw",
+        "mark": "M1",
+        "note": "Official MS: M1 for 5 × 8 + 6 × 5 + 7 × 11 + 8 × 7 + 9 × 5 + 10 × 4."
+      },
+      {
+        "name": "s2",
+        "text_tex": "\\(288\\div40\\)",
+        "result": "None",
+        "format": "raw",
+        "mark": "M1",
+        "note": "Official MS: M1dep for ÷ 40."
+      },
+      {
+        "name": "s3",
+        "text_tex": "\\(7.2\\)",
+        "result": "None",
+        "format": "raw",
+        "mark": "A1",
+        "note": "Official MS: 7.2, 3 marks."
+      }
+    ]
+  }
+]

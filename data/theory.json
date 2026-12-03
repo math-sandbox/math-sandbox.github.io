@@ -253,7 +253,22 @@
     "IGCSE-7.3": true,
     "IGCSE-8.1": true,
     "IGCSE-8.2": true,
-    "IGCSE-8.3": true
+    "IGCSE-8.3": true,
+    "IGCSE-9.1": true,
+    "IGCSE-9.2": true,
+    "IGCSE-9.3": true,
+    "IGCSE-9.4": true,
+    "IGCSE-10.1": true,
+    "IGCSE-10.2": true,
+    "IGCSE-11.1": true,
+    "IGCSE-11.2": true,
+    "IGCSE-11.3": true,
+    "IGCSE-11.4": true,
+    "IGCSE-12.1": true,
+    "IGCSE-12.2": true,
+    "IGCSE-12.3": true,
+    "IGCSE-12.4": true,
+    "IGCSE-12.5": true
   },
   "practice": {
     "IGCSE-17.1": "data/tasks-17-1.json",
@@ -509,6 +524,21 @@
     "IGCSE-7.3": "data/tasks-IGCSE-7-3.json",
     "IGCSE-8.1": "data/tasks-IGCSE-8-1.json",
     "IGCSE-8.2": "data/tasks-IGCSE-8-2.json",
-    "IGCSE-8.3": "data/tasks-IGCSE-8-3.json"
+    "IGCSE-8.3": "data/tasks-IGCSE-8-3.json",
+    "IGCSE-9.1": "data/tasks-IGCSE-9-1.json",
+    "IGCSE-9.2": "data/tasks-IGCSE-9-2.json",
+    "IGCSE-9.3": "data/tasks-IGCSE-9-3.json",
+    "IGCSE-9.4": "data/tasks-IGCSE-9-4.json",
+    "IGCSE-10.1": "data/tasks-IGCSE-10-1.json",
+    "IGCSE-10.2": "data/tasks-IGCSE-10-2.json",
+    "IGCSE-11.1": "data/tasks-IGCSE-11-1.json",
+    "IGCSE-11.2": "data/tasks-IGCSE-11-2.json",
+    "IGCSE-11.3": "data/tasks-IGCSE-11-3.json",
+    "IGCSE-11.4": "data/tasks-IGCSE-11-4.json",
+    "IGCSE-12.1": "data/tasks-IGCSE-12-1.json",
+    "IGCSE-12.2": "data/tasks-IGCSE-12-2.json",
+    "IGCSE-12.3": "data/tasks-IGCSE-12-3.json",
+    "IGCSE-12.4": "data/tasks-IGCSE-12-4.json",
+    "IGCSE-12.5": "data/tasks-IGCSE-12-5.json"
   }
 }

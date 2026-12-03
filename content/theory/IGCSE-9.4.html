@@ -1,0 +1,65 @@
+<script src="/assets/redirect.js"></script>
+<section class="theory" data-section="IGCSE-9.4">
+<h2>9.4 Sets</h2>
+<p class="src">Based on Cambridge IGCSE Mathematics Core and Extended Coursebook (Karen Morrison and Nick Hamshaw), Chapter 9 Sequences, surds and sets, printed pp. 285-299. Own wording and new numbers, following the coursebook treatment of set language, Venn diagrams, union, intersection and complement.</p>
+<p class="key-words"><strong>Key words:</strong> <em>set</em>, <em>element</em>, <em>union</em>, <em>intersection</em>, <em>complement</em>, <em>Venn diagram</em>, <em>universal set</em>, <em>empty set</em>, <em>subset</em></p>
+<h3>Set language and notation</h3>
+<p>A <strong>set</strong> is a collection of objects, called <strong>elements</strong> or members. We write \(x\in A\) when \(x\) is an element of \(A\), and \(x\notin A\) when it is not. The number of elements in \(A\) is \(n(A)\). The <strong>universal set</strong> \(\mathscr{E}\) (sometimes written \(\mathscr{E}\) or \(\xi\)) is the set of all elements being considered. The <strong>empty set</strong> \(\emptyset\) has no elements. \(A\) is a <strong>subset</strong> of \(B\), written \(A\subseteq B\), if every element of \(A\) is also in \(B\).</p>
+<p>The <strong>union</strong> \(A\cup B\) is the set of elements in \(A\) or in \(B\) or in both. The <strong>intersection</strong> \(A\cap B\) is the set of elements in both \(A\) and \(B\). The <strong>complement</strong> \(A'\) is the set of elements of \(\mathscr{E}\) that are not in \(A\). These are shown on a <strong>Venn diagram</strong>: a rectangle for \(\mathscr{E}\) and overlapping circles for the sets.</p>
+<figure><svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ig-9-4-venn-t ig-9-4-venn-d" style="width:100%;max-width:320px;height:auto"><title id="ig-9-4-venn-t">Venn diagram of two overlapping sets</title><desc id="ig-9-4-venn-d">A rectangle representing the universal set, with two overlapping circles labelled A and B.</desc><rect x="8" y="8" width="304" height="164" fill="none" stroke="#1a1a1a" stroke-width="1.2"/><circle cx="125" cy="95" r="62" fill="none" stroke="#1a1a1a" stroke-width="1.4"/><circle cx="195" cy="95" r="62" fill="none" stroke="#1a1a1a" stroke-width="1.4"/><text x="88" y="90" font-size="16" font-family="serif">A</text><text x="214" y="90" font-size="16" font-family="serif">B</text><text x="20" y="28" font-size="14" font-family="serif">\(\mathscr{E}\)</text></svg></figure>
+<p>The addition rule is \(n(A\cup B)=n(A)+n(B)-n(A\cap B)\). Also, \(n(A^\prime)=n(\mathscr{E})-n(A)\).</p>
+<div class="worked-example">
+<h4>Worked example 1: The number of elements in a union</h4>
+<p class="src">Coursebook 9.4, the addition rule. New numbers.</p>
+<p>\(n(A)=18\), \(n(B)=11\) and \(n(A\cap B)=6\). Find \(n(A\cup B)\).</p>
+<ol class="steps">
+<li>Add \(n(A)\) and \(n(B)\), then subtract the overlap \(n(A\cap B)\). <span class="mark">M1</span></li>
+<li>\(18+11-6=23\) <span class="mark">A1</span></li>
+</ol>
+<p class="final"><strong>Answer:</strong> \(23\)</p>
+</div>
+<div class="worked-example">
+<h4>Worked example 2: The complement of a set</h4>
+<p class="src">Coursebook 9.4, n(A-prime) from the universal set. New numbers.</p>
+<p>\(n(\mathscr{E})=30\) and \(n(A)=12\). Find \(n(A^\prime)\).</p>
+<ol class="steps">
+<li>\(n(A^\prime)=n(\mathscr{E})-n(A)\) <span class="mark">M1</span></li>
+<li>\(30-12=18\) <span class="mark">A1</span></li>
+</ol>
+<p class="final"><strong>Answer:</strong> \(18\)</p>
+</div>
+<h3>Common mistakes</h3>
+<ul><li>Adding \(n(A)\) and \(n(B)\) to find \(n(A\cup B)\) without subtracting the overlap. Elements in the intersection would be counted twice.</li><li>Confusing union with intersection. Union is "or" (everything in either circle); intersection is "and" (the overlap only).</li><li>Writing \(n(A^\prime)=n(A)-n(\mathscr{E})\). The complement is what is left in the universal set, so subtract \(n(A)\) from \(n(\mathscr{E})\).</li></ul>
+<h3>Past paper</h3>
+<p class="src">0580/22/F/M/24 Q16, official QP and official MS.</p>
+<p>\(x\) is an integer.</p><p>\(\mathscr{E}=\{x: 1\leqslant x\leqslant 10\}\)</p><p>\(P=\{x: x\text{ is an even number}\}\)</p><p>\(Q=\{x: x\text{ is a multiple of 5}\}\)</p><figure><svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pp-venn-16-t pp-venn-16-d" style="width:100%;max-width:320px;height:auto"><title id="pp-venn-16-t">Blank Venn diagram of sets P and Q</title><desc id="pp-venn-16-d">A rectangle representing the universal set, with two overlapping circles labelled P and Q and no elements written in yet.</desc><rect x="20" y="16" width="280" height="168" fill="none" stroke="#1a1a1a" stroke-width="1.4"/><circle cx="125" cy="108" r="60" fill="none" stroke="#1a1a1a" stroke-width="1.4"/><circle cx="195" cy="108" r="60" fill="none" stroke="#1a1a1a" stroke-width="1.4"/><text x="28" y="36" font-size="16" font-family="serif">ℰ</text><text x="78" y="72" font-size="16" font-family="serif" font-style="italic">P</text><text x="228" y="72" font-size="16" font-family="serif" font-style="italic">Q</text></svg></figure><p>Complete the Venn diagram. [2]</p>
+<details><summary>Mark scheme</summary>
+<ol class="steps">
+<li>\(P\) only: \(2, 4, 6, 8\); \(P\cap Q\): \(10\); \(Q\) only: \(5\); outside: \(1, 3, 7, 9\).<figure><svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pp-venn-16-ans-t pp-venn-16-ans-d" style="width:100%;max-width:320px;height:auto"><title id="pp-venn-16-ans-t">Completed Venn diagram of sets P and Q</title><desc id="pp-venn-16-ans-d">P only contains 2, 4, 6 and 8. The overlap contains 10. Q only contains 5. Outside both circles: 1, 3, 7 and 9.</desc><rect x="20" y="16" width="280" height="168" fill="none" stroke="#1a1a1a" stroke-width="1.4"/><circle cx="125" cy="108" r="60" fill="none" stroke="#1a1a1a" stroke-width="1.4"/><circle cx="195" cy="108" r="60" fill="none" stroke="#1a1a1a" stroke-width="1.4"/><text x="28" y="36" font-size="16" font-family="serif">ℰ</text><text x="78" y="62" font-size="16" font-family="serif" font-style="italic">P</text><text x="228" y="62" font-size="16" font-family="serif" font-style="italic">Q</text><text x="70" y="112" font-size="13" font-family="serif">2, 4</text><text x="78" y="128" font-size="13" font-family="serif">6, 8</text><text x="148" y="112" font-size="13" font-family="serif">10</text><text x="222" y="112" font-size="13" font-family="serif">5</text><text x="36" y="168" font-size="13" font-family="serif">1, 3, 7, 9</text></svg></figure> <span class="mark">B2</span> Official MS: 2 marks. B1 for two sections correct out of four.</li>
+</ol>
+</details>
+<div class="quick-check">
+<h4>Quick check 1</h4>
+<p>\(n(A)=18\), \(n(B)=11\) and \(n(A\cap B)=6\). Find \(n(A\cup B)\).</p>
+<details><summary>Worked solution</summary>
+<ol class="steps"><li>\(n(A\cup B)=n(A)+n(B)-n(A\cap B)\)</li><li>\(18+11-6=23\)</li></ol>
+<p class="final"><strong>Answer:</strong> \(23\)</p>
+</details>
+</div>
+<div class="quick-check">
+<h4>Quick check 2</h4>
+<p>\(n(\mathscr{E})=30\) and \(n(A)=12\). Find \(n(A^\prime)\).</p>
+<details><summary>Worked solution</summary>
+<ol class="steps"><li>\(n(A^\prime)=n(\mathscr{E})-n(A)\)</li><li>\(30-12=18\)</li></ol>
+<p class="final"><strong>Answer:</strong> \(18\)</p>
+</details>
+</div>
+<div class="quick-check">
+<h4>Quick check 3</h4>
+<p>\(n(A)=15\), \(n(B)=9\) and \(n(A\cup B)=20\). Find \(n(A\cap B)\).</p>
+<details><summary>Worked solution</summary>
+<ol class="steps"><li>\(n(A\cup B)=n(A)+n(B)-n(A\cap B)\), so \(20=15+9-n(A\cap B)\)</li><li>\(n(A\cap B)=24-20=4\)</li></ol>
+<p class="final"><strong>Answer:</strong> \(4\)</p>
+</details>
+</div>
+</section>

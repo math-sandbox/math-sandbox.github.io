@@ -1,0 +1,419 @@
+[
+  {
+    "id": "IGCSE-10.1-QC1-gen",
+    "section": "IGCSE-10.1",
+    "kind": "generated",
+    "title": "Gradient from two points",
+    "marks": 2,
+    "source": "Theory IGCSE-10.1 Quick check 1",
+    "params": [
+      {
+        "name": "x1",
+        "min": -6,
+        "max": 6,
+        "step": 1
+      },
+      {
+        "name": "y1",
+        "min": -8,
+        "max": 8,
+        "step": 1
+      },
+      {
+        "name": "t",
+        "min": 2,
+        "max": 6,
+        "step": 1
+      },
+      {
+        "name": "m",
+        "min": -6,
+        "max": 6,
+        "step": 1
+      }
+    ],
+    "derived": {
+      "X2": "x1+t",
+      "Y2": "y1+m*t",
+      "A": "m",
+      "NUM": "Y2-y1",
+      "DEN": "X2-x1"
+    },
+    "constraints": [
+      "m!=0",
+      "m!=1",
+      "m!=-1",
+      "x1!=0",
+      "y1!=0"
+    ],
+    "original": {
+      "x1": 1,
+      "y1": 4,
+      "t": 2,
+      "m": 3
+    },
+    "stem": "A line passes through \\(({x1|int}, {y1|int})\\) and \\(({X2|int}, {Y2|int})\\). Find its gradient.",
+    "answer": {
+      "expression": "m",
+      "format": "{A|int}",
+      "accept_as": "integer"
+    },
+    "steps": [
+      {
+        "name": "M",
+        "text_tex": "\\(m=\\dfrac{{{NUM|int}}}{{{DEN|int}}}\\)",
+        "result": "m",
+        "format": "int",
+        "mark": "M1",
+        "note": "Gradient is the change in y divided by the change in x."
+      },
+      {
+        "name": "A",
+        "text_tex": "The gradient is {A|int}",
+        "result": "m",
+        "format": "int",
+        "mark": "A1",
+        "note": "Simplify the fraction."
+      }
+    ],
+    "contexts": [
+      {
+        "id": "default",
+        "note": "Includes the original: through (1,4) and (3,10), gradient 3"
+      },
+      {
+        "id": "grad",
+        "stem": "Work out the gradient of the line joining \\(({x1|int}, {y1|int})\\) to \\(({X2|int}, {Y2|int})\\)."
+      },
+      {
+        "id": "points",
+        "stem": "The points \\(({x1|int}, {y1|int})\\) and \\(({X2|int}, {Y2|int})\\) lie on a straight line. Find the gradient of the line."
+      }
+    ],
+    "tags": {
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-10.1"
+      ],
+      "topic": "Straight lines and quadratic equations",
+      "chapter": "IGCSE-10",
+      "marks": 2,
+      "difficulty": "easy",
+      "type": "generator",
+      "has_markscheme": true,
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-10-1.json",
+        "locator": "IGCSE-10.1-QC1-gen"
+      }
+    }
+  },
+  {
+    "id": "IGCSE-10.1-QC2-gen",
+    "section": "IGCSE-10.1",
+    "kind": "generated",
+    "title": "Gradient and y-intercept from y = mx + c",
+    "marks": 2,
+    "source": "Theory IGCSE-10.1 Quick check 2",
+    "params": [
+      {
+        "name": "m",
+        "min": -8,
+        "max": 8,
+        "step": 1
+      },
+      {
+        "name": "c",
+        "min": -9,
+        "max": 9,
+        "step": 1
+      }
+    ],
+    "derived": {
+      "A": "m",
+      "B": "c"
+    },
+    "constraints": [
+      "m!=0",
+      "m!=1",
+      "m!=-1",
+      "c!=0"
+    ],
+    "original": {
+      "m": 3,
+      "c": 1
+    },
+    "stem": "The equation of a line is \\(y={m|int}x+({c|int})\\). Write down the gradient \\(m\\) and the y-intercept \\(c\\).",
+    "answer": {
+      "parts": [
+        {
+          "part": "m",
+          "expression": "m",
+          "format": "m = {m|int}",
+          "accept_as": "integer"
+        },
+        {
+          "part": "c",
+          "expression": "c",
+          "format": "c = {c|int}",
+          "accept_as": "integer"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "name": "M",
+        "text_tex": "The coefficient of \\(x\\) is the gradient, so \\(m={m|int}\\)",
+        "result": "m",
+        "format": "int",
+        "mark": "M1",
+        "note": "In y = mx + c, m is the coefficient of x."
+      },
+      {
+        "name": "A",
+        "text_tex": "The constant term is the y-intercept, so \\(c={c|int}\\)",
+        "result": "c",
+        "format": "int",
+        "mark": "A1",
+        "note": "The line crosses the y-axis at (0, c)."
+      }
+    ],
+    "contexts": [
+      {
+        "id": "default",
+        "note": "Includes the original: y=3x+1, m=3, c=1"
+      },
+      {
+        "id": "read",
+        "stem": "For the line \\(y={m|int}x+({c|int})\\), write down \\(m\\) and \\(c\\)."
+      },
+      {
+        "id": "ident",
+        "stem": "Identify the gradient \\(m\\) and the y-intercept \\(c\\) of \\(y={m|int}x+({c|int})\\)."
+      }
+    ],
+    "tags": {
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-10.1"
+      ],
+      "topic": "Straight lines and quadratic equations",
+      "chapter": "IGCSE-10",
+      "marks": 2,
+      "difficulty": "easy",
+      "type": "generator",
+      "has_markscheme": true,
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-10-1.json",
+        "locator": "IGCSE-10.1-QC2-gen"
+      }
+    }
+  },
+  {
+    "id": "IGCSE-10.1-QC3-gen",
+    "section": "IGCSE-10.1",
+    "kind": "generated",
+    "title": "Perpendicular gradient (Extended)",
+    "marks": 2,
+    "source": "Theory IGCSE-10.1 Quick check 3",
+    "params": [
+      {
+        "name": "m",
+        "min": 2,
+        "max": 9,
+        "step": 1
+      }
+    ],
+    "derived": {
+      "P": "-1",
+      "Q": "m"
+    },
+    "constraints": [],
+    "original": {
+      "m": 2
+    },
+    "stem": "A line has gradient {m|int}. Find the gradient of a line perpendicular to it, as a fraction \\(\\dfrac{{p}}{{q}}\\) in lowest terms with a negative numerator. Write down \\(p\\) and \\(q\\).",
+    "answer": {
+      "parts": [
+        {
+          "part": "p",
+          "expression": "-1",
+          "format": "p = {P|int}",
+          "accept_as": "integer"
+        },
+        {
+          "part": "q",
+          "expression": "m",
+          "format": "q = {Q|int}",
+          "accept_as": "integer"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "name": "M",
+        "text_tex": "The product of the gradients is \\(-1\\), so the perpendicular gradient is \\(-\\dfrac{{1}}{{{m|int}}}\\)",
+        "result": "-1",
+        "format": "int",
+        "mark": "M1",
+        "note": "A perpendicular gradient is the negative reciprocal."
+      },
+      {
+        "name": "A",
+        "text_tex": "\\(p=-1\\) and \\(q={m|int}\\)",
+        "result": "m",
+        "format": "int",
+        "mark": "A1",
+        "note": "The fraction is already in lowest terms because the numerator is 1."
+      }
+    ],
+    "contexts": [
+      {
+        "id": "default",
+        "note": "Includes the original: perpendicular to gradient 2 is -1/2"
+      },
+      {
+        "id": "perp",
+        "stem": "Write the gradient of a line perpendicular to a line of gradient {m|int} as \\(\\dfrac{{p}}{{q}}\\) with a negative numerator, and state \\(p\\) and \\(q\\)."
+      },
+      {
+        "id": "negrec",
+        "stem": "A line of gradient {m|int} is perpendicular to a line of gradient \\(\\dfrac{{p}}{{q}}\\). Give \\(p\\) and \\(q\\) in lowest terms with \\(p\\) negative."
+      }
+    ],
+    "tags": {
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-10.1"
+      ],
+      "topic": "Straight lines and quadratic equations",
+      "chapter": "IGCSE-10",
+      "marks": 2,
+      "difficulty": "medium",
+      "type": "generator",
+      "has_markscheme": true,
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-10-1.json",
+        "locator": "IGCSE-10.1-QC3-gen"
+      }
+    }
+  },
+  {
+    "id": "IGCSE-10.1-PP-0580-22-FM22-Q5",
+    "section": "IGCSE-10.1",
+    "kind": "pastpaper",
+    "title": "Gradient and y-intercept from y = mx + c",
+    "marks": 2,
+    "source": {
+      "paper": "0580/22/F/M/22 Q5",
+      "qp_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_m22_qp_22.pdf",
+      "ms_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_m22_ms_22.pdf",
+      "note": "Stem verbatim from the official QP; marks from the official MS. Question number checked against the QP."
+    },
+    "stem": "<p>The equation of a line is \\(y=5x+7\\).</p><p>(a) Write down the gradient of the line \\(y=5x+7\\). [1]</p><p>(b) Find the coordinates of the point where the line \\(y=5x+7\\) crosses the y-axis. [1]</p>",
+    "tags": {
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-10.1"
+      ],
+      "topic": "Straight lines and quadratic equations",
+      "chapter": "IGCSE-10",
+      "marks": 2,
+      "difficulty": "easy",
+      "type": "pp",
+      "has_markscheme": true,
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-10-1.json",
+        "locator": "IGCSE-10.1-PP-0580-22-FM22-Q5"
+      }
+    },
+    "marking": "manual",
+    "steps": [
+      {
+        "name": "s1",
+        "text_tex": "(a) \\(5\\)",
+        "result": "None",
+        "format": "raw",
+        "mark": "B1",
+        "note": "Official MS: 5, 1 mark."
+      },
+      {
+        "name": "s2",
+        "text_tex": "(b) \\((0,7)\\)",
+        "result": "None",
+        "format": "raw",
+        "mark": "B1",
+        "note": "Official MS: (0, 7), 1 mark."
+      }
+    ]
+  },
+  {
+    "id": "IGCSE-10.1-PP-0580-22-FM20-Q17",
+    "section": "IGCSE-10.1",
+    "kind": "pastpaper",
+    "title": "Equation of a perpendicular line (Extended)",
+    "marks": 4,
+    "source": {
+      "paper": "0580/22/F/M/20 Q17",
+      "qp_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_m20_qp_22.pdf",
+      "ms_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_m20_ms_22.pdf",
+      "note": "Stem verbatim from the official QP; marks from the official MS. Question number checked against the QP."
+    },
+    "stem": "<p>\\(A\\) is the point \\((3, 5)\\) and \\(B\\) is the point \\((1, -7)\\).</p><p>Find the equation of the line perpendicular to \\(AB\\) that passes through the point \\(A\\).</p><p>Give your answer in the form \\(y=mx+c\\). [4]</p>",
+    "tags": {
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-10.1"
+      ],
+      "topic": "Straight lines and quadratic equations",
+      "chapter": "IGCSE-10",
+      "marks": 4,
+      "difficulty": "medium",
+      "type": "pp",
+      "has_markscheme": true,
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-10-1.json",
+        "locator": "IGCSE-10.1-PP-0580-22-FM20-Q17"
+      }
+    },
+    "marking": "manual",
+    "steps": [
+      {
+        "name": "s1",
+        "text_tex": "Gradient of \\(AB=\\dfrac{5-(-7)}{3-1}=6\\)",
+        "result": "None",
+        "format": "raw",
+        "mark": "M1",
+        "note": "Official MS: M1 for [gradient of AB =] (5 − (−7))/(3 − 1) oe."
+      },
+      {
+        "name": "s2",
+        "text_tex": "Gradient of the perpendicular line is \\(-\\dfrac{1}{6}\\)",
+        "result": "None",
+        "format": "raw",
+        "mark": "M1",
+        "note": "Official MS: M1 for [gradient of perpendicular =] −1 / their grad AB."
+      },
+      {
+        "name": "s3",
+        "text_tex": "Substitute \\((3,5)\\): \\(5=-\\dfrac{1}{6}\\times3+c\\)",
+        "result": "None",
+        "format": "raw",
+        "mark": "M1",
+        "note": "Official MS: M1 for substituting (3, 5) in their linear equation."
+      },
+      {
+        "name": "s4",
+        "text_tex": "\\(y=-\\dfrac{1}{6}x+\\dfrac{11}{2}\\)",
+        "result": "None",
+        "format": "raw",
+        "mark": "A1",
+        "note": "Official MS: y = −x/6 + 11/2 oe, 4 marks."
+      }
+    ]
+  }
+]

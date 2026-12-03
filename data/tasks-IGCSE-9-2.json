@@ -1,0 +1,309 @@
+[
+  {
+    "id": "IGCSE-9.2-QC1-gen",
+    "section": "IGCSE-9.2",
+    "kind": "generated",
+    "title": "How many numbers in a list are irrational",
+    "marks": 1,
+    "source": "Theory IGCSE-9.2 Quick check 1",
+    "params": [
+      {
+        "name": "j",
+        "min": 0,
+        "max": 7,
+        "step": 1
+      }
+    ],
+    "derived": {
+      "N1": "[2, 2, 4, 2, 2, 2, 8, 7][j]",
+      "N2": "[4, 3, 9, 3, 3, 3, 12, 11][j]",
+      "N3": "[9, 4, 16, 5, 5, 5, 18, 4][j]",
+      "N4": "[16, 9, 25, 4, 6, 6, 20, 9][j]",
+      "N5": "[25, 16, 36, 9, 4, 7, 4, 16][j]",
+      "A": "[1, 2, 0, 3, 4, 5, 4, 2][j]"
+    },
+    "constraints": [],
+    "original": {
+      "j": 0
+    },
+    "stem": "From the list \\(\\sqrt{{{N1|int}}}\\), \\(\\sqrt{{{N2|int}}}\\), \\(\\sqrt{{{N3|int}}}\\), \\(\\sqrt{{{N4|int}}}\\), \\(\\sqrt{{{N5|int}}}\\) and \\(0.8\\), how many of the numbers are irrational?",
+    "answer": {
+      "expression": "[1, 2, 0, 3, 4, 5, 4, 2][j]",
+      "format": "{A|int}",
+      "accept_as": "integer"
+    },
+    "steps": [
+      {
+        "name": "A",
+        "text_tex": "\\(0.8\\) is rational. A square root of a whole number is irrational precisely when that whole number is not a perfect square. So {A|int} of the numbers are irrational.",
+        "result": "[1, 2, 0, 3, 4, 5, 4, 2][j]",
+        "format": "{A|int}",
+        "mark": "B1",
+        "note": "Count how many of the square roots have a non-square inside."
+      }
+    ],
+    "contexts": [
+      {
+        "id": "default",
+        "note": "Includes the original: only sqrt(7) is irrational"
+      },
+      {
+        "id": "count",
+        "stem": "How many of the numbers \\(\\sqrt{{{N1|int}}}\\), \\(\\sqrt{{{N2|int}}}\\), \\(\\sqrt{{{N3|int}}}\\), \\(\\sqrt{{{N4|int}}}\\), \\(\\sqrt{{{N5|int}}}\\) and \\(0.8\\) are irrational?"
+      },
+      {
+        "id": "list",
+        "stem": "How many of the numbers \\(\\sqrt{{{N1|int}}}\\), \\(\\sqrt{{{N2|int}}}\\), \\(\\sqrt{{{N3|int}}}\\), \\(\\sqrt{{{N4|int}}}\\), \\(\\sqrt{{{N5|int}}}\\) and \\(0.8\\) are irrational?"
+      }
+    ],
+    "tags": {
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.2"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 1,
+      "difficulty": "easy",
+      "type": "generator",
+      "has_markscheme": true,
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-9-2.json",
+        "locator": "IGCSE-9.2-QC1-gen"
+      }
+    }
+  },
+  {
+    "id": "IGCSE-9.2-QC2-gen",
+    "section": "IGCSE-9.2",
+    "kind": "generated",
+    "title": "Terminating decimal as a fraction",
+    "marks": 2,
+    "source": "Theory IGCSE-9.2 Quick check 2",
+    "params": [
+      {
+        "name": "j",
+        "min": 0,
+        "max": 7,
+        "step": 1
+      }
+    ],
+    "derived": {
+      "N": "[1,1,1,3,2,3,3,1][j]",
+      "A": "[2,4,5,5,5,8,10,8][j]",
+      "DEC": "[0.5,0.25,0.2,0.375,0.4,0.375,0.3,0.125][j]"
+    },
+    "constraints": [],
+    "original": {
+      "j": 5
+    },
+    "stem": "Write \\({DEC|raw}\\) as a fraction \\(\\dfrac{{p}}{{q}}\\) in its lowest terms. Write down \\(p\\) and \\(q\\).",
+    "answer": {
+      "parts": [
+        {
+          "part": "p",
+          "expression": "[1,1,1,3,2,3,3,1][j]",
+          "format": "p = {N|int}",
+          "accept_as": "integer"
+        },
+        {
+          "part": "q",
+          "expression": "[2,4,5,5,5,8,10,8][j]",
+          "format": "q = {A|int}",
+          "accept_as": "integer"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "name": "F",
+        "text_tex": "Write the decimal as a fraction over 10, 100 or 1000, then divide the numerator and the denominator by their HCF to get \\(\\dfrac{{{N|int}}}{{{A|int}}}\\)",
+        "result": "[1,1,1,3,2,3,3,1][j]",
+        "format": "int",
+        "mark": "M1",
+        "note": "A terminating decimal is a fraction with denominator a power of 10."
+      },
+      {
+        "name": "A",
+        "text_tex": "\\(p={N|int}\\) and \\(q={A|int}\\)",
+        "result": "[2,4,5,5,5,8,10,8][j]",
+        "format": "int",
+        "mark": "A1",
+        "note": "The fraction is in lowest terms."
+      }
+    ],
+    "contexts": [
+      {
+        "id": "default",
+        "note": "Includes the original: 0.375 = 3/8"
+      },
+      {
+        "id": "term",
+        "stem": "Express the terminating decimal {DEC|raw} as \\(\\dfrac{{p}}{{q}}\\) in lowest terms and state \\(p\\) and \\(q\\)."
+      },
+      {
+        "id": "write",
+        "stem": "Write {DEC|raw} in the form \\(\\dfrac{{p}}{{q}}\\) where the fraction is in its lowest terms. Give \\(p\\) and \\(q\\)."
+      }
+    ],
+    "tags": {
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.2"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 2,
+      "difficulty": "easy",
+      "type": "generator",
+      "has_markscheme": true,
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-9-2.json",
+        "locator": "IGCSE-9.2-QC2-gen"
+      }
+    }
+  },
+  {
+    "id": "IGCSE-9.2-QC3-gen",
+    "section": "IGCSE-9.2",
+    "kind": "generated",
+    "title": "Recurring decimal as a fraction (Extended)",
+    "marks": 2,
+    "source": "Theory IGCSE-9.2 Quick check 3",
+    "params": [
+      {
+        "name": "j",
+        "min": 0,
+        "max": 7,
+        "step": 1
+      }
+    ],
+    "derived": {
+      "D": "[1,2,3,4,5,6,7,8][j]",
+      "N": "[1,2,1,4,5,2,7,8][j]",
+      "A": "[9,9,3,9,9,3,9,9][j]"
+    },
+    "constraints": [],
+    "original": {
+      "j": 5
+    },
+    "stem": "Write the recurring decimal \\(0.\\dot{{{D|int}}}\\) as a fraction \\(\\dfrac{{p}}{{q}}\\) in its lowest terms. Write down \\(p\\) and \\(q\\).",
+    "answer": {
+      "parts": [
+        {
+          "part": "p",
+          "expression": "[1,2,1,4,5,2,7,8][j]",
+          "format": "p = {N|int}",
+          "accept_as": "integer"
+        },
+        {
+          "part": "q",
+          "expression": "[9,9,3,9,9,3,9,9][j]",
+          "format": "q = {A|int}",
+          "accept_as": "integer"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "name": "M",
+        "text_tex": "Let x be the recurring decimal with repeating digit {D|int}. Then 10x minus x is 9x={D|int}, so x={D|int}/9.",
+        "result": "[1,2,3,4,5,6,7,8][j]",
+        "format": "int",
+        "mark": "M1",
+        "note": "Multiply by 10 and subtract so that the repeating digit cancels."
+      },
+      {
+        "name": "A",
+        "text_tex": "In lowest terms, p={N|int} and q={A|int}.",
+        "result": "[9,9,3,9,9,3,9,9][j]",
+        "format": "int",
+        "mark": "A1",
+        "note": "Divide the numerator and the denominator by their HCF."
+      }
+    ],
+    "contexts": [
+      {
+        "id": "default",
+        "note": "Includes the original: 0.dot6 = 2/3"
+      },
+      {
+        "id": "recur",
+        "stem": "Express \\(0.\\dot{{{D|int}}}\\) as \\(\\dfrac{{p}}{{q}}\\) in lowest terms and state \\(p\\) and \\(q\\)."
+      },
+      {
+        "id": "frac",
+        "stem": "Convert the recurring decimal \\(0.\\dot{{{D|int}}}\\) to a fraction \\(\\dfrac{{p}}{{q}}\\) in its simplest form. Give \\(p\\) and \\(q\\)."
+      }
+    ],
+    "tags": {
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.2"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 2,
+      "difficulty": "medium",
+      "type": "generator",
+      "has_markscheme": true,
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-9-2.json",
+        "locator": "IGCSE-9.2-QC3-gen"
+      }
+    }
+  },
+  {
+    "id": "IGCSE-9.2-PP-0580-22-FM17-Q6",
+    "section": "IGCSE-9.2",
+    "kind": "pastpaper",
+    "title": "Recurring decimal as a fraction (Extended)",
+    "marks": 2,
+    "source": {
+      "paper": "0580/22/F/M/17 Q6",
+      "qp_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_m17_qp_22.pdf",
+      "ms_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_m17_ms_22.pdf",
+      "note": "Stem verbatim from the official QP; marks from the official MS. Question number checked against the QP."
+    },
+    "stem": "<p>Write the recurring decimal \\(0.1\\dot{7}\\) as a fraction.</p><p>Show all your working. [2]</p>",
+    "tags": {
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.2"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 2,
+      "difficulty": "medium",
+      "type": "pp",
+      "has_markscheme": true,
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-9-2.json",
+        "locator": "IGCSE-9.2-PP-0580-22-FM17-Q6"
+      }
+    },
+    "marking": "manual",
+    "steps": [
+      {
+        "name": "s1",
+        "text_tex": "\\(10x=1.\\dot{7}\\) and \\(x=0.1\\dot{7}\\), so \\(9x=1.6\\) (or an equivalent multiply-and-subtract step)",
+        "result": "None",
+        "format": "raw",
+        "mark": "M1",
+        "note": "Official MS: M1 for 10^k × 0.1ṫ7 − [10] × 0.1ṫ7 with k ≥ 1, oe."
+      },
+      {
+        "name": "s2",
+        "text_tex": "\\(\\dfrac{8}{45}\\)",
+        "result": "None",
+        "format": "raw",
+        "mark": "A1",
+        "note": "Official MS: 16/90 or 8/45 oe nfww, A1."
+      }
+    ]
+  }
+]

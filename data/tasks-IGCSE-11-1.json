@@ -1,0 +1,242 @@
+[
+  {
+    "id": "IGCSE-11.1-QC1-gen",
+    "section": "IGCSE-11.1",
+    "kind": "generated",
+    "title": "Hypotenuse of a 5-12-13 triangle",
+    "marks": 2,
+    "source": "Theory IGCSE-11.1 Quick check 1",
+    "params": [
+      {
+        "name": "k",
+        "min": 1,
+        "max": 6,
+        "step": 1
+      }
+    ],
+    "derived": {
+      "A": "13*k",
+      "X": "5*k",
+      "Y": "12*k"
+    },
+    "constraints": [],
+    "original": {
+      "k": 1
+    },
+    "stem": "A right-angled triangle has shorter sides {X|int} cm and {Y|int} cm. Find the hypotenuse in centimetres.",
+    "answer": {
+      "expression": "13*k",
+      "format": "{A|int}",
+      "accept_as": "integer"
+    },
+    "steps": [
+      {
+        "name": "M",
+        "text_tex": "\\(c^2={X|int}^2+{Y|int}^2\\)",
+        "result": "5*k",
+        "format": "int",
+        "mark": "M1",
+        "note": "Pythagoras' theorem: the square of the hypotenuse is the sum of the squares of the shorter sides."
+      },
+      {
+        "name": "A",
+        "text_tex": "\\(c={A|int}\\)",
+        "result": "13*k",
+        "format": "int",
+        "mark": "A1",
+        "note": "Take the positive square root."
+      }
+    ],
+    "contexts": [
+      {
+        "id": "default",
+        "note": "Includes the original: 5 cm and 12 cm, hypotenuse 13 cm"
+      },
+      {
+        "id": "hyp",
+        "stem": "The two shorter sides of a right-angled triangle are {X|int} cm and {Y|int} cm. Work out the length of the hypotenuse."
+      },
+      {
+        "id": "long",
+        "stem": "Find the longest side of a right-angled triangle whose other sides are {X|int} cm and {Y|int} cm."
+      }
+    ],
+    "tags": {
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-11.1"
+      ],
+      "topic": "Pythagoras' theorem and similar shapes",
+      "chapter": "IGCSE-11",
+      "marks": 2,
+      "difficulty": "easy",
+      "type": "generator",
+      "has_markscheme": true,
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-11-1.json",
+        "locator": "IGCSE-11.1-QC1-gen"
+      }
+    }
+  },
+  {
+    "id": "IGCSE-11.1-QC2-gen",
+    "section": "IGCSE-11.1",
+    "kind": "generated",
+    "title": "A shorter side of a 7-24-25 triangle",
+    "marks": 2,
+    "source": "Theory IGCSE-11.1 Quick check 2",
+    "params": [
+      {
+        "name": "k",
+        "min": 1,
+        "max": 8,
+        "step": 1
+      }
+    ],
+    "derived": {
+      "A": "24*k",
+      "C": "25*k",
+      "B": "7*k"
+    },
+    "constraints": [],
+    "original": {
+      "k": 1
+    },
+    "stem": "A right-angled triangle has hypotenuse {C|int} cm and one shorter side {B|int} cm. Find the other shorter side in centimetres.",
+    "answer": {
+      "expression": "24*k",
+      "format": "{A|int}",
+      "accept_as": "integer"
+    },
+    "steps": [
+      {
+        "name": "M",
+        "text_tex": "\\(a^2={C|int}^2-{B|int}^2\\)",
+        "result": "25*k",
+        "format": "int",
+        "mark": "M1",
+        "note": "Rearrange: a squared equals c squared minus b squared."
+      },
+      {
+        "name": "A",
+        "text_tex": "\\(a={A|int}\\)",
+        "result": "24*k",
+        "format": "int",
+        "mark": "A1",
+        "note": "Take the positive square root."
+      }
+    ],
+    "contexts": [
+      {
+        "id": "default",
+        "note": "Includes the original: hypotenuse 25 cm and side 7 cm, other side 24 cm"
+      },
+      {
+        "id": "leg",
+        "stem": "The hypotenuse of a right-angled triangle is {C|int} cm and one of the shorter sides is {B|int} cm. Find the remaining side."
+      },
+      {
+        "id": "miss",
+        "stem": "Find the missing shorter side of a right-angled triangle with hypotenuse {C|int} cm and one side {B|int} cm."
+      }
+    ],
+    "tags": {
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-11.1"
+      ],
+      "topic": "Pythagoras' theorem and similar shapes",
+      "chapter": "IGCSE-11",
+      "marks": 2,
+      "difficulty": "easy",
+      "type": "generator",
+      "has_markscheme": true,
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-11-1.json",
+        "locator": "IGCSE-11.1-QC2-gen"
+      }
+    }
+  },
+  {
+    "id": "IGCSE-11.1-QC3-gen",
+    "section": "IGCSE-11.1",
+    "kind": "generated",
+    "title": "Straight-line distance using Pythagoras",
+    "marks": 2,
+    "source": "Theory IGCSE-11.1 Quick check 3",
+    "params": [
+      {
+        "name": "k",
+        "min": 2,
+        "max": 8,
+        "step": 1
+      }
+    ],
+    "derived": {
+      "A": "5*k",
+      "X": "3*k",
+      "Y": "4*k"
+    },
+    "constraints": [],
+    "original": {
+      "k": 3
+    },
+    "stem": "A path runs {X|int} m east and then {Y|int} m north. Find the straight-line distance back to the start, in metres.",
+    "answer": {
+      "expression": "5*k",
+      "format": "{A|int}",
+      "accept_as": "integer"
+    },
+    "steps": [
+      {
+        "name": "M",
+        "text_tex": "The straight path is the hypotenuse: \\(c^2={X|int}^2+{Y|int}^2\\)",
+        "result": "3*k",
+        "format": "int",
+        "mark": "M1",
+        "note": "East and north meet at a right angle."
+      },
+      {
+        "name": "A",
+        "text_tex": "\\(c={A|int}\\)",
+        "result": "5*k",
+        "format": "int",
+        "mark": "A1",
+        "note": "Take the positive square root."
+      }
+    ],
+    "contexts": [
+      {
+        "id": "default",
+        "note": "Includes the original: 9 m east and 12 m north, distance 15 m"
+      },
+      {
+        "id": "walk",
+        "stem": "Someone walks {X|int} m due east and then {Y|int} m due north. How far are they from the starting point?"
+      },
+      {
+        "id": "back",
+        "stem": "After travelling {X|int} m east and {Y|int} m north, find the straight distance back to the start, in metres."
+      }
+    ],
+    "tags": {
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-11.1"
+      ],
+      "topic": "Pythagoras' theorem and similar shapes",
+      "chapter": "IGCSE-11",
+      "marks": 2,
+      "difficulty": "easy",
+      "type": "generator",
+      "has_markscheme": true,
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-11-1.json",
+        "locator": "IGCSE-11.1-QC3-gen"
+      }
+    }
+  }
+]

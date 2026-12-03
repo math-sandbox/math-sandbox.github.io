@@ -1,0 +1,252 @@
+[
+  {
+    "id": "IGCSE-11.2-QC1-gen",
+    "section": "IGCSE-11.2",
+    "kind": "generated",
+    "title": "Missing larger side in similar triangles",
+    "marks": 2,
+    "source": "Theory IGCSE-11.2 Quick check 1",
+    "params": [
+      {
+        "name": "j",
+        "min": 0,
+        "max": 7,
+        "step": 1
+      }
+    ],
+    "derived": {
+      "SA": "[6, 4, 5, 6, 5, 10, 6, 9][j]",
+      "LA": "[9, 8, 9, 18, 15, 15, 7, 12][j]",
+      "SB": "[10, 8, 10, 7, 8, 8, 12, 15][j]",
+      "A": "[15, 16, 18, 21, 24, 12, 14, 20][j]"
+    },
+    "constraints": [],
+    "original": {
+      "j": 0
+    },
+    "stem": "Triangles ABC and DEF are similar. \\(AB={SA|int}\\) cm corresponds to \\(DE={LA|int}\\) cm, and \\(AC={SB|int}\\) cm corresponds to \\(DF\\). Find \\(DF\\) in centimetres.",
+    "answer": {
+      "expression": "[15, 16, 18, 21, 24, 12, 14, 20][j]",
+      "format": "{A|int}",
+      "accept_as": "integer"
+    },
+    "steps": [
+      {
+        "name": "M",
+        "text_tex": "The scale factor of lengths is \\(\\dfrac{{{LA|int}}}{{{SA|int}}}\\)",
+        "result": "SA",
+        "format": "int",
+        "mark": "M1",
+        "note": "Divide a pair of corresponding sides."
+      },
+      {
+        "name": "A",
+        "text_tex": "\\(DF={A|int}\\)",
+        "result": "[15, 16, 18, 21, 24, 12, 14, 20][j]",
+        "format": "int",
+        "mark": "A1",
+        "note": "Multiply the remaining corresponding side by the same scale factor."
+      }
+    ],
+    "contexts": [
+      {
+        "id": "default",
+        "note": "Includes the original: 6 cm to 9 cm and 10 cm to 15 cm"
+      },
+      {
+        "id": "miss",
+        "stem": "Two similar triangles have corresponding sides {SA|int} cm and {LA|int} cm. The side that corresponds to {SB|int} cm is \\(x\\) cm on the larger triangle. Find \\(x\\)."
+      },
+      {
+        "id": "scale",
+        "stem": "A length of {SA|int} cm on one triangle corresponds to {LA|int} cm on a similar triangle. Find the length that corresponds to {SB|int} cm."
+      }
+    ],
+    "tags": {
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-11.2"
+      ],
+      "topic": "Pythagoras' theorem and similar shapes",
+      "chapter": "IGCSE-11",
+      "marks": 2,
+      "difficulty": "easy",
+      "type": "generator",
+      "has_markscheme": true,
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-11-2.json",
+        "locator": "IGCSE-11.2-QC1-gen"
+      }
+    }
+  },
+  {
+    "id": "IGCSE-11.2-QC2-gen",
+    "section": "IGCSE-11.2",
+    "kind": "generated",
+    "title": "Missing side from two given corresponding sides",
+    "marks": 2,
+    "source": "Theory IGCSE-11.2 Quick check 2",
+    "params": [
+      {
+        "name": "j",
+        "min": 0,
+        "max": 7,
+        "step": 1
+      }
+    ],
+    "derived": {
+      "A": "[15,15,12,12,18,16,21,24][j]",
+      "SA": "[8,8,6,10,4,6,7,8][j]",
+      "LA": "[20,12,9,15,12,8,21,12][j]",
+      "SB": "[6,10,8,8,6,12,7,16][j]"
+    },
+    "constraints": [],
+    "original": {
+      "j": 0
+    },
+    "stem": "Two similar triangles have corresponding sides {SA|int} cm and {LA|int} cm. A side of {SB|int} cm in the smaller triangle corresponds to a side of \\(x\\) cm in the larger triangle. Find \\(x\\).",
+    "answer": {
+      "expression": "[15,15,12,12,18,16,21,24][j]",
+      "format": "{A|int}",
+      "accept_as": "integer"
+    },
+    "steps": [
+      {
+        "name": "M",
+        "text_tex": "Scale factor \\(=\\dfrac{{{LA|int}}}{{{SA|int}}}\\)",
+        "result": "SA",
+        "format": "int",
+        "mark": "M1",
+        "note": "The scale factor is the ratio of a pair of corresponding sides."
+      },
+      {
+        "name": "A",
+        "text_tex": "\\(x={A|int}\\)",
+        "result": "[15,15,12,12,18,16,21,24][j]",
+        "format": "int",
+        "mark": "A1",
+        "note": "Multiply the remaining side of the smaller triangle by the scale factor."
+      }
+    ],
+    "contexts": [
+      {
+        "id": "default",
+        "note": "Includes the original: 8 cm and 20 cm, then 6 cm maps to 15 cm"
+      },
+      {
+        "id": "given",
+        "stem": "Corresponding sides of two similar triangles are {SA|int} cm and {LA|int} cm. Find the side that corresponds to {SB|int} cm on the smaller triangle."
+      },
+      {
+        "id": "work",
+        "stem": "Work out the missing corresponding side of the larger of two similar triangles, given sides {SA|int} cm and {LA|int} cm that correspond, and a side of {SB|int} cm on the smaller triangle."
+      }
+    ],
+    "tags": {
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-11.2"
+      ],
+      "topic": "Pythagoras' theorem and similar shapes",
+      "chapter": "IGCSE-11",
+      "marks": 2,
+      "difficulty": "easy",
+      "type": "generator",
+      "has_markscheme": true,
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-11-2.json",
+        "locator": "IGCSE-11.2-QC2-gen"
+      }
+    }
+  },
+  {
+    "id": "IGCSE-11.2-QC3-gen",
+    "section": "IGCSE-11.2",
+    "kind": "generated",
+    "title": "Missing smaller side, integer scale factor",
+    "marks": 2,
+    "source": "Theory IGCSE-11.2 Quick check 3",
+    "params": [
+      {
+        "name": "k",
+        "min": 2,
+        "max": 6,
+        "step": 1
+      },
+      {
+        "name": "a",
+        "min": 3,
+        "max": 12,
+        "step": 1
+      }
+    ],
+    "derived": {
+      "L": "a*k",
+      "A": "a"
+    },
+    "constraints": [
+      "a!=k"
+    ],
+    "original": {
+      "k": 3,
+      "a": 7
+    },
+    "stem": "Two similar triangles have a scale factor of {k|int} from the smaller to the larger. A side of the larger triangle is {L|int} cm. Find the corresponding side of the smaller triangle, in centimetres.",
+    "answer": {
+      "expression": "a",
+      "format": "{A|int}",
+      "accept_as": "integer"
+    },
+    "steps": [
+      {
+        "name": "M",
+        "text_tex": "The smaller side is the larger side divided by the scale factor",
+        "result": "k",
+        "format": "int",
+        "mark": "M1",
+        "note": "Divide by the scale factor to go from the larger triangle to the smaller."
+      },
+      {
+        "name": "A",
+        "text_tex": "\\({L|int}\\div{k|int}={A|int}\\)",
+        "result": "a",
+        "format": "int",
+        "mark": "A1",
+        "note": "The corresponding side of the smaller triangle."
+      }
+    ],
+    "contexts": [
+      {
+        "id": "default",
+        "note": "Includes the original: scale factor 3 and larger side 21 cm, smaller side 7 cm"
+      },
+      {
+        "id": "back",
+        "stem": "The scale factor of two similar triangles, smaller to larger, is {k|int}. A side of {L|int} cm on the larger triangle corresponds to \\(x\\) cm on the smaller. Find \\(x\\)."
+      },
+      {
+        "id": "div",
+        "stem": "A length of {L|int} cm on the larger of two similar triangles corresponds to a length on the smaller triangle. The scale factor, smaller to larger, is {k|int}. Find the smaller length."
+      }
+    ],
+    "tags": {
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-11.2"
+      ],
+      "topic": "Pythagoras' theorem and similar shapes",
+      "chapter": "IGCSE-11",
+      "marks": 2,
+      "difficulty": "easy",
+      "type": "generator",
+      "has_markscheme": true,
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-11-2.json",
+        "locator": "IGCSE-11.2-QC3-gen"
+      }
+    }
+  }
+]

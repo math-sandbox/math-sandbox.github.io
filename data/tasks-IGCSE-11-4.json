@@ -1,0 +1,290 @@
+[
+    {
+        "id": "IGCSE-11.4-QC1-gen",
+        "section": "IGCSE-11.4",
+        "kind": "generated",
+        "title": "Corresponding angle in congruent triangles",
+        "marks": 1,
+        "source": "Theory IGCSE-11.4 Quick check 1",
+        "params": [
+            {
+                "name": "a",
+                "min": 30,
+                "max": 80,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "A": "a"
+        },
+        "constraints": [
+            "a!=45",
+            "a!=60",
+            "a!=90"
+        ],
+        "original": {
+            "a": 58
+        },
+        "stem": "Triangles ABC and DEF are congruent, with \\(A\\) corresponding to \\(D\\), \\(B\\) to \\(E\\) and \\(C\\) to \\(F\\). \\(\\angle ABC={a|int}^\\circ\\). Find \\(\\angle DEF\\) in degrees.",
+        "answer": {
+            "expression": "a",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "A",
+                "text_tex": "Corresponding angles are equal, so \\(\\angle DEF={A|int}\\)",
+                "result": "a",
+                "format": "int",
+                "mark": "B1",
+                "note": "Corresponding angles of congruent triangles are equal."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: angle ABC = 58 degrees, so angle DEF = 58 degrees"
+            },
+            {
+                "id": "ang",
+                "stem": "Triangles ABC and DEF are congruent with vertices corresponding in that order. \\(\\angle ABC={a|int}^\\circ\\). Work out \\(\\angle DEF\\)."
+            },
+            {
+                "id": "eq",
+                "stem": "\\(\\angle ABC={a|int}^\\circ\\) in triangle ABC, which is congruent to triangle DEF with \\(A\\) corresponding to \\(D\\), \\(B\\) to \\(E\\) and \\(C\\) to \\(F\\). Find \\(\\angle DEF\\)."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-11.4"
+            ],
+            "topic": "Pythagoras' theorem and similar shapes",
+            "chapter": "IGCSE-11",
+            "marks": 1,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-11-4.json",
+                "locator": "IGCSE-11.4-QC1-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-11.4-QC2-gen",
+        "section": "IGCSE-11.4",
+        "kind": "generated",
+        "title": "Corresponding side in congruent triangles",
+        "marks": 1,
+        "source": "Theory IGCSE-11.4 Quick check 2",
+        "params": [
+            {
+                "name": "s",
+                "min": 4,
+                "max": 20,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "A": "s"
+        },
+        "constraints": [
+            "s!=10"
+        ],
+        "original": {
+            "s": 11
+        },
+        "stem": "Triangles PQR and XYZ are congruent, with \\(P\\) corresponding to \\(X\\), \\(Q\\) to \\(Y\\) and \\(R\\) to \\(Z\\). \\(PQ={s|int}\\) cm. Find \\(XY\\) in centimetres.",
+        "answer": {
+            "expression": "s",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "A",
+                "text_tex": "Corresponding sides are equal, so \\(XY={A|int}\\)",
+                "result": "s",
+                "format": "int",
+                "mark": "B1",
+                "note": "Corresponding sides of congruent triangles are equal."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: PQ = 11 cm, so XY = 11 cm"
+            },
+            {
+                "id": "side",
+                "stem": "Triangles PQR and XYZ are congruent with vertices corresponding in that order. \\(PQ={s|int}\\) cm. Work out \\(XY\\)."
+            },
+            {
+                "id": "len",
+                "stem": "\\(PQ={s|int}\\) cm and triangle PQR is congruent to triangle XYZ, with \\(P\\) corresponding to \\(X\\), \\(Q\\) to \\(Y\\) and \\(R\\) to \\(Z\\). Find \\(XY\\)."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-11.4"
+            ],
+            "topic": "Pythagoras' theorem and similar shapes",
+            "chapter": "IGCSE-11",
+            "marks": 1,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-11-4.json",
+                "locator": "IGCSE-11.4-QC2-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-11.4-QC3-gen",
+        "section": "IGCSE-11.4",
+        "kind": "generated",
+        "title": "Third angle, then corresponding angle",
+        "marks": 2,
+        "source": "Theory IGCSE-11.4 Quick check 3",
+        "params": [
+            {
+                "name": "p",
+                "min": 20,
+                "max": 70,
+                "step": 1
+            },
+            {
+                "name": "q",
+                "min": 20,
+                "max": 70,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "A": "180-p-q"
+        },
+        "constraints": [
+            "p+q<160",
+            "p+q>40",
+            "p!=q",
+            "180-p-q!=p",
+            "180-p-q!=q",
+            "180-p-q!=90"
+        ],
+        "original": {
+            "p": 41,
+            "q": 73
+        },
+        "stem": "Triangles ABC and DEF are congruent, with vertices corresponding in that order. \\(\\angle BAC={p|int}^\\circ\\) and \\(\\angle ABC={q|int}^\\circ\\). Find \\(\\angle DFE\\) in degrees.",
+        "answer": {
+            "expression": "180-p-q",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "M",
+                "text_tex": "\\(\\angle ACB=180-{p|int}-{q|int}={A|int}\\)",
+                "result": "180-p-q",
+                "format": "int",
+                "mark": "M1",
+                "note": "The angles of a triangle add up to 180 degrees. Angle ACB corresponds to angle DFE."
+            },
+            {
+                "name": "A",
+                "text_tex": "\\(\\angle DFE={A|int}\\)",
+                "result": "180-p-q",
+                "format": "int",
+                "mark": "A1",
+                "note": "Corresponding angles of congruent triangles are equal."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 41 degrees and 73 degrees, so the corresponding third angle is 66 degrees"
+            },
+            {
+                "id": "third",
+                "stem": "Triangle ABC is congruent to triangle DEF, vertices in that order. \\(\\angle BAC={p|int}^\\circ\\) and \\(\\angle ABC={q|int}^\\circ\\). Work out \\(\\angle DFE\\)."
+            },
+            {
+                "id": "sum",
+                "stem": "In congruent triangles ABC and DEF, with vertices corresponding in that order, \\(\\angle A={p|int}^\\circ\\) and \\(\\angle B={q|int}^\\circ\\). Find \\(\\angle F\\)."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-11.4"
+            ],
+            "topic": "Pythagoras' theorem and similar shapes",
+            "chapter": "IGCSE-11",
+            "marks": 2,
+            "difficulty": "medium",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-11-4.json",
+                "locator": "IGCSE-11.4-QC3-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-11.4-PP-0580-23-MJ14-Q7",
+        "section": "IGCSE-11.4",
+        "kind": "pastpaper",
+        "title": "Unknown angle and side in congruent triangles",
+        "marks": 2,
+        "source": {
+            "paper": "0580/23/M/J/14 Q7",
+            "qp_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_s14_qp_23.pdf",
+            "ms_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_s14_ms_23.pdf",
+            "note": "Stem verbatim from the official QP (diagram redrawn to fit narrow screens); marks from the official MS. Question number checked against the QP."
+        },
+        "stem": "<p>These two triangles are congruent.</p><figure><svg viewBox=\"0 0 460 190\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-labelledby=\"pp-cong-t pp-cong-d\" style=\"width:100%;max-width:460px;height:auto\"><title id=\"pp-cong-t\">Two congruent triangles</title><desc id=\"pp-cong-d\">Two congruent triangles. The left triangle has angles 46 degrees, 74 degrees and 60 degrees and sides 8.69 cm, 9.65 cm and 7.22 cm. The right triangle has a side 9.65 cm, an angle of 46 degrees, an unknown angle x degrees and an unknown side y centimetres.</desc><polygon points=\"90,30 20,140 160,140\" fill=\"none\" stroke=\"#1a1a1a\" stroke-width=\"1.4\"/><path d=\"M82,42 L90,54 L98,42\" fill=\"none\" stroke=\"#1a1a1a\" stroke-width=\"1\"/><text x=\"96\" y=\"28\" font-size=\"12\" font-family=\"serif\">46°</text><path d=\"M32,140 A16 16 0 0 1 26,126\" fill=\"none\" stroke=\"#1a1a1a\"/><text x=\"28\" y=\"122\" font-size=\"12\" font-family=\"serif\">74°</text><path d=\"M148,140 A16 16 0 0 0 154,126\" fill=\"none\" stroke=\"#1a1a1a\"/><text x=\"132\" y=\"126\" font-size=\"12\" font-family=\"serif\">60°</text><text x=\"12\" y=\"90\" font-size=\"12\" font-family=\"serif\">8.69 cm</text><text x=\"128\" y=\"80\" font-size=\"12\" font-family=\"serif\">9.65 cm</text><text x=\"70\" y=\"158\" font-size=\"12\" font-family=\"serif\">7.22 cm</text><g transform=\"translate(230,0)\"><polygon points=\"70,20 40,150 170,120\" fill=\"none\" stroke=\"#1a1a1a\" stroke-width=\"1.4\"/><text x=\"18\" y=\"90\" font-size=\"12\" font-family=\"serif\">9.65 cm</text><path d=\"M50,148 A16 16 0 0 1 62,136\" fill=\"none\" stroke=\"#1a1a1a\"/><text x=\"58\" y=\"168\" font-size=\"12\" font-family=\"serif\">46°</text><path d=\"M158,116 A16 16 0 0 1 162,128\" fill=\"none\" stroke=\"#1a1a1a\"/><text x=\"168\" y=\"118\" font-size=\"12\" font-family=\"serif\">\\(x\\)°</text><text x=\"110\" y=\"150\" font-size=\"12\" font-family=\"serif\">\\(y\\) cm</text><text x=\"190\" y=\"40\" font-size=\"11\" font-family=\"serif\">NOT TO</text><text x=\"190\" y=\"54\" font-size=\"11\" font-family=\"serif\">SCALE</text></g></svg></figure><p>Write down the value of</p><p>(a) \\(x\\), [1]</p><p>(b) \\(y\\). [1]</p>",
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-11.4"
+            ],
+            "topic": "Pythagoras' theorem and similar shapes",
+            "chapter": "IGCSE-11",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "pp",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-11-4.json",
+                "locator": "IGCSE-11.4-PP-0580-23-MJ14-Q7"
+            }
+        },
+        "marking": "manual",
+        "steps": [
+            {
+                "name": "s1",
+                "text_tex": "(a) \\(x=74\\)",
+                "result": "None",
+                "format": "raw",
+                "mark": "B1",
+                "note": "Official MS: 74, 1 mark."
+            },
+            {
+                "name": "s2",
+                "text_tex": "(b) \\(y=8.69\\)",
+                "result": "None",
+                "format": "raw",
+                "mark": "B1",
+                "note": "Official MS: 8.69, 1 mark."
+            }
+        ]
+    }
+]

@@ -1,0 +1,325 @@
+[
+  {
+    "id": "IGCSE-9.4-QC1-gen",
+    "section": "IGCSE-9.4",
+    "kind": "generated",
+    "title": "Number of elements in a union",
+    "marks": 2,
+    "source": "Theory IGCSE-9.4 Quick check 1",
+    "params": [
+      {
+        "name": "a",
+        "min": 8,
+        "max": 25,
+        "step": 1
+      },
+      {
+        "name": "b",
+        "min": 6,
+        "max": 20,
+        "step": 1
+      },
+      {
+        "name": "i",
+        "min": 2,
+        "max": 10,
+        "step": 1
+      }
+    ],
+    "derived": {
+      "A": "a+b-i"
+    },
+    "constraints": [
+      "i<a",
+      "i<b",
+      "a!=b"
+    ],
+    "original": {
+      "a": 18,
+      "b": 11,
+      "i": 6
+    },
+    "stem": "\\(n(A)={a|int}\\), \\(n(B)={b|int}\\) and \\(n(A\\cap B)={i|int}\\). Find \\(n(A\\cup B)\\).",
+    "answer": {
+      "expression": "a+b-i",
+      "format": "{A|int}",
+      "accept_as": "integer"
+    },
+    "steps": [
+      {
+        "name": "M",
+        "text_tex": "\\(n(A\\cup B)=n(A)+n(B)-n(A\\cap B)={a|int}+{b|int}-{i|int}\\)",
+        "result": "a+b-i",
+        "format": "int",
+        "mark": "M1",
+        "note": "Subtract the overlap so that it is not counted twice."
+      },
+      {
+        "name": "A",
+        "text_tex": "\\(n(A\\cup B)={A|int}\\)",
+        "result": "a+b-i",
+        "format": "int",
+        "mark": "A1",
+        "note": "Add n(A) and n(B), then subtract n(A intersect B)."
+      }
+    ],
+    "contexts": [
+      {
+        "id": "default",
+        "note": "Includes the original: 18+11-6=23"
+      },
+      {
+        "id": "union",
+        "stem": "Set \\(A\\) has {a|int} elements, set \\(B\\) has {b|int} elements and \\(n(A\\cap B)={i|int}\\). Work out \\(n(A\\cup B)\\)."
+      },
+      {
+        "id": "or",
+        "stem": "Given \\(n(A)={a|int}\\), \\(n(B)={b|int}\\) and \\(n(A\\cap B)={i|int}\\), find the number of elements in \\(A\\) or \\(B\\) or both."
+      }
+    ],
+    "tags": {
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.4"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 2,
+      "difficulty": "easy",
+      "type": "generator",
+      "has_markscheme": true,
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-9-4.json",
+        "locator": "IGCSE-9.4-QC1-gen"
+      }
+    }
+  },
+  {
+    "id": "IGCSE-9.4-QC2-gen",
+    "section": "IGCSE-9.4",
+    "kind": "generated",
+    "title": "Number of elements in a complement",
+    "marks": 2,
+    "source": "Theory IGCSE-9.4 Quick check 2",
+    "params": [
+      {
+        "name": "e",
+        "min": 20,
+        "max": 40,
+        "step": 1
+      },
+      {
+        "name": "a",
+        "min": 5,
+        "max": 18,
+        "step": 1
+      }
+    ],
+    "derived": {
+      "A": "e-a"
+    },
+    "constraints": [
+      "a<e-2"
+    ],
+    "original": {
+      "e": 30,
+      "a": 12
+    },
+    "stem": "\\(n(\\mathscr{E})={e|int}\\) and \\(n(A)={a|int}\\). Find \\(n(A^\\prime)\\).",
+    "answer": {
+      "expression": "e-a",
+      "format": "{A|int}",
+      "accept_as": "integer"
+    },
+    "steps": [
+      {
+        "name": "M",
+        "text_tex": "\\(n(A^\\prime)=n(\\mathscr{E})-n(A)={e|int}-{a|int}\\)",
+        "result": "e-a",
+        "format": "int",
+        "mark": "M1",
+        "note": "The complement is the rest of the universal set."
+      },
+      {
+        "name": "A",
+        "text_tex": "\\(n(A^\\prime)={A|int}\\)",
+        "result": "e-a",
+        "format": "int",
+        "mark": "A1",
+        "note": "Subtract n(A) from n of the universal set."
+      }
+    ],
+    "contexts": [
+      {
+        "id": "default",
+        "note": "Includes the original: 30-12=18"
+      },
+      {
+        "id": "comp",
+        "stem": "The universal set has {e|int} elements and \\(n(A)={a|int}\\). Find \\(n(A^\\prime)\\)."
+      },
+      {
+        "id": "outside",
+        "stem": "\\(n(\\mathscr{E})={e|int}\\) and \\(A\\) has {a|int} elements. How many elements are not in \\(A\\)?"
+      }
+    ],
+    "tags": {
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.4"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 2,
+      "difficulty": "easy",
+      "type": "generator",
+      "has_markscheme": true,
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-9-4.json",
+        "locator": "IGCSE-9.4-QC2-gen"
+      }
+    }
+  },
+  {
+    "id": "IGCSE-9.4-QC3-gen",
+    "section": "IGCSE-9.4",
+    "kind": "generated",
+    "title": "Number of elements in an intersection",
+    "marks": 2,
+    "source": "Theory IGCSE-9.4 Quick check 3",
+    "params": [
+      {
+        "name": "a",
+        "min": 8,
+        "max": 24,
+        "step": 1
+      },
+      {
+        "name": "b",
+        "min": 6,
+        "max": 20,
+        "step": 1
+      },
+      {
+        "name": "u",
+        "min": 12,
+        "max": 30,
+        "step": 1
+      }
+    ],
+    "derived": {
+      "A": "a+b-u"
+    },
+    "constraints": [
+      "u<a+b",
+      "u>a",
+      "u>b",
+      "a+b-u>=1",
+      "a!=b"
+    ],
+    "original": {
+      "a": 15,
+      "b": 9,
+      "u": 20
+    },
+    "stem": "\\(n(A)={a|int}\\), \\(n(B)={b|int}\\) and \\(n(A\\cup B)={u|int}\\). Find \\(n(A\\cap B)\\).",
+    "answer": {
+      "expression": "a+b-u",
+      "format": "{A|int}",
+      "accept_as": "integer"
+    },
+    "steps": [
+      {
+        "name": "M",
+        "text_tex": "\\(n(A\\cup B)=n(A)+n(B)-n(A\\cap B)\\), so \\({u|int}={a|int}+{b|int}-n(A\\cap B)\\)",
+        "result": "a+b-u",
+        "format": "int",
+        "mark": "M1",
+        "note": "Rearrange the addition rule."
+      },
+      {
+        "name": "A",
+        "text_tex": "\\(n(A\\cap B)={A|int}\\)",
+        "result": "a+b-u",
+        "format": "int",
+        "mark": "A1",
+        "note": "Intersection = n(A)+n(B)-n(A union B)."
+      }
+    ],
+    "contexts": [
+      {
+        "id": "default",
+        "note": "Includes the original: 15+9-20=4"
+      },
+      {
+        "id": "inter",
+        "stem": "Given \\(n(A)={a|int}\\), \\(n(B)={b|int}\\) and \\(n(A\\cup B)={u|int}\\), work out \\(n(A\\cap B)\\)."
+      },
+      {
+        "id": "overlap",
+        "stem": "Set \\(A\\) has {a|int} elements, set \\(B\\) has {b|int} elements and their union has {u|int} elements. Find the number of elements in both sets."
+      }
+    ],
+    "tags": {
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.4"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 2,
+      "difficulty": "medium",
+      "type": "generator",
+      "has_markscheme": true,
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-9-4.json",
+        "locator": "IGCSE-9.4-QC3-gen"
+      }
+    }
+  },
+  {
+    "id": "IGCSE-9.4-PP-0580-22-FM24-Q16",
+    "section": "IGCSE-9.4",
+    "kind": "pastpaper",
+    "title": "Complete a Venn diagram for two sets",
+    "marks": 2,
+    "source": {
+      "paper": "0580/22/F/M/24 Q16",
+      "qp_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_m24_qp_22.pdf",
+      "ms_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_m24_ms_22.pdf",
+      "note": "Stem verbatim from the official QP (diagram redrawn to fit narrow screens); marks from the official MS. Question number checked against the QP."
+    },
+    "stem": "<p>\\(x\\) is an integer.</p><p>\\(\\mathscr{E}=\\{x: 1\\leqslant x\\leqslant 10\\}\\)</p><p>\\(P=\\{x: x\\text{ is an even number}\\}\\)</p><p>\\(Q=\\{x: x\\text{ is a multiple of 5}\\}\\)</p><figure><svg viewBox=\"0 0 320 200\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-labelledby=\"pp-venn-16-t pp-venn-16-d\" style=\"width:100%;max-width:320px;height:auto\"><title id=\"pp-venn-16-t\">Blank Venn diagram of sets P and Q</title><desc id=\"pp-venn-16-d\">A rectangle representing the universal set, with two overlapping circles labelled P and Q and no elements written in yet.</desc><rect x=\"20\" y=\"16\" width=\"280\" height=\"168\" fill=\"none\" stroke=\"#1a1a1a\" stroke-width=\"1.4\"/><circle cx=\"125\" cy=\"108\" r=\"60\" fill=\"none\" stroke=\"#1a1a1a\" stroke-width=\"1.4\"/><circle cx=\"195\" cy=\"108\" r=\"60\" fill=\"none\" stroke=\"#1a1a1a\" stroke-width=\"1.4\"/><text x=\"28\" y=\"36\" font-size=\"16\" font-family=\"serif\">ℰ</text><text x=\"78\" y=\"72\" font-size=\"16\" font-family=\"serif\" font-style=\"italic\">P</text><text x=\"228\" y=\"72\" font-size=\"16\" font-family=\"serif\" font-style=\"italic\">Q</text></svg></figure><p>Complete the Venn diagram. [2]</p>",
+    "tags": {
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-9.4"
+      ],
+      "topic": "Sequences, surds and sets",
+      "chapter": "IGCSE-9",
+      "marks": 2,
+      "difficulty": "easy",
+      "type": "pp",
+      "has_markscheme": true,
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-9-4.json",
+        "locator": "IGCSE-9.4-PP-0580-22-FM24-Q16"
+      }
+    },
+    "marking": "manual",
+    "steps": [
+      {
+        "name": "s1",
+        "text_tex": "\\(P\\) only: \\(2, 4, 6, 8\\); \\(P\\cap Q\\): \\(10\\); \\(Q\\) only: \\(5\\); outside: \\(1, 3, 7, 9\\).<figure><svg viewBox=\"0 0 320 200\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-labelledby=\"pp-venn-16-ans-t pp-venn-16-ans-d\" style=\"width:100%;max-width:320px;height:auto\"><title id=\"pp-venn-16-ans-t\">Completed Venn diagram of sets P and Q</title><desc id=\"pp-venn-16-ans-d\">P only contains 2, 4, 6 and 8. The overlap contains 10. Q only contains 5. Outside both circles: 1, 3, 7 and 9.</desc><rect x=\"20\" y=\"16\" width=\"280\" height=\"168\" fill=\"none\" stroke=\"#1a1a1a\" stroke-width=\"1.4\"/><circle cx=\"125\" cy=\"108\" r=\"60\" fill=\"none\" stroke=\"#1a1a1a\" stroke-width=\"1.4\"/><circle cx=\"195\" cy=\"108\" r=\"60\" fill=\"none\" stroke=\"#1a1a1a\" stroke-width=\"1.4\"/><text x=\"28\" y=\"36\" font-size=\"16\" font-family=\"serif\">ℰ</text><text x=\"78\" y=\"62\" font-size=\"16\" font-family=\"serif\" font-style=\"italic\">P</text><text x=\"228\" y=\"62\" font-size=\"16\" font-family=\"serif\" font-style=\"italic\">Q</text><text x=\"70\" y=\"112\" font-size=\"13\" font-family=\"serif\">2, 4</text><text x=\"78\" y=\"128\" font-size=\"13\" font-family=\"serif\">6, 8</text><text x=\"148\" y=\"112\" font-size=\"13\" font-family=\"serif\">10</text><text x=\"222\" y=\"112\" font-size=\"13\" font-family=\"serif\">5</text><text x=\"36\" y=\"168\" font-size=\"13\" font-family=\"serif\">1, 3, 7, 9</text></svg></figure>",
+        "result": "None",
+        "format": "raw",
+        "mark": "B2",
+        "note": "Official MS: 2 marks. B1 for two sections correct out of four."
+      }
+    ]
+  }
+]

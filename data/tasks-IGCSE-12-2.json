@@ -1,0 +1,260 @@
+[
+    {
+        "id": "IGCSE-12.2-QC1-gen",
+        "section": "IGCSE-12.2",
+        "kind": "generated",
+        "title": "Range of five numbers",
+        "marks": 2,
+        "source": "Theory IGCSE-12.2 Quick check 1",
+        "params": [
+            {
+                "name": "j",
+                "min": 0,
+                "max": 6,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "A": "[8,11,9,6,12,7,10][j]",
+            "N1": "[12,20,14,9,18,11,6][j]",
+            "N2": "[7,9,5,4,7,4,15][j]",
+            "N3": "[15,16,13,10,19,10,8][j]",
+            "N4": "[9,12,8,7,8,8,16][j]",
+            "N5": "[8,10,10,5,15,6,9][j]"
+        },
+        "constraints": [],
+        "original": {
+            "j": 0
+        },
+        "stem": "Find the range of {N1|int}, {N2|int}, {N3|int}, {N4|int} and {N5|int}.",
+        "answer": {
+            "expression": "[8,11,9,6,12,7,10][j]",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "M",
+                "text_tex": "The largest value minus the smallest value",
+                "result": "N1",
+                "format": "int",
+                "mark": "M1",
+                "note": "The range is the largest value minus the smallest value."
+            },
+            {
+                "name": "A",
+                "text_tex": "The range is \\({A|int}\\)",
+                "result": "[8,11,9,6,12,7,10][j]",
+                "format": "int",
+                "mark": "A1",
+                "note": "Subtract the smallest from the largest."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: 12, 7, 15, 9 and 8, range 8"
+            },
+            {
+                "id": "spr",
+                "stem": "Work out the range of the numbers {N1|int}, {N2|int}, {N3|int}, {N4|int} and {N5|int}."
+            },
+            {
+                "id": "list",
+                "stem": "The five values {N1|int}, {N2|int}, {N3|int}, {N4|int} and {N5|int} are recorded. Find their range."
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-12.2"
+            ],
+            "topic": "Averages and measures of spread",
+            "chapter": "IGCSE-12",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-12-2.json",
+                "locator": "IGCSE-12.2-QC1-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-12.2-QC2-gen",
+        "section": "IGCSE-12.2",
+        "kind": "generated",
+        "title": "Difference of two means",
+        "marks": 2,
+        "source": "Theory IGCSE-12.2 Quick check 2",
+        "params": [
+            {
+                "name": "a",
+                "min": 8,
+                "max": 20,
+                "step": 1
+            },
+            {
+                "name": "d",
+                "min": 2,
+                "max": 8,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "B": "a-d",
+            "A": "d"
+        },
+        "constraints": [
+            "a-d>=2"
+        ],
+        "original": {
+            "a": 14,
+            "d": 3
+        },
+        "stem": "Class A has mean score {a|int}. Class B has mean score {B|int}. How much larger is the mean of class A than the mean of class B?",
+        "answer": {
+            "expression": "d",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "M",
+                "text_tex": "Subtract the two means: \\({a|int}-{B|int}\\)",
+                "result": "a",
+                "format": "int",
+                "mark": "M1",
+                "note": "The difference of the means is a comparison of typical values."
+            },
+            {
+                "name": "A",
+                "text_tex": "The mean of class A is larger by \\({A|int}\\)",
+                "result": "d",
+                "format": "int",
+                "mark": "A1",
+                "note": "Subtract the smaller mean from the larger mean."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: means 14 and 11, difference 3"
+            },
+            {
+                "id": "cmp",
+                "stem": "The mean score of class A is {a|int} and the mean score of class B is {B|int}. Find how much larger the mean of class A is."
+            },
+            {
+                "id": "diff",
+                "stem": "By how much does the mean {a|int} exceed the mean {B|int}?"
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-12.2"
+            ],
+            "topic": "Averages and measures of spread",
+            "chapter": "IGCSE-12",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-12-2.json",
+                "locator": "IGCSE-12.2-QC2-gen"
+            }
+        }
+    },
+    {
+        "id": "IGCSE-12.2-QC3-gen",
+        "section": "IGCSE-12.2",
+        "kind": "generated",
+        "title": "Difference of two ranges",
+        "marks": 2,
+        "source": "Theory IGCSE-12.2 Quick check 3",
+        "params": [
+            {
+                "name": "p",
+                "min": 5,
+                "max": 16,
+                "step": 1
+            },
+            {
+                "name": "q",
+                "min": 2,
+                "max": 10,
+                "step": 1
+            }
+        ],
+        "derived": {
+            "A": "p-q"
+        },
+        "constraints": [
+            "p>q"
+        ],
+        "original": {
+            "p": 9,
+            "q": 4
+        },
+        "stem": "The range of set P is {p|int} and the range of set Q is {q|int}. How much larger is the range of set P than the range of set Q?",
+        "answer": {
+            "expression": "p-q",
+            "format": "{A|int}",
+            "accept_as": "integer"
+        },
+        "steps": [
+            {
+                "name": "M",
+                "text_tex": "Subtract the ranges: \\({p|int}-{q|int}\\)",
+                "result": "p",
+                "format": "int",
+                "mark": "M1",
+                "note": "Compare the two measures of spread by subtracting."
+            },
+            {
+                "name": "A",
+                "text_tex": "The range of set P is larger by \\({A|int}\\)",
+                "result": "p-q",
+                "format": "int",
+                "mark": "A1",
+                "note": "Subtract the smaller range from the larger range."
+            }
+        ],
+        "contexts": [
+            {
+                "id": "default",
+                "note": "Includes the original: ranges 9 and 4, difference 5"
+            },
+            {
+                "id": "spr",
+                "stem": "Set P has range {p|int} and set Q has range {q|int}. Find how much larger the range of set P is."
+            },
+            {
+                "id": "cmp",
+                "stem": "By how much does a range of {p|int} exceed a range of {q|int}?"
+            }
+        ],
+        "tags": {
+            "course": "IGCSE",
+            "subsections": [
+                "IGCSE-12.2"
+            ],
+            "topic": "Averages and measures of spread",
+            "chapter": "IGCSE-12",
+            "marks": 2,
+            "difficulty": "easy",
+            "type": "generator",
+            "has_markscheme": true,
+            "source": {
+                "kind": "tasks",
+                "path": "data/tasks-IGCSE-12-2.json",
+                "locator": "IGCSE-12.2-QC3-gen"
+            }
+        }
+    }
+]

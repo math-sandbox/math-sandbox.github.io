@@ -1,0 +1,319 @@
+[
+  {
+    "id": "IGCSE-12.5-QC1-gen",
+    "section": "IGCSE-12.5",
+    "kind": "generated",
+    "title": "IQR of an ordered list of 11 values",
+    "marks": 2,
+    "source": "Theory IGCSE-12.5 Quick check 1",
+    "params": [
+      {
+        "name": "j",
+        "min": 0,
+        "max": 7,
+        "step": 1
+      }
+    ],
+    "derived": {
+      "A": "[6, 8, 5, 8, 9, 5, 10, 3][j]",
+      "V1": "[3, 1, 2, 4, 5, 1, 2, 1][j]",
+      "V2": "[5, 3, 3, 5, 6, 2, 4, 1][j]",
+      "V3": "[6, 7, 4, 5, 8, 3, 9, 2][j]",
+      "V4": "[6, 7, 4, 6, 8, 3, 9, 2][j]",
+      "V5": "[8, 9, 6, 8, 10, 5, 10, 3][j]",
+      "V6": "[9, 10, 8, 9, 11, 6, 11, 4][j]",
+      "V7": "[10, 11, 9, 10, 12, 7, 12, 5][j]",
+      "V8": "[11, 14, 9, 12, 14, 8, 14, 5][j]",
+      "V9": "[12, 15, 9, 13, 17, 8, 19, 5][j]",
+      "V10": "[14, 16, 11, 14, 18, 9, 20, 8][j]",
+      "V11": "[18, 20, 13, 19, 21, 12, 22, 10][j]"
+    },
+    "constraints": [],
+    "original": {
+      "j": 0
+    },
+    "stem": "The 11 values {V1|int}, {V2|int}, {V3|int}, {V4|int}, {V5|int}, {V6|int}, {V7|int}, {V8|int}, {V9|int}, {V10|int} and {V11|int} are already in order. Using the 3rd value as the lower quartile and the 9th value as the upper quartile, find the interquartile range.",
+    "answer": {
+      "expression": "[6, 8, 5, 8, 9, 5, 10, 3][j]",
+      "format": "{A|int}",
+      "accept_as": "integer"
+    },
+    "steps": [
+      {
+        "name": "M",
+        "text_tex": "LQ \\(={V3|int}\\) (3rd value) and UQ \\(={V9|int}\\) (9th value)",
+        "result": "V3",
+        "format": "int",
+        "mark": "M1",
+        "note": "For 11 ordered values, the lower quartile is the 3rd and the upper quartile is the 9th."
+      },
+      {
+        "name": "A",
+        "text_tex": "IQR \\(={A|int}\\)",
+        "result": "[6, 8, 5, 8, 9, 5, 10, 3][j]",
+        "format": "int",
+        "mark": "A1",
+        "note": "The interquartile range is the upper quartile minus the lower quartile."
+      }
+    ],
+    "contexts": [
+      {
+        "id": "default",
+        "note": "Includes the original: IQR 12 minus 6 equals 6"
+      },
+      {
+        "id": "iqr",
+        "stem": "An ordered list of 11 values is {V1|int}, {V2|int}, {V3|int}, {V4|int}, {V5|int}, {V6|int}, {V7|int}, {V8|int}, {V9|int}, {V10|int}, {V11|int}. Find the IQR, taking the 3rd and 9th values as the quartiles."
+      },
+      {
+        "id": "spr",
+        "stem": "Work out the interquartile range of the ordered list {V1|int}, {V2|int}, {V3|int}, {V4|int}, {V5|int}, {V6|int}, {V7|int}, {V8|int}, {V9|int}, {V10|int}, {V11|int}, using the 3rd and 9th values."
+      }
+    ],
+    "tags": {
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-12.5"
+      ],
+      "topic": "Averages and measures of spread",
+      "chapter": "IGCSE-12",
+      "marks": 2,
+      "difficulty": "medium",
+      "type": "generator",
+      "has_markscheme": true,
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-12-5.json",
+        "locator": "IGCSE-12.5-QC1-gen"
+      }
+    }
+  },
+  {
+    "id": "IGCSE-12.5-QC2-gen",
+    "section": "IGCSE-12.5",
+    "kind": "generated",
+    "title": "Lower quartile of an ordered list of 11 values",
+    "marks": 1,
+    "source": "Theory IGCSE-12.5 Quick check 2",
+    "params": [
+      {
+        "name": "j",
+        "min": 0,
+        "max": 7,
+        "step": 1
+      }
+    ],
+    "derived": {
+      "A": "[6, 7, 4, 5, 8, 3, 9, 2][j]",
+      "V1": "[3, 1, 2, 4, 5, 1, 2, 1][j]",
+      "V2": "[5, 3, 3, 5, 6, 2, 4, 1][j]",
+      "V3": "[6, 7, 4, 5, 8, 3, 9, 2][j]",
+      "V4": "[6, 7, 4, 6, 8, 3, 9, 2][j]",
+      "V5": "[8, 9, 6, 8, 10, 5, 10, 3][j]",
+      "V6": "[9, 10, 8, 9, 11, 6, 11, 4][j]",
+      "V7": "[10, 11, 9, 10, 12, 7, 12, 5][j]",
+      "V8": "[11, 14, 9, 12, 14, 8, 14, 5][j]",
+      "V9": "[12, 15, 9, 13, 17, 8, 19, 5][j]",
+      "V10": "[14, 16, 11, 14, 18, 9, 20, 8][j]",
+      "V11": "[18, 20, 13, 19, 21, 12, 22, 10][j]"
+    },
+    "constraints": [],
+    "original": {
+      "j": 0
+    },
+    "stem": "The 11 values {V1|int}, {V2|int}, {V3|int}, {V4|int}, {V5|int}, {V6|int}, {V7|int}, {V8|int}, {V9|int}, {V10|int} and {V11|int} are already in order. Write down the lower quartile (the 3rd value).",
+    "answer": {
+      "expression": "[6, 7, 4, 5, 8, 3, 9, 2][j]",
+      "format": "{A|int}",
+      "accept_as": "integer"
+    },
+    "steps": [
+      {
+        "name": "A",
+        "text_tex": "The lower quartile is \\({A|int}\\)",
+        "result": "[6, 7, 4, 5, 8, 3, 9, 2][j]",
+        "format": "int",
+        "mark": "B1",
+        "note": "For 11 ordered values, the lower quartile is the 3rd value."
+      }
+    ],
+    "contexts": [
+      {
+        "id": "default",
+        "note": "Includes the original: lower quartile 6"
+      },
+      {
+        "id": "lq",
+        "stem": "An ordered list of 11 values is {V1|int}, {V2|int}, {V3|int}, {V4|int}, {V5|int}, {V6|int}, {V7|int}, {V8|int}, {V9|int}, {V10|int}, {V11|int}. Write down the lower quartile, which is the 3rd value."
+      },
+      {
+        "id": "low",
+        "stem": "Find the 3rd value of the ordered list {V1|int}, {V2|int}, {V3|int}, {V4|int}, {V5|int}, {V6|int}, {V7|int}, {V8|int}, {V9|int}, {V10|int}, {V11|int}."
+      }
+    ],
+    "tags": {
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-12.5"
+      ],
+      "topic": "Averages and measures of spread",
+      "chapter": "IGCSE-12",
+      "marks": 1,
+      "difficulty": "easy",
+      "type": "generator",
+      "has_markscheme": true,
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-12-5.json",
+        "locator": "IGCSE-12.5-QC2-gen"
+      }
+    }
+  },
+  {
+    "id": "IGCSE-12.5-QC3-gen",
+    "section": "IGCSE-12.5",
+    "kind": "generated",
+    "title": "Upper quartile of an ordered list of 11 values",
+    "marks": 1,
+    "source": "Theory IGCSE-12.5 Quick check 3",
+    "params": [
+      {
+        "name": "j",
+        "min": 0,
+        "max": 7,
+        "step": 1
+      }
+    ],
+    "derived": {
+      "A": "[12, 15, 9, 13, 17, 8, 19, 5][j]",
+      "V1": "[3, 1, 2, 4, 5, 1, 2, 1][j]",
+      "V2": "[5, 3, 3, 5, 6, 2, 4, 1][j]",
+      "V3": "[6, 7, 4, 5, 8, 3, 9, 2][j]",
+      "V4": "[6, 7, 4, 6, 8, 3, 9, 2][j]",
+      "V5": "[8, 9, 6, 8, 10, 5, 10, 3][j]",
+      "V6": "[9, 10, 8, 9, 11, 6, 11, 4][j]",
+      "V7": "[10, 11, 9, 10, 12, 7, 12, 5][j]",
+      "V8": "[11, 14, 9, 12, 14, 8, 14, 5][j]",
+      "V9": "[12, 15, 9, 13, 17, 8, 19, 5][j]",
+      "V10": "[14, 16, 11, 14, 18, 9, 20, 8][j]",
+      "V11": "[18, 20, 13, 19, 21, 12, 22, 10][j]"
+    },
+    "constraints": [],
+    "original": {
+      "j": 0
+    },
+    "stem": "The 11 values {V1|int}, {V2|int}, {V3|int}, {V4|int}, {V5|int}, {V6|int}, {V7|int}, {V8|int}, {V9|int}, {V10|int} and {V11|int} are already in order. Write down the upper quartile (the 9th value).",
+    "answer": {
+      "expression": "[12, 15, 9, 13, 17, 8, 19, 5][j]",
+      "format": "{A|int}",
+      "accept_as": "integer"
+    },
+    "steps": [
+      {
+        "name": "A",
+        "text_tex": "The upper quartile is \\({A|int}\\)",
+        "result": "[12, 15, 9, 13, 17, 8, 19, 5][j]",
+        "format": "int",
+        "mark": "B1",
+        "note": "For 11 ordered values, the upper quartile is the 9th value."
+      }
+    ],
+    "contexts": [
+      {
+        "id": "default",
+        "note": "Includes the original: upper quartile 12"
+      },
+      {
+        "id": "uq",
+        "stem": "An ordered list of 11 values is {V1|int}, {V2|int}, {V3|int}, {V4|int}, {V5|int}, {V6|int}, {V7|int}, {V8|int}, {V9|int}, {V10|int}, {V11|int}. Write down the upper quartile, which is the 9th value."
+      },
+      {
+        "id": "up",
+        "stem": "Find the 9th value of the ordered list {V1|int}, {V2|int}, {V3|int}, {V4|int}, {V5|int}, {V6|int}, {V7|int}, {V8|int}, {V9|int}, {V10|int}, {V11|int}."
+      }
+    ],
+    "tags": {
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-12.5"
+      ],
+      "topic": "Averages and measures of spread",
+      "chapter": "IGCSE-12",
+      "marks": 1,
+      "difficulty": "easy",
+      "type": "generator",
+      "has_markscheme": true,
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-12-5.json",
+        "locator": "IGCSE-12.5-QC3-gen"
+      }
+    }
+  },
+  {
+    "id": "IGCSE-12.5-PP-0580-21-ON25-Q13",
+    "section": "IGCSE-12.5",
+    "kind": "pastpaper",
+    "title": "IQR from a list with an unknown value",
+    "marks": 4,
+    "source": {
+      "paper": "0580/21/O/N/25 Q13",
+      "qp_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_w25_qp_21.pdf",
+      "ms_url": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/0580_w25_ms_21.pdf",
+      "note": "Stem verbatim from the official QP; marks from the official MS. Question number checked against the QP."
+    },
+    "stem": "<p>These are Rahul’s 10 test scores.</p><p>9  8  9  10  7  \\(x\\)  9  9  \\(x\\)  7</p><p>The mean of these scores is 8.</p><p>Find the interquartile range.</p><p>You must show all your working. [4]</p>",
+    "tags": {
+      "course": "IGCSE",
+      "subsections": [
+        "IGCSE-12.5"
+      ],
+      "topic": "Averages and measures of spread",
+      "chapter": "IGCSE-12",
+      "marks": 4,
+      "difficulty": "medium",
+      "type": "pp",
+      "has_markscheme": true,
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-IGCSE-12-5.json",
+        "locator": "IGCSE-12.5-PP-0580-21-ON25-Q13"
+      }
+    },
+    "marking": "manual",
+    "steps": [
+      {
+        "name": "s1",
+        "text_tex": "\\(\\dfrac{68+2x}{10}=8\\)",
+        "result": "None",
+        "format": "raw",
+        "mark": "M1",
+        "note": "Official MS: M1 for (68 + 2x)/10 = 8 or better."
+      },
+      {
+        "name": "s2",
+        "text_tex": "\\(x=6\\)",
+        "result": "None",
+        "format": "raw",
+        "mark": "A1",
+        "note": "Official MS: x = 6, A1."
+      },
+      {
+        "name": "s3",
+        "text_tex": "Lower quartile \\(=6.5\\) or \\(6.75\\) or \\(7\\), or upper quartile \\(=9\\)",
+        "result": "None",
+        "format": "raw",
+        "mark": "B1",
+        "note": "Official MS: B1 for lower quartile = 6.5 or 6.75 or 7, or upper quartile = 9."
+      },
+      {
+        "name": "s4",
+        "text_tex": "\\(2\\) or \\(2.25\\) or \\(2.5\\)",
+        "result": "None",
+        "format": "raw",
+        "mark": "A1",
+        "note": "Official MS: 2 or 2.25 or 2.5 nfww, 4 marks."
+      }
+    ]
+  }
+]
