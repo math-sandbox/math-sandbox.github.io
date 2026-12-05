@@ -677,6 +677,7 @@ function Plot(canvas, drawFn, opts) {
     c.clearRect(0, 0, w, h);
     c.fillStyle = COL.bg;
     c.fillRect(0, 0, w, h);
+    if (!self.opts.bare) {
     var x0 = self.x(0), x1 = self.x(w), yTop = self.y(0), yBot = self.y(h);
     var tx = niceStep(90 / v.sx), ty = niceStep(60 / v.sy);
     var dx = Math.max(0, -Math.floor(Math.log10(tx) + 1e-9)), dy = Math.max(0, -Math.floor(Math.log10(ty) + 1e-9));
@@ -724,6 +725,7 @@ function Plot(canvas, drawFn, opts) {
     if (ay >= 0 && ay <= h) self.halo("x", w - 16, clamp(ay - 8, 14, h - 4));
     if (ax >= 0 && ax <= w) self.halo("y", clamp(ax + 8, 2, w - 14), 16);
     c.font = "13px " + FONT;
+    }
     c.save();
     c.beginPath();
     c.rect(0, 0, w, h);
@@ -824,7 +826,7 @@ function Plot(canvas, drawFn, opts) {
     cv.addEventListener("pointermove", function (e) {
       var p = pos(e);
       if (!s.pointers[e.pointerId]) {
-        if (s.opts.hit) cv.style.cursor = s.opts.hit(p[0], p[1]) ? "ew-resize" : "";
+        if (s.opts.hit) cv.style.cursor = s.opts.hit(p[0], p[1]) ? (s.opts.cursor || "ew-resize") : "";
         return;
       }
       s.pointers[e.pointerId] = p;

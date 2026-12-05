@@ -74,10 +74,16 @@
 .ms-ch6-note{margin-top:8px}
 .ms-deriv-qs{grid-column:1/-1;min-width:0}
 .ms-deriv-sum{cursor:pointer;min-height:44px;padding:10px 4px;font-weight:650}
+.ms-circle-qs{grid-column:1/-1;min-width:0}
+.ms-circle-sum{cursor:pointer;min-height:44px;padding:10px 4px;font-weight:650}
+[data-widget="circle-theorems"] select{min-width:0;width:100%}
+[data-widget="circle-theorems"] .ms-ch6-cv{height:250px}
 @media (max-width:767px){
   [data-widget="derivative-explorer"] .ms-ch6-cv{height:180px}
+  [data-widget="circle-theorems"] .ms-ch6-cv{height:220px}
 }
 @media (min-width:768px){
   .ms-ch6{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(240px,.95fr);align-items:start}
   .ms-ch6-cv{height:min(480px,64vh)}
+  [data-widget="circle-theorems"] .ms-ch6-cv{height:340px}
 }
