@@ -429,7 +429,7 @@ var A_TWO_PRESETS = [
     aTable();
     aUpdate();
   }
-  plot = new Plot(sh.canvas, aDraw, {
+  plot = Plot(sh.canvas, aDraw, {
     hit: aHit,
     focus: function () { host.focus({ preventScroll: true }); },
     avoid: function () { return [plot.X(A.a), plot.X(A.b)]; }
@@ -732,7 +732,7 @@ function mountB(host) {
     if (bStatus().status === "converged" && Bs.alpha !== null) p.dot(Bs.alpha, Bs.alpha, 7, COL.red, "#fff", true);
     if (isFinite(xs[n - 1])) p.dot(xs[n - 1], xs[n - 1], 5.5, COL.red);
   }
-  plot = new Plot(canvas, bDraw, { square: true, focus: function () { host.focus({ preventScroll: true }); } });
+  plot = Plot(canvas, bDraw, { square: true, focus: function () { host.focus({ preventScroll: true }); } });
   $("bPreset").addEventListener("change", function () { bSetPreset(+this.value); });
   $("bFx").addEventListener("input", function () { var last = B_PRESETS.length - 1; $("bPreset").value = String(last); Bs.preset = last; bReset(); });
   $("bX1").addEventListener("input", function () {
@@ -962,7 +962,7 @@ function mountC(host) {
     });
     if (isFinite(r.val)) p.dot(r.val, 0, 4.2, COL.red);
   }
-  plot = new Plot(canvas, cDraw, { focus: function () { host.focus({ preventScroll: true }); } });
+  plot = Plot(canvas, cDraw, { focus: function () { host.focus({ preventScroll: true }); } });
   $("cPreset").addEventListener("change", function () { Cs.needView = false; cSetPresetByIndex(+this.value); });
   $("cFx").addEventListener("input", function () {
     var last = C_PRESETS.length - 1;
@@ -1004,10 +1004,9 @@ function mountC(host) {
   host.setAttribute("data-ready", "1");
 }
 function register() {
-  if (!root.msGraph) { setTimeout(register, 30); return; }
+  if (!root.msGraph || !root.msWidget || !root.msWidget.kinds) return;
   useCore();
   var W = root.msWidget;
-  if (!W || !W.kinds) { setTimeout(register, 30); return; }
   if (W.kinds.__ch6) { if (W.scan) W.scan(root.document); return; }
   W.kinds.__ch6 = true;
   function kind(name, mount) {

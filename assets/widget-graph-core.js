@@ -266,6 +266,48 @@ function deriv(F, x) {
   var h = 1e-6 * Math.max(1, Math.abs(x));
   return (F(x + h) - F(x - h)) / (2 * h);
 }
+function tangentAt(f, x) {
+  var y = f(x), m = deriv(f, x);
+  return { x: x, y: y, m: m, c: isFinite(y) && isFinite(m) ? y - m * x : NaN };
+}
+function touchZeros(g, lo, hi) {
+  var N = 900, h = (hi - lo) / N, out = [], a = g(lo), b = g(Math.min(hi, lo + h));
+  for (var i = 2; i <= N; i++) {
+    var x = i === N ? hi : lo + i * h, c = g(x), xm = lo + (i - 1) * h;
+    if (isFinite(a) && isFinite(b) && isFinite(c) && Math.abs(b) <= Math.abs(a) && Math.abs(b) <= Math.abs(c) && Math.abs(b) < 0.25) {
+      var L = xm - h, R = xm + h;
+      for (var k = 0; k < 36; k++) {
+        var m1 = L + (R - L) / 3, m2 = R - (R - L) / 3;
+        if (Math.abs(g(m1)) < Math.abs(g(m2))) R = m2; else L = m1;
+      }
+      var r = 0.5 * (L + R), gr = g(r);
+      if (isFinite(r) && r >= lo && r <= hi && isFinite(gr) && Math.abs(gr) < 1e-4) out.push(r);
+    }
+    a = b; b = c;
+  }
+  return out;
+}
+function stationaryPoints(f, lo, hi) {
+  if (typeof f !== "function" || !(hi > lo)) return [];
+  var fp = function (x) { return deriv(f, x); };
+  var xs = intersections(fp, lo, hi).xs.concat(touchZeros(fp, lo, hi));
+  xs.sort(function (p, q) { return p - q; });
+  var span = hi - lo, out = [];
+  xs.forEach(function (x) {
+    var y = f(x), d1 = fp(x);
+    if (!isFinite(y) || Math.abs(y) > 1e6 || !isFinite(d1) || Math.abs(d1) > 5e-3) return;
+    var step = Math.max(1e-3, Math.min(0.05, span * 0.02));
+    var left = fp(x - step), right = fp(x + step), d2 = deriv(fp, x);
+    if (!isFinite(f(x - step)) || !isFinite(f(x + step))) return;
+    var kind = "inflection";
+    if (isFinite(d2) && Math.abs(d2) > 1e-3) kind = d2 > 0 ? "min" : "max";
+    else if (isFinite(left) && isFinite(right) && left > 1e-4 && right < -1e-4) kind = "max";
+    else if (isFinite(left) && isFinite(right) && left < -1e-4 && right > 1e-4) kind = "min";
+    if (out.length && Math.abs(out[out.length - 1].x - x) < step) return;
+    out.push({ x: x, y: y, d2: d2, kind: kind });
+  });
+  return out;
+}
 
 function isVal(y) { return typeof y === 'number' && isFinite(y) && Math.abs(y) < 1e12; }
 
@@ -526,306 +568,307 @@ function niceStep(t) {
   return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p;
 }
 function Plot(canvas, drawFn, opts) {
-  this.cv = canvas;
-  this.ctx = canvas.getContext("2d");
-  this.drawFn = drawFn;
-  this.opts = opts || {};
-  this.w = 0;
-  this.h = 0;
-  this.dpr = 1;
-  this.view = { cx: 0, cy: 0, sx: 60, sy: 60 };
-  this.range = null;
-  this.pending = null;
-  this.anim = null;
-  this.queued = false;
-  this.pointers = {};
-  this.drag = null;
-  this.handle = null;
-  this._bind();
-  var self = this;
-  if (window.ResizeObserver) new ResizeObserver(function () { self.resize(); }).observe(canvas.parentNode);
-  window.addEventListener("resize", function () { self.resize(); });
-  this.resize();
-}
-Plot.prototype.X = function (x) { return this.w / 2 + (x - this.view.cx) * this.view.sx; };
-Plot.prototype.Y = function (y) { return this.h / 2 - (y - this.view.cy) * this.view.sy; };
-Plot.prototype.x = function (px) { return this.view.cx + (px - this.w / 2) / this.view.sx; };
-Plot.prototype.y = function (py) { return this.view.cy - (py - this.h / 2) / this.view.sy; };
-Plot.prototype.resize = function () {
-  var r = this.cv.parentNode.getBoundingClientRect(), w = Math.round(r.width), h = Math.round(r.height);
-  if (w < 2 || h < 2) return;
-  var dpr = window.devicePixelRatio || 1;
-  if (w === this.w && h === this.h && dpr === this.dpr) return;
-  this.w = w;
-  this.h = h;
-  this.dpr = dpr;
-  this.cv.width = Math.round(w * dpr);
-  this.cv.height = Math.round(h * dpr);
-  if (this.pending) {
-    var p = this.pending;
-    this.pending = null;
-    this.setRange(p[0], p[1], p[2], p[3], true);
-  }
-  this.requestRender();
-};
-Plot.prototype.viewFor = function (x0, x1, y0, y1) {
-  if (!(x1 > x0) || !(y1 > y0)) return this.view;
-  if (this.opts.square) {
-    var s = Math.min(this.w / (x1 - x0), this.h / (y1 - y0));
-    return { cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, sx: s, sy: s };
-  }
-  return { cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, sx: this.w / (x1 - x0), sy: this.h / (y1 - y0) };
-};
-Plot.prototype.setRange = function (x0, x1, y0, y1, noStore) {
-  if (!noStore) this.range = [x0, x1, y0, y1];
-  if (this.w < 2) { this.pending = [x0, x1, y0, y1]; return; }
-  this.anim = null;
-  this.view = this.viewFor(x0, x1, y0, y1);
-  this.requestRender();
-};
-Plot.prototype.resetView = function () { if (this.range) this.animateTo(this.viewFor.apply(this, this.range), 450); };
-Plot.prototype.animateTo = function (v, ms) {
-  if (this.w < 2) return;
-  if (reduced()) { this.anim = null; this.view = v; this.requestRender(); return; }
-  var a = this.view, t0 = performance.now(), self = this;
-  this.anim = { from: { cx: a.cx, cy: a.cy, sx: a.sx, sy: a.sy }, to: v, t0: t0, ms: ms || 600 };
-  (function tick(now) {
-    var an = self.anim;
-    if (!an || an.to !== v) return;
-    var u = clamp((now - an.t0) / an.ms, 0, 1), e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
-    self.view = {
-      cx: an.from.cx + (v.cx - an.from.cx) * e,
-      cy: an.from.cy + (v.cy - an.from.cy) * e,
-      sx: Math.exp(Math.log(an.from.sx) + (Math.log(v.sx) - Math.log(an.from.sx)) * e),
-      sy: Math.exp(Math.log(an.from.sy) + (Math.log(v.sy) - Math.log(an.from.sy)) * e)
-    };
-    self.render();
-    if (u < 1) requestAnimationFrame(tick);
-    else self.anim = null;
-  })(t0);
-};
-Plot.prototype.zoomAt = function (px, py, f, mode) {
-  this.anim = null;
-  var v = this.view, x = this.x(px), y = this.y(py);
-  var fx = mode === "y" ? 1 : f, fy = mode === "x" ? 1 : f;
-  v.sx = clamp(v.sx * fx, 1e-3, 1e10);
-  v.sy = clamp(v.sy * fy, 1e-3, 1e10);
-  v.cx = x - (px - this.w / 2) / v.sx;
-  v.cy = y + (py - this.h / 2) / v.sy;
-  this.requestRender();
-};
-Plot.prototype.zoomCentre = function (f) { this.zoomAt(this.w / 2, this.h / 2, f); };
-Plot.prototype.requestRender = function () {
-  if (this.queued) return;
-  this.queued = true;
-  var s = this;
-  requestAnimationFrame(function () { s.queued = false; s.render(); });
-};
-Plot.prototype._pinch = function () {
-  var ids = Object.keys(this.pointers), a = this.pointers[ids[0]], b = this.pointers[ids[1]];
-  return { d: Math.max(10, Math.hypot(a[0] - b[0], a[1] - b[1])), c: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] };
-};
-Plot.prototype._bind = function () {
-  var s = this, cv = this.cv;
-  function pos(e) { var r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
-  cv.addEventListener("pointerdown", function (e) {
-    if (s.opts.focus) s.opts.focus();
-    var p = pos(e);
-    try { cv.setPointerCapture(e.pointerId); } catch (err) {}
-    s.pointers[e.pointerId] = p;
-    var ids = Object.keys(s.pointers);
-    if (ids.length === 1) {
-      var hd = s.opts.hit ? s.opts.hit(p[0], p[1]) : null;
-      if (hd) s.handle = hd;
-      else { s.drag = { p: p }; cv.classList.add("dragging"); s.anim = null; }
-    } else if (ids.length === 2) {
-      s.handle = null;
-      s.drag = null;
-      s.pinch = s._pinch();
+  var self = {
+    cv: canvas,
+    ctx: canvas.getContext("2d"),
+    drawFn: drawFn,
+    opts: opts || {},
+    w: 0,
+    h: 0,
+    dpr: 1,
+    view: { cx: 0, cy: 0, sx: 60, sy: 60 },
+    range: null,
+    pending: null,
+    anim: null,
+    queued: false,
+    pointers: {},
+    drag: null,
+    handle: null
+  };
+  self.X = function (x) { return self.w / 2 + (x - self.view.cx) * self.view.sx; };
+  self.Y = function (y) { return self.h / 2 - (y - self.view.cy) * self.view.sy; };
+  self.x = function (px) { return self.view.cx + (px - self.w / 2) / self.view.sx; };
+  self.y = function (py) { return self.view.cy - (py - self.h / 2) / self.view.sy; };
+  self.resize = function () {
+    var r = self.cv.parentNode.getBoundingClientRect(), w = Math.round(r.width), h = Math.round(r.height);
+    if (w < 2 || h < 2) return;
+    var dpr = window.devicePixelRatio || 1;
+    if (w === self.w && h === self.h && dpr === self.dpr) return;
+    self.w = w;
+    self.h = h;
+    self.dpr = dpr;
+    self.cv.width = Math.round(w * dpr);
+    self.cv.height = Math.round(h * dpr);
+    if (self.pending) {
+      var p = self.pending;
+      self.pending = null;
+      self.setRange(p[0], p[1], p[2], p[3], true);
     }
-  });
-  cv.addEventListener("pointermove", function (e) {
-    var p = pos(e);
-    if (!s.pointers[e.pointerId]) {
-      if (s.opts.hit) cv.style.cursor = s.opts.hit(p[0], p[1]) ? "ew-resize" : "";
-      return;
+    self.requestRender();
+  };
+  self.viewFor = function (x0, x1, y0, y1) {
+    if (!(x1 > x0) || !(y1 > y0)) return self.view;
+    if (self.opts.square) {
+      var s = Math.min(self.w / (x1 - x0), self.h / (y1 - y0));
+      return { cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, sx: s, sy: s };
     }
-    s.pointers[e.pointerId] = p;
-    var ids = Object.keys(s.pointers);
-    if (ids.length >= 2 && s.pinch) {
-      var st = s._pinch();
-      s.zoomAt(st.c[0], st.c[1], st.d / s.pinch.d);
-      var v = s.view;
-      v.cx -= (st.c[0] - s.pinch.c[0]) / v.sx;
-      v.cy += (st.c[1] - s.pinch.c[1]) / v.sy;
-      s.pinch = st;
-      s.requestRender();
-    } else if (s.handle) s.handle.move(s.x(p[0]), s.y(p[1]));
-    else if (s.drag) {
-      var v2 = s.view;
-      v2.cx -= (p[0] - s.drag.p[0]) / v2.sx;
-      v2.cy += (p[1] - s.drag.p[1]) / v2.sy;
-      s.drag.p = p;
-      s.requestRender();
-    }
-  });
-  function up(e) {
-    delete s.pointers[e.pointerId];
-    var ids = Object.keys(s.pointers);
-    if (ids.length < 2) s.pinch = null;
-    if (ids.length === 0) { s.drag = null; s.handle = null; cv.classList.remove("dragging"); }
-    else if (ids.length === 1) s.drag = { p: s.pointers[ids[0]] };
-  }
-  cv.addEventListener("pointerup", up);
-  cv.addEventListener("pointercancel", up);
-  cv.addEventListener("wheel", function (e) {
-    e.preventDefault();
-    var p = pos(e), k = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 100 : 1;
-    var dy = (e.deltaY || e.deltaX) * k;
-    s.zoomAt(p[0], p[1], Math.exp(-dy * (e.ctrlKey ? 0.01 : 0.0016)), e.shiftKey ? "x" : e.altKey ? "y" : null);
-  }, { passive: false });
-  cv.addEventListener("dblclick", function (e) { var p = pos(e); s.zoomAt(p[0], p[1], 2); });
-};
-Plot.prototype.halo = function (text, x, y) {
-  var c = this.ctx;
-  c.lineWidth = 4;
-  c.strokeStyle = "rgba(255,255,255,.92)";
-  c.lineJoin = "round";
-  c.strokeText(text, x, y);
-  c.fillText(text, x, y);
-};
-Plot.prototype.render = function () {
-  if (this.w < 2) return;
-  var c = this.ctx, w = this.w, h = this.h, v = this.view;
-  c.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
-  c.clearRect(0, 0, w, h);
-  c.fillStyle = COL.bg;
-  c.fillRect(0, 0, w, h);
-  var x0 = this.x(0), x1 = this.x(w), yTop = this.y(0), yBot = this.y(h);
-  var tx = niceStep(90 / v.sx), ty = niceStep(60 / v.sy);
-  var dx = Math.max(0, -Math.floor(Math.log10(tx) + 1e-9)), dy = Math.max(0, -Math.floor(Math.log10(ty) + 1e-9));
-  c.font = "13px " + FONT;
-  var k, X, Y;
-  c.lineWidth = 1;
-  c.strokeStyle = COL.grid;
-  c.beginPath();
-  for (k = Math.ceil(x0 / tx); k * tx <= x1; k++) { X = Math.round(this.X(k * tx)) + 0.5; c.moveTo(X, 0); c.lineTo(X, h); }
-  for (k = Math.ceil(yBot / ty); k * ty <= yTop; k++) { Y = Math.round(this.Y(k * ty)) + 0.5; c.moveTo(0, Y); c.lineTo(w, Y); }
-  c.stroke();
-  var ax = this.X(0), ay = this.Y(0);
-  c.strokeStyle = COL.axis;
-  c.lineWidth = 1.6;
-  c.beginPath();
-  if (ay >= 0 && ay <= h) { c.moveTo(0, ay); c.lineTo(w, ay); }
-  if (ax >= 0 && ax <= w) { c.moveTo(ax, 0); c.lineTo(ax, h); }
-  c.stroke();
-  c.fillStyle = COL.muted;
-  c.textAlign = "center";
-  c.textBaseline = "top";
-  var ly = clamp(ay + 5, 2, h - 18);
-  for (k = Math.ceil(x0 / tx); k * tx <= x1; k++) {
-    var xv = k * tx;
-    if (Math.abs(xv) < tx * 1e-9 && ax >= 0 && ax <= w && ay >= 0 && ay <= h) continue;
-    X = this.X(xv);
-    if (X < 14 || X > w - 14) continue;
-    if (this.opts.avoid && this.opts.avoid().some(function (q) { return Math.abs(q - X) < 22; })) continue;
-    this.halo(fmt(xv, dx), X, ly);
-  }
-  c.textAlign = "right";
-  c.textBaseline = "middle";
-  var lx = clamp(ax - 6, 46, w - 4);
-  for (k = Math.ceil(yBot / ty); k * ty <= yTop; k++) {
-    var yv = k * ty;
-    if (Math.abs(yv) < ty * 1e-9) continue;
-    Y = this.Y(yv);
-    if (Y < 10 || Y > h - 10) continue;
-    this.halo(fmt(yv, dy), lx, Y);
-  }
-  c.textAlign = "left";
-  c.textBaseline = "alphabetic";
-  c.fillStyle = COL.ink;
-  c.font = "italic 14px " + FONT;
-  if (ay >= 0 && ay <= h) this.halo("x", w - 16, clamp(ay - 8, 14, h - 4));
-  if (ax >= 0 && ax <= w) this.halo("y", clamp(ax + 8, 2, w - 14), 16);
-  c.font = "13px " + FONT;
-  c.save();
-  c.beginPath();
-  c.rect(0, 0, w, h);
-  c.clip();
-  this.drawFn(c, this);
-  c.restore();
-};
-Plot.prototype.curve = function (f, color, lw, dash) {
-  var c = this.ctx, w = this.w, h = this.h, pen = false, prevPy = 0, prevY = 0;
-  c.save();
-  c.strokeStyle = color;
-  c.lineWidth = lw;
-  c.lineJoin = "round";
-  c.setLineDash(dash || []);
-  c.beginPath();
-  var LIM = 1e5;
-  for (var px = -1; px <= w + 1; px += 1) {
-    var y = f(this.x(px));
-    if (!isFinite(y)) { pen = false; continue; }
-    var py = clamp(this.Y(y), -LIM, LIM);
-    if (pen && Math.abs(py - prevPy) > 3 * h && ((y > 0) !== (prevY > 0))) pen = false;
-    if (!pen) c.moveTo(px, py);
-    else c.lineTo(px, py);
-    pen = true;
-    prevPy = py;
-    prevY = y;
-  }
-  c.stroke();
-  c.restore();
-};
-Plot.prototype.dot = function (x, y, r, fill, stroke, hollow) {
-  var c = this.ctx, X = this.X(x), Y = this.Y(y), off = Y < 8 || Y > this.h - 8;
-  Y = clamp(Y, 8, this.h - 8);
-  c.beginPath();
-  c.arc(X, Y, r, 0, 6.2832);
-  if (hollow || off) { c.fillStyle = "#fff"; c.fill(); c.lineWidth = 2.4; c.strokeStyle = fill; c.stroke(); }
-  else { c.fillStyle = fill; c.fill(); c.lineWidth = 1.5; c.strokeStyle = stroke || "#fff"; c.stroke(); }
-};
-Plot.prototype.vline = function (x, y0, y1, color, dash, lw) {
-  var c = this.ctx;
-  c.save();
-  c.strokeStyle = color;
-  c.lineWidth = lw || 1.5;
-  c.setLineDash(dash || []);
-  c.beginPath();
-  c.moveTo(this.X(x), clamp(this.Y(y0), -1e5, 1e5));
-  c.lineTo(this.X(x), clamp(this.Y(y1), -1e5, 1e5));
-  c.stroke();
-  c.restore();
-};
-Plot.prototype.text = function (t, x, y, color, align, size, italic) {
-  var c = this.ctx;
-  c.save();
-  c.fillStyle = color || COL.ink;
-  c.textAlign = align || "left";
-  c.textBaseline = "alphabetic";
-  c.font = (italic ? "italic " : "") + (size || 14) + "px " + FONT;
-  this.halo(t, x, y);
-  c.restore();
-};
-Plot.prototype.legend = function (items) {
-  var c = this.ctx, y = 18, self = this;
-  items.forEach(function (it) {
-    c.save();
-    c.strokeStyle = it.color;
-    c.lineWidth = 2.5;
-    c.setLineDash(it.dash || []);
+    return { cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, sx: self.w / (x1 - x0), sy: self.h / (y1 - y0) };
+  };
+  self.setRange = function (x0, x1, y0, y1, noStore) {
+    if (!noStore) self.range = [x0, x1, y0, y1];
+    if (self.w < 2) { self.pending = [x0, x1, y0, y1]; return; }
+    self.anim = null;
+    self.view = self.viewFor(x0, x1, y0, y1);
+    self.requestRender();
+  };
+  self.resetView = function () { if (self.range) self.animateTo(self.viewFor.apply(self, self.range), 450); };
+  self.animateTo = function (v, ms) {
+    if (self.w < 2) return;
+    if (reduced()) { self.anim = null; self.view = v; self.requestRender(); return; }
+    var a = self.view, t0 = performance.now();
+    self.anim = { from: { cx: a.cx, cy: a.cy, sx: a.sx, sy: a.sy }, to: v, t0: t0, ms: ms || 600 };
+    (function tick(now) {
+      var an = self.anim;
+      if (!an || an.to !== v) return;
+      var u = clamp((now - an.t0) / an.ms, 0, 1), e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+      self.view = {
+        cx: an.from.cx + (v.cx - an.from.cx) * e,
+        cy: an.from.cy + (v.cy - an.from.cy) * e,
+        sx: Math.exp(Math.log(an.from.sx) + (Math.log(v.sx) - Math.log(an.from.sx)) * e),
+        sy: Math.exp(Math.log(an.from.sy) + (Math.log(v.sy) - Math.log(an.from.sy)) * e)
+      };
+      self.render();
+      if (u < 1) requestAnimationFrame(tick);
+      else self.anim = null;
+    })(t0);
+  };
+  self.zoomAt = function (px, py, f, mode) {
+    self.anim = null;
+    var v = self.view, x = self.x(px), y = self.y(py);
+    var fx = mode === "y" ? 1 : f, fy = mode === "x" ? 1 : f;
+    v.sx = clamp(v.sx * fx, 1e-3, 1e10);
+    v.sy = clamp(v.sy * fy, 1e-3, 1e10);
+    v.cx = x - (px - self.w / 2) / v.sx;
+    v.cy = y + (py - self.h / 2) / v.sy;
+    self.requestRender();
+  };
+  self.zoomCentre = function (f) { self.zoomAt(self.w / 2, self.h / 2, f); };
+  self.requestRender = function () {
+    if (self.queued) return;
+    self.queued = true;
+    requestAnimationFrame(function () { self.queued = false; self.render(); });
+  };
+  self._pinch = function () {
+    var ids = Object.keys(self.pointers), a = self.pointers[ids[0]], b = self.pointers[ids[1]];
+    return { d: Math.max(10, Math.hypot(a[0] - b[0], a[1] - b[1])), c: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] };
+  };
+  self.halo = function (text, x, y) {
+    var c = self.ctx;
+    c.lineWidth = 4;
+    c.strokeStyle = "rgba(255,255,255,.92)";
+    c.lineJoin = "round";
+    c.strokeText(text, x, y);
+    c.fillText(text, x, y);
+  };
+  self.render = function () {
+    if (self.w < 2) return;
+    var c = self.ctx, w = self.w, h = self.h, v = self.view;
+    c.setTransform(self.dpr, 0, 0, self.dpr, 0, 0);
+    c.clearRect(0, 0, w, h);
+    c.fillStyle = COL.bg;
+    c.fillRect(0, 0, w, h);
+    var x0 = self.x(0), x1 = self.x(w), yTop = self.y(0), yBot = self.y(h);
+    var tx = niceStep(90 / v.sx), ty = niceStep(60 / v.sy);
+    var dx = Math.max(0, -Math.floor(Math.log10(tx) + 1e-9)), dy = Math.max(0, -Math.floor(Math.log10(ty) + 1e-9));
+    c.font = "13px " + FONT;
+    var k, X, Y;
+    c.lineWidth = 1;
+    c.strokeStyle = COL.grid;
     c.beginPath();
-    c.moveTo(12, y - 4);
-    c.lineTo(40, y - 4);
+    for (k = Math.ceil(x0 / tx); k * tx <= x1; k++) { X = Math.round(self.X(k * tx)) + 0.5; c.moveTo(X, 0); c.lineTo(X, h); }
+    for (k = Math.ceil(yBot / ty); k * ty <= yTop; k++) { Y = Math.round(self.Y(k * ty)) + 0.5; c.moveTo(0, Y); c.lineTo(w, Y); }
+    c.stroke();
+    var ax = self.X(0), ay = self.Y(0);
+    c.strokeStyle = COL.axis;
+    c.lineWidth = 1.6;
+    c.beginPath();
+    if (ay >= 0 && ay <= h) { c.moveTo(0, ay); c.lineTo(w, ay); }
+    if (ax >= 0 && ax <= w) { c.moveTo(ax, 0); c.lineTo(ax, h); }
+    c.stroke();
+    c.fillStyle = COL.muted;
+    c.textAlign = "center";
+    c.textBaseline = "top";
+    var ly = clamp(ay + 5, 2, h - 18);
+    for (k = Math.ceil(x0 / tx); k * tx <= x1; k++) {
+      var xv = k * tx;
+      if (Math.abs(xv) < tx * 1e-9 && ax >= 0 && ax <= w && ay >= 0 && ay <= h) continue;
+      X = self.X(xv);
+      if (X < 14 || X > w - 14) continue;
+      if (self.opts.avoid && self.opts.avoid().some(function (q) { return Math.abs(q - X) < 22; })) continue;
+      self.halo(fmt(xv, dx), X, ly);
+    }
+    c.textAlign = "right";
+    c.textBaseline = "middle";
+    var lx = clamp(ax - 6, 46, w - 4);
+    for (k = Math.ceil(yBot / ty); k * ty <= yTop; k++) {
+      var yv = k * ty;
+      if (Math.abs(yv) < ty * 1e-9) continue;
+      Y = self.Y(yv);
+      if (Y < 10 || Y > h - 10) continue;
+      self.halo(fmt(yv, dy), lx, Y);
+    }
+    c.textAlign = "left";
+    c.textBaseline = "alphabetic";
+    c.fillStyle = COL.ink;
+    c.font = "italic 14px " + FONT;
+    if (ay >= 0 && ay <= h) self.halo("x", w - 16, clamp(ay - 8, 14, h - 4));
+    if (ax >= 0 && ax <= w) self.halo("y", clamp(ax + 8, 2, w - 14), 16);
+    c.font = "13px " + FONT;
+    c.save();
+    c.beginPath();
+    c.rect(0, 0, w, h);
+    c.clip();
+    self.drawFn(c, self);
+    c.restore();
+  };
+  self.curve = function (f, color, lw, dash) {
+    var c = self.ctx, w = self.w, h = self.h, pen = false, prevPy = 0, prevY = 0;
+    c.save();
+    c.strokeStyle = color;
+    c.lineWidth = lw;
+    c.lineJoin = "round";
+    c.setLineDash(dash || []);
+    c.beginPath();
+    var LIM = 1e5;
+    for (var px = -1; px <= w + 1; px += 1) {
+      var y = f(self.x(px));
+      if (!isFinite(y)) { pen = false; continue; }
+      var py = clamp(self.Y(y), -LIM, LIM);
+      if (pen && Math.abs(py - prevPy) > 3 * h && ((y > 0) !== (prevY > 0))) pen = false;
+      if (!pen) c.moveTo(px, py);
+      else c.lineTo(px, py);
+      pen = true;
+      prevPy = py;
+      prevY = y;
+    }
     c.stroke();
     c.restore();
-    var label = it.label;
-    if (self.w < 420 && label.length > 32) label = label.slice(0, 30) + "\u2026";
-    self.text(label, 46, y, COL.ink, "left", self.w < 420 ? 11 : 13, false);
-    y += 20;
-  });
-};
+  };
+  self.dot = function (x, y, r, fill, stroke, hollow) {
+    var c = self.ctx, X = self.X(x), Y = self.Y(y), off = Y < 8 || Y > self.h - 8;
+    Y = clamp(Y, 8, self.h - 8);
+    c.beginPath();
+    c.arc(X, Y, r, 0, 6.2832);
+    if (hollow || off) { c.fillStyle = "#fff"; c.fill(); c.lineWidth = 2.4; c.strokeStyle = fill; c.stroke(); }
+    else { c.fillStyle = fill; c.fill(); c.lineWidth = 1.5; c.strokeStyle = stroke || "#fff"; c.stroke(); }
+  };
+  self.vline = function (x, y0, y1, color, dash, lw) {
+    var c = self.ctx;
+    c.save();
+    c.strokeStyle = color;
+    c.lineWidth = lw || 1.5;
+    c.setLineDash(dash || []);
+    c.beginPath();
+    c.moveTo(self.X(x), clamp(self.Y(y0), -1e5, 1e5));
+    c.lineTo(self.X(x), clamp(self.Y(y1), -1e5, 1e5));
+    c.stroke();
+    c.restore();
+  };
+  self.text = function (t, x, y, color, align, size, italic) {
+    var c = self.ctx;
+    c.save();
+    c.fillStyle = color || COL.ink;
+    c.textAlign = align || "left";
+    c.textBaseline = "alphabetic";
+    c.font = (italic ? "italic " : "") + (size || 14) + "px " + FONT;
+    self.halo(t, x, y);
+    c.restore();
+  };
+  self.legend = function (items) {
+    var c = self.ctx, y = 18;
+    items.forEach(function (it) {
+      c.save();
+      c.strokeStyle = it.color;
+      c.lineWidth = 2.5;
+      c.setLineDash(it.dash || []);
+      c.beginPath();
+      c.moveTo(12, y - 4);
+      c.lineTo(40, y - 4);
+      c.stroke();
+      c.restore();
+      var label = it.label;
+      if (self.w < 420 && label.length > 32) label = label.slice(0, 30) + "\u2026";
+      self.text(label, 46, y, COL.ink, "left", self.w < 420 ? 11 : 13, false);
+      y += 20;
+    });
+  };
+  self._bind = function () {
+    var s = self, cv = self.cv;
+    function pos(e) { var r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+    cv.addEventListener("pointerdown", function (e) {
+      if (s.opts.focus) s.opts.focus();
+      var p = pos(e);
+      try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+      s.pointers[e.pointerId] = p;
+      var ids = Object.keys(s.pointers);
+      if (ids.length === 1) {
+        var hd = s.opts.hit ? s.opts.hit(p[0], p[1]) : null;
+        if (hd) s.handle = hd;
+        else { s.drag = { p: p }; cv.classList.add("dragging"); s.anim = null; }
+      } else if (ids.length === 2) {
+        s.handle = null;
+        s.drag = null;
+        s.pinch = s._pinch();
+      }
+    });
+    cv.addEventListener("pointermove", function (e) {
+      var p = pos(e);
+      if (!s.pointers[e.pointerId]) {
+        if (s.opts.hit) cv.style.cursor = s.opts.hit(p[0], p[1]) ? "ew-resize" : "";
+        return;
+      }
+      s.pointers[e.pointerId] = p;
+      var ids = Object.keys(s.pointers);
+      if (ids.length >= 2 && s.pinch) {
+        var st = s._pinch();
+        s.zoomAt(st.c[0], st.c[1], st.d / s.pinch.d);
+        var v = s.view;
+        v.cx -= (st.c[0] - s.pinch.c[0]) / v.sx;
+        v.cy += (st.c[1] - s.pinch.c[1]) / v.sy;
+        s.pinch = st;
+        s.requestRender();
+      } else if (s.handle) s.handle.move(s.x(p[0]), s.y(p[1]));
+      else if (s.drag) {
+        var v2 = s.view;
+        v2.cx -= (p[0] - s.drag.p[0]) / v2.sx;
+        v2.cy += (p[1] - s.drag.p[1]) / v2.sy;
+        s.drag.p = p;
+        s.requestRender();
+      }
+    });
+    function up(e) {
+      delete s.pointers[e.pointerId];
+      var ids = Object.keys(s.pointers);
+      if (ids.length < 2) s.pinch = null;
+      if (ids.length === 0) { s.drag = null; s.handle = null; cv.classList.remove("dragging"); }
+      else if (ids.length === 1) s.drag = { p: s.pointers[ids[0]] };
+    }
+    cv.addEventListener("pointerup", up);
+    cv.addEventListener("pointercancel", up);
+    cv.addEventListener("wheel", function (e) {
+      e.preventDefault();
+      var p = pos(e), k = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 100 : 1;
+      var dy = (e.deltaY || e.deltaX) * k;
+      s.zoomAt(p[0], p[1], Math.exp(-dy * (e.ctrlKey ? 0.01 : 0.0016)), e.shiftKey ? "x" : e.altKey ? "y" : null);
+    }, { passive: false });
+    cv.addEventListener("dblclick", function (e) { var p = pos(e); s.zoomAt(p[0], p[1], 2); });
+  };
+  self._bind();
+  if (window.ResizeObserver) new ResizeObserver(function () { self.resize(); }).observe(canvas.parentNode);
+  window.addEventListener("resize", function () { self.resize(); });
+  self.resize();
+  return self;
+}
 function drawArrow(c, x0, y0, x1, y1, size) {
   var a = Math.atan2(y1 - y0, x1 - x0), mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
   c.beginPath();
@@ -838,7 +881,7 @@ function drawArrow(c, x0, y0, x1, y1, size) {
 
 var api = {
   MINUS: MINUS, fmt: fmt, fmtSig: fmtSig, fmtFull: fmtFull, truncSig: truncSig, roundTo: roundTo, bounds: bounds, supStr: supStr,
-  compile: compile, sgn: sgn, isVal: isVal, scanInterval: scanInterval, verdictA: verdictA, bisectStep: bisectStep, intersections: intersections, deriv: deriv,
+  compile: compile, sgn: sgn, isVal: isVal, scanInterval: scanInterval, verdictA: verdictA, bisectStep: bisectStep, intersections: intersections, deriv: deriv, tangentAt: tangentAt, stationaryPoints: stationaryPoints,
   fixedPoints: fixedPoints, analyse: analyse, iterate: iterate, runUntil: runUntil, proof: proof,
   COL: COL, reduced: reduced, clamp: clamp, nice: nice, niceIn: niceIn, pretty: pretty, toTex: toTex, showEq: showEq, typeset: typeset,
   el: el, btn: btn, fillSelect: fillSelect, dpSelect: dpSelect, check: check, numRange: numRange, textIn: textIn, signBadge: signBadge,

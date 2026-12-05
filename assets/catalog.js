@@ -394,8 +394,9 @@
         return;
       }
       var s = document.createElement("script");
+      s.async = false;
       if (old.src) s.src = old.src;
-      s.textContent = old.textContent;
+      else s.textContent = old.textContent;
       old.parentNode.replaceChild(s, old);
     });
   }
