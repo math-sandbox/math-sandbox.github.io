@@ -134,6 +134,77 @@ function conditional(list, a, b) {
   });
   return { pB: pB, pAB: pAB, q: pB[0] ? div(pAB, pB) : null };
 }
+function dfrac(n, m) { return "\\dfrac{" + n + "}{" + m + "}"; }
+function faceTex(f) {
+  var r = (f && (f.raw || f.p)) || [0, 1];
+  return dfrac(r[0], r[1]);
+}
+function sameRaw(a, b) {
+  return a && b && a[0] === b[0] && a[1] === b[1];
+}
+function texName(s) {
+  var t = String(s == null ? "" : s).replace(/[\u0000-\u001f\\{}$&#%_^~]/g, "");
+  t = t.replace(/\s+/g, " ").trim();
+  return "\\text{" + (t || "event") + "}";
+}
+function condLines(list, a, b, P, label) {
+  P = P || "\\mathrm{P}";
+  function called(id) {
+    if (typeof label === "function") return label(id);
+    return id === a ? "A" : "B";
+  }
+  function PP(inner) { return P + "(" + inner + ")"; }
+  var aN = texName(called(a)), bN = texName(called(b));
+  var as = String(a).split(":"), bs = String(b).split(":");
+  var aStage = +as[0], bStage = +bs[0];
+  var cap = bStage < aStage || (bStage === aStage && +bs[1] <= +as[1]) ? bN + "\\cap " + aN : aN + "\\cap " + bN;
+  var given = aN + "\\mid " + bN;
+  var c = conditional(list, a, b);
+  var divHead = PP(given) + "=\\dfrac{" + PP(cap) + "}{" + PP(bN) + "}";
+  if (!c.q) return { steps: [[divHead]], lines: [divHead], mult: "", work: "", plain: "" };
+  var both = [], bPaths = [];
+  list.forEach(function (p) {
+    if (!inEvent(p, b)) return;
+    bPaths.push(p);
+    if (inEvent(p, a)) both.push(p);
+  });
+  function shared(paths, stage) {
+    if (!paths.length || !paths[0].faces[stage]) return null;
+    var raw = paths[0].faces[stage].raw || paths[0].faces[stage].p;
+    for (var i = 1; i < paths.length; i++) {
+      var f = paths[i].faces[stage];
+      if (!f || !sameRaw(f.raw || f.p, raw)) return null;
+    }
+    return raw;
+  }
+  var prods = both.map(function (p) { return p.faces.map(faceTex).join("\\times "); });
+  var chain = both.length === 1 && aStage === bStage + 1;
+  var mult = [];
+  if (chain) {
+    mult.push(PP(cap) + "=");
+    mult.push(PP(bN));
+    mult.push("\\times " + PP(given));
+  } else mult.push(PP(cap) + "=");
+  if (prods.length) prods.forEach(function (bit, i) { mult.push((chain || i ? (i ? "+" : "=") : "") + bit); });
+  mult.push("=" + dfrac(c.pAB[0], c.pAB[1]));
+  var bRaw = bs.length > 1 ? shared(bPaths, bStage) : null;
+  var pB = bRaw || c.pB;
+  var aRaw = null;
+  if (both.length === 1 && as.length > 1 && both[0].faces[aStage]) aRaw = both[0].faces[aStage].raw || both[0].faces[aStage].p;
+  var div = [PP(given) + "=", "\\dfrac{" + PP(cap) + "}{" + PP(bN) + "}"];
+  div.push("=" + dfrac(c.pAB[0], c.pAB[1]) + "\\div " + dfrac(pB[0], pB[1]));
+  div.push("=" + dfrac(c.pAB[0], c.pAB[1]) + "\\times " + dfrac(pB[1], pB[0]));
+  if (aRaw && eq(frac(aRaw[0], aRaw[1]), c.q) && (aRaw[0] !== c.q[0] || aRaw[1] !== c.q[1])) div.push("=" + dfrac(aRaw[0], aRaw[1]));
+  else {
+    var unN = c.pAB[0] * pB[1], unD = c.pAB[1] * pB[0];
+    if (unD < 0) { unN = -unN; unD = -unD; }
+    if (unN !== c.q[0] || unD !== c.q[1]) div.push("=" + dfrac(unN, unD));
+  }
+  div.push("=" + dfrac(c.q[0], c.q[1]) + "\\approx " + formatSf3(c.q[0] / c.q[1]));
+  var lines = mult.concat(div);
+  var work = lines.join(" ").replace(/\\text\{([^{}]*)\}/g, "$1").replace(/\\dfrac\{(-?\d+)\}\{(-?\d+)\}/g, "$1/$2").replace(/\\[a-zA-Z]+/g, "");
+  return { steps: [mult, div], lines: lines, mult: mult.join(" "), work: work, plain: showFrac(c.q) };
+}
 function siblingFaults(nodes) {
   var n = 0;
   function walk(list) {
@@ -197,7 +268,7 @@ var SHOW = {
 var SKIP = ["S1-4.5-QC1-gen", "S1-4.4-QC1-gen", "S1-4.4-QC2-gen", "S1-4.4-QC4-gen", "IGCSE-24.1-QC2-gen", "IGCSE-24.1-QC3-gen", "IGCSE-24.4-QC1-gen"];
 var api = {
   frac: frac, add: add, mul: mul, div: div, eq: eq, parseProb: parseProb, parseEntry: parseEntry, formatSf3: formatSf3,
-  texFrac: texFrac, rawProduct: rawProduct, tree: tree, paths: paths, conditional: conditional, siblingFaults: siblingFaults,
+  texFrac: texFrac, rawProduct: rawProduct, tree: tree, paths: paths, conditional: conditional, condLines: condLines, siblingFaults: siblingFaults,
   hint: HINT, idle: IDLE, questions: QUESTIONS, presets: PRESETS, show: SHOW, skip: SKIP
 };
 if (!root || !root.document) {
@@ -312,7 +383,7 @@ function mount(host) {
     stages: 2, bag: true, replace: false, counts: [4, 6],
     names: namesOf(preset), edges: {}, picked: {},
     cond: false, a: "1:0", b: "0:0", phase: 2,
-    present: false, hide: false, step: 0
+    present: false
   };
   var phaseTimer = 0;
   host.classList.add("ms-ch6");
@@ -389,20 +460,6 @@ function mount(host) {
   var actions = el("div", "ms-tree-actions");
   actions.appendChild(presentBtn);
   actions.appendChild(resetBtn);
-  var deck = el("div", "ms-tree-deck");
-  var backBtn = btn("Back", function () { stepBy(-1); });
-  var nextBtn = btn("Next", function () { stepBy(1); });
-  var hideBtn = btn("Hide answers", function () {
-    state.hide = !state.hide;
-    if (state.hide && !state.cond) state.step = 1;
-    render();
-  });
-  backBtn.setAttribute("aria-label", "Back");
-  nextBtn.setAttribute("aria-label", "Next");
-  hideBtn.setAttribute("aria-label", "Hide answers");
-  deck.appendChild(backBtn);
-  deck.appendChild(nextBtn);
-  deck.appendChild(hideBtn);
   card.appendChild(stageSeg);
   card.appendChild(modeSeg);
   card.appendChild(repSeg);
@@ -411,7 +468,6 @@ function mount(host) {
   card.appendChild(probBox);
   card.appendChild(condLab);
   card.appendChild(evRow);
-  card.appendChild(deck);
   card.appendChild(actions);
   host.appendChild(plot);
   host.appendChild(card);
@@ -419,7 +475,6 @@ function mount(host) {
   host.appendChild(qs);
   condIn.addEventListener("change", function () {
     state.cond = condIn.checked;
-    if (state.present) state.step = 0;
     arm();
     render();
   });
@@ -429,16 +484,7 @@ function mount(host) {
     if (!state.present) return;
     var tag = e.target && e.target.tagName;
     if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
-    if (e.key === "Escape") { exitPresent(); return; }
-    if (e.key === " " || e.key === "ArrowRight" || e.key === "ArrowDown") {
-      e.preventDefault();
-      e.stopPropagation();
-      stepBy(1);
-    } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
-      e.preventDefault();
-      e.stopPropagation();
-      stepBy(-1);
-    }
+    if (e.key === "Escape") exitPresent();
   }, true);
   root.document.addEventListener("fullscreenchange", function () {
     if (state.present && root.document.fullscreenElement !== host && !host.classList.contains("ms-tree-fallback")) exitPresent();
@@ -456,19 +502,9 @@ function mount(host) {
   function model() {
     return tree({ bag: state.bag, replace: state.replace, stages: state.stages, counts: state.counts, edges: state.edges });
   }
-  function maxStep() { return state.cond ? 4 : state.stages; }
-  function stepBy(d) {
-    if (!state.present) return;
-    var lo = state.cond ? 0 : 1;
-    var n = Math.max(lo, Math.min(maxStep(), state.step + d));
-    if (n === state.step) return;
-    state.step = n;
-    render();
-  }
   function enterPresent() {
     state.present = true;
-    state.hide = true;
-    state.step = state.cond ? 0 : 1;
+    state.phase = 2;
     host.classList.add("ms-tree-live");
     var req = host.requestFullscreen;
     if (req) {
@@ -486,13 +522,6 @@ function mount(host) {
       if (pending && pending.catch) pending.catch(function () {});
     }
     render();
-  }
-  function masked() { return state.present && state.hide; }
-  function stageShown(id) {
-    if (!state.present || state.cond) return true;
-    var depth = id.split(",").length;
-    if (depth <= 1) return true;
-    return depth <= state.step;
   }
   function arm() {
     clearTimeout(phaseTimer);
@@ -662,7 +691,6 @@ function mount(host) {
     var raw = rawProduct(path.faces);
     var g = gcd(Math.abs(raw[0]), Math.abs(raw[1] || 1));
     var head = pname(sec) + "(" + ev + ")=" + factors;
-    if (masked()) return [head, "=?"];
     var simp = texFrac(path.p) + "\\approx " + formatSf3(path.p[0] / path.p[1]);
     return [head, g > 1 ? "=" + texRaw(raw) + "=" + simp : "=" + simp];
   }
@@ -676,15 +704,29 @@ function mount(host) {
   function setFormula(lines, plain, work) {
     formula.setAttribute("data-plain", plain || "");
     formula.setAttribute("data-work", work || "");
-    var src = (plain || "") + "\n" + (work || "") + "\n" + lines.join("\n");
+    var flat = [];
+    lines.forEach(function (line) {
+      if (Array.isArray(line)) line.forEach(function (bit) { flat.push(bit); });
+      else if (line) flat.push(line);
+    });
+    var src = (plain || "") + "\n" + (work || "") + "\n" + flat.join("\n");
     if (formula._src === src) return;
     formula._src = src;
     formula.textContent = "";
-    lines.forEach(function (line) {
-      if (!line) return;
+    var mult = Array.isArray(lines[0]) ? lines[0].join(" ") : "";
+    formula.setAttribute("data-mult", mult);
+    function piece(parent, bit) {
+      if (!bit) return;
       var s = el("span", "ms-tree-line");
-      s.textContent = "\\(" + line + "\\)";
-      formula.appendChild(s);
+      s.textContent = "\\(" + bit + "\\)";
+      parent.appendChild(s);
+    }
+    lines.forEach(function (line) {
+      if (Array.isArray(line)) {
+        var step = el("div", "ms-tree-step");
+        line.forEach(function (bit) { piece(step, bit); });
+        formula.appendChild(step);
+      } else piece(formula, line);
     });
     if (formula.childNodes.length) jax(formula);
   }
@@ -693,28 +735,19 @@ function mount(host) {
     var work = "";
     var lines = [];
     if (state.cond) {
-      var c = conditional(list, state.a, state.b);
-      var P = pname(sec);
-      var head = P + "(A\\mid B)=\\frac{" + P + "(A\\cap B)}{" + P + "(B)}";
-      if (state.present && state.step < 3) lines = [head];
-      else if (c.q) {
-        var sub = "\\frac{" + texFrac(c.pAB).replace(/dfrac/g, "frac") + "}{" + texFrac(c.pB).replace(/dfrac/g, "frac") + "}";
-        if (state.present && state.step < 4) {
-          lines = [head, "=" + sub];
-          plain = "formula";
-        } else if (masked()) {
-          lines = [head, "=" + sub, "=?"];
-          plain = "?";
-        } else {
-          lines = [head, "=" + sub + "=" + texFrac(c.q) + "\\approx " + formatSf3(c.q[0] / c.q[1])];
-          plain = showFrac(c.q);
-        }
-      } else lines = [head];
+      var read = condLines(list, state.a, state.b, pname(sec), function (id) {
+        var bits = String(id).split(":");
+        var row = state.names[+bits[0]] || [];
+        return (ORD[+bits[0]] || "") + " " + (row[+bits[1]] || "");
+      });
+      lines = read.steps;
+      plain = read.plain;
+      work = read.work;
     } else {
       var chosen = list.filter(function (p) { return state.picked[p.id]; });
       if (chosen.length === 1) {
         lines = pathLines(chosen[0]);
-        plain = masked() ? "?" : showFrac(chosen[0].p);
+        plain = showFrac(chosen[0].p);
         work = pathWork(chosen[0]);
       } else if (chosen.length > 1) {
         var total = frac(0, 1);
@@ -723,8 +756,8 @@ function mount(host) {
           return pname(sec) + "(" + p.seq.map(function (i, s) { return texSym(symbols(state.names[s])[i]); }).join("\\cap ") + ")";
         }).join("+")];
         lines.push(chosen.map(function (p) { return p.faces.map(factorTex).join("\\times "); }).join("+"));
-        lines.push(masked() ? "=?" : "=" + texFrac(total) + "\\approx " + formatSf3(total[0] / total[1]));
-        plain = masked() ? "?" : showFrac(total);
+        lines.push("=" + texFrac(total) + "\\approx " + formatSf3(total[0] / total[1]));
+        plain = showFrac(total);
       } else lines = idleLines();
     }
     setFormula(lines, plain, work);
@@ -733,11 +766,8 @@ function mount(host) {
   function clsFor(id, list) {
     var hit = list.filter(function (p) { return p.id === id || p.id.indexOf(id + ",") === 0; });
     if (state.cond) {
-      if (state.present && state.step < 1) return "";
-      var abOn = state.present ? state.step >= 2 : state.phase >= 2;
-      var bOn = !state.present || state.step >= 1;
-      var ab = abOn && hit.some(function (p) { return inEvent(p, state.a) && inEvent(p, state.b); });
-      var b = bOn && hit.some(function (p) { return inEvent(p, state.b); });
+      var ab = state.phase >= 2 && hit.some(function (p) { return inEvent(p, state.a) && inEvent(p, state.b); });
+      var b = hit.some(function (p) { return inEvent(p, state.b); });
       if (ab) return "ab";
       if (b) return "b";
       return "dim";
@@ -751,8 +781,20 @@ function mount(host) {
     if (!(w > 40)) return;
     var nodes = model();
     var list = paths(nodes);
+    var eqAt = {};
+    if (state.cond) {
+      var cq = conditional(list, state.a, state.b);
+      var as = String(state.a).split(":"), bs = String(state.b).split(":");
+      if (cq.q && as.length > 1 && bs.length > 1 && +as[0] === +bs[0] + 1) {
+        list.forEach(function (p) {
+          if (p.seq[+bs[0]] !== +bs[1] || p.seq[+as[0]] !== +as[1]) return;
+          var face = p.faces[+as[0]];
+          if (face && eq(face.p, cq.q)) eqAt[p.seq.slice(0, +as[0] + 1).join(",")] = 1;
+        });
+      }
+    }
     var live = !!state.present;
-    var h = live ? Math.round(Math.min(Math.max(360, root.innerHeight * 0.7), 560)) : (state.stages === 3 ? 336 : 176);
+    var h = live ? Math.round(Math.min(Math.max(320, root.innerHeight * 0.62), 520)) : (state.stages === 3 ? 280 : (state.cond ? 120 : 176));
     svg.setAttribute("viewBox", "0 0 " + w + " " + h);
     svg.style.height = h + "px";
     host.setAttribute("data-stages", String(state.stages));
@@ -795,7 +837,6 @@ function mount(host) {
       var at = nodePos(id);
       var g = take("g-" + id.replace(/,/g, "-"), "g");
       g.setAttribute("class", "ms-tree-brg " + clsFor(id, list));
-      g.setAttribute("visibility", stageShown(id) ? "visible" : "hidden");
       var d = "M" + from.x + " " + from.y + "C" + ((from.x + at.x) / 2) + " " + from.y + "," + ((from.x + at.x) / 2) + " " + at.y + "," + at.x + " " + at.y;
       var halo = take("h-" + id.replace(/,/g, "-"), "path", g);
       var line = take("l-" + id.replace(/,/g, "-"), "path", g);
@@ -815,14 +856,13 @@ function mount(host) {
       letter.setAttribute("y", at.y);
       letter.setAttribute("class", "ms-tree-sym");
       var prob = take("p-" + id.replace(/,/g, "-"), "text", g);
-      var depth = id.split(",").length;
-      prob.textContent = state.present && depth > 1 && state.step < depth ? "?" : (node.label || showFrac(node.p));
+      prob.textContent = node.label || showFrac(node.p);
       prob.setAttribute("x", (from.x + at.x) / 2);
       prob.setAttribute("y", (from.y + at.y) / 2 + (at.y < from.y ? -11 : 13));
-      prob.setAttribute("class", "ms-tree-prob");
+      prob.setAttribute("class", "ms-tree-prob" + (eqAt[id] ? " ms-tree-eq" : ""));
       if (!node.kids) {
         var prod = take("r-" + id.replace(/,/g, "-"), "text", g);
-        prod.textContent = masked() ? "?" : showFrac(list.filter(function (p) { return p.id === id; })[0].p);
+        prod.textContent = showFrac(list.filter(function (p) { return p.id === id; })[0].p);
         prod.setAttribute("x", w - 10);
         prod.setAttribute("y", at.y);
         prod.setAttribute("class", "ms-tree-prod");
@@ -870,11 +910,7 @@ function mount(host) {
   function render() {
     host.setAttribute("data-source", preset.source || "");
     host.setAttribute("data-present", state.present ? "1" : "0");
-    host.setAttribute("data-step", state.present ? String(state.step) : "");
-    host.setAttribute("data-hide", masked() ? "1" : "0");
     presentBtn.setAttribute("aria-pressed", state.present ? "true" : "false");
-    hideBtn.setAttribute("aria-pressed", state.hide ? "true" : "false");
-    deck.hidden = !state.present;
     stageBtns[0].setAttribute("aria-pressed", state.stages === 2 ? "true" : "false");
     stageBtns[1].setAttribute("aria-pressed", state.stages === 3 ? "true" : "false");
     bagBtn.setAttribute("aria-pressed", state.bag ? "true" : "false");
@@ -904,7 +940,6 @@ function mount(host) {
     state.names = namesOf(spec);
     state.edges = cloneEdges(spec.edges || {});
     state.picked = {};
-    state.step = state.present && !spec.cond ? 1 : 0;
     (spec.pick || []).forEach(function (id) { state.picked[id] = true; });
     state.cond = !!spec.cond;
     state.a = spec.a || "1:0";

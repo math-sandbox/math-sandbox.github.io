@@ -84,9 +84,11 @@
 [data-widget="tree-diagram"] .ms-ch6-seg{margin:0 0 4px;overflow:visible}
 [data-widget="tree-diagram"] .ms-ch6-seg button{font-size:.68rem;padding:4px 3px;white-space:normal;line-height:1.15}
 [data-widget="tree-diagram"] .ms-ch6-seg button[aria-pressed=true]{background:var(--accs);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--acc)}
-[data-widget="tree-diagram"] .ms-ch6-formula{display:flex;flex-direction:column;align-items:flex-start;gap:0;margin:4px 0 0;min-height:0;overflow:visible}
-[data-widget="tree-diagram"] .ms-tree-line{display:block;max-width:100%}
-[data-widget="tree-diagram"] .ms-tree-line mjx-container{max-width:100%;white-space:normal}
+[data-widget="tree-diagram"] .ms-ch6-formula{display:flex;flex-direction:column;align-items:stretch;gap:2px;margin:2px 0 0;padding:2px 6px;min-height:0;overflow:visible}
+[data-widget="tree-diagram"] .ms-tree-step{display:block;width:100%;max-width:100%;min-width:0}
+[data-widget="tree-diagram"] .ms-tree-line{display:block;max-width:100%;min-width:0;overflow-wrap:anywhere}
+[data-widget="tree-diagram"] .ms-tree-step .ms-tree-line{display:inline;overflow-wrap:anywhere}
+[data-widget="tree-diagram"] .ms-tree-line mjx-container,[data-widget="tree-diagram"] .ms-tree-line mjx-mtext,[data-widget="tree-diagram"] .ms-tree-line mjx-utext{max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:break-word}
 [data-widget="tree-diagram"] .ms-tree-svg{display:block;width:100%;height:176px;overflow:hidden;touch-action:manipulation}
 [data-widget="tree-diagram"][data-stages="3"] .ms-tree-svg{height:336px}
 [data-widget="tree-diagram"] .ms-tree-br{fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;transition:stroke .28s ease,stroke-width .28s ease}
@@ -103,6 +105,7 @@
 [data-widget="tree-diagram"] .ms-tree-root{fill:var(--ink);stroke:none}
 [data-widget="tree-diagram"] .ms-tree-sym{font:650 12px system-ui,sans-serif;fill:var(--ink);text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:#fff;stroke-width:3px}
 [data-widget="tree-diagram"] .ms-tree-prob{font:600 12px system-ui,sans-serif;fill:var(--mute);text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:4px}
+[data-widget="tree-diagram"] .ms-tree-eq{fill:var(--acc);stroke:var(--accs);stroke-width:7px;font-weight:700}
 [data-widget="tree-diagram"] .ms-tree-prod{font:600 12px system-ui,sans-serif;fill:var(--ink);text-anchor:end;dominant-baseline:central}
 [data-widget="tree-diagram"] .ms-tree-brg.on .ms-tree-prob,[data-widget="tree-diagram"] .ms-tree-brg.ab .ms-tree-prob,[data-widget="tree-diagram"] .ms-tree-brg.on .ms-tree-prod,[data-widget="tree-diagram"] .ms-tree-brg.ab .ms-tree-prod{fill:var(--acc)}
 [data-widget="tree-diagram"] .ms-tree-start{font:11px system-ui,sans-serif;fill:var(--mute);dominant-baseline:central}
@@ -119,7 +122,8 @@
 [data-widget="tree-diagram"] .ms-tree-actions,[data-widget="tree-diagram"] .ms-tree-deck{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 [data-widget="tree-diagram"] .ms-tree-actions button,[data-widget="tree-diagram"] .ms-tree-deck button{flex:1 1 6rem}
 [data-widget="tree-diagram"] .ms-tree-evs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px}
-[data-widget="tree-diagram"] .ms-tree-ev{display:flex;flex-direction:column;gap:2px;font-size:.85rem;color:var(--mute);min-width:0}
+[data-widget="tree-diagram"] .ms-tree-ev{display:flex;flex-direction:row;align-items:center;gap:6px;font-size:.85rem;color:var(--mute);min-width:0}
+[data-widget="tree-diagram"] .ms-tree-ev span{white-space:nowrap;flex:0 0 auto}
 [data-widget="tree-diagram"] .ms-tree-ev select{width:100%;min-height:44px}
 [data-widget="tree-diagram"] .ms-tree-hint{margin:8px 0 0;padding:8px 10px;border-radius:8px;border:1px solid #fcd34d;background:#fffbeb;color:var(--ink);font-size:.85rem}
 [data-widget="tree-diagram"] .ms-tree-qs{grid-column:1/-1;min-width:0}
@@ -128,15 +132,89 @@
 [data-widget="tree-diagram"].ms-tree-fallback{position:fixed;inset:0;z-index:40;margin:0}
 [data-widget="tree-diagram"].ms-tree-live .ms-ch6-h{font-size:1.45rem}
 [data-widget="tree-diagram"].ms-tree-live .ms-ch6-formula{font-size:1.35rem;padding:12px 14px}
+@media (max-width:767px){
+  [data-widget="tree-diagram"].ms-tree-live .ms-ch6-formula,[data-widget="factorial-arrangements"].ms-fact-live .ms-ch6-formula{font-size:1.05rem;padding:8px 10px}
+}
 [data-widget="tree-diagram"].ms-tree-live .ms-tree-br{stroke-width:3.6}
 [data-widget="tree-diagram"].ms-tree-live .ms-tree-brg.on .ms-tree-br,[data-widget="tree-diagram"].ms-tree-live .ms-tree-brg.ab .ms-tree-br{stroke-width:5.2}
 [data-widget="tree-diagram"].ms-tree-live .ms-tree-brg.b .ms-tree-br{stroke-width:4.2}
 [data-widget="tree-diagram"].ms-tree-live .ms-tree-halo{stroke-width:14}
 [data-widget="tree-diagram"].ms-tree-live .ms-tree-node{stroke-width:2.6}
 [data-widget="tree-diagram"].ms-tree-live .ms-tree-sym,[data-widget="tree-diagram"].ms-tree-live .ms-tree-prob,[data-widget="tree-diagram"].ms-tree-live .ms-tree-prod{font-size:22px}
+[data-widget="tree-diagram"].ms-tree-live .ms-tree-eq{font-size:26px}
 [data-widget="tree-diagram"].ms-tree-live .ms-ch6-seg button,[data-widget="tree-diagram"].ms-tree-live .ms-tree-actions button,[data-widget="tree-diagram"].ms-tree-live .ms-tree-deck button{font-size:1.05rem;min-height:52px}
 @media (prefers-reduced-motion:reduce){
   [data-widget="tree-diagram"] .ms-tree-br,[data-widget="tree-diagram"] .ms-tree-halo,[data-widget="tree-diagram"] .ms-tree-node{transition:none}
+}
+[data-widget="factorial-arrangements"]{gap:8px}
+[data-widget="factorial-arrangements"] [hidden]{display:none !important}
+[data-widget="factorial-arrangements"] .ms-ch6-plotcard,[data-widget="factorial-arrangements"] .ms-ch6-card{padding:8px}
+[data-widget="factorial-arrangements"] .ms-ch6-h{margin:0 0 6px}
+[data-widget="factorial-arrangements"] .ms-fact-modes{display:flex;flex-wrap:nowrap;gap:6px;margin:0 0 6px}
+[data-widget="factorial-arrangements"] .ms-fact-modes button{flex:1 1 0;min-width:0;white-space:normal;line-height:1.15;padding:6px 4px}
+[data-widget="factorial-arrangements"] .ms-ch6-seg{margin:0 0 6px}
+[data-widget="factorial-arrangements"] .ms-ch6-seg button,[data-widget="factorial-arrangements"] .ms-fact-modes button{font-size:.78rem}
+[data-widget="factorial-arrangements"] .ms-ch6-seg button[aria-pressed=true],[data-widget="factorial-arrangements"] .ms-fact-modes button[aria-pressed=true]{background:var(--accs);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--acc)}
+[data-widget="factorial-arrangements"] .ms-fact-steps{display:flex;flex-direction:column;gap:6px}
+[data-widget="factorial-arrangements"] .ms-fact-step{display:grid;grid-template-columns:minmax(0,1fr) 44px 2.2rem 44px;gap:6px;align-items:center}
+[data-widget="factorial-arrangements"] .ms-fact-step button{width:44px;min-width:44px;height:44px;padding:0}
+[data-widget="factorial-arrangements"] .ms-fact-lab{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+[data-widget="factorial-arrangements"] .ms-fact-val{text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+[data-widget="factorial-arrangements"] .ms-fact-stage{min-width:0;max-width:100%}
+[data-widget="factorial-arrangements"] .ms-fact-tiles,[data-widget="factorial-arrangements"] .ms-fact-slots,[data-widget="factorial-arrangements"] .ms-fact-chips,[data-widget="factorial-arrangements"] .ms-fact-legend{display:flex;flex-wrap:wrap;gap:6px;max-width:100%;min-width:0}
+[data-widget="factorial-arrangements"] .ms-fact-tiles{margin-bottom:6px}
+[data-widget="factorial-arrangements"] .ms-fact-tile{width:44px;height:44px;min-width:44px;flex:0 0 44px;padding:0;border-radius:12px;font-weight:700}
+[data-widget="factorial-arrangements"] .ms-fact-tile.ms-fact-rep{box-shadow:inset 0 0 0 2px rgba(29,36,51,.55)}
+[data-widget="factorial-arrangements"] .ms-fact-tile.ms-fact-on{box-shadow:0 0 0 2px var(--acc)}
+[data-widget="factorial-arrangements"] .ms-fact-c0{background:#fecaca;color:#9f1239}
+[data-widget="factorial-arrangements"] .ms-fact-c1{background:#bfdbfe;color:#1e3a8a}
+[data-widget="factorial-arrangements"] .ms-fact-c2{background:#bbf7d0;color:#166534}
+[data-widget="factorial-arrangements"] .ms-fact-d0{background:#fecaca;color:#9f1239}
+[data-widget="factorial-arrangements"] .ms-fact-d1{background:#fed7aa;color:#9a3412}
+[data-widget="factorial-arrangements"] .ms-fact-d2{background:#fde68a;color:#854d0e}
+[data-widget="factorial-arrangements"] .ms-fact-d3{background:#bbf7d0;color:#166534}
+[data-widget="factorial-arrangements"] .ms-fact-d4{background:#a5f3fc;color:#155e75}
+[data-widget="factorial-arrangements"] .ms-fact-d5{background:#bfdbfe;color:#1e3a8a}
+[data-widget="factorial-arrangements"] .ms-fact-d6{background:#ddd6fe;color:#5b21b6}
+[data-widget="factorial-arrangements"] .ms-fact-d7{background:#fbcfe8;color:#9d174d}
+[data-widget="factorial-arrangements"] .ms-fact-d8{background:#e5e7eb;color:#1f2937}
+[data-widget="factorial-arrangements"] .ms-fact-d9{background:#fcd34d;color:#78350f}
+[data-widget="factorial-arrangements"] .ms-fact-swatch{width:14px;height:14px;border-radius:4px;display:inline-block}
+[data-widget="factorial-arrangements"] .ms-fact-key{display:inline-flex;align-items:center;gap:4px;color:var(--mute);font-size:.82rem}
+[data-widget="factorial-arrangements"] .ms-fact-legend{margin-bottom:6px}
+[data-widget="factorial-arrangements"] .ms-fact-slots{margin-bottom:6px}
+[data-widget="factorial-arrangements"] .ms-fact-slot{flex:1 1 44px;min-width:44px;min-height:52px;border:1px solid var(--line);border-radius:12px;background:#f8fafc;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px}
+[data-widget="factorial-arrangements"] .ms-fact-slot.ms-fact-empty{background:#fff}
+[data-widget="factorial-arrangements"] .ms-fact-choice{font-weight:700;font-variant-numeric:tabular-nums;min-height:1.2em}
+[data-widget="factorial-arrangements"] .ms-fact-place{color:var(--mute);font-size:.75rem}
+[data-widget="factorial-arrangements"] .ms-fact-frac{max-width:100%;min-width:0;margin-top:4px}
+[data-widget="factorial-arrangements"] .ms-fact-chips{justify-content:center;align-items:center;gap:2px 4px}
+[data-widget="factorial-arrangements"] .ms-fact-terms{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 6px;max-width:100%}
+[data-widget="factorial-arrangements"] .ms-fact-term{display:inline-flex;flex-wrap:nowrap;white-space:nowrap;align-items:center;max-width:100%}
+[data-widget="factorial-arrangements"] .ms-fact-chip{font-weight:700;font-variant-numeric:tabular-nums;padding:0 1px}
+[data-widget="factorial-arrangements"] .ms-fact-op{color:var(--mute)}
+[data-widget="factorial-arrangements"] .ms-fact-cut{color:#64748b;text-decoration:line-through;text-decoration-color:#e11d48;text-decoration-thickness:2px;border-radius:4px}
+[data-widget="factorial-arrangements"] .ms-fact-tail{background:#e2e8f0;border-radius:4px}
+[data-widget="factorial-arrangements"] .ms-fact-bar{height:1px;background:var(--ink);margin:4px 0;width:100%}
+[data-widget="factorial-arrangements"] .ms-fact-group{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px 4px;max-width:100%}
+[data-widget="factorial-arrangements"] .ms-fact-gone{background:#f1f5f9;border-radius:8px}
+[data-widget="factorial-arrangements"] .ms-fact-note{margin:6px 0 0;color:var(--mute);font-size:.85rem}
+[data-widget="factorial-arrangements"] .ms-ch6-formula{display:flex;flex-direction:column;align-items:flex-start;gap:0;margin:6px 0 0;min-height:0;overflow:visible;max-width:100%}
+[data-widget="factorial-arrangements"] .ms-fact-line{display:block;max-width:100%;min-width:0}
+[data-widget="factorial-arrangements"] .ms-fact-line mjx-container{max-width:100%;white-space:normal}
+[data-widget="factorial-arrangements"] .ms-fact-actions,[data-widget="factorial-arrangements"] .ms-fact-deck{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+[data-widget="factorial-arrangements"] .ms-fact-actions button,[data-widget="factorial-arrangements"] .ms-fact-deck button{flex:1 1 0;min-width:0;white-space:normal;line-height:1.15;padding-left:6px;padding-right:6px}
+[data-widget="factorial-arrangements"] .ms-fact-qs{grid-column:1/-1;min-width:0}
+[data-widget="factorial-arrangements"] .ms-fact-sum{cursor:pointer;min-height:44px;padding:10px 4px;font-weight:650}
+[data-widget="factorial-arrangements"]:fullscreen,[data-widget="factorial-arrangements"].ms-fact-fallback{background:var(--bg);width:100%;height:100%;overflow:auto;padding:18px 22px;box-sizing:border-box}
+[data-widget="factorial-arrangements"].ms-fact-fallback{position:fixed;inset:0;z-index:40;margin:0}
+[data-widget="factorial-arrangements"].ms-fact-live .ms-ch6-h{font-size:1.45rem}
+[data-widget="factorial-arrangements"].ms-fact-live .ms-ch6-formula,[data-widget="factorial-arrangements"].ms-fact-live .ms-fact-chip,[data-widget="factorial-arrangements"].ms-fact-live .ms-fact-choice{font-size:1.35rem}
+[data-widget="factorial-arrangements"].ms-fact-live .ms-fact-tile{width:64px;height:64px;min-width:64px;flex-basis:64px;font-size:1.25rem;border-radius:16px}
+[data-widget="factorial-arrangements"].ms-fact-live .ms-fact-slot{min-height:84px}
+[data-widget="factorial-arrangements"].ms-fact-live .ms-fact-modes button,[data-widget="factorial-arrangements"].ms-fact-live .ms-ch6-seg button,[data-widget="factorial-arrangements"].ms-fact-live .ms-fact-actions button,[data-widget="factorial-arrangements"].ms-fact-live .ms-fact-deck button{font-size:1.05rem;min-height:52px}
+@media (prefers-reduced-motion:reduce){
+  [data-widget="factorial-arrangements"] .ms-fact-tile{transition:none}
 }
 [data-widget="circle-theorems"] .ms-ch6-cv{height:250px}
 @media (max-width:767px){
