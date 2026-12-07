@@ -226,3 +226,54 @@
   .ms-ch6-cv{height:min(480px,64vh)}
   [data-widget="circle-theorems"] .ms-ch6-cv{height:340px}
 }
+[data-widget="trig-equation"]{gap:8px}
+[data-widget="trig-equation"] [hidden]{display:none !important}
+[data-widget="trig-equation"] .ms-ch6-plotcard,[data-widget="trig-equation"] .ms-ch6-card{padding:8px}
+[data-widget="trig-equation"] .ms-ch6-h{margin:0 0 4px}
+[data-widget="trig-equation"] .ms-ch6-seg{margin:0 0 4px}
+[data-widget="trig-equation"] .ms-ch6-seg button{font-size:.85rem;padding:4px 6px}
+[data-widget="trig-equation"] button[aria-pressed=true]{background:var(--accs);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--acc)}
+[data-widget="trig-equation"] .ms-trig-svg{display:block;width:100%;height:80px;overflow:hidden;touch-action:manipulation;max-width:100%}
+[data-widget="trig-equation"] .ms-trig-bg{fill:#fff}
+[data-widget="trig-equation"] .ms-trig-band{fill:#2563eb;opacity:.1}
+[data-widget="trig-equation"] .ms-trig-grid{stroke:#e5e7eb;stroke-width:1}
+[data-widget="trig-equation"] .ms-trig-axis{stroke:#1d2433;stroke-width:1.2}
+[data-widget="trig-equation"] .ms-trig-tick{stroke:#1d2433;stroke-width:1}
+[data-widget="trig-equation"] .ms-trig-curve{fill:none;stroke:#2563eb;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+[data-widget="trig-equation"] .ms-trig-k{stroke:#b45309;stroke-width:1.6}
+[data-widget="trig-equation"] .ms-trig-asym{stroke:#b91c1c;stroke-width:1.2;stroke-dasharray:4 3}
+[data-widget="trig-equation"] .ms-trig-dot{fill:#047857;stroke:#fff;stroke-width:1.5}
+[data-widget="trig-equation"] .ms-trig-excl,[data-widget="trig-equation"] .ms-trig-open{fill:#fff;stroke:#047857;stroke-width:1.6}
+[data-widget="trig-equation"] .ms-trig-open{stroke:#1d2433}
+[data-widget="trig-equation"] .ms-trig-shut{fill:#1d2433;stroke:none}
+[data-widget="trig-equation"] .ms-trig-lab{font-family:system-ui,sans-serif;fill:#6b7280}
+[data-widget="trig-equation"] .ms-ch6-formula{display:flex;flex-direction:column;align-items:flex-start;gap:0;margin:4px 0 0;min-height:0;overflow:visible;padding:6px 8px}
+[data-widget="trig-equation"] .ms-trig-eq{display:block;max-width:100%;line-height:1.25;font-size:.92rem}
+[data-widget="trig-equation"] .ms-trig-eq mjx-container{white-space:nowrap;max-width:100%}
+[data-widget="trig-equation"] .ms-trig-count{margin:4px 0 0;font-weight:650}
+[data-widget="trig-equation"] .ms-trig-count.none{color:#b45309}
+[data-widget="trig-equation"] .ms-trig-sols{margin:2px 0 0;font-size:.88rem;line-height:1.35}
+[data-widget="trig-equation"] .ms-trig-row{display:flex;align-items:center;gap:6px;margin:0 0 4px;min-width:0}
+[data-widget="trig-equation"] .ms-trig-row input[type=range]{flex:1 1 auto;min-width:0;min-height:44px}
+[data-widget="trig-equation"] .ms-trig-k{width:1rem;color:var(--mute);font-weight:650}
+[data-widget="trig-equation"] .ms-trig-val,[data-widget="trig-equation"] .ms-trig-kval{min-width:2.4rem;text-align:center;font-variant-numeric:tabular-nums;font-weight:650}
+[data-widget="trig-equation"] .ms-trig-presets{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:0 0 4px}
+[data-widget="trig-equation"] .ms-trig-presets button{border:none;border-radius:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0;white-space:normal;font-size:.68rem;line-height:1.15;padding:4px 3px}
+[data-widget="trig-equation"] .ms-trig-presets button:nth-child(2n){border-right:none}
+[data-widget="trig-equation"] .ms-trig-presets button:nth-child(5){grid-column:1 / -1;border-right:none;border-bottom:none}
+[data-widget="trig-equation"] .ms-trig-actions{display:flex;gap:6px;margin-top:4px}
+[data-widget="trig-equation"] .ms-trig-actions button{flex:1 1 6rem}
+[data-widget="trig-equation"] .ms-trig-qs{grid-column:1 / -1;min-width:0}
+[data-widget="trig-equation"] .ms-trig-sum{cursor:pointer;min-height:44px;padding:10px 4px;font-weight:650}
+[data-widget="trig-equation"]:fullscreen,[data-widget="trig-equation"].ms-trig-fallback{background:var(--bg);width:100%;height:100%;overflow:auto;padding:22px 28px;box-sizing:border-box}
+[data-widget="trig-equation"].ms-trig-fallback{position:fixed;inset:0;z-index:40;margin:0}
+[data-widget="trig-equation"].ms-trig-live .ms-trig-svg{height:min(520px,54vh)}
+[data-widget="trig-equation"].ms-trig-live .ms-ch6-h{font-size:1.45rem}
+[data-widget="trig-equation"].ms-trig-live .ms-ch6-formula{font-size:1.45rem;padding:12px 14px}
+[data-widget="trig-equation"].ms-trig-live .ms-trig-eq{font-size:1.35rem}
+[data-widget="trig-equation"].ms-trig-live .ms-trig-count{font-size:1.45rem}
+[data-widget="trig-equation"].ms-trig-live .ms-trig-sols{font-size:1.2rem}
+[data-widget="trig-equation"].ms-trig-live .ms-trig-curve{stroke-width:3}
+[data-widget="trig-equation"].ms-trig-live .ms-trig-k{stroke-width:2.4}
+[data-widget="trig-equation"].ms-trig-live .ms-trig-asym{stroke-width:1.8}
+
