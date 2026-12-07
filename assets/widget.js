@@ -528,20 +528,104 @@
     }
   };
 
+  function armPresent(host, opt) {
+    if (!host || host.getAttribute("data-present-wired") === "1") return;
+    opt = opt || {};
+    if (!opt.button && host.querySelector('button[aria-label="Present"]')) return;
+    var live = opt.live || "ms-present-live";
+    var fall = opt.fallback || "ms-present-fallback";
+    var btn = opt.button;
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "ms-present-btn";
+      btn.textContent = "Present";
+      btn.setAttribute("aria-label", "Present");
+      var head = host.querySelector(".ms-ch6-h") || host.querySelector(".ms-w-caption");
+      if (head && head.parentNode) {
+        var row = document.createElement("div");
+        row.className = "ms-present-head";
+        head.parentNode.insertBefore(row, head);
+        row.appendChild(head);
+        row.appendChild(btn);
+      } else {
+        host.classList.add("ms-present-anchor");
+        host.insertBefore(btn, host.firstChild);
+      }
+    }
+    var exitBtn = document.createElement("button");
+    exitBtn.type = "button";
+    exitBtn.className = "ms-present-exit";
+    exitBtn.textContent = "Exit";
+    exitBtn.setAttribute("aria-label", "Exit");
+    exitBtn.hidden = true;
+    host.appendChild(exitBtn);
+    host.setAttribute("data-present-wired", "1");
+    if (!host.getAttribute("data-present")) host.setAttribute("data-present", "0");
+    function kick() { requestAnimationFrame(function () { window.dispatchEvent(new Event("resize")); }); }
+    function enter() {
+      if (host.getAttribute("data-present") === "1") return;
+      host.classList.add(live);
+      host.setAttribute("data-present-opening", "1");
+      host.setAttribute("data-present", "1");
+      btn.setAttribute("aria-pressed", "true");
+      exitBtn.hidden = false;
+      if (opt.onChange) opt.onChange(true);
+      kick();
+      var req = host.requestFullscreen;
+      function finish() {
+        host.removeAttribute("data-present-opening");
+        if (host.getAttribute("data-present") === "1" && document.fullscreenElement !== host) host.classList.add(fall);
+        kick();
+      }
+      if (!req) { finish(); return; }
+      var pending;
+      try { pending = req.call(host); } catch (err) { pending = null; }
+      if (pending && pending.then) pending.then(finish, finish);
+      else finish();
+    }
+    function exit() {
+      if (host.getAttribute("data-present") !== "1") return;
+      host.setAttribute("data-present", "0");
+      host.classList.remove(live, fall);
+      host.removeAttribute("data-present-opening");
+      btn.setAttribute("aria-pressed", "false");
+      exitBtn.hidden = true;
+      if (document.fullscreenElement === host && document.exitFullscreen) {
+        var pending = document.exitFullscreen();
+        if (pending && pending.catch) pending.catch(function () {});
+      }
+      if (opt.onChange) opt.onChange(false);
+      kick();
+    }
+    btn.addEventListener("click", function () { if (host.getAttribute("data-present") === "1") exit(); else enter(); });
+    exitBtn.addEventListener("click", exit);
+    host.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" || host.getAttribute("data-present") !== "1") return;
+      var tag = e.target && e.target.tagName;
+      if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+      exit();
+    }, true);
+    document.addEventListener("fullscreenchange", function () {
+      if (host.getAttribute("data-present") !== "1" || host.getAttribute("data-present-opening") === "1") return;
+      if (document.fullscreenElement !== host && !host.classList.contains(fall)) exit();
+    });
+  }
   function specFor(el) {
     var kind = el.getAttribute("data-widget");
     var make = kinds[kind];
     return make ? make(el) : null;
   }
-  function scan(root) {
-    if (!root || !root.querySelectorAll) return;
-    root.querySelectorAll("[data-widget]").forEach(function (el) {
+  function scan(scope) {
+    if (!scope || !scope.querySelectorAll) return;
+    scope.querySelectorAll("[data-widget]").forEach(function (el) {
       var spec = specFor(el);
       if (spec) mount(el, spec);
+      if (el.getAttribute("data-mounted") === "1") armPresent(el);
     });
   }
 
-  var api = { mount: mount, scan: scan, kinds: kinds, fmt: fmt, roundHalfUp: roundHalfUp };
+  var api = { mount: mount, scan: scan, kinds: kinds, fmt: fmt, roundHalfUp: roundHalfUp, armPresent: armPresent };
   root.msWidget = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : global);

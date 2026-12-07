@@ -578,6 +578,7 @@ function Plot(canvas, drawFn, opts) {
     dpr: 1,
     view: { cx: 0, cy: 0, sx: 60, sy: 60 },
     range: null,
+    viewAt: { w: 0, h: 0 },
     pending: null,
     anim: null,
     queued: false,
@@ -594,6 +595,7 @@ function Plot(canvas, drawFn, opts) {
     if (w < 2 || h < 2) return;
     var dpr = window.devicePixelRatio || 1;
     if (w === self.w && h === self.h && dpr === self.dpr) return;
+    var ow = self.w, oh = self.h;
     self.w = w;
     self.h = h;
     self.dpr = dpr;
@@ -603,6 +605,13 @@ function Plot(canvas, drawFn, opts) {
       var p = self.pending;
       self.pending = null;
       self.setRange(p[0], p[1], p[2], p[3], true);
+    } else if (ow > 2 && self.range && self.viewAt.w > 2) {
+      var fx = w / self.viewAt.w, fy = h / self.viewAt.h;
+      if (fx > 1.25 || fy > 1.25 || fx < 0.8 || fy < 0.8) {
+        self.anim = null;
+        self.view = self.viewFor(self.range[0], self.range[1], self.range[2], self.range[3]);
+        self.viewAt = { w: w, h: h };
+      }
     }
     self.requestRender();
   };
@@ -619,17 +628,30 @@ function Plot(canvas, drawFn, opts) {
     if (self.w < 2) { self.pending = [x0, x1, y0, y1]; return; }
     self.anim = null;
     self.view = self.viewFor(x0, x1, y0, y1);
+    self.viewAt = { w: self.w, h: self.h };
     self.requestRender();
   };
   self.resetView = function () { if (self.range) self.animateTo(self.viewFor.apply(self, self.range), 450); };
   self.animateTo = function (v, ms) {
     if (self.w < 2) return;
     if (reduced()) { self.anim = null; self.view = v; self.requestRender(); return; }
-    var a = self.view, t0 = performance.now();
+    var a = self.view, t0 = performance.now(), sw = self.w, sh = self.h;
     self.anim = { from: { cx: a.cx, cy: a.cy, sx: a.sx, sy: a.sy }, to: v, t0: t0, ms: ms || 600 };
     (function tick(now) {
       var an = self.anim;
       if (!an || an.to !== v) return;
+      if (self.w !== sw || self.h !== sh) {
+        var fx = sw > 2 ? self.w / sw : 1, fy = sh > 2 ? self.h / sh : 1;
+        if (fx > 1.25 || fy > 1.25 || fx < 0.8 || fy < 0.8) {
+          self.anim = null;
+          if (self.range) {
+            self.view = self.viewFor(self.range[0], self.range[1], self.range[2], self.range[3]);
+            self.viewAt = { w: self.w, h: self.h };
+          }
+          self.requestRender();
+          return;
+        }
+      }
       var u = clamp((now - an.t0) / an.ms, 0, 1), e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
       self.view = {
         cx: an.from.cx + (v.cx - an.from.cx) * e,

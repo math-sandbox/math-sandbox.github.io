@@ -16,6 +16,21 @@
 .ms-w-actions button:hover{border-color:var(--acc)}
 .ms-w-actions button[aria-pressed=true]{background:var(--accs);border-color:var(--acc)}
 .ms-widget-fallback[hidden]{display:none}
+[data-widget]{position:relative}
+.ms-present-head{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;margin:0 0 8px}
+.ms-present-head>.ms-ch6-h,.ms-present-head>.ms-w-caption{flex:1 1 auto;min-width:0;margin:0}
+.ms-present-btn,.ms-ch6 .ms-present-btn{flex:0 0 auto;min-height:40px;min-width:44px;padding:0 8px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:.72rem;font-weight:650;line-height:1.1;cursor:pointer}
+.ms-present-anchor>.ms-present-btn{position:absolute;top:4px;right:4px;z-index:5}
+.ms-present-exit{position:absolute;top:10px;left:10px;z-index:6;min-height:44px;min-width:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:1.05rem;font-weight:700;cursor:pointer}
+button.ms-present-exit[hidden]{display:none}
+[data-widget].ms-present-live:fullscreen,[data-widget].ms-present-fallback{background:var(--bg);width:100%;height:100%;overflow:auto;padding:18px 22px;box-sizing:border-box}
+[data-widget].ms-present-fallback{position:fixed;inset:0;z-index:40;margin:0}
+[data-widget].ms-present-live .ms-ch6-cv{height:min(70vh,760px)}
+[data-widget].ms-present-live .ms-w-stage svg{width:100%;height:min(64vh,720px)}
+[data-widget].ms-present-live .ms-ch6-h,[data-widget].ms-present-live .ms-w-caption{font-size:1.45rem}
+[data-widget].ms-present-live .ms-ch6-formula,[data-widget].ms-present-live .ms-w-formula{font-size:1.35rem;padding:12px 14px}
+[data-widget].ms-present-live .ms-ch6 button,[data-widget].ms-present-live .ms-w-actions button,[data-widget].ms-present-live .ms-present-btn,[data-widget].ms-present-live .ms-ch6 select,[data-widget].ms-present-live .ms-w-row label,[data-widget].ms-present-live .ms-ch6 label{font-size:1.05rem}
+[data-widget].ms-present-live .ms-ch6 button,[data-widget].ms-present-live .ms-w-actions button,[data-widget].ms-present-live .ms-present-btn{min-height:52px}
 @media (min-width:768px){
   .ms-w{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(11rem,0.9fr);align-items:start}
   .ms-w-formula,.ms-w-actions{grid-column:1/-1}
@@ -233,7 +248,7 @@
 [data-widget="trig-equation"] .ms-ch6-seg{margin:0 0 4px}
 [data-widget="trig-equation"] .ms-ch6-seg button{font-size:.85rem;padding:4px 6px}
 [data-widget="trig-equation"] button[aria-pressed=true]{background:var(--accs);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--acc)}
-[data-widget="trig-equation"] .ms-trig-svg{display:block;width:100%;height:80px;overflow:hidden;touch-action:manipulation;max-width:100%}
+[data-widget="trig-equation"] .ms-trig-svg{display:block;width:100%;height:148px;overflow:hidden;touch-action:manipulation;max-width:100%}
 [data-widget="trig-equation"] .ms-trig-bg{fill:#fff}
 [data-widget="trig-equation"] .ms-trig-band{fill:#2563eb;opacity:.1}
 [data-widget="trig-equation"] .ms-trig-grid{stroke:#e5e7eb;stroke-width:1}
@@ -257,10 +272,8 @@
 [data-widget="trig-equation"] .ms-trig-row input[type=range]{flex:1 1 auto;min-width:0;min-height:44px}
 [data-widget="trig-equation"] .ms-trig-k{width:1rem;color:var(--mute);font-weight:650}
 [data-widget="trig-equation"] .ms-trig-val,[data-widget="trig-equation"] .ms-trig-kval{min-width:2.4rem;text-align:center;font-variant-numeric:tabular-nums;font-weight:650}
-[data-widget="trig-equation"] .ms-trig-presets{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:0 0 4px}
-[data-widget="trig-equation"] .ms-trig-presets button{border:none;border-radius:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0;white-space:normal;font-size:.68rem;line-height:1.15;padding:4px 3px}
-[data-widget="trig-equation"] .ms-trig-presets button:nth-child(2n){border-right:none}
-[data-widget="trig-equation"] .ms-trig-presets button:nth-child(5){grid-column:1 / -1;border-right:none;border-bottom:none}
+[data-widget="trig-equation"] .ms-trig-presets{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:0 0 4px}
+[data-widget="trig-equation"] .ms-trig-presets button{flex:1 1 30%;border:none;border-radius:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:44px;min-height:40px;white-space:normal;font-size:.62rem;line-height:1.05;padding:2px 3px}
 [data-widget="trig-equation"] .ms-trig-actions{display:flex;gap:6px;margin-top:4px}
 [data-widget="trig-equation"] .ms-trig-actions button{flex:1 1 6rem}
 [data-widget="trig-equation"] .ms-trig-qs{grid-column:1 / -1;min-width:0}

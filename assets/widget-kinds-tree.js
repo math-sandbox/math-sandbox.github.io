@@ -455,7 +455,7 @@ function mount(host) {
   evRow.appendChild(evLab(selB, "given"));
   var resetBtn = btn("Reset", function () { applyPreset(preset); });
   resetBtn.setAttribute("aria-label", "Reset the tree");
-  var presentBtn = btn("Present", function () { state.present ? exitPresent() : enterPresent(); });
+  var presentBtn = btn("Present");
   presentBtn.setAttribute("aria-label", "Present");
   var actions = el("div", "ms-tree-actions");
   actions.appendChild(presentBtn);
@@ -480,15 +480,6 @@ function mount(host) {
   });
   selA.addEventListener("change", function () { state.a = selA.value; arm(); render(); });
   selB.addEventListener("change", function () { state.b = selB.value; arm(); render(); });
-  host.addEventListener("keydown", function (e) {
-    if (!state.present) return;
-    var tag = e.target && e.target.tagName;
-    if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
-    if (e.key === "Escape") exitPresent();
-  }, true);
-  root.document.addEventListener("fullscreenchange", function () {
-    if (state.present && root.document.fullscreenElement !== host && !host.classList.contains("ms-tree-fallback")) exitPresent();
-  });
   svg.addEventListener("keydown", function (e) {
     if (e.key !== "ArrowDown" && e.key !== "ArrowUp" && e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
     var list = [].slice.call(svg.querySelectorAll(".ms-tree-btn"));
@@ -501,27 +492,6 @@ function mount(host) {
   if (root.ResizeObserver) new root.ResizeObserver(function () { draw(); }).observe(host);
   function model() {
     return tree({ bag: state.bag, replace: state.replace, stages: state.stages, counts: state.counts, edges: state.edges });
-  }
-  function enterPresent() {
-    state.present = true;
-    state.phase = 2;
-    host.classList.add("ms-tree-live");
-    var req = host.requestFullscreen;
-    if (req) {
-      var pending = req.call(host);
-      if (pending && pending.catch) pending.catch(function () { host.classList.add("ms-tree-fallback"); render(); });
-    } else host.classList.add("ms-tree-fallback");
-    render();
-  }
-  function exitPresent() {
-    if (!state.present) return;
-    state.present = false;
-    host.classList.remove("ms-tree-live", "ms-tree-fallback");
-    if (root.document.fullscreenElement === host && root.document.exitFullscreen) {
-      var pending = root.document.exitFullscreen();
-      if (pending && pending.catch) pending.catch(function () {});
-    }
-    render();
   }
   function arm() {
     clearTimeout(phaseTimer);
@@ -952,6 +922,7 @@ function mount(host) {
     arm();
     render();
   }
+  root.msWidget.armPresent(host, { button: presentBtn, live: "ms-tree-live", fallback: "ms-tree-fallback", onChange: function (open) { state.present = open; if (open) state.phase = 2; render(); } });
   applyPreset(preset);
   loadQuestions(qs, sec, QUESTIONS[sec] || [], applyPreset);
 }

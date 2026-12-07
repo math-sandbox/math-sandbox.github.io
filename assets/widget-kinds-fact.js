@@ -239,7 +239,7 @@ function mount(host) {
     render();
   });
   shuffleBtn.setAttribute("aria-label", "Shuffle");
-  var presentBtn = btn("", "Present", function () { state.present ? exitPresent() : enterPresent(); });
+  var presentBtn = btn("", "Present");
   presentBtn.setAttribute("aria-label", "Present");
   var resetBtn = btn("", "Reset", function () { applySpec(preset); });
   resetBtn.setAttribute("aria-label", "Reset");
@@ -254,15 +254,6 @@ function mount(host) {
   host.appendChild(card);
   var qs = el("details", "ms-fact-qs");
   host.appendChild(qs);
-  host.addEventListener("keydown", function (e) {
-    if (!state.present) return;
-    var tag = e.target && e.target.tagName;
-    if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
-    if (e.key === "Escape") exitPresent();
-  }, true);
-  root.document.addEventListener("fullscreenchange", function () {
-    if (state.present && root.document.fullscreenElement !== host && !host.classList.contains("ms-fact-fallback")) exitPresent();
-  });
   function buildOrder() {
     var o = [], i, k;
     if (state.mode === "row" && state.distinct) { for (i = 0; i < state.bn; i++) o.push(i); return o; }
@@ -447,26 +438,6 @@ function mount(host) {
     if (state.mode === "perm") return "Each slot has one fewer choice than the slot before it.";
     return "The shared tail cancels.";
   }
-  function enterPresent() {
-    state.present = true;
-    host.classList.add("ms-fact-live");
-    var req = host.requestFullscreen;
-    if (req) {
-      var pending = req.call(host);
-      if (pending && pending.catch) pending.catch(function () { host.classList.add("ms-fact-fallback"); render(); });
-    } else host.classList.add("ms-fact-fallback");
-    render();
-  }
-  function exitPresent() {
-    if (!state.present) return;
-    state.present = false;
-    host.classList.remove("ms-fact-live", "ms-fact-fallback");
-    if (root.document.fullscreenElement === host && root.document.exitFullscreen) {
-      var pending = root.document.exitFullscreen();
-      if (pending && pending.catch) pending.catch(function () {});
-    }
-    render();
-  }
   function render() {
     if (state.mode === "row" && state.order.length !== (state.distinct ? state.bn : state.counts[0] + state.counts[1] + state.counts[2])) state.order = buildOrder();
     host.setAttribute("data-source", state.source || "");
@@ -522,6 +493,7 @@ function mount(host) {
     formula._src = "";
     render();
   }
+  root.msWidget.armPresent(host, { button: presentBtn, live: "ms-fact-live", fallback: "ms-fact-fallback", onChange: function (open) { state.present = open; render(); } });
   state.order = buildOrder();
   applySpec(preset);
   loadQuestions(qs, sec, QUESTIONS[sec] || [], applySpec);

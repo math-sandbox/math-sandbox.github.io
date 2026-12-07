@@ -359,7 +359,7 @@ function mount(host) {
     presets.appendChild(b);
     presetBtns[row[0]] = b;
   });
-  var presentBtn = btn("Present", function () { state.present ? exitPresent() : enterPresent(); }, "Present");
+  var presentBtn = btn("Present", null, "Present");
   var resetBtn = btn("Reset", function () { applySpec(preset); }, "Reset");
   var actions = el("div", "ms-trig-actions");
   actions.appendChild(presentBtn);
@@ -377,15 +377,6 @@ function mount(host) {
     var list = catalog(state.fn);
     state.key = (list[+kSlider.value] || list[0]).key;
     touch();
-  });
-  host.addEventListener("keydown", function (e) {
-    if (!state.present || e.key !== "Escape") return;
-    var tag = e.target && e.target.tagName;
-    if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
-    exitPresent();
-  }, true);
-  root.document.addEventListener("fullscreenchange", function () {
-    if (state.present && root.document.fullscreenElement !== host && !host.classList.contains("ms-trig-fallback")) exitPresent();
   });
   if (root.ResizeObserver) new root.ResizeObserver(function () { draw(model(specNow())); }).observe(host);
   function specNow() {
@@ -412,26 +403,6 @@ function mount(host) {
   }
   function touch() {
     host.setAttribute("data-source", "");
-    render();
-  }
-  function enterPresent() {
-    state.present = true;
-    host.classList.add("ms-trig-live");
-    var req = host.requestFullscreen;
-    if (req) {
-      var pending = req.call(host);
-      if (pending && pending.catch) pending.catch(function () { host.classList.add("ms-trig-fallback"); render(); });
-    } else host.classList.add("ms-trig-fallback");
-    render();
-  }
-  function exitPresent() {
-    if (!state.present) return;
-    state.present = false;
-    host.classList.remove("ms-trig-live", "ms-trig-fallback");
-    if (root.document.fullscreenElement === host && root.document.exitFullscreen) {
-      var pending = root.document.exitFullscreen();
-      if (pending && pending.catch) pending.catch(function () {});
-    }
     render();
   }
   function paintMath(lines) {
@@ -571,6 +542,7 @@ function mount(host) {
     host.setAttribute("data-source", spec.source || "");
     render();
   }
+  root.msWidget.armPresent(host, { button: presentBtn, live: "ms-trig-live", fallback: "ms-trig-fallback", onChange: function (open) { state.present = open; render(); } });
   applySpec(preset);
   loadQuestions(qs, sec, QUESTIONS[sec] || [], function (spec) { applySpec(spec); });
   host._apply = applySpec;
