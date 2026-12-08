@@ -343,4 +343,65 @@ button.ms-present-exit[hidden]{display:none}
 @media (min-width:768px){
   [data-widget="trig-graph-family"] .ms-ch6-cv{height:min(420px,52vh)}
 }
+[data-widget="symmetry-3d"]{gap:1px;min-width:0}
+[data-widget="symmetry-3d"].ms-ch6 button{min-height:40px;padding:2px 6px}
+[data-widget="symmetry-3d"].ms-ch6 button.ms-present-exit{min-height:44px;padding:0 14px}
+[data-widget="symmetry-3d"] [hidden]{display:none !important}
+[data-widget="symmetry-3d"] .ms-ch6-h{margin:0;font-size:.95rem;line-height:1.25;overflow-wrap:normal;word-break:normal}
+[data-widget="symmetry-3d"] .ms-sym-solids,[data-widget="symmetry-3d"] .ms-sym-snaps,[data-widget="symmetry-3d"] .ms-sym-chips{display:flex;flex-wrap:wrap;gap:2px;min-width:0;max-width:100%}
+[data-widget="symmetry-3d"] .ms-sym-solids button,[data-widget="symmetry-3d"] .ms-sym-snaps button{flex:1 1 calc(33.33% - 4px);max-width:calc(33.33% - 4px);min-width:0;white-space:normal;line-height:1.15;text-align:center;justify-content:center;font-size:.75rem}
+[data-widget="symmetry-3d"] .ms-sym-chips{gap:3px}
+[data-widget="symmetry-3d"] .ms-sym-chips button{flex:0 1 auto;width:auto;max-width:100%;min-width:40px;white-space:nowrap;line-height:1.1;text-align:center;justify-content:center;font-size:.72rem;padding:2px 7px}
+[data-widget="symmetry-3d"] button[aria-pressed=true]{background:var(--accs);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--acc)}
+[data-widget="symmetry-3d"] .ms-sym-body,[data-widget="symmetry-3d"] .ms-sym-figure,[data-widget="symmetry-3d"] .ms-sym-panel{display:flex;flex-direction:column;gap:1px;min-width:0;max-width:100%}
+[data-widget="symmetry-3d"] .ms-sym-stage{width:100%;max-width:400px;min-width:0}
+[data-widget="symmetry-3d"] .ms-sym-svg{display:block;width:100%;height:auto;aspect-ratio:280/210;max-width:100%;background:#fff;border:1px solid var(--line);border-radius:10px;touch-action:none;cursor:grab}
+[data-widget="symmetry-3d"] .ms-sym-svg.dragging{cursor:grabbing}
+[data-widget="symmetry-3d"] .ms-sym-sliders{display:flex;flex-direction:column;gap:0;min-width:0}
+[data-widget="symmetry-3d"] .ms-sym-lab{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px;min-width:0;height:40px;min-height:40px;font-size:.72rem}
+[data-widget="symmetry-3d"] .ms-sym-labtop{display:flex;flex-direction:column;justify-content:center;gap:0;line-height:1.1;font-size:.68rem;min-width:1.2rem}
+[data-widget="symmetry-3d"] .ms-sym-k{font-weight:650}
+[data-widget="symmetry-3d"] .ms-sym-val{font-variant-numeric:tabular-nums;color:var(--mute)}
+[data-widget="symmetry-3d"] .ms-sym-lab input[type=range]{width:100%;height:40px;min-height:40px;accent-color:var(--acc);margin:0;padding:0}
+[data-widget="symmetry-3d"] .ms-sym-side{margin:0;color:var(--mute);font-size:.82rem}
+[data-widget="symmetry-3d"] .ms-ch6-err:empty{min-height:0;margin:0}
+[data-widget="symmetry-3d"] .ms-ch6-formula{display:flex;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:1px 4px;min-height:0;overflow:visible;max-width:100%}
+[data-widget="symmetry-3d"] .ms-sym-line,[data-widget="symmetry-3d"] .ms-sym-axes,[data-widget="symmetry-3d"] .ms-sym-method,[data-widget="symmetry-3d"] .ms-sym-quote{margin:0;max-width:100%;overflow-wrap:normal;word-break:normal;line-height:1.15;font-size:.68rem}
+[data-widget="symmetry-3d"] .ms-sym-line,[data-widget="symmetry-3d"] .ms-sym-axes{font-weight:650}
+[data-widget="symmetry-3d"] .ms-sym-quote{font-size:.82rem;color:var(--ink)}
+[data-widget="symmetry-3d"] .ms-sym-method{font-size:.82rem;color:var(--mute)}
+[data-widget="symmetry-3d"] .ms-sym-k{margin:0;font-size:.68rem;line-height:1.1;font-weight:650;color:var(--mute)}
+[data-widget="symmetry-3d"] .ms-sym-chips .ms-sym-k{flex:0 0 auto;align-self:center}
+[data-widget="symmetry-3d"] .ms-sym-chip{display:inline-flex;align-items:center;gap:6px}
+[data-widget="symmetry-3d"] .ms-sym-swatch{width:14px;height:14px;flex:0 0 auto}
+[data-widget="symmetry-3d"] .ms-sym-presets{display:grid;grid-template-columns:1fr 1fr;gap:1px;min-width:0}
+[data-widget="symmetry-3d"] .ms-sym-preset{min-width:0;max-width:100%;display:flex;flex-direction:column;gap:0}
+[data-widget="symmetry-3d"] .ms-sym-preset button{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font-size:.7rem;line-height:1.1;text-align:center;padding:1px 3px}
+[data-widget="symmetry-3d"] .ms-sym-pname{font-weight:650;line-height:1.1}
+[data-widget="symmetry-3d"] .ms-sym-src{display:block;max-width:100%;font-size:.5rem;line-height:1.15;color:var(--mute);overflow-wrap:normal;word-break:normal;white-space:nowrap;font-weight:500;text-align:center}
+[data-widget="symmetry-3d"] .ms-sym-srci{white-space:nowrap}
+[data-widget="symmetry-3d"] .ms-sym-reset{align-self:flex-start;background:none;border:none;padding:0;min-height:40px;color:var(--acc);font-weight:650;text-decoration:underline;cursor:pointer}
+[data-widget="symmetry-3d"] .ms-sym-qs{min-width:0}
+[data-widget="symmetry-3d"] .ms-q-sum{cursor:pointer;min-height:40px;padding:2px 0;font-weight:650}
+[data-widget="symmetry-3d"].ms-present-live>*,[data-widget="symmetry-3d"].ms-present-fallback>*{flex-shrink:0}
+[data-widget="symmetry-3d"].ms-present-live .ms-present-head,[data-widget="symmetry-3d"].ms-present-fallback .ms-present-head{flex:0 0 auto;align-items:center;height:auto;min-height:52px;overflow:visible;padding-left:88px}
+[data-widget="symmetry-3d"].ms-present-live .ms-ch6-h,[data-widget="symmetry-3d"].ms-present-fallback .ms-ch6-h{overflow-wrap:normal;word-break:normal;overflow:visible;height:auto}
+@media (max-width:520px){
+  [data-widget="symmetry-3d"] .ms-sym-svg{height:136px;aspect-ratio:auto}
+  [data-widget="symmetry-3d"].ms-present-live .ms-present-head,[data-widget="symmetry-3d"].ms-present-fallback .ms-present-head{flex-wrap:wrap;justify-content:flex-end;align-items:center;min-height:0;padding:0;row-gap:6px}
+  [data-widget="symmetry-3d"].ms-present-live .ms-present-head .ms-present-btn,[data-widget="symmetry-3d"].ms-present-fallback .ms-present-head .ms-present-btn{order:0;margin-left:auto}
+  [data-widget="symmetry-3d"].ms-present-live .ms-present-head>.ms-ch6-h,[data-widget="symmetry-3d"].ms-present-fallback .ms-present-head>.ms-ch6-h{order:1;flex:1 0 100%;width:100%;max-width:100%;min-width:0;margin:0;overflow-wrap:normal;word-break:normal}
+}
+[data-widget="symmetry-3d"].ms-present-live .ms-sym-stage,[data-widget="symmetry-3d"].ms-present-fallback .ms-sym-stage{max-width:none}
+@media (min-width:768px){
+  [data-widget="symmetry-3d"].ms-ch6{display:flex;flex-direction:column;gap:8px}
+  [data-widget="symmetry-3d"] .ms-sym-body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(16rem,.9fr);gap:8px 16px;align-items:start}
+}
+[data-widget="symmetry-3d"].ms-present-live .ms-sym-svg,[data-widget="symmetry-3d"].ms-present-fallback .ms-sym-svg{height:min(70vh,760px);aspect-ratio:auto}
+[data-widget="symmetry-3d"].ms-present-live .ms-ch6-h{font-size:1.45rem}
+[data-widget="symmetry-3d"].ms-present-live .ms-ch6-formula,[data-widget="symmetry-3d"].ms-present-live .ms-sym-line,[data-widget="symmetry-3d"].ms-present-live .ms-sym-axes{font-size:1.2rem}
+[data-widget="symmetry-3d"].ms-present-live .ms-sym-quote,[data-widget="symmetry-3d"].ms-present-live .ms-sym-method,[data-widget="symmetry-3d"].ms-present-live .ms-sym-src{font-size:1.05rem}
+@media (max-width:520px){
+  [data-widget="symmetry-3d"].ms-present-live .ms-sym-src,[data-widget="symmetry-3d"].ms-present-fallback .ms-sym-src{font-size:.62rem}
+}
 
