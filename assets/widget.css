@@ -472,4 +472,93 @@ button.ms-present-exit[hidden]{display:none}
   [data-widget="crv-board"] .ms-crv-grid{grid-template-columns:minmax(0,1.5fr) minmax(16rem,1fr);align-items:start}
   [data-widget="crv-board"].ms-present-live .ms-crv-grid,[data-widget="crv-board"].ms-present-fallback .ms-crv-grid{grid-template-columns:minmax(0,1fr)}
 }
+[data-widget="partial-fractions"].ms-ch6{display:flex;flex-direction:column;gap:6px;min-width:0;max-width:100%}
+[data-widget="partial-fractions"] .ms-pf-body{display:flex;flex-direction:column;gap:6px;min-width:0;max-width:100%}
+[data-widget="partial-fractions"] .ms-pf-side{display:flex;flex-direction:column;gap:6px;min-width:0;max-width:100%}
+[data-widget="partial-fractions"] .ms-pf-line{display:block;line-height:normal;padding:0.35em 0}
+[data-widget="partial-fractions"] .ms-pf-math{display:inline-block;vertical-align:middle;margin:0.12em 0.15em;line-height:normal}
+[data-widget="partial-fractions"] .ms-pf-math mjx-container{overflow:visible;margin:0.1em 0}
+[data-widget="partial-fractions"] .ms-ch6-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0;max-width:100%}
+[data-widget="partial-fractions"] .ms-pf-title{flex:1 1 100%;min-width:0;font-weight:650;line-height:1.2}
+[data-widget="partial-fractions"] .ms-pf-tabs,[data-widget="partial-fractions"] .ms-pf-pres,[data-widget="partial-fractions"] .ms-pf-chips,[data-widget="partial-fractions"] .ms-pf-meth,[data-widget="partial-fractions"] .ms-pf-apq,[data-widget="partial-fractions"] .ms-pf-n,[data-widget="partial-fractions"] .ms-pf-num,[data-widget="partial-fractions"] .ms-pf-facs,[data-widget="partial-fractions"] .ms-pf-x,[data-widget="partial-fractions"] .ms-pf-card{display:flex;flex-wrap:wrap;gap:4px;min-width:0;max-width:100%}
+[data-widget="partial-fractions"] .ms-pf-tabs{flex:1 1 100%;width:100%}
+[data-widget="partial-fractions"] .ms-pf-tabs button,[data-widget="partial-fractions"] .ms-pf-meth button{flex:1 1 46%;min-width:0;max-width:100%;white-space:normal;line-height:1.15;text-align:center;padding:4px 6px;min-height:40px}
+[data-widget="partial-fractions"] .ms-pf-pre{flex:1 1 calc(50% - 4px);min-width:0;max-width:100%;min-height:40px;display:flex;flex-direction:column;align-items:center;justify-content:center;white-space:normal;line-height:1.1;text-align:center;padding:2px 4px}
+[data-widget="partial-fractions"] .ms-pf-pname{font-weight:650}
+[data-widget="partial-fractions"] .ms-pf-src{display:block;max-width:100%;color:var(--mute);font-size:.62rem;font-weight:500;line-height:1.15}
+[data-widget="partial-fractions"] button[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+[data-widget="partial-fractions"] button[aria-pressed=true] .ms-pf-src{color:#e0e7ff}
+[data-widget="partial-fractions"] .ms-pf-reset{align-self:flex-start;background:none;border:none;padding:0;min-height:40px;color:var(--acc);font-weight:650;text-decoration:underline}
+[data-widget="partial-fractions"] .ms-pf-k{flex:1 0 100%;color:var(--mute);font-size:.78rem}
+[data-widget="partial-fractions"] .ms-pf-field{display:flex;flex-direction:column;flex:1 1 4.4rem;min-width:0;max-width:100%;font-size:.75rem;color:var(--mute)}
+[data-widget="partial-fractions"] .ms-pf-field input,[data-widget="partial-fractions"] select{min-height:40px;width:100%;max-width:100%;box-sizing:border-box}
+[data-widget="partial-fractions"] .ms-pf-card{border:1px solid var(--line);border-radius:10px;padding:6px;min-width:0;max-width:100%;flex:1 1 100%}
+[data-widget="partial-fractions"] .ms-pf-x input[type=range]{flex:1 1 100%;min-height:40px;min-width:0}
+[data-widget="partial-fractions"] .ms-pf-step{border:1px solid var(--line);border-radius:10px;padding:6px 8px;margin:0 0 6px;min-width:0;max-width:100%;overflow-wrap:anywhere}
+[data-widget="partial-fractions"] .ms-pf-ht{margin:0 0 4px;font-size:.92rem}
+[data-widget="partial-fractions"] .ms-pf-line,[data-widget="partial-fractions"] .ms-pf-sum,[data-widget="partial-fractions"] .ms-pf-check,[data-widget="partial-fractions"] .ms-pf-result{max-width:100%;overflow-wrap:anywhere}
+[data-widget="partial-fractions"] mjx-container{max-width:100%}
+[data-widget="partial-fractions"] .ms-pf-strike{text-decoration:line-through;color:var(--mute)}
+[data-widget="partial-fractions"] .ms-pf-tick{color:#047857;font-weight:700}
+[data-widget="partial-fractions"] .ms-pf-err{color:#b91c1c;margin:0}
+[data-widget="partial-fractions"] [hidden]{display:none !important}
+[data-widget="partial-fractions"] .ms-pf-chip{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:1px 8px;font-size:.75rem;font-weight:500;cursor:default}
+[data-widget="partial-fractions"] .ms-pf-cases{color:var(--mute);font-size:.78rem;align-self:center;font-weight:650}
+[data-widget="partial-fractions"] .ms-pf-err:empty{display:none}
+[data-widget="partial-fractions"] .ms-pf-qs{grid-column:1 / -1;min-width:0}
+[data-widget="partial-fractions"] .ms-ch6-cv{height:180px}
+[data-widget="partial-fractions"] .ms-pf-n{align-items:flex-end}
+[data-widget="partial-fractions"] .ms-q-sum{cursor:pointer;min-height:40px;font-weight:650}
+@media (max-width:520px){
+  [data-widget="partial-fractions"].ms-ch6{gap:0;margin:2px 0}
+  [data-widget="partial-fractions"] .ms-ch6-cv{height:150px}
+  [data-widget="partial-fractions"] .ms-ch6-plotcard,[data-widget="partial-fractions"] .ms-ch6-card{padding:4px}
+  [data-widget="partial-fractions"] .ms-pf-step{padding:2px 6px;margin:0}
+  [data-widget="partial-fractions"] .ms-pf-ht{font-size:.78rem;margin:0;line-height:1.2}
+  [data-widget="partial-fractions"] .ms-pf-line,[data-widget="partial-fractions"] .ms-pf-check{line-height:normal;margin:0;padding:0.28em 0}
+  [data-widget="partial-fractions"] mjx-container{font-size:.92em;margin:0}
+  [data-widget="partial-fractions"] .ms-pf-num{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+  [data-widget="partial-fractions"] .ms-pf-k{grid-column:1 / -1;margin:0;line-height:1.1}
+  [data-widget="partial-fractions"] .ms-pf-field{flex-direction:column;gap:0;min-width:0}
+  [data-widget="partial-fractions"] .ms-pf-field span{font-size:.6rem;line-height:1}
+  [data-widget="partial-fractions"] .ms-pf-card{display:flex;flex-wrap:wrap;align-items:flex-end;gap:2px;padding:2px}
+  [data-widget="partial-fractions"] .ms-pf-card > *{flex:1 1 4.2rem;min-width:0;width:auto}
+  [data-widget="partial-fractions"] .ms-pf-card .ms-pf-kind,[data-widget="partial-fractions"] .ms-pf-card .ms-pf-m{flex:1 1 100%;width:100%}
+  [data-widget="partial-fractions"] .ms-pf-card button{flex:0 0 40px;width:40px;padding:0}
+  [data-widget="partial-fractions"] .ms-pf-x{display:grid;grid-template-columns:minmax(0,5.2rem) minmax(0,1fr);align-items:end;gap:4px}
+  [data-widget="partial-fractions"] .ms-pf-x input[type=range]{width:100%;min-height:40px}
+  [data-widget="partial-fractions"] .ms-pf-tabs{flex-wrap:wrap}
+  [data-widget="partial-fractions"] .ms-pf-tabs button{flex:1 1 calc(50% - 4px);width:auto;font-size:.68rem;line-height:1.1;padding:2px 3px}
+  [data-widget="partial-fractions"] .ms-pf-k{display:none}
+  [data-widget="partial-fractions"] .ms-pf-card .ms-pf-field span{display:none}
+  [data-widget="partial-fractions"] .ms-pf-pres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+  [data-widget="partial-fractions"] .ms-pf-pre{font-size:.66rem;padding:1px 2px;min-height:40px;width:100%}
+  [data-widget="partial-fractions"] .ms-pf-src{font-size:.54rem;line-height:1.05}
+  [data-widget="partial-fractions"] .ms-pf-ht{display:block;margin:0;font-size:.75rem}
+  [data-widget="partial-fractions"] .ms-pf-line{display:block}
+  [data-widget="partial-fractions"] .ms-pf-step{padding:0 2px;border:none;font-size:.82rem}
+  [data-widget="partial-fractions"] .ms-pf-hence{margin:0;font-size:.8rem;line-height:1.2}
+  [data-widget="partial-fractions"] .ms-ch6-plotcard{padding:0;border:none}
+  [data-widget="partial-fractions"] .ms-pf-n{width:100%}
+  [data-widget="partial-fractions"] .ms-pf-n .ms-pf-field{flex:1 1 auto}
+}
+@media (max-width:520px){
+  [data-widget="crv-board"].ms-present-live .ms-crv-modes,[data-widget="crv-board"].ms-present-fallback .ms-crv-modes{flex:1 0 100%;width:100%}
+  [data-widget="crv-board"].ms-present-live .ms-crv-modes button,[data-widget="crv-board"].ms-present-fallback .ms-crv-modes button{flex:1 1 0;width:calc(50% - 3px);max-width:calc(50% - 3px);min-width:calc(50% - 3px);box-sizing:border-box;font-size:.84rem;line-height:1.15;padding:4px 3px}
+  [data-widget="symmetry-3d"].ms-present-live .ms-sym-svg,[data-widget="symmetry-3d"].ms-present-fallback .ms-sym-svg{height:auto;width:100%;aspect-ratio:auto}
+}
+@media (min-width:768px){
+  [data-widget="partial-fractions"].ms-ch6{display:flex;flex-direction:column}
+  [data-widget="partial-fractions"] .ms-pf-body{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:12px 18px;align-items:start}
+  [data-widget="partial-fractions"] .ms-ch6-plotcard,[data-widget="partial-fractions"] .ms-pf-qs{width:100%;max-width:100%}
+}
+[data-widget="partial-fractions"].ms-present-live .ms-present-head,[data-widget="partial-fractions"].ms-present-fallback .ms-present-head{flex:0 0 auto;height:auto;overflow:visible;align-items:flex-start;padding-left:88px;min-height:52px}
+[data-widget="partial-fractions"].ms-present-live .ms-present-head>.ms-ch6-h,[data-widget="partial-fractions"].ms-present-fallback .ms-present-head>.ms-ch6-h{flex:1 1 auto;height:auto;overflow:visible;align-self:flex-start}
+[data-widget="partial-fractions"].ms-present-live .ms-pf-step,[data-widget="partial-fractions"].ms-present-fallback .ms-pf-step{font-size:1.15rem}
+@media (max-width:520px){
+  [data-widget="partial-fractions"].ms-present-live,[data-widget="partial-fractions"].ms-present-fallback{padding-top:64px}
+  [data-widget="partial-fractions"].ms-present-live .ms-present-head,[data-widget="partial-fractions"].ms-present-fallback .ms-present-head{flex-wrap:wrap;padding-left:0;row-gap:6px}
+  [data-widget="partial-fractions"].ms-present-live .ms-present-head .ms-present-btn,[data-widget="partial-fractions"].ms-present-fallback .ms-present-head .ms-present-btn{order:0;margin-left:auto}
+  [data-widget="partial-fractions"].ms-present-live .ms-present-head>.ms-ch6-h,[data-widget="partial-fractions"].ms-present-fallback .ms-present-head>.ms-ch6-h{order:1;flex:1 0 100%;width:100%;max-width:100%}
+}
 

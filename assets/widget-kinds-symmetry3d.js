@@ -530,12 +530,30 @@ function mount(host) {
       }
       if (state.plane >= 0 && view.normals[state.plane]) hi = view.normals[state.plane];
     }
-    var maxR = 0.001;
-    pts.forEach(function (p) { maxR = Math.max(maxR, len(p)); });
-    var s = 78 / maxR;
+    var tall = (host.classList.contains("ms-present-live") || host.classList.contains("ms-present-fallback")) && root.matchMedia("(max-width: 520px)").matches;
+    var vbW = 280, vbH = tall ? 400 : 210;
+    svg.setAttribute("viewBox", "0 0 " + vbW + " " + vbH);
+    svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+    var maxR = 0.001, minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    pts.forEach(function (p) {
+      maxR = Math.max(maxR, len(p));
+      var q = project(p, state.rx, state.ry);
+      if (q[0] < minX) minX = q[0];
+      if (q[0] > maxX) maxX = q[0];
+      if (q[1] < minY) minY = q[1];
+      if (q[1] > maxY) maxY = q[1];
+    });
+    var s = 78 / maxR, midX = 0, midY = 0;
+    if (tall) {
+      var extX = Math.max(0.001, maxX - minX), extY = Math.max(0.001, maxY - minY);
+      s = Math.min(vbW * 0.96 / extX, vbH * 0.86 / extY);
+      midX = (minX + maxX) / 2;
+      midY = (minY + maxY) / 2;
+    }
     function screen(p) {
       var q = project(p, state.rx, state.ry);
-      return [140 + q[0] * s, 105 - q[1] * s, q[2]];
+      if (!tall) return [140 + q[0] * s, 105 - q[1] * s, q[2]];
+      return [vbW / 2 + (q[0] - midX) * s, vbH / 2 - (q[1] - midY) * s, q[2]];
     }
     var drawn = edges.map(function (e) { return { A: screen(e.a), B: screen(e.b) }; });
     drawn.sort(function (p, q) { return (p.A[2] + p.B[2]) - (q.A[2] + q.B[2]); });
@@ -660,6 +678,7 @@ function mount(host) {
     host.setAttribute("data-orders", orderBits.join(","));
   }
   apply(PRESETS[0].spec, PRESETS[0], true);
+  if (root.msWidget && root.msWidget.armPresent) root.msWidget.armPresent(host, { onChange: function () { render(); } });
   if (root.msQBlock && root.msQBlock.mount) root.msQBlock.mount(qs, sec, QUESTIONS[sec] || QUESTIONS["IGCSE-19.2"], function (id) {
     var spec = SHOW[id];
     if (!spec) return;

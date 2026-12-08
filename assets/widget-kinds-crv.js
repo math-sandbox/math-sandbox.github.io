@@ -194,12 +194,13 @@ function curveKey(M) {
 function powSup(s) {
   return String(s).replace(/\^(\u2212?[0-9A-Za-z.]+)/g, "<sup>$1</sup>");
 }
-function svgMarkup(S, M, lg) {
+function svgMarkup(S, M, lg, tall) {
   var W = 760, Lm = 50, Rm = 20, sw = lg ? 8 : 3, thin = lg ? 5 : 2, rad = lg ? 12 : 7, a = M.a, b = M.b, view = VIEW[S.pre], va = view[0], vb = view[1], ym = M.fmax * 1.18, q = S.mode === "q", xm = M.q(S.p), g = "", nt, i, x, xe, fill, q1, q3, md, mu, sd, lft, rgt, BW, w1, lo, hi, iw, iy;
-  var axis = 260, tickY = lg ? 336 : (q ? 300 : 280), qLab = lg ? 392 : 283, iqrTop = lg ? 412 : 300, iqrText = lg ? 456 : 324;
-  var cdfBase = lg ? 680 : 480, cdfSpan = 150, noteY = lg ? 508 : 346, barY = lg ? 556 : 384, barH = lg ? 52 : 46;
+  var axis = tall ? 500 : 260, curveH = tall ? 440 : 225, tickY = tall ? 570 : (lg ? 336 : (q ? 300 : 280)), qLab = tall ? 640 : (lg ? 392 : 283), iqrTop = tall ? 690 : (lg ? 412 : 300), iqrText = tall ? 750 : (lg ? 456 : 324);
+  var cdfBase = tall ? 1160 : (lg ? 680 : 480), cdfSpan = tall ? 280 : 150, noteY = tall ? 860 : (lg ? 508 : 346), barY = tall ? 940 : (lg ? 556 : 384), barH = tall ? 70 : (lg ? 52 : 46);
+  var sigY = tall ? 640 : (lg ? 400 : 296), sigText = tall ? 710 : (lg ? 448 : 322);
   function sx(v) { return Lm + (v - va) / (vb - va) * (W - Lm - Rm); }
-  function sy(v) { return axis - v / ym * 225; }
+  function sy(v) { return axis - v / ym * curveH; }
   function fx(v) {
     var u = (v - a) / (b - a) * M.N, j = Math.min(M.N - 1, Math.floor(u));
     return M.f[j] + (u - j) * (M.f[j + 1] - M.f[j]);
@@ -211,9 +212,9 @@ function svgMarkup(S, M, lg) {
     return d;
   }
   xe = q ? xm : b;
-  fill = "M" + sx(a) + " 260";
+  fill = "M" + sx(a) + " " + axis;
   for (i = 0; i <= 120; i++) { x = a + (xe - a) * i / 120; fill += "L" + sx(x).toFixed(1) + " " + sy(fx(x)).toFixed(1); }
-  fill += "L" + sx(xe) + " 260Z";
+  fill += "L" + sx(xe) + " " + axis + "Z";
   g += '<path d="' + fill + '" fill="var(--acc)" fill-opacity="0.2"/>';
   g += '<path class="ms-crv-curve" d="' + path(function (v) { return sy(fx(v)); }) + '" fill="none" stroke="var(--acc)" stroke-width="' + sw + '"/>';
   g += '<line x1="' + Lm + '" y1="' + axis + '" x2="' + (W - Rm) + '" y2="' + axis + '" stroke="var(--ink)"/><line x1="' + Lm + '" y1="20" x2="' + Lm + '" y2="' + axis + '" stroke="var(--ink)"/>';
@@ -248,8 +249,8 @@ function svgMarkup(S, M, lg) {
     g += '<line x1="' + sx(mu) + '" y1="30" x2="' + sx(mu) + '" y2="' + axis + '" stroke="var(--crv-mu)" stroke-width="' + sw + '"/><path d="M' + sx(mu) + " " + (axis + 2) + " l-12 20 h24z\" fill=\"var(--crv-mu)\"/>";
     g += '<text class="ms-crv-mu" font-weight="700" x="' + (sx(mu) + (md > mu ? -6 : 6)) + '" y="64" text-anchor="' + (md > mu ? "end" : "start") + '">E(X) = ' + f4(mu) + "</text>";
     lft = Math.max(a, mu - sd); rgt = Math.min(b, mu + sd);
-    g += '<path d="M' + sx(lft) + " " + (lg ? 400 : 296) + " V" + (lg ? 408 : 304) + " H" + sx(rgt) + " V" + (lg ? 400 : 296) + '" fill="none" stroke="var(--ink)" stroke-width="' + thin + '"/>';
-    g += '<text x="' + sx(mu) + '" y="' + (lg ? 448 : 322) + '" text-anchor="middle">\u03bc \u00b1 \u03c3:  \u03c3 = ' + f4(sd) + "  (Var = " + f4(M.v) + ")</text>";
+    g += '<path d="M' + sx(lft) + " " + sigY + " V" + (sigY + 8) + " H" + sx(rgt) + " V" + sigY + '" fill="none" stroke="var(--ink)" stroke-width="' + thin + '"/>';
+    g += '<text x="' + sx(mu) + '" y="' + sigText + '" text-anchor="middle">\u03bc \u00b1 \u03c3:  \u03c3 = ' + f4(sd) + "  (Var = " + f4(M.v) + ")</text>";
     g += '<text class="ms-crv-note" x="' + Lm + '" y="' + noteY + '">\u03c3 = \u221aVar(X) is in the same units as X, so it can be marked on the axis. Var(X) is in squared units.</text>';
     BW = W - Lm - Rm; w1 = BW * mu * mu / M.e2;
     g += '<text x="' + Lm + '" y="' + (barY - 16) + '" font-size="' + (lg ? 30 : 16) + '">E(X\u00b2) = \u03bc\u00b2 + Var</text>';
@@ -261,7 +262,7 @@ function svgMarkup(S, M, lg) {
   g += '<line x1="' + sx(a) + '" y1="' + sy(fx(a)) + '" x2="' + sx(a) + '" y2="' + axis + '" stroke="var(--ink)" stroke-dasharray="3 3"/>';
   g += '<line x1="' + sx(b) + '" y1="' + sy(fx(b)) + '" x2="' + sx(b) + '" y2="' + axis + '" stroke="var(--ink)" stroke-dasharray="3 3"/>';
   g += '<text class="ms-crv-note" x="' + (sx(a) + 5) + '" y="' + (lg ? axis + 20 : axis - 8) + '">lower limit ' + f4(a) + '</text><text class="ms-crv-note" x="' + (sx(b) - 5) + '" y="' + (lg ? axis + 20 : axis - 8) + '" text-anchor="end">upper limit ' + f4(b) + "</text>";
-  lo = f4(a); hi = q ? f4(xm) : f4(b); iw = Math.max(lo.length, hi.length) * (lg ? 16 : 7) + 4; iy = lg ? 740 : 514;
+  lo = f4(a); hi = q ? f4(xm) : f4(b); iw = Math.max(lo.length, hi.length) * (lg ? 16 : 7) + 4; iy = tall ? 1280 : (lg ? 740 : 514);
   g += '<text class="ms-crv-area" x="' + Lm + '" y="' + (iy + 6) + '" font-size="' + (lg ? 40 : 28) + '">\u222b</text>';
   g += '<text class="ms-crv-area" x="' + (Lm + (lg ? 28 : 14)) + '" y="' + (iy - (lg ? 16 : 8)) + '" font-size="' + (lg ? 22 : 12) + '">' + hi + '</text><text class="ms-crv-area" x="' + (Lm + (lg ? 28 : 14)) + '" y="' + (iy + (lg ? 22 : 12)) + '" font-size="' + (lg ? 22 : 12) + '">' + lo + "</text>";
   g += '<text class="ms-crv-area" x="' + (Lm + (lg ? 36 : 18) + iw) + '" y="' + (iy + 4) + '" font-size="' + (lg ? 28 : 16) + '">f(x) dx = ' + (q ? f4(S.p) : "1") + "  (" + (q ? "shaded area" : "total area") + ")</text>";
@@ -497,10 +498,11 @@ function mount(host) {
     stepBtns.hidden = !!S.present;
     paintExtra(S.mode === "e" && shown >= 6);
     var lg = root.matchMedia("(max-width: 599px)").matches;
+    var tall = lg && !!S.present;
     svg.classList.toggle("ms-crv-lg", lg);
-    svg.setAttribute("viewBox", "0 0 760 " + (lg ? 800 : 540));
+    svg.setAttribute("viewBox", "0 0 760 " + (tall ? 1360 : lg ? 800 : 540));
     svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
-    svg.innerHTML = svgMarkup(S, M, lg);
+    svg.innerHTML = svgMarkup(S, M, lg, tall);
     hint.textContent = S.mode === "q" ? "Drag the line on the upper graph or change p: the area to the left of the line equals p." : "The pink triangle is the balance point: the shape balances when the pivot is at E(X).";
     bq.setAttribute("aria-pressed", S.mode === "q" ? "true" : "false");
     be.setAttribute("aria-pressed", S.mode === "e" ? "true" : "false");
