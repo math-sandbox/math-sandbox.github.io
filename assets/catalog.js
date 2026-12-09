@@ -221,6 +221,8 @@
     });
   }
   function mathColumn(n) {
+    var live = n.closest(".ms-present-live, .ms-present-fallback");
+    if (live) return live;
     var p;
     for (p = n.parentElement; p; p = p.parentElement) {
       var s = window.getComputedStyle(p);

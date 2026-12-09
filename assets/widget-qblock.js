@@ -49,6 +49,17 @@ function fillShow(P, t, env) {
   if (root.msBank && root.msBank.polishGenerated) out = root.msBank.polishGenerated(out);
   return out;
 }
+function titleEl(text) {
+  var h = el("h4", "pc-title"), s = String(text || ""), re = /\^(\d+)/g, last = 0, m;
+  if (s.indexOf("^") < 0) { h.textContent = s; return h; }
+  while ((m = re.exec(s))) {
+    if (m.index > last) h.appendChild(root.document.createTextNode(s.slice(last, m.index)));
+    h.appendChild(el("sup", "", m[1]));
+    last = m.index + m[0].length;
+  }
+  if (last < s.length) h.appendChild(root.document.createTextNode(s.slice(last)));
+  return h;
+}
 function paintQ(box, task, P, showFn) {
   var inst = P.generate(task, "orig", "default") || P.generate(task, 1, "default");
   if (!inst) return;
@@ -56,7 +67,7 @@ function paintQ(box, task, P, showFn) {
   card.tabIndex = 0;
   card.setAttribute("data-task", task.id);
   var head = el("div", "pc-head");
-  head.appendChild(el("h4", "pc-title", task.title || ""));
+  head.appendChild(titleEl(task.title || ""));
   head.appendChild(el("span", "pc-marks", "[" + task.marks + "]"));
   card.appendChild(head);
   var stem = el("div", "pc-stem");

@@ -142,8 +142,8 @@ var SHOW = {
   "S2-4.3-PP-9709-71-ON16-Q6ii": { pre: "pow", n: 3, a: 0, b: 3, mode: "e" }
 };
 var QUESTIONS = {
-  "S2-4.2": ["S2-4.2-QC1-gen", "S2-4.2-QC2-gen", "S2-4.2-QC3-gen", "S2-4.2-QC4-gen", "S2-4.2-PP-9709-71-ON15-Q4", "S2-4.2-PP-9709-73-MJ15-Q7"],
-  "S2-4.3": ["S2-4.3-QC1-gen", "S2-4.3-QC2-gen", "S2-4.3-QC3-gen", "S2-4.3-QC4-gen", "S2-4.3-PP-9709-71-ON16-Q6ii"]
+  "S2-4.2": ["S2-4.2-PP-9709-71-ON15-Q4", "S2-4.2-PP-9709-73-MJ15-Q7"],
+  "S2-4.3": ["S2-4.3-PP-9709-71-ON16-Q6ii"]
 };
 var api = { f4: f4, g: gOf, model: model, exact: exact, steps: steps, fsLine: fsLine, lab: lab, stateFor: stateFor, TB: TB, DEF: DEF, SHOW: SHOW, QUESTIONS: QUESTIONS, META: META };
 if (!root || !root.document) {
@@ -191,14 +191,88 @@ function curveKey(M) {
   }
   return out.join(",");
 }
-function powSup(s) {
-  return String(s).replace(/\^(\u2212?[0-9A-Za-z.]+)/g, "<sup>$1</sup>");
+function tx(s) {
+  s = String(s)
+    .replace(/\u2212/g, "-").replace(/\u00d7/g, "\\times ").replace(/\u00b2/g, "^{2}").replace(/\u00b3/g, "^{3}")
+    .replace(/\u2074/g, "^{4}").replace(/\u2075/g, "^{5}").replace(/\u00b7/g, "\\cdot ").replace(/\u2264/g, "\\le ")
+    .replace(/</g, "\\lt ").replace(/\u2265/g, "\\ge ").replace(/\u2248/g, "\\approx ")
+    .replace(/\u221a\s*([0-9.]+)/g, "\\sqrt{$1}").replace(/\u03c3/g, "\\sigma ").replace(/\u03bc/g, "\\mu ")
+    .replace(/\u2081/g, "_{1}").replace(/\u2083/g, "_{3}").replace(/\u222b/g, "\\int ")
+    .replace(/\^(\u2212?-?[A-Za-z0-9.]+)/g, "^{$1}");
+  var slash = s.split(/\s\/\s/);
+  if (slash.length === 2) return "\\dfrac{" + slash[0].trim() + "}{" + slash[1].trim() + "}";
+  return s.replace(/(\d+)\s+(\d+)\/(\d+)/g, "$1\\tfrac{$2}{$3}").replace(/(\d+)\/(\d+)/g, "\\tfrac{$1}{$2}").replace(/\[/g, "\\left[").replace(/\]/g, "\\right]");
 }
-function svgMarkup(S, M, lg, tall) {
-  var W = 760, Lm = 50, Rm = 20, sw = lg ? 8 : 3, thin = lg ? 5 : 2, rad = lg ? 12 : 7, a = M.a, b = M.b, view = VIEW[S.pre], va = view[0], vb = view[1], ym = M.fmax * 1.18, q = S.mode === "q", xm = M.q(S.p), g = "", nt, i, x, xe, fill, q1, q3, md, mu, sd, lft, rgt, BW, w1, lo, hi, iw, iy;
-  var axis = tall ? 500 : 260, curveH = tall ? 440 : 225, tickY = tall ? 570 : (lg ? 336 : (q ? 300 : 280)), qLab = tall ? 640 : (lg ? 392 : 283), iqrTop = tall ? 690 : (lg ? 412 : 300), iqrText = tall ? 750 : (lg ? 456 : 324);
-  var cdfBase = tall ? 1160 : (lg ? 680 : 480), cdfSpan = tall ? 280 : 150, noteY = tall ? 860 : (lg ? 508 : 346), barY = tall ? 940 : (lg ? 556 : 384), barH = tall ? 70 : (lg ? 52 : 46);
-  var sigY = tall ? 640 : (lg ? 400 : 296), sigText = tall ? 710 : (lg ? 448 : 322);
+function proseHeavy(s) {
+  return /\b(Since|Hence|area|from|the|lower|limit|up|Integrate|apply|Solve|using|relevant|piece|Lower|quartile|upper|Interquartile|range|Weighted|average|each|weighted|balance|point|graph|same|integral|place|variance|Compare|Almost|equal|distribution|close|symmetrical|Mean|median|positive|negative|skew|long|tail|Linear|change|does|not|affect|Key|Point|Here|multiply|term|Extension|statement|true|taxi|Average|means|calculate|compare|defined|parts|within|limits|needed|keep|exact|fraction|least|before|squaring|peak|otherwise|This|with|yet|Var is)\b/.test(s);
+}
+function mathWrap(plain) {
+  var s = String(plain), tail = "", cut = s.match(/;\s*0 otherwise\s*$/);
+  if (cut) { tail = s.slice(cut.index); s = s.slice(0, cut.index); }
+  if (!s.trim()) return plain;
+  if (!/[=∫^≤≥√₀-₉²³⁴⁵/]|\\int|_\{/.test(s)) return s + tail;
+  if (proseHeavy(s)) {
+    var out = s.replace(/\u222b(?:_\{[^}]*\}\^\{[^}]*\})?[^.;]*?(?:dx|dt)/g, function (bit) { return "\\(" + tx(bit) + "\\)"; });
+    if (out === s) out = s.replace(/(Var\([^)]*\)|[FfEekKMmQqx](?:\([^)]*\))?(?:\^[\u2212\-0-9A-Za-z.]+)?)\s*=\s*[^:,]+/g, function (bit) {
+      return eqLines(tx(bit.trim()));
+    });
+    return out + tail;
+  }
+  return eqLines(tx(s)) + tail;
+}
+function eqLines(tex) {
+  var s = String(tex), dom = s.match(/,\s*(0\s*\\le[\s\S]*)$/), rest = "", html, parts, i;
+  if (dom) { rest = dom[1]; s = s.slice(0, dom.index); }
+  parts = s.split("=");
+  if (parts.length < 2) html = "\\(" + s + "\\)";
+  else {
+    html = "\\(" + parts[0].trim() + " = " + parts[1].trim() + "\\)";
+    for (i = 2; i < parts.length; i++) html += "<br>\\(= " + parts[i].trim() + "\\)";
+  }
+  if (rest) html += "<br>\\(" + rest.trim() + "\\)";
+  return html;
+}
+function stepHtml(s) {
+  var t = String(s).replace(/<sub>([^<]*)<\/sub><sup>([^<]*)<\/sup>/g, "_{$1}^{$2}");
+  return t.split("<br>").map(function (part) {
+    var bits = part.split(/(<span class="(?:res|small)">|<\/span>)/), inRes = false, inSmall = false, out = "";
+    bits.forEach(function (b) {
+      if (b === '<span class="res">') { inRes = true; out += b; return; }
+      if (b === '<span class="small">') { inSmall = true; out += b; return; }
+      if (b === "</span>") { inRes = false; inSmall = false; out += b; return; }
+      if (inSmall) { out += b; return; }
+      if (inRes) {
+        if (/[∫^/]|_\{/.test(b)) out += "\\(" + tx(b) + "\\)";
+        else if (/[A-Za-z]{8,}/.test(b)) out += b.replace(/=\s*.+$/, function (eq) { return "\\(" + tx(eq) + "\\)"; });
+        else out += b;
+        return;
+      }
+      out += mathWrap(b);
+    });
+    return out;
+  }).join("<br>");
+}
+var KEY_Q = '<p><b>Theory 4.2: pdf, cdf, median and percentiles</b></p>'
+  + '<p><b>pdf.</b> \\(f(x)\\ge 0\\) and the total area under \\(f\\) is 1: \\(\\displaystyle\\int_{a}^{b} f(x)\\,dx=1\\). The probability \\(P(c\\lt X\\lt d)\\) is the area under \\(f\\) between \\(c\\) and \\(d\\). For a continuous variable \\(P(X=c)=0\\), so \\(\\lt\\) and \\(\\le\\) give the same answer.</p>'
+  + '<p><b>cdf.</b> \\(F(x)=P(X\\le x)=\\displaystyle\\int_{a}^{x} f(t)\\,dt\\): the area from the <i>lower limit a</i> (not necessarily 0) up to \\(x\\). \\(F\\) rises from 0 to 1 and \\(f(x)=F\'(x)\\).</p>'
+  + '<div class="ms-crv-box"><b>Median m:</b> \\(F(m)=0.5\\), i.e. \\(\\displaystyle\\int_{a}^{m} f(x)\\,dx=0.5\\).<br><b>Quartiles:</b> \\(F(Q_{1})=0.25\\) and \\(F(Q_{3})=0.75\\). Interquartile range \\(=Q_{3}-Q_{1}\\).<br><b>Percentiles:</b> the \\(p\\)-th percentile is the value \\(x\\) with \\(F(x)=p/100\\).</div>'
+  + '<p><b>Method.</b> (1) Find \\(k\\) from \\(\\int f=1\\). (2) Integrate from the lower limit to get \\(F(x)\\). (3) Set \\(F(x)=0.5\\), \\(0.25\\) or \\(0.75\\) and solve. (4) Check the answer lies between the lower and upper limits. For a piecewise pdf, use the piece in which \\(F\\) reaches that value.</p>';
+var KEY_E = '<p><b>Theory 4.3: expectation and variance</b></p>'
+  + '<p><b>Expectation \\(\\mu=E(X)\\).</b> Each value \\(x\\) is weighted by how likely it is: \\(E(X)=\\displaystyle\\int_{a}^{b} x f(x)\\,dx\\). This is the continuous version of the discrete mean \\(\\sum x\\cdot p\\), with \\(f(x)\\,dx\\) in the role of the probability. Geometrically it is the balance point of the shape under \\(f\\) (the pink triangle).</p>'
+  + '<p><b>Piecewise pdf.</b> Multiply each part of \\(f(x)\\) by \\(x\\) (or \\(x^{2}\\)) and integrate each part within its own limits, then add the results. See the textbook example 4.7 (taxi).</p>'
+  + '<p><b>Key Point 4.5.</b> \\(E(X)=\\displaystyle\\int_{-\\infty}^{\\infty} x f(x)\\,dx\\) and \\(\\mathrm{Var}(X)=\\int x^{2} f(x)\\,dx-\\{\\int x f(x)\\,dx\\}^{2}\\). Outside the stated interval \\(f(x)=0\\), so the limits reduce to the interval itself.</p>'
+  + '<p><b>Expectation of a function.</b> \\(E(g(X))=\\int g(x) f(x)\\,dx\\). So \\(E(X^{2})=\\int x^{2} f(x)\\,dx\\). Careful: \\(E(X^{2})\\ne [E(X)]^{2}\\). They differ by exactly \\(\\mathrm{Var}(X)\\).</p>'
+  + '<div class="ms-crv-box"><b>Variance:</b> \\(\\mathrm{Var}(X)=E[(X-\\mu)^{2}]=\\int (x-\\mu)^{2} f(x)\\,dx=E(X^{2})-[E(X)]^{2}\\).<br>Standard deviation \\(\\sigma=\\sqrt{\\mathrm{Var}(X)}\\).</div>'
+  + '<p><b>Meaning.</b> \\(\\mathrm{Var}(X)\\) is the mean squared distance from \\(\\mu\\). Squaring stops positive and negative distances cancelling and makes big deviations count more. The units are squared (cm² if \\(X\\) is in cm), so \\(\\sigma\\) is used when you need a size in the original units. \\(\\mathrm{Var}(X)\\ge 0\\) always: a negative answer means an error in \\(E(X^{2})\\) or \\(\\mu^{2}\\).</p>'
+  + '<p><b>Why \\(E(X^{2})-\\mu^{2}\\)?</b> \\((x-\\mu)^{2}=x^{2}-2\\mu x+\\mu^{2}\\), so \\(E[(X-\\mu)^{2}]=E(X^{2})-2\\mu\\cdot\\mu+\\mu^{2}=E(X^{2})-\\mu^{2}\\). In the bar chart \\(E(X^{2})\\) is split into \\(\\mu^{2}\\) (blue) and \\(\\mathrm{Var}(X)\\) (pink).</p>'
+  + '<p><b>Linear change.</b> \\(E(aX+b)=aE(X)+b\\) and \\(\\mathrm{Var}(aX+b)=a^{2}\\mathrm{Var}(X)\\). Adding \\(b\\) shifts the graph and leaves the spread unchanged. Multiplying by \\(a\\) stretches the spread by \\(\\lvert a\\rvert\\), so the variance by \\(a^{2}\\).</p>'
+  + '<p><b>Mean and median.</b> Symmetric pdf: mean = median. A long right tail pulls the mean above the median (positive skew), a long left tail pulls it below (negative skew). Try the triangular pdf and move the peak.</p>'
+  + '<p><b>Common errors.</b> Giving \\(E(X^{2})\\) as the variance; forgetting to square \\(\\mu\\); using limits 0 to \\(\\infty\\) instead of \\(a\\) to \\(b\\); not finding \\(k\\) first.</p>';
+function svgMarkup(S, M, lg) {
+  var W = 760, Lm = 56, Rm = 16, sw = lg ? 7 : 2.5, thin = lg ? 4 : 1.6, rad = lg ? 11 : 6;
+  var a = M.a, b = M.b, view = VIEW[S.pre], va = view[0], vb = view[1], ym = M.fmax * 1.18, q = S.mode === "q";
+  var xm = M.q(S.p), g = "", i, x, xe, fill, q1, q3, md, mu, sd, lft, rgt, BW, w1, lo, hi;
+  var axis = lg ? 700 : 250, curveH = lg ? 660 : 198, nt = S.pre === "sin" ? 6 : 8;
   function sx(v) { return Lm + (v - va) / (vb - va) * (W - Lm - Rm); }
   function sy(v) { return axis - v / ym * curveH; }
   function fx(v) {
@@ -207,66 +281,103 @@ function svgMarkup(S, M, lg, tall) {
   }
   function path(fn, N) {
     var d = "", j, xx;
-    N = N || 200;
+    N = N || 180;
     for (j = 0; j <= N; j++) { xx = a + (b - a) * j / N; d += (j ? "L" : "M") + sx(xx).toFixed(1) + " " + fn(xx).toFixed(1); }
     return d;
   }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  function note(x, y, w, h, t, cls) {
+    return '<foreignObject x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '"><div class="' + (cls || "ms-crv-note") + '" xmlns="http://www.w3.org/1999/xhtml">' + esc(t) + "</div></foreignObject>";
+  }
   xe = q ? xm : b;
-  fill = "M" + sx(a) + " " + axis;
-  for (i = 0; i <= 120; i++) { x = a + (xe - a) * i / 120; fill += "L" + sx(x).toFixed(1) + " " + sy(fx(x)).toFixed(1); }
-  fill += "L" + sx(xe) + " " + axis + "Z";
+  fill = "M" + sx(a).toFixed(1) + " " + axis;
+  for (i = 0; i <= 100; i++) { x = a + (xe - a) * i / 100; fill += "L" + sx(x).toFixed(1) + " " + sy(fx(x)).toFixed(1); }
+  fill += "L" + sx(xe).toFixed(1) + " " + axis + "Z";
   g += '<path d="' + fill + '" fill="var(--acc)" fill-opacity="0.2"/>';
   g += '<path class="ms-crv-curve" d="' + path(function (v) { return sy(fx(v)); }) + '" fill="none" stroke="var(--acc)" stroke-width="' + sw + '"/>';
-  g += '<line x1="' + Lm + '" y1="' + axis + '" x2="' + (W - Rm) + '" y2="' + axis + '" stroke="var(--ink)"/><line x1="' + Lm + '" y1="20" x2="' + Lm + '" y2="' + axis + '" stroke="var(--ink)"/>';
-  nt = S.pre === "sin" ? 6 : 8;
+  g += '<line x1="' + Lm + '" y1="' + axis + '" x2="' + (W - Rm) + '" y2="' + axis + '" stroke="var(--ink)"/>';
+  g += '<line x1="' + Lm + '" y1="16" x2="' + Lm + '" y2="' + axis + '" stroke="var(--ink)"/>';
+  g += '<text class="mute" x="' + (Lm + 8) + '" y="30">f(x)</text>';
+  var tickY = axis + (lg ? 56 : 20);
   for (i = 0; i <= nt; i++) {
     x = va + (vb - va) * i / nt;
-    g += '<line x1="' + sx(x) + '" y1="' + axis + '" x2="' + sx(x) + '" y2="' + (axis + 5) + '" stroke="var(--ink)"/><text class="mute" x="' + sx(x) + '" y="' + tickY + '" text-anchor="middle">' + f4(x) + "</text>";
+    g += '<line x1="' + sx(x).toFixed(1) + '" y1="' + axis + '" x2="' + sx(x).toFixed(1) + '" y2="' + (axis + 6) + '" stroke="var(--ink)"/>';
+    g += '<text class="mute" x="' + sx(x).toFixed(1) + '" y="' + tickY + '" text-anchor="middle">' + f4(x) + "</text>";
   }
-  g += '<text x="' + (Lm + 6) + '" y="22" class="mute">f(x)</text>';
+  g += '<line x1="' + sx(a).toFixed(1) + '" y1="' + sy(fx(a)).toFixed(1) + '" x2="' + sx(a).toFixed(1) + '" y2="' + axis + '" stroke="var(--ink)" stroke-dasharray="3 3"/>';
+  g += '<line x1="' + sx(b).toFixed(1) + '" y1="' + sy(fx(b)).toFixed(1) + '" x2="' + sx(b).toFixed(1) + '" y2="' + axis + '" stroke="var(--ink)" stroke-dasharray="3 3"/>';
+  function limitLine(y) {
+    g += '<text class="ms-crv-limlab" x="' + (Lm + 2) + '" y="' + y + '">lower limit ' + f4(a) + "</text>";
+    g += '<text class="ms-crv-limlab" x="' + (W - Rm - 2) + '" y="' + y + '" text-anchor="end">upper limit ' + f4(b) + "</text>";
+  }
+  var limY = tickY + (lg ? 52 : 40);
+  if (lg) limitLine(limY);
+  var below = lg ? limY + 16 : tickY + 8;
   if (q) {
     q1 = M.q(0.25); q3 = M.q(0.75); md = M.q(0.5);
-    g += '<text class="ms-crv-f" x="' + ((sx(xm) + sx(a)) / 2) + '" y="' + sy(fx(xm) / 2) + '" text-anchor="middle">' + f4(S.p) + "</text>";
-    g += '<line x1="' + sx(xm) + '" y1="' + sy(fx(xm)) + '" x2="' + sx(xm) + '" y2="' + axis + '" stroke="var(--crv-m)" stroke-width="' + sw + '"/><circle cx="' + sx(xm) + '" cy="' + sy(fx(xm)) + '" r="' + rad + '" fill="var(--crv-m)"/>';
-    g += '<text class="ms-crv-m" font-weight="700" x="' + sx(xm) + '" y="' + Math.max(lg ? 40 : 24, sy(fx(xm)) - (lg ? 28 : 12)) + '" text-anchor="middle">' + lab(S.p) + " = " + f4(xm) + "</text>";
-    [["Q\u2081", q1], ["m", md], ["Q\u2083", q3]].forEach(function (pair) {
-      g += '<line x1="' + sx(pair[1]) + '" y1="' + axis + '" x2="' + sx(pair[1]) + '" y2="' + (axis + (lg ? 16 : 10)) + '" stroke="var(--crv-m)" stroke-width="' + thin + '"/><text class="mute" x="' + sx(pair[1]) + '" y="' + qLab + '" text-anchor="middle">' + pair[0] + "</text>";
+    var side = Math.abs(sx(b) - sx(xm)) < Math.abs(sx(xm) - sx(a)) + 30 ? -1 : 1;
+    var lx = sx(xm) + side * (lg ? 16 : 9);
+    var ly = Math.max(lg ? 52 : 26, sy(fx(xm)) - (lg ? 18 : 12));
+    g += '<text class="ms-crv-f" x="' + ((sx(a) + sx(xm)) / 2).toFixed(1) + '" y="' + Math.max(36, sy(fx(xm) / 2)).toFixed(1) + '" text-anchor="middle">' + f4(S.p) + "</text>";
+    g += '<line x1="' + sx(xm).toFixed(1) + '" y1="' + sy(fx(xm)).toFixed(1) + '" x2="' + sx(xm).toFixed(1) + '" y2="' + axis + '" stroke="var(--crv-m)" stroke-width="' + sw + '"/>';
+    g += '<circle cx="' + sx(xm).toFixed(1) + '" cy="' + sy(fx(xm)).toFixed(1) + '" r="' + rad + '" fill="var(--crv-m)"/>';
+    g += '<text class="ms-crv-m ms-crv-b" x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="' + (side > 0 ? "start" : "end") + '">' + lab(S.p) + " = " + f4(xm) + "</text>";
+    var marks = [["Q\u2081", q1], ["m", md], ["Q\u2083", q3]];
+    var read = "Q\u2081 = " + f4(q1) + "    m = " + f4(md) + "    Q\u2083 = " + f4(q3) + "    IQR = " + f4(q3 - q1);
+    marks.forEach(function (pair) {
+      g += '<line x1="' + sx(pair[1]).toFixed(1) + '" y1="' + axis + '" x2="' + sx(pair[1]).toFixed(1) + '" y2="' + (axis + (lg ? 16 : 10)) + '" stroke="var(--crv-m)" stroke-width="' + thin + '"/>';
     });
+    var qBottom, cdfSpan, cdfBase;
+    if (lg) {
+      g += note(Lm, below, W - Lm - Rm, 108, read, "ms-crv-read");
+      qBottom = below + 108;
+      cdfSpan = 660;
+      cdfBase = qBottom + 36 + cdfSpan;
+    } else {
+      var crowded = Math.abs(sx(q3) - sx(q1)) < 180;
+      var qY = below + 28;
+      marks.forEach(function (pair, idx) {
+        var yy = qY + (crowded ? idx * 28 : 0);
+        g += '<text class="mute" x="' + sx(pair[1]).toFixed(1) + '" y="' + yy + '" text-anchor="middle">' + pair[0] + "</text>";
+      });
+      qBottom = qY + (crowded ? 56 : 8);
+      var iqrY = qBottom + 14;
+      g += '<path d="M' + sx(q1).toFixed(1) + " " + iqrY + " V" + (iqrY + 10) + " H" + sx(q3).toFixed(1) + " V" + iqrY + '" fill="none" stroke="var(--crv-mu)" stroke-width="' + thin + '"/>';
+      g += '<text class="ms-crv-mu" x="' + ((sx(q1) + sx(q3)) / 2).toFixed(1) + '" y="' + (iqrY + 40) + '" text-anchor="middle">IQR = ' + f4(q3 - q1) + "</text>";
+      qBottom = iqrY + 44;
+      limitLine(qBottom + 32);
+      cdfSpan = 110;
+      cdfBase = qBottom + 96 + cdfSpan;
+    }
     function sf(v) { return cdfBase - v * cdfSpan; }
-    g += '<line x1="' + Lm + '" y1="' + cdfBase + '" x2="' + (W - Rm) + '" y2="' + cdfBase + '" stroke="var(--ink)"/><line x1="' + Lm + '" y1="' + (cdfBase - cdfSpan - 20) + '" x2="' + Lm + '" y2="' + cdfBase + '" stroke="var(--ink)"/>';
-    g += '<text x="' + (Lm + 6) + '" y="' + (cdfBase - cdfSpan - 24) + '" class="mute">F(x)</text><text class="mute" x="' + (Lm - 6) + '" y="' + (sf(1) + 4) + '" text-anchor="end">1</text><text class="mute" x="' + (Lm - 6) + '" y="' + (cdfBase + 4) + '" text-anchor="end">0</text>';
+    g += '<line x1="' + Lm + '" y1="' + cdfBase + '" x2="' + (W - Rm) + '" y2="' + cdfBase + '" stroke="var(--ink)"/>';
+    g += '<line x1="' + Lm + '" y1="' + (cdfBase - cdfSpan - 14) + '" x2="' + Lm + '" y2="' + cdfBase + '" stroke="var(--ink)"/>';
+    g += '<text class="mute" x="' + (Lm + 8) + '" y="' + (cdfBase - cdfSpan - 20) + '">F(x)</text>';
+    g += '<text class="mute" x="' + (Lm - 8) + '" y="' + (sf(1) + 4) + '" text-anchor="end">1</text>';
+    g += '<text class="mute" x="' + (Lm - 8) + '" y="' + (cdfBase + (lg ? 28 : 14)) + '" text-anchor="end">0</text>';
     g += '<path d="' + path(function (v) { return sf(M.Fx(v)); }) + '" fill="none" stroke="var(--acc)" stroke-width="' + sw + '"/>';
-    g += '<line x1="' + sx(va) + '" y1="' + cdfBase + '" x2="' + sx(a) + '" y2="' + cdfBase + '" stroke="var(--acc)" stroke-width="' + sw + '"/><line x1="' + sx(b) + '" y1="' + sf(1) + '" x2="' + sx(vb) + '" y2="' + sf(1) + '" stroke="var(--acc)" stroke-width="' + sw + '"/>';
-    g += '<line x1="' + Lm + '" y1="' + sf(S.p) + '" x2="' + sx(xm) + '" y2="' + sf(S.p) + '" stroke="var(--crv-m)" stroke-dasharray="5 4" stroke-width="' + thin + '"/>';
-    g += '<line x1="' + sx(xm) + '" y1="' + sf(S.p) + '" x2="' + sx(xm) + '" y2="' + cdfBase + '" stroke="var(--crv-m)" stroke-dasharray="5 4" stroke-width="' + thin + '"/><circle cx="' + sx(xm) + '" cy="' + sf(S.p) + '" r="' + (lg ? 10 : 6) + '" fill="var(--crv-m)"/>';
-    g += '<text class="ms-crv-m" x="' + (Lm + 8) + '" y="' + (sf(S.p) - (lg ? 14 : 6)) + '">F = ' + f4(S.p) + "</text>";
-    g += '<path d="M' + sx(q1) + " " + iqrTop + " V" + (iqrTop + 8) + " H" + sx(q3) + " V" + iqrTop + '" fill="none" stroke="var(--crv-mu)" stroke-width="' + thin + '"/>';
-    g += '<text class="ms-crv-mu" x="' + ((sx(q1) + sx(q3)) / 2) + '" y="' + iqrText + '" text-anchor="middle">IQR = ' + f4(q3 - q1) + "</text>";
+    g += '<line x1="' + sx(Math.max(va, a)).toFixed(1) + '" y1="' + cdfBase + '" x2="' + sx(a).toFixed(1) + '" y2="' + cdfBase + '" stroke="var(--acc)" stroke-width="' + sw + '"/>';
+    g += '<line x1="' + sx(b).toFixed(1) + '" y1="' + sf(1) + '" x2="' + sx(Math.min(vb, b + (vb - va) * 0.02)).toFixed(1) + '" y2="' + sf(1) + '" stroke="var(--acc)" stroke-width="' + sw + '"/>';
+    g += '<line x1="' + Lm + '" y1="' + sf(S.p).toFixed(1) + '" x2="' + sx(xm).toFixed(1) + '" y2="' + sf(S.p).toFixed(1) + '" stroke="var(--crv-m)" stroke-dasharray="5 4" stroke-width="' + thin + '"/>';
+    g += '<line x1="' + sx(xm).toFixed(1) + '" y1="' + sf(S.p).toFixed(1) + '" x2="' + sx(xm).toFixed(1) + '" y2="' + cdfBase + '" stroke="var(--crv-m)" stroke-dasharray="5 4" stroke-width="' + thin + '"/>';
+    g += '<circle cx="' + sx(xm).toFixed(1) + '" cy="' + sf(S.p).toFixed(1) + '" r="' + (lg ? 9 : 5) + '" fill="var(--crv-m)"/>';
+    g += '<text class="ms-crv-m" x="' + (Lm + 12) + '" y="' + (sf(S.p) - (lg ? 12 : 6)).toFixed(1) + '">F = ' + f4(S.p) + "</text>";
+    below = cdfBase + (lg ? 40 : 26);
   } else {
-    mu = M.mu; md = M.q(0.5); sd = Math.sqrt(M.v);
-    g += '<line x1="' + sx(md) + '" y1="30" x2="' + sx(md) + '" y2="' + axis + '" stroke="var(--crv-m)" stroke-width="' + thin + '" stroke-dasharray="6 4"/>';
-    g += '<text class="ms-crv-m" x="' + (sx(md) + (md > mu ? 6 : -6)) + '" y="46" text-anchor="' + (md > mu ? "start" : "end") + '">median ' + f4(md) + "</text>";
-    g += '<line x1="' + sx(mu) + '" y1="30" x2="' + sx(mu) + '" y2="' + axis + '" stroke="var(--crv-mu)" stroke-width="' + sw + '"/><path d="M' + sx(mu) + " " + (axis + 2) + " l-12 20 h24z\" fill=\"var(--crv-mu)\"/>";
-    g += '<text class="ms-crv-mu" font-weight="700" x="' + (sx(mu) + (md > mu ? -6 : 6)) + '" y="64" text-anchor="' + (md > mu ? "end" : "start") + '">E(X) = ' + f4(mu) + "</text>";
+    if (!lg) { limitLine(limY); below = limY + 24; }
+    mu = M.mu; md = M.q(0.5); sd = Math.sqrt(Math.max(0, M.v));
+    var medSide = md >= mu ? 1 : -1;
+    g += '<line x1="' + sx(md).toFixed(1) + '" y1="34" x2="' + sx(md).toFixed(1) + '" y2="' + axis + '" stroke="var(--crv-m)" stroke-width="' + thin + '" stroke-dasharray="6 4"/>';
+    g += '<text class="ms-crv-m" x="' + (sx(md) + medSide * (lg ? 18 : 10)).toFixed(1) + '" y="' + (lg ? 64 : 46) + '" text-anchor="' + (medSide > 0 ? "start" : "end") + '">median ' + f4(md) + "</text>";
+    g += '<line x1="' + sx(mu).toFixed(1) + '" y1="34" x2="' + sx(mu).toFixed(1) + '" y2="' + axis + '" stroke="var(--crv-mu)" stroke-width="' + sw + '"/>';
+    g += '<path d="M' + sx(mu).toFixed(1) + " " + (axis - 18) + ' l-9 -14 h18z" fill="var(--crv-mu)"/>';
+    g += '<text class="ms-crv-mu ms-crv-b" x="' + (sx(mu) - medSide * (lg ? 18 : 10)).toFixed(1) + '" y="' + (lg ? 112 : 68) + '" text-anchor="' + (medSide > 0 ? "end" : "start") + '">E(X) = ' + f4(mu) + "</text>";
     lft = Math.max(a, mu - sd); rgt = Math.min(b, mu + sd);
-    g += '<path d="M' + sx(lft) + " " + sigY + " V" + (sigY + 8) + " H" + sx(rgt) + " V" + sigY + '" fill="none" stroke="var(--ink)" stroke-width="' + thin + '"/>';
-    g += '<text x="' + sx(mu) + '" y="' + sigText + '" text-anchor="middle">\u03bc \u00b1 \u03c3:  \u03c3 = ' + f4(sd) + "  (Var = " + f4(M.v) + ")</text>";
-    g += '<text class="ms-crv-note" x="' + Lm + '" y="' + noteY + '">\u03c3 = \u221aVar(X) is in the same units as X, so it can be marked on the axis. Var(X) is in squared units.</text>';
-    BW = W - Lm - Rm; w1 = BW * mu * mu / M.e2;
-    g += '<text x="' + Lm + '" y="' + (barY - 16) + '" font-size="' + (lg ? 30 : 16) + '">E(X\u00b2) = \u03bc\u00b2 + Var</text>';
-    g += '<rect x="' + Lm + '" y="' + barY + '" width="' + w1 + '" height="' + barH + '" fill="var(--acc)" opacity="0.85"/><rect x="' + (Lm + w1) + '" y="' + barY + '" width="' + (BW - w1) + '" height="' + barH + '" fill="var(--crv-mu)" opacity="0.9"/>';
-    g += '<text class="ms-crv-w" font-weight="700" x="' + (Lm + w1 / 2) + '" y="' + (barY + barH / 2 + 6) + '" text-anchor="middle">\u03bc\u00b2 = ' + f4(mu * mu) + "</text>";
-    if (BW - w1 > 90) g += '<text class="ms-crv-w" font-weight="700" x="' + (Lm + w1 + (BW - w1) / 2) + '" y="' + (barY + barH / 2 + 6) + '" text-anchor="middle">Var = ' + f4(M.v) + "</text>";
-    g += '<text class="ms-crv-note" x="' + Lm + '" y="' + (barY + barH + 28) + '">Whole bar = E(X\u00b2) = ' + f4(M.e2) + ". The greater the spread, the larger the pink part.</text>";
+    var sigY = below + (lg ? 24 : 36);
+    g += '<path d="M' + sx(lft).toFixed(1) + " " + sigY + " V" + (sigY + 10) + " H" + sx(rgt).toFixed(1) + " V" + sigY + '" fill="none" stroke="var(--ink)" stroke-width="' + thin + '"/>';
+    below = sigY + (lg ? 16 : 10);
   }
-  g += '<line x1="' + sx(a) + '" y1="' + sy(fx(a)) + '" x2="' + sx(a) + '" y2="' + axis + '" stroke="var(--ink)" stroke-dasharray="3 3"/>';
-  g += '<line x1="' + sx(b) + '" y1="' + sy(fx(b)) + '" x2="' + sx(b) + '" y2="' + axis + '" stroke="var(--ink)" stroke-dasharray="3 3"/>';
-  g += '<text class="ms-crv-note" x="' + (sx(a) + 5) + '" y="' + (lg ? axis + 20 : axis - 8) + '">lower limit ' + f4(a) + '</text><text class="ms-crv-note" x="' + (sx(b) - 5) + '" y="' + (lg ? axis + 20 : axis - 8) + '" text-anchor="end">upper limit ' + f4(b) + "</text>";
-  lo = f4(a); hi = q ? f4(xm) : f4(b); iw = Math.max(lo.length, hi.length) * (lg ? 16 : 7) + 4; iy = tall ? 1280 : (lg ? 740 : 514);
-  g += '<text class="ms-crv-area" x="' + Lm + '" y="' + (iy + 6) + '" font-size="' + (lg ? 40 : 28) + '">\u222b</text>';
-  g += '<text class="ms-crv-area" x="' + (Lm + (lg ? 28 : 14)) + '" y="' + (iy - (lg ? 16 : 8)) + '" font-size="' + (lg ? 22 : 12) + '">' + hi + '</text><text class="ms-crv-area" x="' + (Lm + (lg ? 28 : 14)) + '" y="' + (iy + (lg ? 22 : 12)) + '" font-size="' + (lg ? 22 : 12) + '">' + lo + "</text>";
-  g += '<text class="ms-crv-area" x="' + (Lm + (lg ? 36 : 18) + iw) + '" y="' + (iy + 4) + '" font-size="' + (lg ? 28 : 16) + '">f(x) dx = ' + (q ? f4(S.p) : "1") + "  (" + (q ? "shaded area" : "total area") + ")</text>";
-  return g;
+  return { g: g, H: below + (lg ? 24 : 1) };
 }
 function secOf(node) {
   var s = node.closest("[data-section]") || node.closest("[data-sec]");
@@ -333,6 +444,8 @@ function mount(host) {
   var ctl = el("div", "ms-crv-ctl");
   var hint = el("p", "ms-crv-hint");
   card1.appendChild(svg);
+  var foot = el("div", "ms-crv-foot");
+  card1.appendChild(foot);
   card1.appendChild(ctl);
   card1.appendChild(hint);
   var card2 = el("div", "ms-ch6-card");
@@ -352,12 +465,78 @@ function mount(host) {
   grid.appendChild(card2);
   var reset = btn("Reset to example", function () { restore(); });
   reset.className = "ms-crv-reset";
+  var key = el("details", "ms-crv-key");
+  key.appendChild(el("summary", "ms-q-sum", "Key ideas"));
+  var keyBody = el("div", "ms-crv-keybody");
+  key.appendChild(keyBody);
   var qs = el("details", "ms-crv-qs");
   host.appendChild(head);
   host.appendChild(pres);
   host.appendChild(reset);
   host.appendChild(grid);
+  host.appendChild(key);
   host.appendChild(qs);
+  function fitMath(node) {
+    if (!node || !node.querySelectorAll) return;
+    node.querySelectorAll("mjx-container").forEach(function (mj) {
+      mj.style.removeProperty("max-width");
+      mj.style.removeProperty("overflow");
+      mj.style.removeProperty("overflow-x");
+      mj.style.removeProperty("overflow-y");
+      if (mj.style.display === "inline-block") mj.style.removeProperty("display");
+      mj.removeAttribute("data-fit");
+    });
+    node.querySelectorAll("mjx-container").forEach(function (mj) {
+      var host = mj.closest("li") || node;
+      var edge = host.getBoundingClientRect().right - 1;
+      function end() {
+        var g = mj.querySelectorAll("mjx-c, mjx-utext");
+        return (g.length ? g[g.length - 1] : mj).getBoundingClientRect().right;
+      }
+      if (edge > 40 && end() > edge) {
+        var room = edge - mj.getBoundingClientRect().left;
+        var step = Math.max(3, Math.min(9, Math.floor(room / (mj.getBoundingClientRect().width || 1) * 10)));
+        mj.setAttribute("data-fit", String(step));
+        if (end() > edge) mj.setAttribute("data-fit", "3");
+      }
+    });
+  }
+  function jax(nodes) {
+    var p = root.msTypeset ? root.msTypeset(nodes) : (root.MathJax && root.MathJax.typesetPromise ? root.MathJax.typesetPromise(nodes) : null);
+    if (p && p.then) p.then(function () {
+      nodes.forEach(fitMath);
+      if (root.requestAnimationFrame) root.requestAnimationFrame(function () { nodes.forEach(fitMath); });
+    }, function () {});
+    else nodes.forEach(fitMath);
+  }
+  function texNum(n) { return f4(n).replace(/\u2212/g, "-"); }
+  function paintFoot() {
+    foot.replaceChildren();
+    foot.hidden = false;
+    if (S.mode === "e") {
+      var sd = Math.sqrt(Math.max(0, M.v));
+      var pct = Math.max(8, Math.min(92, Math.round(100 * M.mu * M.mu / Math.max(M.e2, 1e-9))));
+      foot.appendChild(el("p", "ms-crv-fline", "\u03bc \u00b1 \u03c3:  \u03c3 = " + f4(sd) + "  (Var = " + f4(M.v) + ")"));
+      foot.appendChild(el("p", "ms-crv-fnote", "\u03c3 = \u221aVar(X) is in the same units as X, so it can be marked on the axis. Var(X) is in squared units."));
+      foot.appendChild(el("p", "ms-crv-fline", "E(X\u00b2) = \u03bc\u00b2 + Var"));
+      var table = el("table", "ms-crv-bar");
+      var tr = root.document.createElement("tr");
+      var ca = el("td", "ms-crv-ba", "\u03bc\u00b2 = " + f4(M.mu * M.mu));
+      var cb = el("td", "ms-crv-bb", pct <= 86 ? "Var = " + f4(M.v) : "");
+      ca.setAttribute("width", pct + "%");
+      cb.setAttribute("width", (100 - pct) + "%");
+      tr.appendChild(ca);
+      tr.appendChild(cb);
+      table.appendChild(tr);
+      foot.appendChild(table);
+      foot.appendChild(el("p", "ms-crv-fnote", "Whole bar = E(X\u00b2) = " + f4(M.e2) + ". The greater the spread, the larger the pink part."));
+    }
+    var hi = S.mode === "q" ? M.q(S.p) : M.b;
+    var integ = el("p", "ms-crv-fint");
+    integ.innerHTML = "\\(\\int_{" + texNum(M.a) + "}^{" + texNum(hi) + "} f(x)\\,dx = " + texNum(S.mode === "q" ? S.p : 1) + "\\) (" + (S.mode === "q" ? "shaded area" : "total area") + ")";
+    foot.appendChild(integ);
+    jax([foot]);
+  }
   var aIn = null, bIn = null, down = false;
   function paintExtra(show) {
     if (!show) { extra.replaceChildren(); aIn = null; bIn = null; return; }
@@ -492,17 +671,24 @@ function mount(host) {
     render();
   }
   function render() {
-    var st = steps(S, M), shown = S.present ? st.length : Math.min(S.step, st.length), i;
-    ol.innerHTML = shown ? st.slice(0, shown).map(function (s, j) { return '<li class="' + (j === shown - 1 ? "new" : "") + '">' + powSup(s) + "</li>"; }).join("") : '<span class="empty">Solution hidden. Students attempt it first.</span>';
+    var st = steps(S, M), shown = Math.min(S.step, st.length), i, lin = -1;
+    for (i = 0; i < st.length; i++) if (st[i].indexOf("Linear change") >= 0) lin = i;
+    ol.innerHTML = shown ? st.slice(0, shown).map(function (s, j) { return '<li class="' + (j === shown - 1 ? "new" : "") + '">' + stepHtml(s) + "</li>"; }).join("") : '<span class="empty">Solution hidden. Students attempt it first.</span>';
+    jax([ol]);
+    paintFoot();
     next.disabled = shown >= st.length;
-    stepBtns.hidden = !!S.present;
-    paintExtra(S.mode === "e" && shown >= 6);
+    paintExtra(lin >= 0 && shown > lin);
+    if (keyBody.getAttribute("data-mode") !== S.mode) {
+      keyBody.innerHTML = S.mode === "q" ? KEY_Q : KEY_E;
+      keyBody.setAttribute("data-mode", S.mode);
+      jax([keyBody]);
+    }
     var lg = root.matchMedia("(max-width: 599px)").matches;
-    var tall = lg && !!S.present;
+    var drawn = svgMarkup(S, M, lg);
     svg.classList.toggle("ms-crv-lg", lg);
-    svg.setAttribute("viewBox", "0 0 760 " + (tall ? 1360 : lg ? 800 : 540));
+    svg.setAttribute("viewBox", "0 0 760 " + drawn.H);
     svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
-    svg.innerHTML = svgMarkup(S, M, lg, tall);
+    svg.innerHTML = drawn.g;
     hint.textContent = S.mode === "q" ? "Drag the line on the upper graph or change p: the area to the left of the line equals p." : "The pink triangle is the balance point: the shape balances when the pivot is at E(X).";
     bq.setAttribute("aria-pressed", S.mode === "q" ? "true" : "false");
     be.setAttribute("aria-pressed", S.mode === "e" ? "true" : "false");
@@ -541,7 +727,7 @@ function mount(host) {
   }
   function move(e) {
     if (!down || S.mode !== "q") return;
-    var view = VIEW[S.pre], x = view[0] + (vxOf(e.clientX) - 50) / 690 * (view[1] - view[0]);
+    var view = VIEW[S.pre], x = view[0] + (vxOf(e.clientX) - 56) / 688 * (view[1] - view[0]);
     setP(M.Fx(Math.min(M.b, Math.max(M.a, x))));
   }
   svg.addEventListener("pointerdown", function (e) {
@@ -555,17 +741,33 @@ function mount(host) {
   svg.addEventListener("pointerup", function () { down = false; });
   svg.addEventListener("pointercancel", function () { down = false; });
   host.tabIndex = 0;
-  host.addEventListener("keydown", function (e) {
-    if (!e.target || e.target.tagName === "INPUT" || S.present) return;
-    if (e.key === "ArrowRight") { S.step++; render(); }
-    else if (e.key === "ArrowLeft") { S.step = 0; render(); }
+  function hotKey(e) {
+    var t = e.target, tag = t && t.tagName;
+    if (!t || tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || tag === "BUTTON" || tag === "SUMMARY" || tag === "A") return false;
+    return t === host || host.contains(t) || host.matches(":hover");
+  }
+  root.document.addEventListener("keydown", function (e) {
+    if (!hotKey(e)) return;
+    var drag = S.mode === "q" && (svg.matches(":hover") || e.key === "ArrowUp" || e.key === "ArrowDown");
+    if (drag && (e.key === "ArrowLeft" || e.key === "ArrowRight" || e.key === "ArrowUp" || e.key === "ArrowDown")) {
+      e.preventDefault();
+      setP(S.p + ((e.key === "ArrowRight" || e.key === "ArrowUp") ? 0.01 : -0.01));
+      return;
+    }
+    if (e.key === " " || e.key === "ArrowRight") { e.preventDefault(); S.step++; render(); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); S.step = 0; render(); }
   });
   paintControls();
   render();
   var mq = root.matchMedia("(max-width: 599px)");
   if (mq.addEventListener) mq.addEventListener("change", function () { render(); });
   if (root.msWidget && root.msWidget.armPresent) {
-    root.msWidget.armPresent(host, { onChange: function (open) { S.present = !!open; render(); } });
+    root.msWidget.armPresent(host, { onChange: function (open) {
+      if (open) { S._back = S.step; S.step = 99; }
+      else if (S._back != null) { S.step = S._back; S._back = null; }
+      S.present = !!open;
+      render();
+    } });
   }
   if (root.msQBlock && root.msQBlock.mount && QUESTIONS[sec]) {
     root.msQBlock.mount(qs, sec, QUESTIONS[sec], function (id) { showTask(id); });
