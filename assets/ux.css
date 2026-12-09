@@ -2,7 +2,7 @@
 .ms-ux button, .ms-theme button, .ms-back, .ms-toc-toggle, .ms-topic-nav a, .ms-results a, .ms-toc a {
   min-height: 44px; min-width: 44px; box-sizing: border-box;
 }
-.ms-ux button, .ms-theme button, .ms-back, .ms-toc-toggle {
+.ms-ux button, .ms-theme button, .ms-back, .ms-toc-toggle, .ms-toc-hide, .ms-toc-show {
   border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink);
   font: inherit; font-weight: 650; cursor: pointer; padding: 0 12px;
 }
@@ -11,9 +11,12 @@
 .ms-offline { color: var(--mute); font-size: .75rem; min-height: 44px; display: inline-flex; align-items: center; }
 .ms-search { margin-top: 8px; max-width: 100%; }
 .ms-search input { width: 100%; max-width: 100%; min-height: 44px; font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); }
-.ms-results { display: flex; flex-direction: column; max-height: 50vh; overflow: auto; margin-top: 6px; }
-.ms-results a { display: flex; align-items: center; padding: 4px 8px; color: var(--acc); text-decoration: none; overflow-wrap: anywhere; }
-.ms-results .ms-term { color: var(--ink); }
+.ms-results { display: flex; flex-direction: column; gap: 4px; max-height: 50vh; overflow: auto; margin-top: 6px; max-width: 100%; }
+.ms-results a { display: flex; flex: 0 0 auto; flex-direction: column; align-items: stretch; justify-content: center; gap: 2px; width: 100%; max-width: 100%; min-width: 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); text-decoration: none; overflow: hidden; }
+.ms-hit-title { font-weight: 700; color: var(--ink); overflow-wrap: anywhere; min-width: 0; max-width: 100%; }
+.ms-hit-snip { display: block; min-width: 0; max-width: 100%; color: var(--mute); font-size: .82rem; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ms-hit-meta { font-size: .72rem; font-weight: 650; color: var(--acc); min-width: 0; max-width: 100%; }
+.ms-results a:hover, .ms-results a:focus-visible { background: var(--accs); border-color: var(--acc); }
 .ms-none { color: var(--mute); margin: 6px 0; }
 .ms-back {
   position: fixed; z-index: 30; padding: 0;
@@ -25,8 +28,15 @@
   opacity: .55; box-shadow: 0 1px 6px rgba(0,0,0,.16);
 }
 .ms-back:hover, .ms-back:focus-visible { opacity: 1; background: var(--card); }
-.ms-back.shift { bottom: calc(96px + env(safe-area-inset-bottom)); }
-.ms-back[hidden] { display: none; }
+button.ms-back[hidden] { display: none; }
+@media (max-width: 600px) {
+  .ms-back { opacity: 0; pointer-events: none; transition: opacity .25s linear; }
+  .ms-back.is-on { opacity: .55; pointer-events: auto; }
+  .ms-back.is-on:hover, .ms-back.is-on:focus-visible { opacity: 1; }
+}
+@media (max-width: 600px) and (prefers-reduced-motion: reduce) {
+  .ms-back { transition: none; }
+}
 .ms-toast {
   position: fixed; z-index: 36; left: 50%; bottom: calc(58px + env(safe-area-inset-bottom));
   transform: translateX(-50%); padding: 6px 12px; border-radius: 999px;
@@ -37,6 +47,7 @@ main { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
 .ms-page { min-width: 0; max-width: 100%; margin: 0; padding: 0; }
 .ms-toc { background: var(--card); border: 1px solid var(--line); border-radius: 10px; margin: 0 0 12px; max-width: 100%; min-width: 0; }
 .ms-toc-toggle { width: 100%; text-align: left; }
+.ms-toc-hide, .ms-toc-show { display: none; }
 .ms-toc-list { max-height: 50vh; overflow: auto; }
 .ms-toc a { display: flex; align-items: center; padding: 4px 10px; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
 .ms-toc a.ms-toc-h { padding-left: 22px; font-size: .88rem; color: var(--mute); }
@@ -65,6 +76,7 @@ h2, h3, h4, .sec, .ms-topic-nav { scroll-margin-top: 12px; }
 @media (max-width: 800px) {
   .ms-page { display: block; width: 100%; }
   .ms-toc { position: sticky; top: 0; z-index: 25; margin: 0 0 8px; border-radius: 8px; }
+  button.ms-toc-hide:not(.sec-toggle), button.ms-toc-show:not(.sec-toggle) { display: none; }
   .ms-toc-toggle { min-height: 44px; height: 44px; padding: 0 10px; font-size: .82rem; font-weight: 650; }
   .ms-toc-list { display: none; }
   .ms-toc.is-open .ms-toc-list { display: block; max-height: 40vh; }
@@ -73,13 +85,26 @@ h2, h3, h4, .sec, .ms-topic-nav { scroll-margin-top: 12px; }
 @media (min-width: 801px) {
   .ms-toc-toggle { display: none; }
   .ms-page { display: grid; grid-template-columns: minmax(160px, 220px) minmax(0, 1fr); gap: 16px; align-items: start; }
-  .ms-toc { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; grid-column: 1; grid-row: 1 / span 2; }
+  .ms-toc { display: flex; flex-direction: column; align-items: stretch; position: sticky; top: 12px; max-height: none; overflow: visible; grid-column: 1; grid-row: 1 / span 2; }
+  .ms-toc-list { max-height: none; overflow: visible; }
+  .ms-toc a { min-height: 0; min-width: 0; padding: 2px 8px; line-height: 1.25; }
+  .ms-toc a.ms-toc-h { display: none; padding-left: 14px; }
+  .ms-toc a.ms-toc-h.is-on { display: flex; }
+  .ms-toc-hide { display: inline-flex; align-items: center; justify-content: center; align-self: flex-end; width: 32px; height: 32px; min-width: 32px; min-height: 32px; margin: 4px 4px 0 0; padding: 0; font-size: 1.2rem; line-height: 1; }
   .ms-page > #chapter, .ms-page > .ms-topic-nav { grid-column: 2; min-width: 0; }
+  .ms-page:has(.ms-toc.is-collapsed) { display: block; }
+  .ms-toc.is-collapsed {
+    position: sticky; top: 12px; z-index: 24; float: left;
+    width: 44px; height: 44px; min-width: 44px; min-height: 44px;
+    margin: 0 0 0 -56px; padding: 0; overflow: hidden;
+  }
+  .ms-toc.is-collapsed .ms-toc-hide, .ms-toc.is-collapsed .ms-toc-list { display: none; }
+  .ms-toc.is-collapsed .ms-toc-show { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; min-width: 44px; min-height: 44px; padding: 0; font-size: 1.25rem; line-height: 1; }
 }
 body:has([data-present="1"]) .ms-back,
-body:has([data-present="1"]) .ms-toc,
 body:has([data-present="1"]) .ms-ux,
 body:has([data-present="1"]) .ms-search { visibility: hidden; pointer-events: none; }
+body:has([data-present="1"]) .ms-toc { display: none; }
 html[data-resolved="dark"] {
   --bg: #12141a; --card: #1c2230; --ink: #e8eaef; --mute: #b6beca; --line: #3a4254; --acc: #93c5fd; --accs: #1e3a5f;
   color-scheme: dark;

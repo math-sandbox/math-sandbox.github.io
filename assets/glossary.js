@@ -416,15 +416,21 @@
             (links ? " <span class=\"vocab-secs\">" + links + "</span>" : "") + "</li>";
         }).join("") + "</ul>";
       }).join("");
-      if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([host]);
-      if (location.hash) {
+      function jumpHash() {
+        if (!location.hash) return;
         var id = "";
-        try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { id = ""; }
-        if (/^[A-Za-z0-9._-]+$/.test(id)) {
-          var el = document.getElementById(id);
-          if (el) el.scrollIntoView();
-        }
+        try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
+        if (!/^[A-Za-z0-9._-]+$/.test(id)) return;
+        var node = document.getElementById(id);
+        if (node) node.scrollIntoView({ block: "start" });
       }
+      jumpHash();
+      setTimeout(jumpHash, 700);
+      var MJ = window.MathJax;
+      var job = (MJ && MJ.startup && MJ.startup.promise) || Promise.resolve();
+      job.then(function () {
+        if (MJ && MJ.typesetPromise) return MJ.typesetPromise([host]);
+      }).then(jumpHash, jumpHash);
     });
   }
 
