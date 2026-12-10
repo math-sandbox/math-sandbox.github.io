@@ -730,11 +730,19 @@
     registerSW();
     armPrint();
     refresh();
-    var obs = new MutationObserver(function () {
+    var obs = new MutationObserver(function (records) {
+      var i, r, keep = false;
+      for (i = 0; i < records.length; i++) {
+        r = records[i];
+        if (r.target && r.target.closest && r.target.closest("[data-widget], mjx-container, mjx-assistive-mml")) continue;
+        keep = true;
+        break;
+      }
+      if (!keep) return;
       clearTimeout(refreshTimer);
       refreshTimer = setTimeout(refresh, 120);
     });
-    obs.observe(document.body, { childList: true, subtree: true });
+    obs.observe(document.getElementById("chapter") || document.getElementById("app") || document.getElementById("vocab") || document.getElementById("out") || document.querySelector("main") || document.body, { childList: true, subtree: true });
     window.addEventListener("load", function () { setTimeout(warm, 1500); });
   }
 

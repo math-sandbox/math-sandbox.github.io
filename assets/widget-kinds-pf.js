@@ -821,7 +821,7 @@ function mount(host) {
   xRange.max = "8";
   xRange.step = "0.5";
   xRange.setAttribute("aria-label", "Evaluation slider");
-  xRange.addEventListener("input", function () { state.x0 = xRange.value; state.edited = true; render(); });
+  xRange.addEventListener("input", function () { state.x0 = xRange.value; state.edited = true; kickSlide(); });
   xRow.appendChild(xLab);
   xRow.appendChild(xRange);
   editor.appendChild(xRow);
@@ -891,6 +891,19 @@ function mount(host) {
   var plot = new root.msGraph.Plot(canvas, draw, {});
   var view = null;
   var sig = "";
+  var slideGen = 0, slideDrawn = 0, slideRaf = 0;
+  function kickSlide() {
+    if (root.msTypeset) root.msTypeset([]);
+    slideGen += 1;
+    if (!slideRaf) {
+      render();
+      slideDrawn = slideGen;
+      slideRaf = requestAnimationFrame(function () {
+        slideRaf = 0;
+        if (slideDrawn !== slideGen) render();
+      });
+    }
+  }
   function paintFactors() {
     facBox.textContent = "";
     state.factors.forEach(function (f, idx) {

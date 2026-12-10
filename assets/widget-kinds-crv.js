@@ -476,38 +476,9 @@ function mount(host) {
   host.appendChild(grid);
   host.appendChild(key);
   host.appendChild(qs);
-  function fitMath(node) {
-    if (!node || !node.querySelectorAll) return;
-    node.querySelectorAll("mjx-container").forEach(function (mj) {
-      mj.style.removeProperty("max-width");
-      mj.style.removeProperty("overflow");
-      mj.style.removeProperty("overflow-x");
-      mj.style.removeProperty("overflow-y");
-      if (mj.style.display === "inline-block") mj.style.removeProperty("display");
-      mj.removeAttribute("data-fit");
-    });
-    node.querySelectorAll("mjx-container").forEach(function (mj) {
-      var host = mj.closest("li") || node;
-      var edge = host.getBoundingClientRect().right - 1;
-      function end() {
-        var g = mj.querySelectorAll("mjx-c, mjx-utext");
-        return (g.length ? g[g.length - 1] : mj).getBoundingClientRect().right;
-      }
-      if (edge > 40 && end() > edge) {
-        var room = edge - mj.getBoundingClientRect().left;
-        var step = Math.max(3, Math.min(9, Math.floor(room / (mj.getBoundingClientRect().width || 1) * 10)));
-        mj.setAttribute("data-fit", String(step));
-        if (end() > edge) mj.setAttribute("data-fit", "3");
-      }
-    });
-  }
   function jax(nodes) {
     var p = root.msTypeset ? root.msTypeset(nodes) : (root.MathJax && root.MathJax.typesetPromise ? root.MathJax.typesetPromise(nodes) : null);
-    if (p && p.then) p.then(function () {
-      nodes.forEach(fitMath);
-      if (root.requestAnimationFrame) root.requestAnimationFrame(function () { nodes.forEach(fitMath); });
-    }, function () {});
-    else nodes.forEach(fitMath);
+    if (p && p.catch) p.catch(function () {});
   }
   function texNum(n) { return f4(n).replace(/\u2212/g, "-"); }
   function paintFoot() {
@@ -538,6 +509,23 @@ function mount(host) {
     jax([foot]);
   }
   var aIn = null, bIn = null, down = false;
+  var slideGen = 0, slideDrawn = 0, slideRaf = 0;
+  function kickSlide() {
+    if (root.msTypeset) root.msTypeset([]);
+    slideGen += 1;
+    if (!slideRaf) {
+      M = model(S);
+      render();
+      slideDrawn = slideGen;
+      slideRaf = requestAnimationFrame(function () {
+        slideRaf = 0;
+        if (slideDrawn !== slideGen) {
+          M = model(S);
+          render();
+        }
+      });
+    }
+  }
   function paintExtra(show) {
     if (!show) { extra.replaceChildren(); aIn = null; bIn = null; return; }
     if (aIn && extra.contains(aIn)) {
@@ -588,10 +576,9 @@ function mount(host) {
         S[k] = +input.value;
         if (S.b - S.a < 0.4) { if (k === "a") S.a = S.b - 0.4; else S.b = S.a + 0.4; }
         S.edited = true;
-        M = model(S);
         if (Math.abs(+input.value - S[k]) > 1e-9) paintControls();
         else val.textContent = f4(S[k]);
-        render();
+        kickSlide();
       });
       lab.appendChild(input);
       lab.appendChild(val);
@@ -609,7 +596,12 @@ function mount(host) {
     ps.setAttribute("data-k", "p");
     ps.setAttribute("aria-label", "p");
     var pv = el("b", "ms-crv-val", f4(S.p));
-    ps.addEventListener("input", function () { setP(+ps.value); });
+    ps.addEventListener("input", function () {
+      S.p = Math.min(0.99, Math.max(0.01, +ps.value));
+      S.edited = true;
+      pv.textContent = f4(S.p);
+      kickSlide();
+    });
     labp.appendChild(ps);
     labp.appendChild(pv);
     ctl.appendChild(labp);

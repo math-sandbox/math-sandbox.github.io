@@ -230,9 +230,30 @@
     }
     return n.closest(".pc-step-tex") || n.closest(".practice-card") || n.closest(".worked-example") || n.closest("[role=tabpanel]") || n.closest(".theory") || n.closest("#app") || n.parentElement;
   }
-  function fitMath() {
-    wrapHScroll(document.getElementById("chapter") || document);
-    document.querySelectorAll("#chapter mjx-container, .theory mjx-container, .practice-card mjx-container, #app mjx-container").forEach(function (n) {
+  function collectMjx(nodes) {
+    var out = [];
+    function add(n) {
+      if (!n) return;
+      if (n.tagName === "MJX-CONTAINER") out.push(n);
+      else if (n.querySelectorAll) n.querySelectorAll("mjx-container").forEach(function (c) { out.push(c); });
+    }
+    if (nodes == null) {
+      document.querySelectorAll("#chapter mjx-container, .theory mjx-container, .practice-card mjx-container, #app mjx-container").forEach(add);
+      return out;
+    }
+    if (typeof nodes.length === "number" && !nodes.tagName) Array.prototype.forEach.call(nodes, add);
+    else add(nodes);
+    return out;
+  }
+  function fitMath(nodes) {
+    if (nodes == null) wrapHScroll(document.getElementById("chapter") || document);
+    else {
+      var list = typeof nodes.length === "number" && !nodes.tagName ? nodes : [nodes];
+      Array.prototype.forEach.call(list, function (n) {
+        if (n && n.closest) wrapHScroll(n.closest(".sec") || n);
+      });
+    }
+    collectMjx(nodes).forEach(function (n) {
       if (n.closest(".h-scroll")) return;
       n.style.fontSize = "";
       n.style.display = "inline-block";
@@ -271,6 +292,14 @@
     });
   }
   window.msFitMath = fitMath;
+  var fitRaf = 0;
+  window.addEventListener("resize", function () {
+    if (fitRaf) return;
+    fitRaf = requestAnimationFrame(function () {
+      fitRaf = 0;
+      fitMath();
+    });
+  });
   function whenMathJax() {
     return new Promise(function (resolve) {
       var n = 0;
@@ -291,18 +320,96 @@
       tick();
     });
   }
+  var mjPending = new Map();
+  var mjLast = new WeakMap();
+  var mjRaf = 0;
+  var mjFresh = 0;
+  function nodeTex(n) {
+    return n.getAttribute("data-tex") || n.textContent || "";
+  }
+  function applyPendingTex(n, tex) {
+    if (n._lines) {
+      while (n.firstChild) n.removeChild(n.firstChild);
+      n._lines.forEach(function (line) {
+        var s = document.createElement("span");
+        s.className = "ms-trig-eq";
+        s.textContent = "\\(" + line + "\\)";
+        n.appendChild(s);
+      });
+      n._lines = null;
+      return;
+    }
+    if (n._parts) {
+      var parts = n._parts;
+      n._parts = null;
+      while (n.childNodes.length > parts.length) n.removeChild(n.lastChild);
+      parts.forEach(function (p, i) {
+        var s = n.childNodes[i];
+        if (!s || s.nodeType !== 1) {
+          s = document.createElement("span");
+          s.className = "ms-w-formula-item";
+          if (n.childNodes[i]) n.replaceChild(s, n.childNodes[i]);
+          else n.appendChild(s);
+        }
+        s.textContent = p;
+      });
+      return;
+    }
+    if (n.getAttribute("data-tex") === tex && mjLast.get(n) !== tex) n.textContent = tex;
+  }
+  function runMjWork() {
+    var batch = [];
+    var snaps = [];
+    mjPending.forEach(function (tex, n) {
+      if (!n.isConnected) return;
+      var has = n.tagName === "MJX-CONTAINER" || (n.querySelector && n.querySelector("mjx-container"));
+      if (mjLast.get(n) === tex && has) return;
+      applyPendingTex(n, tex);
+      batch.push(n);
+      snaps.push(tex);
+    });
+    mjPending.clear();
+    if (!batch.length) return Promise.resolve();
+    if (!(window.MathJax && MathJax.typesetPromise)) {
+      fitMath(batch);
+      return Promise.resolve();
+    }
+    return MathJax.typesetPromise(batch).then(function () {
+      batch.forEach(function (n, i) { mjLast.set(n, snaps[i]); });
+      fitMath(batch);
+    });
+  }
   window.msTypeset = function (nodes) {
-    window.__mjQueue = (window.__mjQueue || whenMathJax()).then(function () {
-      if (window.MathJax && MathJax.typesetPromise) return MathJax.typesetPromise(nodes);
-    }).then(fitMath);
+    (nodes || []).forEach(function (n) {
+      if (n) mjPending.set(n, nodeTex(n));
+    });
+    mjFresh = 1;
+    if (!mjRaf) {
+      mjRaf = 1;
+      window.__mjQueue = (window.__mjQueue || whenMathJax()).then(function () {
+        return new Promise(function (resolve, reject) {
+          function tick() {
+            if (mjFresh) {
+              mjFresh = 0;
+              requestAnimationFrame(tick);
+              return;
+            }
+            mjRaf = 0;
+            runMjWork().then(resolve, reject);
+          }
+          requestAnimationFrame(tick);
+        });
+      });
+    }
     return window.__mjQueue;
   };
   function typeset(el) {
+    var nodes = el ? [el] : undefined;
     window.__mjQueue = (window.__mjQueue || whenMathJax()).then(function () {
       if (window.MathJax && MathJax.typesetPromise) {
-        return MathJax.typesetPromise(el ? [el] : undefined).then(fitMath);
+        return MathJax.typesetPromise(nodes).then(function () { fitMath(nodes); });
       }
-      fitMath();
+      fitMath(nodes);
     });
     return window.__mjQueue;
   }
@@ -442,7 +549,9 @@
     sec.querySelectorAll("[role=tabpanel]").forEach(function (p) {
       p.hidden = p.getAttribute("data-panel") !== name;
     });
-    fitMath();
+    var panel = sec.querySelector('[role=tabpanel][data-panel="' + name + '"]');
+    if (panel) wrapHScroll(panel);
+    fitMath(panel ? [panel] : undefined);
     if (sec.classList.contains("open")) setHash(sec.getAttribute("data-sec"), name);
   }
   function openSec(sec, tab) {
@@ -613,6 +722,7 @@
       applyMarks(marksOn());
       applyHash();
       if (window.msGlossary) window.msGlossary.finishChapter();
+      fitMath();
     });
     });
   }

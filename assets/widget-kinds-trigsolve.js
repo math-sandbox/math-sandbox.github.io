@@ -373,10 +373,24 @@ function mount(host) {
   host.appendChild(plot);
   host.appendChild(card);
   host.appendChild(qs);
+  var slideGen = 0, slideDrawn = 0, slideRaf = 0;
+  function kickSlide() {
+    if (root.msTypeset) root.msTypeset([]);
+    host.setAttribute("data-source", "");
+    slideGen += 1;
+    if (!slideRaf) {
+      render();
+      slideDrawn = slideGen;
+      slideRaf = requestAnimationFrame(function () {
+        slideRaf = 0;
+        if (slideDrawn !== slideGen) render();
+      });
+    }
+  }
   kSlider.addEventListener("input", function () {
     var list = catalog(state.fn);
     state.key = (list[+kSlider.value] || list[0]).key;
-    touch();
+    kickSlide();
   });
   if (root.ResizeObserver) new root.ResizeObserver(function () { draw(model(specNow())); }).observe(host);
   function specNow() {
@@ -409,14 +423,8 @@ function mount(host) {
     var key = lines.join("\n");
     if (formula.getAttribute("data-tex") === key) return;
     formula.setAttribute("data-tex", key);
-    while (formula.firstChild) formula.removeChild(formula.firstChild);
-    var nodes = lines.map(function (line) {
-      var s = el("span", "ms-trig-eq");
-      s.textContent = "\\(" + line + "\\)";
-      formula.appendChild(s);
-      return s;
-    });
-    jax(nodes);
+    formula._lines = lines;
+    jax([formula]);
   }
   function draw(view) {
     var w = svg.clientWidth, h = svg.clientHeight;

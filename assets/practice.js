@@ -623,8 +623,13 @@
     return m ? m[1] + m[2] + "-similar" : "";
   }
   function jax(node) {
+    if (root.msTypeset) {
+      var p = root.msTypeset([node]);
+      if (p && p.catch) p.catch(function () {});
+      return;
+    }
     if (root.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([node]).then(function () {
-      if (root.msFitMath) root.msFitMath();
+      if (root.msFitMath) root.msFitMath([node]);
     });
   }
   var openedHash = null;

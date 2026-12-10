@@ -411,7 +411,20 @@
     var G = root.msGraph;
     var state = { fn: "sin", a: 1, b: 1, c: 0, d: 0, ry: false, step: 15, quoteId: "", source: "" };
     var view = model(state);
-    var eqWait = 0, eqReady = false, shownQuote = null;
+    var shownQuote = null;
+    var slideGen = 0, slideDrawn = 0, slideRaf = 0;
+    function kickSlide() {
+      if (root.msTypeset) root.msTypeset([]);
+      slideGen += 1;
+      if (!slideRaf) {
+        render();
+        slideDrawn = slideGen;
+        slideRaf = requestAnimationFrame(function () {
+          slideRaf = 0;
+          if (slideDrawn !== slideGen) render();
+        });
+      }
+    }
     host.classList.add("ms-ch6");
     var plotCard = G.el("div", "ms-ch6-plotcard");
     var head = G.el("div", "ms-present-head");
@@ -473,7 +486,7 @@
         else if (id === "b") state.b = snap(n, 0.5, 0.5, 4);
         else if (id === "d") state.d = snap(n, 0.5, -4, 6);
         else state.c = snap(n, state.step, -180, 180);
-        render();
+        kickSlide();
       });
       return { row: row, range: range, val: val };
     }
@@ -617,19 +630,12 @@
     function paintLine(text) {
       if (lineEl.getAttribute("data-tex") === text) return;
       lineEl.setAttribute("data-tex", text);
-      lineEl.textContent = text;
       jax([lineEl]);
     }
     function paintEq(tex) {
+      if (eqEl.getAttribute("data-tex") === tex) return;
       eqEl.setAttribute("data-tex", tex);
-      if (!eqReady) {
-        eqReady = true;
-        eqEl.textContent = tex;
-        jax([eqEl]);
-        return;
-      }
-      clearTimeout(eqWait);
-      eqWait = setTimeout(function () { eqEl.textContent = tex; jax([eqEl]); }, 40);
+      jax([eqEl]);
     }
     function paintQuote() {
       if (shownQuote === state.quoteId) return;

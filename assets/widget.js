@@ -31,39 +31,17 @@
   function reducedMotion() {
     return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   }
-  function throttle(fn, ms) {
-    var t = 0, last = 0;
-    return function () {
-      var now = Date.now();
-      var wait = ms - (now - last);
-      var ctx = this, args = arguments;
-      if (wait <= 0) {
-        last = now;
-        fn.apply(ctx, args);
-      } else {
-        clearTimeout(t);
-        t = setTimeout(function () {
-          last = Date.now();
-          fn.apply(ctx, args);
-        }, wait);
-      }
-    };
-  }
   function paintFormula(el, tex) {
-    var parts = Array.isArray(tex) ? tex : [tex];
-    el.innerHTML = "";
-    var nodes = parts.filter(function (p) { return p != null && String(p) !== ""; }).map(function (p) {
-      var s = document.createElement("span");
-      s.className = "ms-w-formula-item";
-      s.textContent = p;
-      el.appendChild(s);
-      return s;
-    });
-    if (!nodes.length) return Promise.resolve();
-    if (window.msTypeset) return window.msTypeset(nodes);
+    var parts = (Array.isArray(tex) ? tex : [tex]).filter(function (p) { return p != null && String(p) !== ""; });
+    var key = parts.join("\n");
+    if (el.getAttribute("data-tex") === key && el.querySelector("mjx-container")) return Promise.resolve();
+    el.setAttribute("data-tex", key);
+    el._parts = parts;
+    if (!parts.length) return Promise.resolve();
+    if (window.msTypeset) return window.msTypeset([el]);
     var MJ = window.MathJax;
     if (MJ && MJ.typesetPromise) {
-      return MJ.typesetPromise(nodes).catch(function () {});
+      return MJ.typesetPromise([el]).catch(function () {});
     }
     return Promise.resolve();
   }
@@ -92,6 +70,7 @@
     controls.className = "ms-w-controls";
     var state = {};
     var inputs = {};
+    var slideGen = 0, slideDrawn = 0, slideRaf = 0;
     (spec.sliders || []).forEach(function (s) {
       state[s.id] = Number(s.value != null ? s.value : s.min);
       var row = document.createElement("div");
@@ -123,7 +102,16 @@
       inp.addEventListener("input", function () {
         state[s.id] = Number(inp.value);
         show();
-        render();
+        if (window.msTypeset) window.msTypeset([]);
+        slideGen += 1;
+        if (!slideRaf) {
+          render();
+          slideDrawn = slideGen;
+          slideRaf = requestAnimationFrame(function () {
+            slideRaf = 0;
+            if (slideDrawn !== slideGen) render();
+          });
+        }
       });
     });
     var formula = document.createElement("div");
@@ -139,19 +127,6 @@
 
     var unwind = 0;
     var anim = 0;
-    var setFormulaLater = throttle(function (tex) {
-      paintFormula(formula, tex);
-    }, 80);
-    var formulaReady = false;
-    function setFormula(tex) {
-      if (!formulaReady) {
-        formulaReady = true;
-        paintFormula(formula, tex);
-        return;
-      }
-      setFormulaLater(tex);
-    }
-
     function snapshot() {
       host.setAttribute("data-state", JSON.stringify(state));
       if (spec.metrics) {
@@ -164,7 +139,7 @@
     function render() {
       while (svg.firstChild) svg.removeChild(svg.firstChild);
       spec.draw(svg, Object.assign({}, state, { unwind: unwind }), ns);
-      if (spec.formula) setFormula(spec.formula(state, unwind));
+      if (spec.formula) paintFormula(formula, spec.formula(state, unwind));
       snapshot();
     }
     function setSlider(id, v) {
