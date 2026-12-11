@@ -1,5 +1,6 @@
 (function (root) {
   var data = null;
+  var bookCourse = null;
   var pop = null;
   var openBtn = null;
   var popId = "gw-pop";
@@ -8,14 +9,28 @@
 
   function load() {
     if (data) return Promise.resolve(data);
-    return fetch("data/glossary.json", { cache: "no-store" }).then(function (r) {
-      if (!r.ok) throw new Error("glossary");
-      return r.json();
-    }).then(function (j) {
+    return Promise.all([
+      fetch("data/glossary.json", { cache: "no-store" }).then(function (r) {
+        if (!r.ok) throw new Error("glossary");
+        return r.json();
+      }),
+      fetch("data/courses.json", { cache: "no-store" }).then(function (r) {
+        if (!r.ok) throw new Error("courses");
+        return r.json();
+      })
+    ]).then(function (pair) {
+      var j = pair[0];
       data = Array.isArray(j) ? j : (j.entries || []);
+      bookCourse = {};
+      ((pair[1].courses) || []).forEach(function (c) {
+        (c.books || []).forEach(function (b) {
+          bookCourse[typeof b === "string" ? b : b.id] = c.id;
+        });
+      });
       return data;
     }).catch(function () {
       data = [];
+      bookCourse = bookCourse || {};
       return data;
     });
   }
@@ -407,9 +422,12 @@
         if (!list.length) return "";
         return "<h2>" + esc(pair[0]) + "</h2><ul class=\"vocab-list\">" + list.map(function (e) {
           var links = (e.sections || []).map(function (s) {
-            var ch = s.replace(/\.\d+$/, "");
-            var course = s.split("-")[0];
-            return "<a class=\"vocab-sec\" href=\"chapter.html?c=" + encodeURIComponent(course) + "&ch=" + encodeURIComponent(ch) + "#" + encodeURIComponent(s) + "-learn\">" + esc(s) + "</a>";
+            var review = /-review$/.test(s);
+            var ch = s.replace(/-review$/, "").replace(/\.\d+$/, "");
+            var book = s.split("-")[0];
+            var course = (bookCourse && bookCourse[book]) || book;
+            var href = "chapter.html?c=" + encodeURIComponent(course) + "&ch=" + encodeURIComponent(ch) + (review ? "" : "#" + encodeURIComponent(s) + "-learn");
+            return "<a class=\"vocab-sec\" href=\"" + href + "\">" + esc(s) + "</a>";
           }).join(" ");
           return "<li id=\"" + esc(e.id) + "\"><strong>" + esc(e.term) + "</strong> — " + (e.definition || "") +
             (e.note ? " <span class=\"gw-pop-note\">" + esc(e.note) + "</span>" : "") +
