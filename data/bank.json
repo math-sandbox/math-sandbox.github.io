@@ -1,17 +1,17 @@
 {
-  "generated": "2026-12-03",
+  "generated": "2026-12-11",
   "note": "Index only. Task text lives in the source files listed on each record.",
   "stats": {
-    "total": 2484,
+    "total": 2487,
     "byCourse": {
       "IGCSE": 942,
       "AS": 802,
-      "A2": 740
+      "A2": 743
     },
     "byType": {
       "pp": 305,
       "fixed": 1243,
-      "generator": 936
+      "generator": 939
     },
     "mergedDuplicates": 16,
     "igcseP4SelfContained": 23,
@@ -46215,6 +46215,72 @@
         "kind": "theory",
         "path": "content/theory/P23-7.1.html",
         "locator": "WE2"
+      }
+    },
+    {
+      "id": "P23-7.2-HENCE-EXACT-gen",
+      "aliases": [],
+      "course": "A2",
+      "subsections": [
+        "P23-7.2"
+      ],
+      "topic": "Further algebra",
+      "chapter": "P23-7",
+      "marks": 9,
+      "difficulty": "hard",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "P23-7.2-HENCE-EXACT-gen::a curve has equation y p int x n q int x r int x a int x b int i express y in th",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-P23-7-2.json",
+        "locator": "P23-7.2-HENCE-EXACT-gen"
+      }
+    },
+    {
+      "id": "P23-7.2-HENCE-SURD-gen",
+      "aliases": [],
+      "course": "A2",
+      "subsections": [
+        "P23-7.2"
+      ],
+      "topic": "Further algebra",
+      "chapter": "P23-7",
+      "marks": 10,
+      "difficulty": "hard",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "P23-7.2-HENCE-SURD-gen::a curve has equation y p int x n q int x r int x a int x b int i express y in th",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-P23-7-2.json",
+        "locator": "P23-7.2-HENCE-SURD-gen"
+      }
+    },
+    {
+      "id": "P23-7.2-IMPROPER-gen",
+      "aliases": [],
+      "course": "A2",
+      "subsections": [
+        "P23-7.2"
+      ],
+      "topic": "Further algebra",
+      "chapter": "P23-7",
+      "marks": 4,
+      "difficulty": "medium",
+      "difficulty_estimated": true,
+      "type": "generator",
+      "has_markscheme": true,
+      "structured": false,
+      "family": "P23-7.2-IMPROPER-gen::express p int x n q int x r int x a int x b int in the form a b x a int c x b in",
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-P23-7-2.json",
+        "locator": "P23-7.2-IMPROPER-gen"
       }
     },
     {

@@ -190,5 +190,576 @@
         "locator": "P23-7.2-QC3-gen"
       }
     }
+  },
+  {
+    "id": "P23-7.2-IMPROPER-gen",
+    "section": "P23-7.2",
+    "kind": "generated",
+    "title": "Improper fraction with two linear factors: find A, B and C",
+    "marks": 4,
+    "source": "P23-7.2 practice: improper fraction, equal degrees, two distinct linear factors",
+    "params": [
+      {
+        "name": "p",
+        "min": -3,
+        "max": 6,
+        "step": 1
+      },
+      {
+        "name": "a",
+        "min": 1,
+        "max": 6,
+        "step": 1
+      },
+      {
+        "name": "b",
+        "min": 1,
+        "max": 6,
+        "step": 1
+      },
+      {
+        "name": "B",
+        "min": -6,
+        "max": 6,
+        "step": 1
+      },
+      {
+        "name": "C",
+        "min": -6,
+        "max": 6,
+        "step": 1
+      }
+    ],
+    "derived": {
+      "q": "p*(b-a)+B+C",
+      "r": "-p*a*b+B*b-C*a",
+      "ab": "a+b",
+      "Na": "p*a*a+q*a+r",
+      "Nb": "p*b*b-q*b+r"
+    },
+    "constraints": [
+      "abs(p)>=2",
+      "B!=0",
+      "C!=0",
+      "q>=2",
+      "q<=15",
+      "r>=1",
+      "r<=40"
+    ],
+    "original": {
+      "p": 3,
+      "a": 1,
+      "b": 2,
+      "B": 4,
+      "C": -2
+    },
+    "stem": "Express \\(\\dfrac{{{p|int}x^2+{q|int}x+{r|int}}}{{(x-{a|int})(x+{b|int})}}\\) in the form \\(A+\\dfrac{{B}}{{x-{a|int}}}+\\dfrac{{C}}{{x+{b|int}}}\\), where \\(A\\), \\(B\\) and \\(C\\) are integers. Find \\(A\\), \\(B\\) and \\(C\\).",
+    "answer": {
+      "parts": [
+        {
+          "part": "A",
+          "expression": "p",
+          "format": "{p|int}",
+          "accept_as": "integer"
+        },
+        {
+          "part": "B",
+          "expression": "B",
+          "format": "{B|int}",
+          "accept_as": "integer"
+        },
+        {
+          "part": "C",
+          "expression": "C",
+          "format": "{C|int}",
+          "accept_as": "integer"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "name": "m1",
+        "text_tex": "Multiply through by \\((x-{a|int})(x+{b|int})\\): \\({p|int}x^2+{q|int}x+{r|int}\\equiv\\) \\(A(x-{a|int})(x+{b|int})\\) \\(+B(x+{b|int})\\) \\(+C(x-{a|int})\\)",
+        "result": "None",
+        "format": "num",
+        "mark": "M1",
+        "note": "Form the identity and clear the denominator."
+      },
+      {
+        "name": "A",
+        "text_tex": "Compare the coefficients of \\(x^2\\): \\(A={p|int}\\)",
+        "result": "p",
+        "format": "int",
+        "mark": "B1",
+        "note": "Leading coefficients: A is the coefficient of x squared in the numerator."
+      },
+      {
+        "name": "B",
+        "text_tex": "Put \\(x={a|int}\\): \\({Na|int}={ab|int}B\\), so \\(B={B|int}\\)",
+        "result": "B",
+        "format": "int",
+        "mark": "A1",
+        "note": "Substitute x = a to find B."
+      },
+      {
+        "name": "C",
+        "text_tex": "Put \\(x=-{b|int}\\): \\({Nb|int}=-{ab|int}C\\), so \\(C={C|int}\\)",
+        "result": "C",
+        "format": "int",
+        "mark": "A1",
+        "note": "Substitute x = -b to find C."
+      }
+    ],
+    "contexts": [
+      {
+        "id": "default",
+        "note": "Includes the original: 3x^2+5x+4 over (x-1)(x+2), A = 3, B = 4, C = -2"
+      }
+    ],
+    "tags": {
+      "course": "P23",
+      "subsections": [
+        "P23-7.2"
+      ],
+      "topic": "Algebra",
+      "chapter": "P23-7",
+      "marks": 4,
+      "difficulty": "medium",
+      "type": "generator",
+      "has_markscheme": true,
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-P23-7-2.json",
+        "locator": "P23-7.2-IMPROPER-gen"
+      }
+    }
+  },
+  {
+    "id": "P23-7.2-HENCE-EXACT-gen",
+    "section": "P23-7.2",
+    "kind": "generated",
+    "title": "Partial fractions, then stationary points with exact answers",
+    "marks": 9,
+    "source": "P23-7.2 practice: partial fractions, then Hence differentiate; integer stationary points",
+    "params": [
+      {
+        "name": "p",
+        "min": -3,
+        "max": 6,
+        "step": 1
+      },
+      {
+        "name": "a",
+        "min": 1,
+        "max": 9,
+        "step": 1
+      },
+      {
+        "name": "b",
+        "min": 1,
+        "max": 9,
+        "step": 1
+      },
+      {
+        "name": "k",
+        "min": 2,
+        "max": 3,
+        "step": 1
+      },
+      {
+        "name": "m",
+        "min": 2,
+        "max": 4,
+        "step": 1
+      }
+    ],
+    "derived": {
+      "B": "k*k*m",
+      "Cm": "m",
+      "C": "-m",
+      "K2": "k*k",
+      "q": "p*(b-a)+B+C",
+      "r": "-p*a*b+B*b-C*a",
+      "ab": "a+b",
+      "Na": "p*a*a+q*a+r",
+      "Nb": "p*b*b-q*b+r",
+      "S1": "a+k*b",
+      "S2": "a-k*b",
+      "X1": "-S1/(k-1)",
+      "X2": "S2/(k+1)"
+    },
+    "constraints": [
+      "abs(p)>=2",
+      "B<=20",
+      "S1%(k-1)==0",
+      "S2%(k+1)==0",
+      "q>=2",
+      "q<=25",
+      "r>=1",
+      "r<=80"
+    ],
+    "original": {
+      "p": 2,
+      "a": 1,
+      "b": 2,
+      "k": 2,
+      "m": 2
+    },
+    "stem": "A curve has equation \\(y=\\dfrac{{{p|int}x^2+{q|int}x+{r|int}}}{{(x-{a|int})(x+{b|int})}}\\).\n(i) Express \\(y\\) in the form \\(A+\\dfrac{{B}}{{x-{a|int}}}+\\dfrac{{C}}{{x+{b|int}}}\\), where \\(A\\), \\(B\\) and \\(C\\) are integers.\n(ii) Hence find the \\(x\\)-coordinates of the two stationary points of the curve. Give the smaller one as \\(x_1\\) and the larger one as \\(x_2\\).",
+    "answer": {
+      "parts": [
+        {
+          "part": "A",
+          "expression": "p",
+          "format": "{p|int}",
+          "accept_as": "integer"
+        },
+        {
+          "part": "B",
+          "expression": "B",
+          "format": "{B|int}",
+          "accept_as": "integer"
+        },
+        {
+          "part": "C",
+          "expression": "C",
+          "format": "{C|int}",
+          "accept_as": "integer"
+        },
+        {
+          "part": "x₁",
+          "expression": "X1",
+          "format": "{X1|int}",
+          "accept_as": "integer"
+        },
+        {
+          "part": "x₂",
+          "expression": "X2",
+          "format": "{X2|int}",
+          "accept_as": "integer"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "name": "m1",
+        "text_tex": "Multiply through by \\((x-{a|int})(x+{b|int})\\): \\({p|int}x^2+{q|int}x+{r|int}\\equiv\\) \\(A(x-{a|int})(x+{b|int})\\) \\(+B(x+{b|int})\\) \\(+C(x-{a|int})\\)",
+        "result": "None",
+        "format": "num",
+        "mark": "M1",
+        "note": "Form the identity and clear the denominator."
+      },
+      {
+        "name": "A",
+        "text_tex": "Compare the coefficients of \\(x^2\\): \\(A={p|int}\\)",
+        "result": "p",
+        "format": "int",
+        "mark": "B1",
+        "note": "Leading coefficients: A is the coefficient of x squared in the numerator."
+      },
+      {
+        "name": "B",
+        "text_tex": "Put \\(x={a|int}\\): \\({Na|int}={ab|int}B\\), so \\(B={B|int}\\)",
+        "result": "B",
+        "format": "int",
+        "mark": "A1",
+        "note": "Substitute x = a to find B."
+      },
+      {
+        "name": "C",
+        "text_tex": "Put \\(x=-{b|int}\\): \\({Nb|int}=-{ab|int}C\\), so \\(C={C|int}\\)",
+        "result": "C",
+        "format": "int",
+        "mark": "A1",
+        "note": "Substitute x = -b to find C."
+      },
+      {
+        "name": "d1",
+        "text_tex": "Write as powers: \\(y={p|int}\\) \\(+{B|int}(x-{a|int})^{{-1}}\\) \\(-{Cm|int}(x+{b|int})^{{-1}}\\)",
+        "result": "None",
+        "format": "num",
+        "mark": "M1",
+        "note": "Rewrite the fractions as negative powers so that each term can be differentiated."
+      },
+      {
+        "name": "d2",
+        "text_tex": "\\(\\dfrac{{\\mathrm{{d}}y}}{{\\mathrm{{d}}x}}=\\) \\(-{B|int}(x-{a|int})^{{-2}}\\) \\(+{Cm|int}(x+{b|int})^{{-2}}\\)",
+        "result": "None",
+        "format": "num",
+        "mark": "A1",
+        "note": "Correct derivative."
+      },
+      {
+        "name": "e1",
+        "text_tex": "\\(\\dfrac{{\\mathrm{{d}}y}}{{\\mathrm{{d}}x}}=0\\), so \\(\\left(\\dfrac{{x-{a|int}}}{{x+{b|int}}}\\right)^2=\\dfrac{{{B|int}}}{{{Cm|int}}}={K2|int}\\)",
+        "result": "None",
+        "format": "num",
+        "mark": "M1",
+        "note": "Set the derivative to zero and rearrange to a square equal to a perfect square."
+      },
+      {
+        "name": "X1",
+        "text_tex": "\\(\\dfrac{{x-{a|int}}}{{x+{b|int}}}={k|int}\\), so \\(x-{a|int}={k|int}(x+{b|int})\\), so \\(x-{k|int}x={S1|int}\\), so \\(x_1={X1|int}\\)",
+        "result": "X1",
+        "format": "int",
+        "mark": "A1",
+        "note": "Positive square root gives the smaller stationary point."
+      },
+      {
+        "name": "X2",
+        "text_tex": "\\(\\dfrac{{x-{a|int}}}{{x+{b|int}}}=-{k|int}\\), so \\(x-{a|int}=-{k|int}(x+{b|int})\\), so \\(x+{k|int}x={S2|int}\\), so \\(x_2={X2|int}\\)",
+        "result": "X2",
+        "format": "int",
+        "mark": "A1",
+        "note": "Negative square root gives the larger stationary point."
+      }
+    ],
+    "contexts": [
+      {
+        "id": "default",
+        "note": "Includes the original: 2x^2+8x+14 over (x-1)(x+2) = 2 + 8/(x-1) - 2/(x+2); x1 = -5, x2 = -1"
+      }
+    ],
+    "tags": {
+      "course": "P23",
+      "subsections": [
+        "P23-7.2"
+      ],
+      "topic": "Algebra",
+      "chapter": "P23-7",
+      "marks": 9,
+      "difficulty": "medium",
+      "type": "generator",
+      "has_markscheme": true,
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-P23-7-2.json",
+        "locator": "P23-7.2-HENCE-EXACT-gen"
+      }
+    }
+  },
+  {
+    "id": "P23-7.2-HENCE-SURD-gen",
+    "section": "P23-7.2",
+    "kind": "generated",
+    "title": "Partial fractions, then stationary points with surd answers",
+    "marks": 10,
+    "source": "P23-7.2 practice: partial fractions, then Hence differentiate; irrational stationary points",
+    "params": [
+      {
+        "name": "p",
+        "min": -3,
+        "max": 6,
+        "step": 1
+      },
+      {
+        "name": "a",
+        "min": 1,
+        "max": 6,
+        "step": 1
+      },
+      {
+        "name": "b",
+        "min": 1,
+        "max": 6,
+        "step": 1
+      },
+      {
+        "name": "Cm",
+        "min": 2,
+        "max": 8,
+        "step": 1
+      },
+      {
+        "name": "d",
+        "min": 2,
+        "max": 6,
+        "step": 1
+      }
+    ],
+    "derived": {
+      "B": "Cm+d",
+      "C": "-Cm",
+      "q": "p*(b-a)+B+C",
+      "r": "-p*a*b+B*b-C*a",
+      "ab": "a+b",
+      "Na": "p*a*a+q*a+r",
+      "Nb": "p*b*b-q*b+r",
+      "G": "B*Cm",
+      "jj": "next(j for j in range(1,9) if G%((9-j)*(9-j))==0)",
+      "s": "9-jj",
+      "t": "G/(s*s)",
+      "n0": "B*b+Cm*a",
+      "c": "(a+b)*s",
+      "den": "d",
+      "n2": "2*n0",
+      "den2": "2*den",
+      "ec": "Cm*a*a-B*b*b",
+      "Dd": "n2*n2+4*den*ec",
+      "X1": "(-n0-c*t**0.5)/den",
+      "X2": "(-n0+c*t**0.5)/den"
+    },
+    "constraints": [
+      "abs(p)>=2",
+      "B<=9",
+      "round((B*Cm)**0.5)**2!=B*Cm",
+      "(n0%2+c%2+den%2)>0",
+      "(n0%3+c%3+den%3)>0",
+      "(n0%5+c%5+den%5)>0",
+      "(n0%7+c%7+den%7)>0",
+      "q>=2",
+      "q<=25",
+      "r>=1",
+      "r<=80"
+    ],
+    "original": {
+      "p": 2,
+      "a": 1,
+      "b": 2,
+      "Cm": 3,
+      "d": 2
+    },
+    "stem": "A curve has equation \\(y=\\dfrac{{{p|int}x^2+{q|int}x+{r|int}}}{{(x-{a|int})(x+{b|int})}}\\).\n(i) Express \\(y\\) in the form \\(A+\\dfrac{{B}}{{x-{a|int}}}+\\dfrac{{C}}{{x+{b|int}}}\\), where \\(A\\), \\(B\\) and \\(C\\) are integers.\n(ii) Hence find the \\(x\\)-coordinates of the two stationary points of the curve, giving each answer correct to 3 significant figures. Give the smaller one as \\(x_1\\) and the larger one as \\(x_2\\).",
+    "answer": {
+      "parts": [
+        {
+          "part": "A",
+          "expression": "p",
+          "format": "{p|int}",
+          "accept_as": "integer"
+        },
+        {
+          "part": "B",
+          "expression": "B",
+          "format": "{B|int}",
+          "accept_as": "integer"
+        },
+        {
+          "part": "C",
+          "expression": "C",
+          "format": "{C|int}",
+          "accept_as": "integer"
+        },
+        {
+          "part": "x₁",
+          "expression": "X1",
+          "format": "{X1|sf3z}",
+          "accept_as": "sf",
+          "sf": 3
+        },
+        {
+          "part": "x₂",
+          "expression": "X2",
+          "format": "{X2|sf3z}",
+          "accept_as": "sf",
+          "sf": 3
+        }
+      ]
+    },
+    "steps": [
+      {
+        "name": "m1",
+        "text_tex": "Multiply through by \\((x-{a|int})(x+{b|int})\\): \\({p|int}x^2+{q|int}x+{r|int}\\equiv\\) \\(A(x-{a|int})(x+{b|int})\\) \\(+B(x+{b|int})\\) \\(+C(x-{a|int})\\)",
+        "result": "None",
+        "format": "num",
+        "mark": "M1",
+        "note": "Form the identity and clear the denominator."
+      },
+      {
+        "name": "A",
+        "text_tex": "Compare the coefficients of \\(x^2\\): \\(A={p|int}\\)",
+        "result": "p",
+        "format": "int",
+        "mark": "B1",
+        "note": "Leading coefficients: A is the coefficient of x squared in the numerator."
+      },
+      {
+        "name": "B",
+        "text_tex": "Put \\(x={a|int}\\): \\({Na|int}={ab|int}B\\), so \\(B={B|int}\\)",
+        "result": "B",
+        "format": "int",
+        "mark": "A1",
+        "note": "Substitute x = a to find B."
+      },
+      {
+        "name": "C",
+        "text_tex": "Put \\(x=-{b|int}\\): \\({Nb|int}=-{ab|int}C\\), so \\(C={C|int}\\)",
+        "result": "C",
+        "format": "int",
+        "mark": "A1",
+        "note": "Substitute x = -b to find C."
+      },
+      {
+        "name": "d1",
+        "text_tex": "Write as powers: \\(y={p|int}\\) \\(+{B|int}(x-{a|int})^{{-1}}\\) \\(-{Cm|int}(x+{b|int})^{{-1}}\\)",
+        "result": "None",
+        "format": "num",
+        "mark": "M1",
+        "note": "Rewrite the fractions as negative powers so that each term can be differentiated."
+      },
+      {
+        "name": "d2",
+        "text_tex": "\\(\\dfrac{{\\mathrm{{d}}y}}{{\\mathrm{{d}}x}}=\\) \\(-{B|int}(x-{a|int})^{{-2}}\\) \\(+{Cm|int}(x+{b|int})^{{-2}}\\)",
+        "result": "None",
+        "format": "num",
+        "mark": "A1",
+        "note": "Correct derivative."
+      },
+      {
+        "name": "e1",
+        "text_tex": "\\(\\dfrac{{\\mathrm{{d}}y}}{{\\mathrm{{d}}x}}=0\\), so \\({Cm|int}(x-{a|int})^2={B|int}(x+{b|int})^2\\), so \\({den|int}x^2+{n2|int}x={ec|int}\\)",
+        "result": "None",
+        "format": "num",
+        "mark": "M1",
+        "note": "Set the derivative to zero, clear the denominators and collect to a quadratic."
+      },
+      {
+        "name": "e2",
+        "text_tex": "\\(x=\\dfrac{{-{n2|int}\\pm\\sqrt{{{Dd|int}}}}}{{{den2|int}}}\\) \\(=\\dfrac{{-{n0|int}\\pm{c|int}\\sqrt{{{t|int}}}}}{{{den|int}}}\\)",
+        "result": "None",
+        "format": "num",
+        "mark": "M1",
+        "note": "Solve the quadratic and simplify the surd."
+      },
+      {
+        "name": "X1",
+        "text_tex": "\\(x_1=\\dfrac{{-{n0|int}-{c|int}\\sqrt{{{t|int}}}}}{{{den|int}}}\\) \\(={X1|sf3z}\\)",
+        "result": "X1",
+        "format": "sf3z",
+        "mark": "A1",
+        "note": "Smaller root, 3 s.f."
+      },
+      {
+        "name": "X2",
+        "text_tex": "\\(x_2=\\dfrac{{-{n0|int}+{c|int}\\sqrt{{{t|int}}}}}{{{den|int}}}\\) \\(={X2|sf3z}\\)",
+        "result": "X2",
+        "format": "sf3z",
+        "mark": "A1",
+        "note": "Larger root, 3 s.f."
+      }
+    ],
+    "contexts": [
+      {
+        "id": "default",
+        "note": "Includes the original: 2x^2+4x+9 over (x-1)(x+2) = 2 + 5/(x-1) - 3/(x+2); x = (-13 +/- 3 sqrt 15)/2"
+      }
+    ],
+    "tags": {
+      "course": "P23",
+      "subsections": [
+        "P23-7.2"
+      ],
+      "topic": "Algebra",
+      "chapter": "P23-7",
+      "marks": 10,
+      "difficulty": "hard",
+      "type": "generator",
+      "has_markscheme": true,
+      "source": {
+        "kind": "tasks",
+        "path": "data/tasks-P23-7-2.json",
+        "locator": "P23-7.2-HENCE-SURD-gen"
+      }
+    }
   }
 ]
