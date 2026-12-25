@@ -744,8 +744,8 @@ function Plot(canvas, drawFn, opts) {
     c.textBaseline = "alphabetic";
     c.fillStyle = COL.ink;
     c.font = "italic 14px " + FONT;
-    if (ay >= 0 && ay <= h) self.halo("x", w - 16, clamp(ay - 8, 14, h - 4));
-    if (ax >= 0 && ax <= w) self.halo("y", clamp(ax + 8, 2, w - 14), 16);
+    if (ay >= 0 && ay <= h) self.halo(self.opts.xName || "x", w - 16, clamp(ay - 8, 14, h - 4));
+    if (ax >= 0 && ax <= w) self.halo(self.opts.yName || "y", clamp(ax + 8, 2, w - 14), 16);
     c.font = "13px " + FONT;
     }
     c.save();
