@@ -85,6 +85,14 @@ function joinThe(list) {
   if (a.length === 2) return a[0] + " and " + a[1];
   return a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
 }
+function joinTimes(list) { return (list.length ? list : [1]).join("×"); }
+function joinTimesSp(list) { return (list.length ? list : [1]).join(" × "); }
+function joinTex(list) { return (list.length ? list : [1]).join("\\times "); }
+function densBang(counts, skipOne) {
+  var a = [], i;
+  for (i = 0; i < counts.length; i++) if (counts[i] > (skipOne ? 1 : 0)) a.push(counts[i] + "!");
+  return a;
+}
 var ENDRULE = "Objects in fixed places, such as at the ends: fill the fixed places first, then arrange the rest.";
 var BOOK = "Six different books, including a dictionary and an atlas, are arranged in a row on a shelf. Find the number of arrangements in which (a) the dictionary and the atlas are next to each other, (b) the dictionary and the atlas are not next to each other.";
 function lineToTex(line) {
@@ -143,17 +151,71 @@ function restrict(spec) {
     method = ENDRULE;
   }
   if (spec.part === "a" || spec.part === "b") line = "(" + spec.part + ") " + line;
-  return { ok: true, value: value, total: total, line: line, method: method, error: "" };
+  var out = { ok: true, value: value, total: total, together: tg, line: line, method: method, error: "" };
+  out.steps = restrictSteps(spec, out);
+  if (fixedOn && (together || apart)) out.method = out.steps.join(" ");
+  return out;
 }
+function restrictSteps(spec, model) {
+  var n = spec.n, group = spec.group || [], g = group.length, together = !!spec.together, apart = !!spec.apart;
+  var fixedOn = !!spec.fixedOn, end = spec.end || "either", inG = !!(fixedOn && group.indexOf(spec.fixed) >= 0);
+  var units = n - g + 1, coef = end === "either" ? "2 × " : "", pin = end === "either" ? "either end (2 choices)" : "the " + end + " end";
+  var ends = (end === "either" ? 2 : 1) * fact(n - 1);
+  var both = inG ? (end === "either" ? 2 : 1) * fact(g - 1) * fact(n - g) : (end === "either" ? 2 : 1) * fact(n - g) * fact(g);
+  if (together && !fixedOn) return ["Treat the grouped tokens as 1 unit (" + g + "! internal).", units + " units in " + units + "! ways, so " + units + "! × " + g + "! = " + commas(model.value) + "."];
+  if (apart && !fixedOn) return ["Total arrangements n! = " + commas(model.total) + ".", "Not together = total − together = " + commas(model.total) + " − " + commas(model.together) + " = " + commas(model.value) + "."];
+  if (fixedOn && !together && !apart) return ["Pin the chosen token at " + pin + ".", "Arrange the rest in (n − 1)! ways: " + coef + (n - 1) + "! = " + commas(model.value) + "."];
+  if (together && fixedOn && inG) return ["The chosen token is in the group, so the super-unit sits at " + pin + ".", "Arrange the remaining " + (g - 1) + " token" + ((g - 1) === 1 ? "" : "s") + " inside the unit in " + (g - 1) + "! ways, and the other " + (n - g) + " objects in " + (n - g) + "! ways: " + coef + (g - 1) + "! × " + (n - g) + "! = " + commas(model.value) + "."];
+  if (together && fixedOn) return ["Pin the chosen token at " + pin + ", then treat the group as 1 unit.", "Arrange the remaining units in " + (n - g) + "! ways and the group internally in " + g + "! ways: " + coef + (n - g) + "! × " + g + "! = " + commas(model.value) + "."];
+  if (apart && fixedOn) return ["Arrangements with the chosen token at " + pin + ": " + coef + (n - 1) + "! = " + commas(ends) + ".", "Subtract those where the group is together: " + commas(ends) + " − " + commas(both) + " = " + commas(model.value) + "."];
+  return [];
+}
+function factTex(n, d) { return "\\dfrac{" + n + "!}{" + d + "!}=" + joinTex(kept(n, d)) + "=" + quot(n, d); }
+function factMethod(n, d) {
+  return "Cancel the shared " + d + "! from " + n + "! / " + d + "! to leave " + joinTimesSp(kept(n, d)) + " = " + quot(n, d) + ".";
+}
+function rowTex(counts) {
+  var w = work(counts);
+  var dens = densBang(counts, true).join("\\times ");
+  var s;
+  if (!dens) return w.n + "!=" + joinTex(w.top.length ? w.top : [1]) + "=" + w.value;
+  s = "\\dfrac{" + w.n + "!}{" + dens + "}";
+  if (w.rest.length) s += "=\\dfrac{" + joinTex(w.top) + "}{" + w.rest.map(function (c) { return c + "!"; }).join("\\times ") + "}=\\dfrac{" + w.num + "}{" + w.den + "}=" + w.value;
+  else s += "=" + joinTex(w.top.length ? w.top : [1]) + "=" + w.value;
+  return s;
+}
+function rowMethodParts(counts) {
+  var n = 0, i, bits = [];
+  for (i = 0; i < counts.length; i++) if (counts[i] > 0) n += counts[i];
+  for (i = 0; i < counts.length; i++) if (counts[i] > 1) bits.push(counts[i] + "!");
+  if (!bits.length) return ["Treat all " + n + " objects as distinct → " + n + "! = " + fact(n) + "."];
+  return ["Treat all " + n + " objects as distinct → " + n + "!.", "Divide by swaps within each identical letter: " + n + "! / (" + bits.join(" × ") + ") = " + arrange(counts) + "."];
+}
+function rowMethod(counts) { return rowMethodParts(counts).join(" "); }
 var RPRESETS = [
-  { id: "we2a", label: "Together", aria: "Worked example 2 together", src: "Worked example 2", quote: BOOK, n: 6, group: [0, 1], names: ["dictionary", "atlas"], together: true, apart: false, fixedOn: false, fixed: 0, end: "either", part: "a" },
-  { id: "we2b", label: "Not together", aria: "Worked example 2 not together", src: "Worked example 2", quote: BOOK, n: 6, group: [0, 1], names: ["dictionary", "atlas"], together: false, apart: true, fixedOn: false, fixed: 0, end: "either", part: "b" },
-  { id: "ends", label: "Fixed at an end", aria: "Page rule fixed at an end", src: ENDRULE, quote: "", n: 6, group: [], names: null, together: false, apart: false, fixedOn: true, fixed: 0, end: "either", part: "" }
+  { id: "we2a", label: "WE2 (a) Together", aria: "Worked example 2 together", src: "Worked example 2", quote: BOOK, n: 6, group: [0, 1], names: ["dictionary", "atlas"], together: true, apart: false, fixedOn: false, fixed: 0, end: "either", part: "a", mode: "restrict" },
+  { id: "we2b", label: "WE2 (b) Not together", aria: "Worked example 2 not together", src: "Worked example 2", quote: BOOK, n: 6, group: [0, 1], names: ["dictionary", "atlas"], together: false, apart: true, fixedOn: false, fixed: 0, end: "either", part: "b", mode: "restrict" },
+  { id: "ends", label: "Fixed at either end", aria: "Page rule fixed at an end", src: "Textbook rule", quote: "", n: 6, group: [], names: null, together: false, apart: false, fixedOn: true, fixed: 0, end: "either", part: "", mode: "restrict" }
 ];
-var BASE = { fn: 9, fd: 7, dn: 6, bn: 7, pn: 8, pr: 3, counts: [3, 2, 2], distinct: false };
+var BEADL = ["R", "B", "G"], BEADN = ["red", "blue", "green"];
+var FACT_PRESETS = [
+  { id: "fqc1", label: "9! / 7!", aria: "Quick check 1: 9!/7!", src: "S1-5.1-QC1-gen", mode: "fact", fn: 9, fd: 7 },
+  { id: "fqc2", label: "10! / 8!", aria: "Quick check 2: 10!/8!", src: "S1-5.1-QC2-gen", mode: "fact", fn: 10, fd: 8 },
+  { id: "fqc3", label: "(n+1)! − n!", aria: "Quick check 3: difference n = 6", src: "S1-5.1-QC3-gen", mode: "diff", dn: 6 }
+];
+var ROW_PRESETS = [
+  { id: "pepper", label: "PEPPER", aria: "Worked example 1: PEPPER", src: "Worked example 1", mode: "row", distinct: false, counts: [3, 2, 1], letters: ["P", "E", "R"], names: ["P", "E", "R"] },
+  { id: "rqc1", label: "7 distinct", aria: "Quick check 1: 7 distinct", src: "S1-5.2-QC1-gen", mode: "row", distinct: true, bn: 7 },
+  { id: "rqc2", label: "3, 2, 2 beads", aria: "Quick check 2: 3, 2, 2 beads", src: "S1-5.2-QC2-gen", mode: "row", distinct: false, counts: [3, 2, 2], letters: BEADL.slice(), names: BEADN.slice() }
+];
+var PERM_PRESETS = [
+  { id: "we3", label: "¹⁰P₃ = 720", aria: "Worked example 3: 10P3 = 720", src: "Worked example 3", mode: "perm", pn: 10, pr: 3 },
+  { id: "pqc3", label: "⁸P₃ = 336", aria: "Quick check 3: 8P3 = 336", src: "S1-5.2-QC3-gen", mode: "perm", pn: 8, pr: 3 }
+];
+var BASE = { fn: 9, fd: 7, dn: 6, bn: 7, pn: 8, pr: 3, counts: [3, 2, 2], distinct: false, letters: BEADL.slice(), names: BEADN.slice() };
 var PRESETS = {
-  "S1-5.1": { source: "S1-5.1-QC1-gen", mode: "fact", fn: 9, fd: 7, dn: 6, bn: 7, pn: 8, pr: 3, counts: [3, 2, 2], distinct: false },
-  "S1-5.2": { source: "S1-5.2-QC2-gen", mode: "row", fn: 9, fd: 7, dn: 6, bn: 7, pn: 8, pr: 3, counts: [3, 2, 2], distinct: false }
+  "S1-5.1": { source: "S1-5.1-QC1-gen", mode: "fact", fn: 9, fd: 7, dn: 6, bn: 7, pn: 8, pr: 3, counts: [3, 2, 2], distinct: false, letters: BEADL.slice(), names: BEADN.slice() },
+  "S1-5.2": { source: "S1-5.2-QC2-gen", mode: "row", fn: 9, fd: 7, dn: 6, bn: 7, pn: 8, pr: 3, counts: [3, 2, 2], distinct: false, letters: BEADL.slice(), names: BEADN.slice() }
 };
 var QUESTIONS = {
   "S1-5.1": ["S1-5.1-QC1-gen", "S1-5.1-QC2-gen", "S1-5.1-QC3-gen"],
@@ -164,13 +226,14 @@ var SHOW = {
   "S1-5.1-QC2-gen": { source: "S1-5.1-QC2-gen", mode: "fact", fn: 10, fd: 8 },
   "S1-5.1-QC3-gen": { source: "S1-5.1-QC3-gen", mode: "diff", dn: 6 },
   "S1-5.2-QC1-gen": { source: "S1-5.2-QC1-gen", mode: "row", distinct: true, bn: 7 },
-  "S1-5.2-QC2-gen": { source: "S1-5.2-QC2-gen", mode: "row", distinct: false, counts: [3, 2, 2] },
+  "S1-5.2-QC2-gen": { source: "S1-5.2-QC2-gen", mode: "row", distinct: false, counts: [3, 2, 2], letters: BEADL.slice(), names: BEADN.slice() },
   "S1-5.2-QC3-gen": { source: "S1-5.2-QC3-gen", mode: "perm", pn: 8, pr: 3 }
 };
 var api = {
   fact: fact, kept: kept, quot: quot, perm: perm, diff: diff, arrange: arrange, work: work, prod: prod,
   questions: QUESTIONS, presets: PRESETS, show: SHOW, base: BASE,
-  restrict: restrict, restrictPresets: RPRESETS, commas: commas, accepts: accepts
+  restrict: restrict, restrictPresets: RPRESETS, commas: commas, accepts: accepts,
+  factTex: factTex, factMethod: factMethod, rowTex: rowTex, rowMethod: rowMethod, rowMethodParts: rowMethodParts, lineToTex: lineToTex, restrictSteps: restrictSteps
 };
 if (!root || !root.document) {
   if (typeof module !== "undefined" && module.exports) module.exports = api;
@@ -267,84 +330,47 @@ function randomRow(spec) {
 function specKey(spec) {
   return [spec.n, (spec.group || []).join("."), spec.together ? 1 : 0, spec.apart ? 1 : 0, spec.fixedOn ? 1 : 0, spec.fixed, spec.end || "either"].join("|");
 }
-var SCORE_KEY = "ms-task-score";
-var NAMES = ["Red", "Blue", "Green"];
-var LETTERS = ["R", "B", "G"];
-var ORDS = ["1st", "2nd", "3rd", "4th", "5th"];
-function readStore(key) {
-  try { return JSON.parse(root.localStorage.getItem(key) || "{}") || {}; } catch (e) { return {}; }
-}
-function saveScore(id, score, total) {
-  var all = readStore(SCORE_KEY);
-  all[id] = { score: score, total: total, kind: "machine" };
-  try { root.localStorage.setItem(SCORE_KEY, JSON.stringify(all)); } catch (e) {}
-  var row = { done: total > 0 && score === total, score: score, total: total };
-  if (root.Progress && root.Progress.set) root.Progress.set(id, row);
-  else {
-    var prog = readStore("ms-progress");
-    prog[id] = row;
-    prog[id].updated = new Date().toISOString();
-    try { root.localStorage.setItem("ms-progress", JSON.stringify(prog)); } catch (e2) {}
-  }
-}
-function lastLine(id) {
-  var s = readStore(SCORE_KEY)[id];
-  return s ? "Last score: " + s.score + "/" + s.total : "";
-}
-function dataUrl(file) {
-  var path = root.location && root.location.pathname || "";
-  return (/\/content\/theory\//.test(path) ? "../../" : "") + file;
-}
 function sectionId(node) {
   var n = node.closest("[data-section]") || node.closest("[data-sec]");
   return n ? (n.getAttribute("data-section") || n.getAttribute("data-sec") || "") : "";
 }
 function texChunks(list) {
-  var out = [], i;
-  var src = list.length ? list : [1];
+  var out = [], i, src = list.length ? list : [1];
   for (i = 0; i < src.length; i += 4) out.push(src.slice(i, i + 4).join("\\times "));
   return out;
 }
-function joinTimes(list) { return (list.length ? list : [1]).join("×"); }
+function ord(i) { return i === 0 ? "1st" : i === 1 ? "2nd" : i === 2 ? "3rd" : (i + 1) + "th"; }
 function mount(host) {
   var sec = sectionId(host);
   var preset = PRESETS[sec] || PRESETS["S1-5.1"];
   var state = {
     mode: preset.mode, fn: preset.fn, fd: preset.fd, dn: preset.dn, bn: preset.bn,
     pn: preset.pn, pr: preset.pr, counts: preset.counts.slice(), distinct: preset.distinct,
-    order: [], pick: -1, note: "", source: preset.source, present: false,
+    letters: (preset.letters || BEADL).slice(), names: (preset.names || BEADN).slice(),
+    order: [], pick: -1, pickIds: [], note: "", source: preset.source, present: false,
     rn: 6, group: [0, 1], rnames: null, together: false, apart: false, fixedOn: false,
-    fixed: 0, end: "either", part: "", rid: "", edited: false, plan: [], row: null, sampleAt: 0, skey: "", holdSource: ""
+    fixed: 0, end: "either", part: "", rid: "", edited: false, plan: [], row: null, sampleAt: 0, skey: "", example: preset
   };
   host.classList.add("ms-ch6");
   var plot = el("div", "ms-ch6-plotcard");
   var stage = el("div", "ms-fact-stage");
+  var methodBox = el("ol", "ms-fact-method");
   var note = el("p", "ms-fact-note", "");
   note.setAttribute("aria-live", "polite");
   var formula = el("div", "ms-ch6-formula");
   formula.setAttribute("aria-live", "polite");
   plot.appendChild(stage);
+  plot.appendChild(methodBox);
   plot.appendChild(note);
   plot.appendChild(formula);
   var card = el("div", "ms-ch6-card");
   card.appendChild(el("p", "ms-ch6-h", "Factorials and arrangements"));
   var modeBox = el("div", "ms-fact-modes");
-  modeBox.setAttribute("role", "group");
-  modeBox.setAttribute("aria-label", "Widget mode");
+  modeBox.setAttribute("role", "tablist");
+  modeBox.setAttribute("aria-label", "Widget tab");
   var modeBtns = {};
-  var modeList = [["fact", "Factorial", "Factorial"], ["row", "Arrange", "Arrangements"], ["perm", "r from n", "r from n"]];
-  if (sec === "S1-5.2") modeList.push(["restrict", "Restrictions", "Restrictions"]);
-  modeList.forEach(function (pair) {
-    var b = btn("", pair[1], function () {
-      state.note = "";
-      state.pick = -1;
-      if (pair[0] === "restrict") { openRestrict(); return; }
-      if (state.mode === "restrict" && state.holdSource) { state.source = state.holdSource; state.holdSource = ""; }
-      if (pair[0] === "fact") { if (state.mode !== "diff") state.mode = "fact"; }
-      else state.mode = pair[0];
-      if (state.mode === "row") state.order = buildOrder();
-      render();
-    });
+  [["fact", "n! / d!", "Factorials (n!/d!)"], ["row", "Row", "Row & Repeats"], ["perm", "Slots", "Slots (\u207FP\u1D63)"], ["restrict", "Restrict", "Restrictions"]].forEach(function (pair) {
+    var b = btn("", pair[1], function () { goTab(pair[0]); });
     b.setAttribute("aria-label", pair[2]);
     modeBox.appendChild(b);
     modeBtns[pair[0]] = b;
@@ -354,18 +380,24 @@ function mount(host) {
   subSeg.setAttribute("aria-label", "Variant");
   var subA = btn("", "Quotient", function () {
     state.note = "";
-    if (state.mode === "row") { state.distinct = false; state.order = buildOrder(); }
+    if (tabOf() === "row") { state.distinct = false; state.order = buildOrder(); }
     else state.mode = "fact";
-    render();
+    touch(true);
   });
   var subB = btn("", "Difference", function () {
     state.note = "";
-    if (state.mode === "row") { state.distinct = true; state.pick = -1; state.order = buildOrder(); }
+    if (tabOf() === "row") { state.distinct = true; state.pick = -1; state.order = buildOrder(); }
     else state.mode = "diff";
-    render();
+    touch(true);
   });
   subSeg.appendChild(subA);
   subSeg.appendChild(subB);
+  var presets = el("div", "ms-fact-presets");
+  presets.setAttribute("role", "group");
+  presets.setAttribute("aria-label", "Examples");
+  var presetBtns = {};
+  var quote = el("p", "ms-fact-quote", "");
+  var edit = el("div", "ms-fact-edit");
   var steps = el("div", "ms-fact-steps");
   function addStep(key, label, aria, get, set, lo, hi) {
     var row = el("div", "ms-fact-step");
@@ -391,8 +423,13 @@ function mount(host) {
     row.appendChild(val);
     row.appendChild(up);
     steps.appendChild(row);
-    return function () {
+    return function (labText, ariaText) {
       var v = get();
+      if (labText) lab.textContent = labText;
+      if (ariaText) {
+        down.setAttribute("aria-label", "Decrease " + ariaText);
+        up.setAttribute("aria-label", "Increase " + ariaText);
+      }
       val.textContent = String(v);
       down.disabled = v <= lo();
       up.disabled = v >= hi();
@@ -400,72 +437,36 @@ function mount(host) {
     };
   }
   var sync = {
-    fn: addStep("n", "n", "n", function () { return state.fn; }, function (v) { state.fn = v; if (state.fd > v) state.fd = v; render(); }, function () { return 1; }, function () { return 12; }),
-    fd: addStep("m", "m", "the denominator", function () { return state.fd; }, function (v) { state.fd = v; render(); }, function () { return 0; }, function () { return state.fn; }),
-    dn: addStep("dn", "n", "n in the difference", function () { return state.dn; }, function (v) { state.dn = v; render(); }, function () { return 2; }, function () { return 10; }),
-    bn: addStep("bn", "objects", "the number of objects", function () { return state.bn; }, function (v) { state.bn = v; state.order = buildOrder(); render(); }, function () { return 1; }, function () { return 10; }),
-    pn: addStep("pn", "n", "n", function () { return state.pn; }, function (v) { state.pn = v; if (state.pr > v - 1) state.pr = Math.max(1, v - 1); render(); }, function () { return 2; }, function () { return 12; }),
-    pr: addStep("pr", "r", "r", function () { return state.pr; }, function (v) { state.pr = v; render(); }, function () { return 1; }, function () { return Math.min(5, state.pn - 1); })
+    fn: addStep("n", "n", "n", function () { return state.fn; }, function (v) { state.fn = v; if (state.fd > v) state.fd = v; touch(true); }, function () { return 1; }, function () { return 12; }),
+    fd: addStep("d", "d", "d", function () { return state.fd; }, function (v) { state.fd = v; touch(true); }, function () { return 0; }, function () { return state.fn; }),
+    dn: addStep("dn", "n", "n in the difference", function () { return state.dn; }, function (v) { state.dn = v; touch(true); }, function () { return 2; }, function () { return 10; }),
+    bn: addStep("bn", "n objects", "n, distinct objects", function () { return state.bn; }, function (v) { state.bn = v; state.order = buildOrder(); touch(true); }, function () { return 2; }, function () { return 9; }),
+    pn: addStep("pn", "n", "n", function () { return state.pn; }, function (v) { state.pn = v; if (state.pr > v) state.pr = v; buildPick(); touch(true); }, function () { return 2; }, function () { return 12; }),
+    pr: addStep("pr", "r", "r", function () { return state.pr; }, function (v) { state.pr = v; touch(true); }, function () { return 1; }, function () { return state.pn; })
   };
   [0, 1, 2].forEach(function (i) {
-    sync["c" + i] = addStep("c" + i, NAMES[i].toLowerCase(), "the number of " + NAMES[i].toLowerCase(), function () { return state.counts[i]; }, function (v) {
-      var next = state.counts.slice();
+    sync["c" + i] = addStep("c" + i, "group", "group", function () { return state.counts[i]; }, function (v) {
+      var next = state.counts.slice(), sum, k;
       next[i] = v;
-      var sum = next[0] + next[1] + next[2];
-      if (sum > 10 || sum < 1) return;
+      sum = 0;
+      for (k = 0; k < next.length; k++) sum += next[k];
+      if (sum > 9 || sum < 2) return;
       state.counts = next;
       state.pick = -1;
       state.order = buildOrder();
-      render();
+      touch(true);
     }, function () {
       var o = 0;
       state.counts.forEach(function (c, k) { if (k !== i) o += c; });
-      return o === 0 ? 1 : 0;
+      return Math.max(0, 2 - o);
     }, function () {
       var o = 0;
       state.counts.forEach(function (c, k) { if (k !== i) o += c; });
-      return 10 - o;
+      return 9 - o;
     });
   });
-  var actions = el("div", "ms-fact-actions");
-  var shuffleBtn = btn("", "Shuffle", function () {
-    var before, a, i, j, t, spec, next;
-    if (state.mode === "restrict") {
-      if (state.plan.length) state.sampleAt = (state.sampleAt + 1) % state.plan.length;
-      else if (state.model && state.model.ok && state.model.value > 720) {
-        spec = stateSpec();
-        next = randomRow(spec);
-        if (next) state.row = next;
-      }
-      render();
-      return;
-    }
-    before = state.order.join(",");
-    a = state.order;
-    for (i = a.length - 1; i > 0; i--) {
-      j = Math.floor(Math.random() * (i + 1));
-      t = a[i]; a[i] = a[j]; a[j] = t;
-    }
-    state.note = before === a.join(",") ? "Same arrangement: those tiles are identical." : "New arrangement.";
-    state.pick = -1;
-    render();
-  });
-  shuffleBtn.setAttribute("aria-label", "Shuffle");
-  var presentBtn = btn("", "Present");
-  presentBtn.setAttribute("aria-label", "Present");
-  var resetBtn = btn("", "Reset", function () { applySpec(preset); });
-  resetBtn.setAttribute("aria-label", "Reset");
-  actions.appendChild(shuffleBtn);
-  actions.appendChild(presentBtn);
-  actions.appendChild(resetBtn);
-  var presets = el("div", "ms-fact-presets");
-  presets.setAttribute("role", "group");
-  presets.setAttribute("aria-label", "Examples");
-  var presetBtns = {};
-  var quote = el("p", "ms-fact-quote", "");
-  var edit = el("div", "ms-fact-edit");
   var nStep = el("div", "ms-fact-step");
-  var nLab = el("span", "ms-fact-lab", "Objects");
+  var nLab = el("span", "ms-fact-lab", "Objects n");
   var nDown = btn("", "−", function () { if (state.rn <= 3) return; setN(state.rn - 1); });
   var nVal = el("span", "ms-fact-val", "6");
   var nUp = btn("", "+", function () { if (state.rn >= 9) return; setN(state.rn + 1); });
@@ -480,9 +481,9 @@ function mount(host) {
   var chipRow = el("div", "ms-fact-chipsel");
   chipRow.setAttribute("role", "group");
   chipRow.setAttribute("aria-label", "Restriction");
-  var togetherBtn = btn("", "Together", function () { if (state.apart) return; state.together = !state.together; touch(); });
-  var apartBtn = btn("", "Not together", function () { if (state.together) return; state.apart = !state.apart; touch(); });
-  var endBtn = btn("", "Fixed at an end", function () { state.fixedOn = !state.fixedOn; touch(); });
+  var togetherBtn = btn("", "Together", function () { if (state.apart) return; state.together = !state.together; touch(true); });
+  var apartBtn = btn("", "Not together", function () { if (state.together) return; state.apart = !state.apart; touch(true); });
+  var endBtn = btn("", "Fixed at an end", function () { state.fixedOn = !state.fixedOn; touch(true); });
   togetherBtn.setAttribute("aria-label", "Together");
   apartBtn.setAttribute("aria-label", "Not together");
   endBtn.setAttribute("aria-label", "Fixed at an end");
@@ -497,7 +498,7 @@ function mount(host) {
   endSeg.setAttribute("aria-label", "Which end");
   var endBtns = {};
   [["first", "First", "First end"], ["last", "Last", "Last end"], ["either", "Either", "Either end"]].forEach(function (pair) {
-    var b = btn("", pair[1], function () { state.end = pair[0]; touch(); });
+    var b = btn("", pair[1], function () { state.end = pair[0]; touch(true); });
     b.setAttribute("aria-label", pair[2]);
     endSeg.appendChild(b);
     endBtns[pair[0]] = b;
@@ -507,46 +508,61 @@ function mount(host) {
   endOps.appendChild(endSeg);
   var err = el("p", "ms-ch6-err", "");
   err.setAttribute("aria-live", "polite");
-  var resetEx = btn("ms-fact-resetex", "Reset to example", function () {
-    applyRestrict(findPreset(state.rid) || RPRESETS[0]);
-  });
+  var restrictEdit = el("div", "ms-fact-redit");
+  restrictEdit.appendChild(nStep);
+  restrictEdit.appendChild(groupLab);
+  restrictEdit.appendChild(groupBox);
+  restrictEdit.appendChild(chipRow);
+  restrictEdit.appendChild(endOps);
+  restrictEdit.appendChild(err);
+  edit.appendChild(subSeg);
+  edit.appendChild(steps);
+  edit.appendChild(restrictEdit);
+  var actions = el("div", "ms-fact-actions");
+  var shuffleBtn = btn("", "Shuffle arrangement", function () { doShuffle(); });
+  shuffleBtn.setAttribute("aria-label", "Shuffle arrangement");
+  var resetEx = btn("ms-fact-resetex", "Reset to example", function () { applySpec(state.example || preset); });
   resetEx.setAttribute("aria-label", "Reset to example");
-  edit.appendChild(nStep);
-  edit.appendChild(groupLab);
-  edit.appendChild(groupBox);
-  edit.appendChild(chipRow);
-  edit.appendChild(endOps);
-  edit.appendChild(err);
-  edit.appendChild(resetEx);
-  if (sec === "S1-5.2") {
-    RPRESETS.forEach(function (p) {
-      var wrap = el("div", "ms-fact-pre");
-      var b = btn("", p.label, function () { applyRestrict(p); });
-      b.setAttribute("aria-label", p.aria);
-      var cap = el("span", "ms-fact-src", "Source: " + p.src);
-      wrap.appendChild(b);
-      wrap.appendChild(cap);
-      presets.appendChild(wrap);
-      presetBtns[p.id] = b;
-    });
-    card.appendChild(modeBox);
-    card.appendChild(subSeg);
-    card.appendChild(presets);
-    card.appendChild(quote);
-    card.appendChild(edit);
-  } else {
-    card.appendChild(modeBox);
-    card.appendChild(subSeg);
-  }
-  card.appendChild(steps);
+  actions.appendChild(shuffleBtn);
+  actions.appendChild(resetEx);
+  card.appendChild(modeBox);
+  card.appendChild(presets);
+  card.appendChild(quote);
+  card.appendChild(edit);
   card.appendChild(actions);
   host.appendChild(plot);
   host.appendChild(card);
   var qs = el("details", "ms-fact-qs");
   host.appendChild(qs);
+  function tabOf() {
+    if (state.mode === "restrict") return "restrict";
+    if (state.mode === "perm") return "perm";
+    if (state.mode === "row") return "row";
+    return "fact";
+  }
+  function tabList() {
+    var t = tabOf();
+    return t === "restrict" ? RPRESETS : t === "perm" ? PERM_PRESETS : t === "row" ? ROW_PRESETS : FACT_PRESETS;
+  }
+  function goTab(tab) {
+    state.note = "";
+    state.pick = -1;
+    if (tab === "restrict") {
+      if (!state.rid) applySpec(RPRESETS[0]);
+      else { state.mode = "restrict"; render(); }
+      return;
+    }
+    if (tab === "perm") { if (state.mode !== "perm") { state.mode = "perm"; buildPick(); } }
+    else if (tab === "row") { if (state.mode !== "row") { state.mode = "row"; state.order = buildOrder(); } }
+    else if (state.mode !== "fact" && state.mode !== "diff") state.mode = "fact";
+    render();
+  }
   function findPreset(id) {
-    var i;
-    for (i = 0; i < RPRESETS.length; i++) if (RPRESETS[i].id === id) return RPRESETS[i];
+    var i, lists = [RPRESETS, FACT_PRESETS, ROW_PRESETS, PERM_PRESETS];
+    for (i = 0; i < lists.length; i++) {
+      var hit = lists[i].filter(function (p) { return p.id === id; })[0];
+      if (hit) return hit;
+    }
     return null;
   }
   function stateSpec() {
@@ -560,46 +576,24 @@ function mount(host) {
     state.rn = v;
     state.group = state.group.filter(function (i) { return i < v; });
     if (state.fixed >= v) state.fixed = v - 1;
-    touch();
+    touch(true);
   }
-  function touch() {
-    state.edited = true;
-    state.part = "";
-    state.note = "";
+  function touch(mark) {
+    if (mark) state.edited = true;
     render();
   }
-  function applyRestrict(p) {
-    if (state.mode !== "restrict") state.holdSource = state.source;
-    state.mode = "restrict";
-    state.rn = p.n;
-    state.group = p.group.slice();
-    state.rnames = p.names ? p.names.slice() : null;
-    state.together = p.together;
-    state.apart = p.apart;
-    state.fixedOn = p.fixedOn;
-    state.fixed = p.fixed;
-    state.end = p.end;
-    state.part = p.part || "";
-    state.rid = p.id;
-    state.edited = false;
-    state.sampleAt = 0;
-    state.skey = "";
-    state.note = "";
-    state.pick = -1;
-    state.source = p.src;
-    formula._src = "";
-    render();
-  }
-  function openRestrict() {
-    state.note = "";
-    state.pick = -1;
-    if (!state.rid) applyRestrict(RPRESETS[0]);
-    else {
-      if (state.mode !== "restrict") state.holdSource = state.source;
-      state.mode = "restrict";
-      state.source = (findPreset(state.rid) || RPRESETS[0]).src;
-      render();
-    }
+  function paintPresets() {
+    presets.textContent = "";
+    presetBtns = {};
+    tabList().forEach(function (p) {
+      var wrap = el("div", "ms-fact-pre");
+      var b = btn("", p.label, function () { applySpec(p); });
+      b.setAttribute("aria-label", p.aria);
+      wrap.appendChild(b);
+      wrap.appendChild(el("span", "ms-fact-src", "Source: " + p.src));
+      presets.appendChild(wrap);
+      presetBtns[p.id] = b;
+    });
   }
   function legendText(spec) {
     var bits = [], i, name;
@@ -610,75 +604,94 @@ function mount(host) {
     }
     return bits.join(" · ");
   }
-  function tokenFace(id) { return letterAt(id); }
-  function barSvg(frac) {
+  function tokenFace(id, spec) {
+    var name = spec && spec.names && spec.names[id];
+    if (!name) return letterAt(id);
+    if (name === "dictionary") return "Dic";
+    if (name === "atlas") return "Atl";
+    return letterAt(id);
+  }
+  function barSvg(frac, cls) {
     var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     var bg = document.createElementNS("http://www.w3.org/2000/svg", "rect");
     var fg = document.createElementNS("http://www.w3.org/2000/svg", "rect");
     var w = Math.max(0, Math.min(100, Math.round((frac || 0) * 100)));
-    svg.setAttribute("class", "ms-fact-bar-svg");
+    svg.setAttribute("class", "ms-fact-bar-svg" + (cls ? " " + cls : ""));
     svg.setAttribute("viewBox", "0 0 100 10");
     svg.setAttribute("aria-hidden", "true");
     bg.setAttribute("x", "0"); bg.setAttribute("y", "0"); bg.setAttribute("width", "100"); bg.setAttribute("height", "10"); bg.setAttribute("rx", "2"); bg.setAttribute("fill", "#e5e7eb");
-    fg.setAttribute("x", "0"); fg.setAttribute("y", "0"); fg.setAttribute("width", String(w)); fg.setAttribute("height", "10"); fg.setAttribute("rx", "2"); fg.setAttribute("fill", "#2563eb");
+    fg.setAttribute("x", "0"); fg.setAttribute("y", "0"); fg.setAttribute("width", String(w)); fg.setAttribute("height", "10"); fg.setAttribute("rx", "2"); fg.setAttribute("fill", cls === "ms-fact-bar-tog" ? "#7c3aed" : cls === "ms-fact-bar-not" ? "#2563eb" : "#0f766e");
     svg.appendChild(bg);
     svg.appendChild(fg);
     return svg;
   }
-  function barRow(label, value, frac) {
+  function barRow(label, value, frac, cls) {
     var row = el("div", "ms-fact-cmp-row");
     row.appendChild(el("span", "ms-fact-cmp-k", label));
-    row.appendChild(barSvg(frac));
+    row.appendChild(barSvg(frac, cls));
     row.appendChild(el("span", "ms-fact-cmp-v", commas(value)));
     return row;
   }
   function paintRestrict(model) {
-    var spec = stateSpec(), row, box, wrap, i, id, face, start, leg, cmp, at;
+    var spec = stateSpec(), row, box, wrap, i, id, face, start, leg, cmp, at, pin, slot;
     if (!model || !model.ok) return;
     if (state.plan.length) {
       at = state.sampleAt % state.plan.length;
       state.sampleAt = at;
       row = state.plan[at];
     } else row = state.row;
+    if (spec.fixedOn) {
+      pin = el("div", "ms-fact-pins");
+      for (i = 0; i < spec.n; i++) {
+        slot = el("span", "ms-fact-pin" + ((i === 0 && spec.end !== "last") || (i === spec.n - 1 && spec.end !== "first") ? " ms-fact-pinon" : ""), i === 0 ? "first" : i === spec.n - 1 ? "last" : "·");
+        pin.appendChild(slot);
+      }
+      stage.appendChild(pin);
+    }
     if (!row) stage.appendChild(el("p", "ms-fact-sample", "No arrangement"));
     else {
-    box = el("div", "ms-fact-row ms-fact-deal");
-    box.setAttribute("role", "img");
-    box.setAttribute("aria-label", row.map(tokenFace).join(" "));
-    start = -1;
-    if (spec.together && isBlock(row, spec.group)) {
-      start = row.length;
-      spec.group.forEach(function (g) { var p = row.indexOf(g); if (p < start) start = p; });
-    }
-    wrap = null;
-    for (i = 0; i < row.length; i++) {
-      id = row[i];
-      face = el("span", "ms-fact-token ms-fact-d" + (id % 10), tokenFace(id));
-      if (spec.names && spec.names[id]) face.setAttribute("aria-label", spec.names[id]);
-      if (spec.group.indexOf(id) >= 0) face.classList.add("ms-fact-on");
-      if (spec.fixedOn && id === spec.fixed) face.classList.add("ms-fact-end");
-      if (start >= 0 && i === start) {
-        wrap = el("span", "ms-fact-unit");
-        box.appendChild(wrap);
+      box = el("div", "ms-fact-row ms-fact-deal");
+      box.setAttribute("role", "img");
+      box.setAttribute("aria-label", row.map(function (x) { return tokenFace(x, spec); }).join(" "));
+      start = -1;
+      if (spec.together && isBlock(row, spec.group)) {
+        start = row.length;
+        spec.group.forEach(function (g) { var p = row.indexOf(g); if (p < start) start = p; });
       }
-      if (wrap && i >= start && i < start + spec.group.length) wrap.appendChild(face);
-      else box.appendChild(face);
-    }
-    stage.appendChild(box);
-    leg = legendText(spec);
-    var meta = el("p", "ms-fact-legendline", "");
-    var sampleOn = model.value > 0 && model.value <= 720 && state.plan.length;
-    if (leg) meta.appendChild(root.document.createTextNode(leg + (sampleOn ? " · " : "")));
-    if (sampleOn) meta.appendChild(el("span", "ms-fact-sample", "sample " + (state.sampleAt + 1) + " of " + state.plan.length + " (" + model.value + " arrangements)"));
-    if (leg || sampleOn) stage.appendChild(meta);
+      wrap = null;
+      for (i = 0; i < row.length; i++) {
+        id = row[i];
+        face = el("span", "ms-fact-token ms-fact-d" + (id % 10), tokenFace(id, spec));
+        if (spec.names && spec.names[id]) face.setAttribute("aria-label", spec.names[id]);
+        if (spec.group.indexOf(id) >= 0) face.classList.add("ms-fact-on");
+        if (spec.fixedOn && id === spec.fixed) face.classList.add("ms-fact-end");
+        if (start >= 0 && i === start) {
+          wrap = el("span", "ms-fact-unit");
+          wrap.appendChild(el("span", "ms-fact-unitlab", "1 unit (" + spec.group.length + "! internal)"));
+          wrap.appendChild(el("span", "ms-fact-unittok"));
+          box.appendChild(wrap);
+        }
+        if (wrap && i >= start && i < start + spec.group.length) wrap.lastChild.appendChild(face);
+        else box.appendChild(face);
+      }
+      stage.appendChild(box);
+      leg = legendText(spec);
+      var meta = el("p", "ms-fact-legendline", "");
+      var sampleOn = model.value > 0 && model.value <= 720 && state.plan.length;
+      if (leg) meta.appendChild(root.document.createTextNode(leg + (sampleOn ? " · " : "")));
+      if (sampleOn) meta.appendChild(el("span", "ms-fact-sample", "sample " + (state.sampleAt + 1) + " of " + model.value));
+      if (leg || sampleOn) stage.appendChild(meta);
     }
     cmp = el("div", "ms-fact-cmp");
     cmp.setAttribute("role", "img");
     cmp.setAttribute("aria-label", "Total " + commas(model.total) + ", restricted " + commas(model.value));
-    cmp.appendChild(barRow("n!", model.total, 1));
-    cmp.appendChild(barRow("Restricted", model.value, model.total ? model.value / model.total : 0));
+    cmp.appendChild(barRow("Total n!", model.total, 1, ""));
+    if (spec.apart && !spec.fixedOn) {
+      cmp.appendChild(barRow("Together", model.together, model.total ? model.together / model.total : 0, "ms-fact-bar-tog"));
+      cmp.appendChild(barRow("Not together", model.value, model.total ? model.value / model.total : 0, "ms-fact-bar-not"));
+    } else cmp.appendChild(barRow(spec.together && !spec.fixedOn ? "Together" : "Restricted", model.value, model.total ? model.value / model.total : 0, spec.together ? "ms-fact-bar-tog" : "ms-fact-bar-not"));
     stage.appendChild(cmp);
-    if (row) host.setAttribute("data-row", row.map(tokenFace).join(""));
+    if (row) host.setAttribute("data-row", row.map(function (x) { return tokenFace(x, spec); }).join(""));
     else host.removeAttribute("data-row");
   }
   function fillTokens(box, mode) {
@@ -686,7 +699,7 @@ function mount(host) {
     box.textContent = "";
     for (i = 0; i < state.rn; i++) {
       on = mode === "group" ? state.group.indexOf(i) >= 0 : state.fixed === i;
-      b = btn("ms-fact-token ms-fact-d" + (i % 10) + (on ? " ms-fact-on" : ""), tokenFace(i), (function (k) {
+      b = btn("ms-fact-token ms-fact-d" + (i % 10) + (on ? " ms-fact-on" : ""), letterAt(i), (function (k) {
         return function () {
           var at;
           if (mode === "group") {
@@ -700,11 +713,11 @@ function mount(host) {
             }
             state.group.sort(function (a, c) { return a - c; });
           } else state.fixed = k;
-          touch();
+          touch(true);
         };
       })(i));
       b.setAttribute("aria-pressed", on ? "true" : "false");
-      b.setAttribute("aria-label", (state.rnames && state.rnames[i] ? state.rnames[i] : "Object " + tokenFace(i)) + (mode === "group" ? ", group" : ", fixed at an end"));
+      b.setAttribute("aria-label", (state.rnames && state.rnames[i] ? state.rnames[i] : "Object " + letterAt(i)) + (mode === "group" ? ", group" : ", fixed at an end"));
       box.appendChild(b);
     }
   }
@@ -713,7 +726,7 @@ function mount(host) {
     nVal.textContent = String(state.rn);
     nDown.disabled = state.rn <= 3;
     nUp.disabled = state.rn >= 9;
-    groupLab.textContent = "Group, g = " + state.group.length;
+    groupLab.textContent = "Special group g = " + state.group.length + " (tap to toggle)";
     fillTokens(groupBox, "group");
     fillTokens(fixBox, "fixed");
     togetherBtn.setAttribute("aria-pressed", state.together ? "true" : "false");
@@ -727,10 +740,8 @@ function mount(host) {
     else apartBtn.removeAttribute("title");
     endOps.hidden = !state.fixedOn;
     Object.keys(endBtns).forEach(function (k) { endBtns[k].setAttribute("aria-pressed", state.end === k ? "true" : "false"); });
-    resetEx.hidden = !state.edited;
     quote.hidden = !(state.rid && !state.edited && findPreset(state.rid) && findPreset(state.rid).quote);
     quote.textContent = quote.hidden ? "" : findPreset(state.rid).quote;
-    Object.keys(presetBtns).forEach(function (id) { presetBtns[id].setAttribute("aria-pressed", !state.edited && state.rid === id ? "true" : "false"); });
     err.textContent = model && !model.ok ? model.error : "";
     if (!model || !model.ok) {
       state.skey = "";
@@ -746,7 +757,7 @@ function mount(host) {
       state.sampleAt = 0;
       state.plan = [];
       state.row = null;
-      if (model.value > 0 && model.value <= 720 && state.rn <= 7) state.plan = lexSamples(spec, 12);
+      if (model.value > 0 && model.value <= 720 && state.rn <= 7) state.plan = lexSamples(spec, model.value);
       else if (model.value > 0 && model.value <= 720) {
         while (state.plan.length < Math.min(12, model.value)) {
           next = randomRow(spec);
@@ -762,6 +773,11 @@ function mount(host) {
     if (state.mode !== "row") return state.order.slice();
     for (i = 0; i < state.counts.length; i++) for (k = 0; k < state.counts[i]; k++) o.push(i);
     return o;
+  }
+  function buildPick() {
+    var a = [], i;
+    for (i = 0; i < state.pn; i++) a.push(i);
+    state.pickIds = shuffleArr(a);
   }
   function answer() {
     if (state.mode === "restrict") return state.model && state.model.ok ? state.model.value : 0;
@@ -783,8 +799,9 @@ function mount(host) {
     }
     if (state.distinct) return state.bn + "!=" + fact(state.bn);
     w = work(state.counts);
-    dens = state.counts.filter(function (c) { return c > 0; }).map(function (c) { return c + "!"; }).join("");
+    dens = densBang(state.counts, true).join("");
     var mid = joinTimes(w.top);
+    if (!dens) return w.n + "!=" + mid + "=" + w.value;
     if (w.rest.length) mid += "/(" + w.rest.map(function (c) { return c + "!"; }).join("×") + ")=" + w.num + "/" + w.den;
     return w.n + "!/(" + dens + ")=" + mid + "=" + w.value;
   }
@@ -809,15 +826,7 @@ function mount(host) {
       L.push(state.bn + "!");
       texChunks(down(state.bn)).forEach(function (p, i) { L.push((i ? "\\times " : "=") + p); });
       L.push("=" + ans);
-    } else {
-      w = work(state.counts);
-      L.push("\\dfrac{" + w.n + "!}{" + state.counts.filter(function (c) { return c > 0; }).map(function (c) { return c + "!"; }).join("\\,") + "}");
-      L.push("=\\dfrac{" + w.n + "!}{" + w.k + "!}=" + (w.top.length ? w.top.join("\\times ") : "1"));
-      if (w.rest.length) {
-        L.push("=\\dfrac{" + (w.top.length ? w.top.join("\\times ") : "1") + "}{" + w.rest.map(function (c) { return c + "!"; }).join("\\times ") + "}");
-        L.push("=\\dfrac{" + w.num + "}{" + w.den + "}=" + ans);
-      } else L.push("=" + ans);
-    }
+    } else rowTex(state.counts).split("=").forEach(function (p, i) { L.push((i ? "=" : "") + p); });
     return L;
   }
   function setFormula(list, plain, workText) {
@@ -834,24 +843,33 @@ function mount(host) {
     });
     if (list.length) typeset(formula);
   }
-  function chipClass(cut) { return cut ? "ms-fact-chip ms-fact-cut" : "ms-fact-chip"; }
+  function pill(text, cut) {
+    return el("span", "ms-fact-pill" + (cut ? " ms-fact-cut" : " ms-fact-keep"), String(text));
+  }
+  function addPills(parent, facs, cut) {
+    facs.forEach(function (v, i) {
+      if (i) parent.appendChild(el("span", "ms-fact-op", "×"));
+      parent.appendChild(pill(v, cut(v)));
+    });
+  }
   function addChips(parent, facs, cut) {
     facs.forEach(function (v, i) {
       if (i) parent.appendChild(el("span", "ms-fact-op", "×"));
-      parent.appendChild(el("span", chipClass(cut(v)), String(v)));
+      parent.appendChild(el("span", (cut(v) ? "ms-fact-chip ms-fact-cut" : "ms-fact-chip"), String(v)));
     });
   }
   function paintQuot() {
     var box = el("div", "ms-fact-frac");
     var top = el("div", "ms-fact-chips");
-    addChips(top, down(state.fn), function (v) { return v <= state.fd; });
+    addPills(top, down(state.fn), function (v) { return v <= state.fd; });
     var bot = el("div", "ms-fact-chips");
-    if (!state.fd) bot.appendChild(el("span", "ms-fact-chip", "1"));
-    else addChips(bot, down(state.fd), function () { return true; });
+    if (!state.fd) bot.appendChild(pill("1", true));
+    else addPills(bot, down(state.fd), function () { return true; });
     box.appendChild(top);
     box.appendChild(el("div", "ms-fact-bar"));
     box.appendChild(bot);
     stage.appendChild(box);
+    stage.appendChild(el("p", "ms-fact-eqline", joinTimesSp(kept(state.fn, state.fd)) + " = " + commas(quot(state.fn, state.fd))));
   }
   function term(facs, cut) {
     var t = el("span", "ms-fact-term");
@@ -871,16 +889,18 @@ function mount(host) {
     box.appendChild(el("div", "ms-fact-bar"));
     box.appendChild(bot);
     stage.appendChild(box);
+    stage.appendChild(el("p", "ms-fact-eqline", n + " × " + n + " = " + commas(diff(n))));
   }
   function paintTiles() {
     var tiles = el("div", "ms-fact-tiles");
+    var letters = state.letters || BEADL;
     state.order.forEach(function (id, i) {
       var rep = !state.distinct && state.counts[id] > 1;
       var cls = "ms-fact-tile " + (state.distinct ? "ms-fact-d" + (id % 10) : "ms-fact-c" + id);
       if (rep) cls += " ms-fact-rep";
       if (state.pick === i) cls += " ms-fact-on";
-      var b = btn(cls, state.distinct ? String(id + 1) : LETTERS[id], function () { onTile(i); });
-      b.setAttribute("aria-label", state.distinct ? "Object " + (id + 1) : NAMES[id] + " tile");
+      var b = btn(cls, state.distinct ? String(id + 1) : letters[id], function () { onTile(i); });
+      b.setAttribute("aria-label", state.distinct ? "Object " + (id + 1) : (state.names[id] || letters[id]) + " tile");
       b.setAttribute("aria-pressed", state.pick === i ? "true" : "false");
       tiles.appendChild(b);
     });
@@ -906,25 +926,35 @@ function mount(host) {
   }
   function paintPerm() {
     var row = el("div", "ms-fact-slots");
-    var i, slot;
+    var i, slot, seq = [], ids, chosen, rest, pool, face;
     for (i = 0; i < state.pr; i++) {
+      seq.push(state.pn - i);
       slot = el("div", "ms-fact-slot");
       slot.appendChild(el("span", "ms-fact-choice", String(state.pn - i)));
-      slot.appendChild(el("span", "ms-fact-place", ORDS[i] || (i + 1) + "th"));
+      slot.appendChild(el("span", "ms-fact-place", ord(i)));
       row.appendChild(slot);
+      if (i < state.pr - 1) row.appendChild(el("span", "ms-fact-op", "×"));
     }
+    var eq = el("span", "ms-fact-eqpair");
+    eq.appendChild(el("span", "ms-fact-op", "="));
+    eq.appendChild(el("span", "ms-fact-ans", commas(perm(state.pn, state.pr))));
+    row.appendChild(eq);
     stage.appendChild(row);
-    var tail = state.pn - state.pr;
-    var box = el("div", "ms-fact-frac");
-    var top = el("div", "ms-fact-chips");
-    addChips(top, down(state.pn), function (v) { return v <= tail; });
-    var bot = el("div", "ms-fact-chips");
-    if (!tail) bot.appendChild(el("span", "ms-fact-chip", "1"));
-    else addChips(bot, down(tail), function () { return true; });
-    box.appendChild(top);
-    box.appendChild(el("div", "ms-fact-bar"));
-    box.appendChild(bot);
-    stage.appendChild(box);
+    ids = state.pickIds.length === state.pn ? state.pickIds : (buildPick(), state.pickIds);
+    chosen = ids.slice(0, state.pr);
+    rest = ids.slice(state.pr);
+    pool = el("div", "ms-fact-tiles");
+    chosen.forEach(function (id, k) {
+      face = el("span", "ms-fact-tile ms-fact-d" + (id % 10) + " ms-fact-on", String(id + 1));
+      face.setAttribute("aria-label", "Chosen in slot " + ord(k));
+      pool.appendChild(face);
+    });
+    rest.forEach(function (id) {
+      face = el("span", "ms-fact-tile ms-fact-d" + (id % 10) + " ms-fact-idle", String(id + 1));
+      face.setAttribute("aria-label", "Unused object " + (id + 1));
+      pool.appendChild(face);
+    });
+    stage.appendChild(pool);
   }
   function onTile(i) {
     if (state.pick < 0) { state.pick = i; state.note = ""; render(); return; }
@@ -937,43 +967,94 @@ function mount(host) {
     state.pick = -1;
     render();
   }
-  function defaultNote() {
-    if (state.mode === "row" && !state.distinct) return "Identical tiles swapped = same arrangement.";
-    if (state.mode === "row") return "All different: every order is a new arrangement.";
-    if (state.mode === "perm") return "Each slot has one fewer choice than the slot before it.";
-    return "The shared tail cancels.";
+  function doShuffle() {
+    var before, a, i, j, t, spec, next;
+    if (state.mode === "restrict") {
+      if (state.plan.length) state.sampleAt = (state.sampleAt + 1) % state.plan.length;
+      else if (state.model && state.model.ok && state.model.value > 720) {
+        spec = stateSpec();
+        next = randomRow(spec);
+        if (next) state.row = next;
+      }
+      render();
+      return;
+    }
+    if (state.mode === "perm") { buildPick(); state.note = "New sample of r from n."; render(); return; }
+    before = state.order.join(",");
+    a = state.order;
+    for (i = a.length - 1; i > 0; i--) {
+      j = Math.floor(Math.random() * (i + 1));
+      t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    state.note = before === a.join(",") ? "Same arrangement: those tiles are identical." : "New arrangement.";
+    state.pick = -1;
+    render();
+  }
+  function methodLines() {
+    var n, bits, seq, i, units, g;
+    if (state.mode === "fact") return [factMethod(state.fn, state.fd)];
+    if (state.mode === "diff") return ["(n+1)! − n! = n × n!, so [(n+1)! − n!] / (n−1)! = n × n = n².", "Here n = " + state.dn + ", so " + (state.dn + 1) + "! − " + state.dn + "! over " + (state.dn - 1) + "! is " + state.dn + " × " + state.dn + " = " + diff(state.dn) + "."];
+    if (state.mode === "perm") {
+      seq = [];
+      for (i = 0; i < state.pr; i++) seq.push(state.pn - i);
+      return ["Fill r slots: " + joinTimesSp(seq) + ".", "That product is n! / (n − r)! = " + state.pn + "! / " + (state.pn - state.pr) + "! = " + commas(perm(state.pn, state.pr)) + "."];
+    }
+    if (state.mode === "row") {
+      if (state.distinct) {
+        bits = [];
+        for (i = 0; i < state.bn; i++) bits.push(1);
+        return rowMethodParts(bits);
+      }
+      return rowMethodParts(state.counts);
+    }
+    if (state.model && state.model.ok && state.model.steps && state.model.steps.length) return state.model.steps;
+    return [];
+  }
+  function presetPressed(p) {
+    if (state.edited) return false;
+    if (p.mode && p.mode !== state.mode) return false;
+    if (p.id && p.id === state.rid && state.mode === "restrict") return true;
+    if (state.mode === "fact") return p.fn === state.fn && p.fd === state.fd;
+    if (state.mode === "diff") return p.dn === state.dn;
+    if (state.mode === "perm") return p.pn === state.pn && p.pr === state.pr;
+    if (state.mode === "row" && p.distinct) return state.distinct && p.bn === state.bn;
+    if (state.mode === "row") return !state.distinct && p.counts && p.counts.join() === state.counts.join();
+    return false;
   }
   function render() {
-    var on = state.mode === "restrict", model = on ? restrict(stateSpec()) : null;
+    var on = state.mode === "restrict", model = on ? restrict(stateSpec()) : null, tab = tabOf(), shuf;
     state.model = model;
     if (state.mode === "row" && state.order.length !== (state.distinct ? state.bn : state.counts[0] + state.counts[1] + state.counts[2])) state.order = buildOrder();
+    if (state.mode === "perm" && state.pickIds.length !== state.pn) buildPick();
     host.setAttribute("data-source", state.source || "");
     host.setAttribute("data-mode", state.mode);
     host.setAttribute("data-present", state.present ? "1" : "0");
-    host.setAttribute("data-edited", on && state.edited ? "1" : "0");
-    presentBtn.setAttribute("aria-pressed", state.present ? "true" : "false");
-    shuffleBtn.hidden = state.mode !== "row" && !on;
-    shuffleBtn.textContent = on ? "Shuffle valid arrangement" : "Shuffle";
-    shuffleBtn.setAttribute("aria-label", on ? "Shuffle valid arrangement" : "Shuffle");
-    modeBtns.fact.setAttribute("aria-pressed", state.mode === "fact" || state.mode === "diff" ? "true" : "false");
-    modeBtns.row.setAttribute("aria-pressed", state.mode === "row" ? "true" : "false");
-    modeBtns.perm.setAttribute("aria-pressed", state.mode === "perm" ? "true" : "false");
-    if (modeBtns.restrict) modeBtns.restrict.setAttribute("aria-pressed", on ? "true" : "false");
-    presets.hidden = !on;
-    edit.hidden = !on;
-    if (!on) quote.hidden = true;
-    if (state.mode === "perm" || on) subSeg.hidden = true;
+    host.setAttribute("data-edited", state.edited ? "1" : "0");
+    Object.keys(modeBtns).forEach(function (k) { modeBtns[k].setAttribute("aria-pressed", tab === k ? "true" : "false"); });
+    paintPresets();
+    Object.keys(presetBtns).forEach(function (id) {
+      var p = findPreset(id);
+      presetBtns[id].setAttribute("aria-pressed", p && presetPressed(p) ? "true" : "false");
+    });
+    resetEx.hidden = !state.edited;
+    shuf = on ? "Shuffle valid arrangement" : state.mode === "perm" ? "Shuffle sample" : "Shuffle arrangement";
+    shuffleBtn.hidden = tab === "fact";
+    shuffleBtn.textContent = shuf;
+    shuffleBtn.setAttribute("aria-label", shuf);
+    restrictEdit.hidden = !on;
+    steps.hidden = on;
+    if (on || state.mode === "perm") subSeg.hidden = true;
     else if (state.mode === "row") {
       subSeg.hidden = false;
       subA.textContent = "Repeated";
-      subB.textContent = "All different";
-      subA.setAttribute("aria-label", "Repeated colours");
-      subB.setAttribute("aria-label", "All different");
+      subB.textContent = "Distinct";
+      subA.setAttribute("aria-label", "Repeated objects");
+      subB.setAttribute("aria-label", "All distinct");
       subA.setAttribute("aria-pressed", state.distinct ? "false" : "true");
       subB.setAttribute("aria-pressed", state.distinct ? "true" : "false");
     } else {
       subSeg.hidden = false;
-      subA.textContent = "Quotient";
+      subA.textContent = "Quotient n!/d!";
       subB.textContent = "Difference";
       subA.setAttribute("aria-label", "Quotient");
       subB.setAttribute("aria-label", "Difference");
@@ -981,15 +1062,19 @@ function mount(host) {
       subB.setAttribute("aria-pressed", state.mode === "diff" ? "true" : "false");
     }
     [].forEach.call(steps.children, function (row) { row.hidden = true; });
-    if (on) edit.hidden = false;
+    if (on) syncRestrict(model);
     else if (state.mode === "fact") { sync.fn(); sync.fd(); }
     else if (state.mode === "diff") sync.dn();
     else if (state.mode === "perm") { sync.pn(); sync.pr(); }
     else if (state.distinct) sync.bn();
-    else { sync.c0(); sync.c1(); sync.c2(); }
+    else {
+      sync.c0(state.letters[0] || "A", "the number of " + (state.names[0] || "A"));
+      sync.c1(state.letters[1] || "B", "the number of " + (state.names[1] || "B"));
+      sync.c2(state.letters[2] || "C", "the number of " + (state.names[2] || "C"));
+    }
+    if (!on) { quote.hidden = true; quote.textContent = ""; }
     stage.textContent = "";
     if (on) {
-      syncRestrict(model);
       paintRestrict(model);
       if (model && model.ok) {
         host.setAttribute("data-restrict", String(model.value));
@@ -1007,138 +1092,64 @@ function mount(host) {
       else if (state.mode === "diff") paintDiff();
       else paintQuot();
     }
-    note.textContent = on ? (model && model.ok ? model.method : "") : (state.note || defaultNote());
+    methodBox.textContent = "";
+    methodLines().forEach(function (line) { methodBox.appendChild(el("li", "", line)); });
+    methodBox.hidden = !methodBox.childNodes.length;
+    note.textContent = on ? (model && model.ok ? model.method : "") : (state.note || "");
     if (on && (!model || !model.ok)) setFormula([], "", "");
     else setFormula(lines(), String(answer()), chain());
     if (host.getAttribute("data-ready") !== "1") host.setAttribute("data-ready", "1");
   }
   function applySpec(spec) {
+    if (!spec) return;
     if (spec.mode) state.mode = spec.mode;
     ["fn", "fd", "dn", "bn", "pn", "pr"].forEach(function (k) { if (spec[k] != null) state[k] = spec[k]; });
     if (spec.counts) state.counts = spec.counts.slice();
+    if (spec.letters) state.letters = spec.letters.slice();
+    else if (spec.counts) state.letters = BEADL.slice();
+    if (spec.names && spec.mode === "row") state.names = spec.names.slice();
+    else if (spec.counts && spec.mode === "row") state.names = BEADN.slice();
     if (spec.distinct != null) state.distinct = spec.distinct;
     if (spec.source) state.source = spec.source;
-    state.holdSource = "";
+    else if (spec.src) state.source = spec.src;
+    if (spec.mode === "restrict" || spec.together || spec.apart || spec.fixedOn) {
+      state.mode = "restrict";
+      state.rn = spec.n;
+      state.group = (spec.group || []).slice();
+      state.rnames = spec.names ? spec.names.slice() : null;
+      state.together = !!spec.together;
+      state.apart = !!spec.apart;
+      state.fixedOn = !!spec.fixedOn;
+      state.fixed = spec.fixed || 0;
+      state.end = spec.end || "either";
+      state.part = spec.part || "";
+      state.rid = spec.id || "";
+      state.skey = "";
+      state.plan = [];
+      state.row = null;
+      state.sampleAt = 0;
+    } else {
+      state.rid = "";
+      state.rnames = null;
+    }
+    state.example = spec;
+    state.edited = false;
     state.pick = -1;
     state.note = "";
     state.order = buildOrder();
+    if (state.mode === "perm") buildPick();
     formula._src = "";
     render();
   }
-  root.msWidget.armPresent(host, { button: presentBtn, live: "ms-fact-live", fallback: "ms-fact-fallback", onChange: function (open) { state.present = open; render(); } });
+  root.msWidget.armPresent(host, { live: "ms-fact-live", fallback: "ms-fact-fallback", onChange: function (open) { state.present = open; render(); } });
   state.order = buildOrder();
   applySpec(preset);
-  loadQuestions(qs, sec, QUESTIONS[sec] || [], applySpec);
-}
-function fillShow(P, t, env) {
-  var out = String(t || "").replace(/\{(\w+)\|(\w+)\}/g, function (_, name, f) { return P.fmt(env[name], f); });
-  out = out.replace(/\{\{/g, "{").replace(/\}\}/g, "}");
-  if (root.msBank && root.msBank.polishGenerated) out = root.msBank.polishGenerated(out);
-  return out;
-}
-function paintQ(box, task, P, applySpec) {
-  var inst = P.generate(task, "orig", "default") || P.generate(task, 1, "default");
-  if (!inst) return;
-  var card = el("article", "practice-card");
-  card.tabIndex = 0;
-  card.setAttribute("data-task", task.id);
-  var head = el("div", "pc-head");
-  head.appendChild(el("h4", "pc-title", task.title || ""));
-  head.appendChild(el("span", "pc-marks", "[" + task.marks + "]"));
-  card.appendChild(head);
-  var stem = el("div", "pc-stem");
-  var shown = fillShow(P, inst.task.stem || task.stem, inst.env);
-  stem.innerHTML = root.msDisplayFmt && root.msDisplayFmt.stemToHtml ? root.msDisplayFmt.stemToHtml(shown) : shown;
-  card.appendChild(stem);
-  if (SHOW[task.id]) {
-    card.appendChild(btn("", "Show on the widget", function () {
-      applySpec(SHOW[task.id]);
-      var plot = box.parentNode && box.parentNode.querySelector(".ms-ch6-plotcard");
-      if (plot && plot.scrollIntoView) plot.scrollIntoView({ block: "nearest" });
-    }));
+  if (root.msQBlock && root.msQBlock.mount && QUESTIONS[sec]) {
+    root.msQBlock.mount(qs, sec, QUESTIONS[sec], function (id) {
+      if (SHOW[id]) applySpec(SHOW[id]);
+      if (plot.scrollIntoView) plot.scrollIntoView({ block: "nearest" });
+    });
   }
-  var tools = el("div", "pc-tools");
-  var auto = P.canAutoCorrect(inst.task, inst.parts);
-  inst.parts.forEach(function (pa, i) {
-    var wrap = el("label", "pc-ans");
-    wrap.appendChild(el("span", "", pa.part ? String(pa.part) : "Answer"));
-    if (!auto) wrap.appendChild(el("span", "pc-self", "Not machine-checked"));
-    else {
-      var inp = root.document.createElement("input");
-      inp.type = "text";
-      inp.setAttribute("aria-label", "Answer " + (i + 1));
-      inp.autocomplete = "off";
-      wrap.appendChild(inp);
-      pa._input = inp;
-    }
-    tools.appendChild(wrap);
-  });
-  var msg = el("span", "qc-msg");
-  if (auto) tools.appendChild(btn("", "Check", grade));
-  tools.appendChild(msg);
-  card.appendChild(tools);
-  var last = el("p", "pc-last", lastLine(task.id));
-  card.appendChild(last);
-  var steps = [];
-  (inst.task.steps || []).forEach(function (s) { steps.push(s); });
-  (inst.task.parts || []).forEach(function (pt) { (pt.steps || []).forEach(function (s) { steps.push(s); }); });
-  if (steps.length) {
-    var sol = el("ol", "steps pc-sol");
-    sol.hidden = true;
-    steps.forEach(function (s) {
-      var li = el("li", "pc-step");
-      var tx = el("div", "pc-step-tex");
-      tx.innerHTML = fillShow(P, s.text_tex || "", inst.env);
-      li.appendChild(tx);
-      sol.appendChild(li);
-    });
-    var reveal = btn("", "Show solution", function () {
-      sol.hidden = !sol.hidden;
-      reveal.textContent = sol.hidden ? "Show solution" : "Hide solution";
-      if (!sol.hidden) typeset(sol);
-    });
-    card.appendChild(reveal);
-    card.appendChild(sol);
-  }
-  function grade() {
-    var ok = inst.parts.every(function (pa) { return pa._input && P.accept(pa._input.value, pa, pa._value); });
-    var score = ok ? task.marks : 0;
-    saveScore(task.id, score, task.marks);
-    last.textContent = lastLine(task.id);
-    msg.textContent = ok ? "Correct" : score + "/" + task.marks;
-    msg.className = "qc-msg " + (ok ? "ok" : "bad");
-  }
-  if (auto) tools.querySelector("button").className = "pc-btn qc-check";
-  inst.parts.forEach(function (pa) {
-    if (!pa._input) return;
-    pa._input.addEventListener("keydown", function (e) {
-      if (e.key === "Enter") { e.preventDefault(); grade(); }
-    });
-  });
-  box.appendChild(card);
-}
-function loadQuestions(box, id, ids, applySpec) {
-  var P = root.msPractice;
-  if (!P || !P.generate || !id || !ids.length) return;
-  fetch(dataUrl("data/theory.json"), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (index) {
-    var file = index && index.practice && index.practice[id];
-    if (!file) return null;
-    return fetch(dataUrl(file), { cache: "no-store" }).then(function (r) { return r.json(); });
-  }).then(function (list) {
-    if (!list) return;
-    var added = 0;
-    ids.forEach(function (qid) {
-      var task = list.filter(function (q) { return q.id === qid; })[0];
-      if (!task) return;
-      paintQ(box, task, P, applySpec);
-      added += 1;
-    });
-    if (added) {
-      box.insertBefore(el("summary", "ms-fact-sum", "Practice questions (" + added + ")"), box.firstChild);
-      typeset(box);
-      box.setAttribute("data-count", String(added));
-    }
-  }).catch(function () {});
 }
 function register() {
   if (!root.msGraph || !root.msWidget || !root.msWidget.kinds) {
