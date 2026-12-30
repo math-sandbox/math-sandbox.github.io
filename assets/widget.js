@@ -574,6 +574,12 @@
     host.setAttribute("data-present-wired", "1");
     if (!host.getAttribute("data-present")) host.setAttribute("data-present", "0");
     function kick() { requestAnimationFrame(function () { window.dispatchEvent(new Event("resize")); }); }
+    function onDocEsc(e) {
+      if (e.key !== "Escape" || host.getAttribute("data-present") !== "1") return;
+      var tag = e.target && e.target.tagName;
+      if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+      exit();
+    }
     function enter() {
       if (host.getAttribute("data-present") === "1") return;
       host.classList.add(live);
@@ -581,6 +587,7 @@
       host.setAttribute("data-present", "1");
       btn.setAttribute("aria-pressed", "true");
       exitBtn.hidden = false;
+      document.addEventListener("keydown", onDocEsc, true);
       if (opt.onChange) opt.onChange(true);
       kick();
       var req = host.requestFullscreen;
@@ -602,6 +609,7 @@
       host.removeAttribute("data-present-opening");
       btn.setAttribute("aria-pressed", "false");
       exitBtn.hidden = true;
+      document.removeEventListener("keydown", onDocEsc, true);
       if (document.fullscreenElement === host && document.exitFullscreen) {
         var pending = document.exitFullscreen();
         if (pending && pending.catch) pending.catch(function () {});
