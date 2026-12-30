@@ -231,7 +231,11 @@
       if (/^[-−]/.test(num) && /^\s*\^/.test(rest)) return m;
       return pre + num;
     });
-    t = t.replace(/(\\times|\\cdot)\(([+\-−]?\d+(?:\.\d+)?)\)(?!\s*\^)/g, "$1$2");
+    t = t.replace(/(\\times|\\cdot)\(([+\-−]?\d+(?:\.\d+)?)\)(?!\s*\^)/g, function (m, op, num) {
+      if (/^[-−]/.test(num)) return m;
+      return op + num;
+    });
+    t = t.replace(/(\\times|\\cdot)\s*([-−]\d+(?:\.\d+)?)(?!\s*\^)/g, "$1($2)");
     let prev;
     do {
       prev = t;

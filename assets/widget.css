@@ -286,6 +286,7 @@ button.ms-present-exit[hidden]{display:none}
   .ms-ch6{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(240px,.95fr);align-items:start}
   .ms-ch6-cv{height:min(480px,64vh)}
   [data-widget="circle-theorems"] .ms-ch6-cv{height:340px}
+  [data-widget="binomial-coefficient"].ms-ch6{display:flex;flex-direction:column;align-items:stretch}
 }
 [data-widget="trig-equation"]{gap:8px}
 [data-widget="trig-equation"] [hidden]{display:none !important}
@@ -969,6 +970,74 @@ button.ms-present-exit[hidden]{display:none}
   [data-widget="counting-probability"].ms-present-live .ms-present-head>.ms-ch6-h,[data-widget="counting-probability"].ms-present-fallback .ms-present-head>.ms-ch6-h{order:1;flex:1 0 100%}
   [data-widget="counting-probability"].ms-present-live .ms-cp-seat,[data-widget="counting-probability"].ms-present-fallback .ms-cp-seat{width:52px;height:56px;font-size:.7rem}
   [data-widget="counting-probability"].ms-present-live .ms-cp-method,[data-widget="counting-probability"].ms-present-fallback .ms-cp-method,[data-widget="counting-probability"].ms-present-live .ms-cp-sum,[data-widget="counting-probability"].ms-present-fallback .ms-cp-sum,[data-widget="counting-probability"].ms-present-live .ms-cp-sline,[data-widget="counting-probability"].ms-present-fallback .ms-cp-sline{font-size:1rem}
+}
+
+[data-widget="binomial-coefficient"].ms-ch6{display:flex;flex-direction:column;align-items:stretch;gap:8px;min-width:0;max-width:100%;width:100%}
+[data-widget="binomial-coefficient"].ms-ch6>.ms-ch6-h,[data-widget="binomial-coefficient"].ms-ch6>.ms-bc-ctl,[data-widget="binomial-coefficient"].ms-ch6>.ms-bc-stage,[data-widget="binomial-coefficient"].ms-ch6>.ms-bc-method,[data-widget="binomial-coefficient"].ms-ch6>.ms-bc-qs{grid-column:1/-1;width:100%;max-width:100%;min-width:0}
+[data-widget="binomial-coefficient"] [hidden]{display:none !important}
+[data-widget="binomial-coefficient"] .ms-ch6-h{margin:0;white-space:normal;overflow:visible;overflow-wrap:break-word;height:auto}
+[data-widget="binomial-coefficient"] .ms-ch6-seg{margin:0 0 6px;flex-wrap:wrap;overflow:visible;flex-shrink:0}
+[data-widget="binomial-coefficient"] .ms-ch6-seg button{font-size:.82rem;white-space:normal;line-height:1.15;padding:6px 4px;min-height:44px}
+[data-widget="binomial-coefficient"].ms-ch6 button.ms-bc-chip[aria-pressed=true],[data-widget="binomial-coefficient"].ms-ch6 .ms-ch6-seg button[aria-pressed=true],[data-widget="binomial-coefficient"].ms-ch6 button.ms-bc-pre[aria-pressed=true],[data-widget="binomial-coefficient"].ms-ch6 button.ms-bc-cell.pick{background:var(--accs);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--acc)}
+[data-widget="binomial-coefficient"] .ms-bc-ctl{display:flex;flex-direction:column;gap:8px;min-width:0;max-width:100%}
+[data-widget="binomial-coefficient"] .ms-bc-pres,[data-widget="binomial-coefficient"] .ms-bc-chips,[data-widget="binomial-coefficient"] .ms-bc-fields{display:flex;flex-wrap:wrap;gap:6px;min-width:0;max-width:100%;flex-shrink:0}
+[data-widget="binomial-coefficient"] .ms-bc-pre{flex:1 1 calc(50% - 4px);min-width:0;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;white-space:normal;line-height:1.1;text-align:center;padding:4px 6px;background:#fff}
+[data-widget="binomial-coefficient"] .ms-bc-pname{font-weight:650}
+[data-widget="binomial-coefficient"] .ms-bc-psrc{display:block;max-width:100%;color:var(--mute);font-size:.62rem;font-weight:500}
+[data-widget="binomial-coefficient"] button.ms-bc-pre[aria-pressed=true] .ms-bc-psrc{color:#334155}
+[data-widget="binomial-coefficient"] .ms-bc-chip{flex:1 1 calc(50% - 4px);min-width:0;min-height:44px;white-space:normal;line-height:1.15;padding:6px 8px;background:#fff}
+[data-widget="binomial-coefficient"] .ms-bc-edited{align-self:flex-start;min-height:44px;display:flex;align-items:center;font-weight:650;color:var(--mute);padding:0 8px}
+[data-widget="binomial-coefficient"] .ms-bc-reset{align-self:flex-start;background:none;border:none;padding:0 8px;min-height:44px;min-width:44px;color:var(--acc);font-weight:650;text-decoration:underline}
+[data-widget="binomial-coefficient"] .ms-bc-src,[data-widget="binomial-coefficient"] .ms-bc-quote,[data-widget="binomial-coefficient"] .ms-bc-note{margin:0;font-size:.82rem;color:var(--mute);max-width:100%;overflow-wrap:anywhere}
+[data-widget="binomial-coefficient"] .ms-bc-quote{color:var(--ink)}
+[data-widget="binomial-coefficient"] .ms-bc-field{display:flex;flex-direction:column;flex:1 1 6rem;min-width:0;font-size:.78rem;color:var(--mute);gap:2px}
+[data-widget="binomial-coefficient"] .ms-bc-field input{width:100%;min-height:44px;box-sizing:border-box;font:inherit;font-size:16px}
+[data-widget="binomial-coefficient"] .ms-bc-step{display:flex;gap:6px;align-items:center;min-width:0}
+[data-widget="binomial-coefficient"] .ms-bc-step input{flex:1 1 auto;min-width:0;text-align:center}
+[data-widget="binomial-coefficient"] .ms-bc-step button{flex:0 0 auto;min-width:44px;min-height:44px;background:#fff}
+[data-widget="binomial-coefficient"] .ms-bc-coef,[data-widget="binomial-coefficient"] .ms-bc-pas{display:flex;flex-direction:column;gap:8px;min-width:0}
+[data-widget="binomial-coefficient"] .ms-bc-stage{flex-shrink:0;display:flex;flex-direction:column;gap:8px;min-width:0;width:100%;max-width:100%;box-sizing:border-box;padding:8px;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:visible}
+[data-widget="binomial-coefficient"] .ms-bc-strip{display:flex;flex-wrap:wrap;gap:2px 4px;align-items:baseline;max-width:100%;font-size:.9rem;line-height:1.45;overflow-wrap:anywhere}
+[data-widget="binomial-coefficient"] .ms-bc-term{flex:0 1 auto;padding:2px 3px;border-radius:4px;max-width:100%;overflow-wrap:anywhere;word-break:break-word}
+[data-widget="binomial-coefficient"] .ms-bc-term.on{background:var(--accs);box-shadow:inset 0 0 0 1px var(--acc);font-weight:650}
+[data-widget="binomial-coefficient"] .ms-bc-tri{display:flex;flex-direction:column;gap:2px;align-items:center;max-width:100%;width:100%;flex-shrink:0;overflow:visible}
+[data-widget="binomial-coefficient"] .ms-bc-tri.ms-bc-list{align-items:stretch;gap:8px}
+[data-widget="binomial-coefficient"] .ms-bc-rowlab{margin:0;max-width:100%;overflow-wrap:anywhere;font-size:.9rem;color:var(--ink)}
+[data-widget="binomial-coefficient"] .ms-bc-trow{display:flex;flex-wrap:nowrap;gap:2px;justify-content:center;width:auto;max-width:none}
+[data-widget="binomial-coefficient"] .ms-bc-trow.hi{outline:1px solid var(--acc);border-radius:4px;max-width:none}
+[data-widget="binomial-coefficient"] .ms-bc-trow.wrap{flex-wrap:wrap;justify-content:flex-start;width:100%;max-width:100%;gap:6px;outline:none}
+[data-widget="binomial-coefficient"].ms-ch6 .ms-bc-stage .ms-bc-tri .ms-bc-trow button.ms-bc-cell:not(.gw){flex:0 0 auto;box-sizing:border-box;width:36px;min-width:36px;max-width:36px;min-height:28px;height:28px;padding:0 3px;margin:0;border-radius:4px;font:600 11px/28px inherit;white-space:nowrap;overflow:hidden;text-overflow:clip;background:#f8fafc;border:1px solid var(--line);color:var(--ink)}
+[data-widget="binomial-coefficient"].ms-ch6 .ms-bc-stage .ms-bc-tri .ms-bc-trow button.ms-bc-cell.on:not(.gw){background:#e0f2fe;border-color:var(--acc)}
+[data-widget="binomial-coefficient"].ms-ch6 .ms-bc-stage .ms-bc-tri.ms-bc-list .ms-bc-trow.wrap button.ms-bc-cell:not(.gw){width:auto;min-width:2.75em;max-width:none;height:auto;min-height:44px;padding:6px 10px;font:600 14px/1.2 inherit;white-space:nowrap;overflow:visible;text-overflow:clip}
+[data-widget="binomial-coefficient"] .ms-ch6-formula,[data-widget="binomial-coefficient"] .ms-bc-method{flex-direction:column;align-items:stretch;overflow:visible;height:auto;flex-shrink:0;max-width:100%;width:100%;min-width:0;font-size:1rem}
+[data-widget="binomial-coefficient"] .ms-bc-line{display:block;width:100%;max-width:100%;min-width:0;height:auto;overflow:visible;overflow-wrap:anywhere;word-break:break-word}
+[data-widget="binomial-coefficient"] mjx-container{display:inline-block;max-width:100%;box-sizing:border-box;vertical-align:baseline}
+[data-widget="binomial-coefficient"] mjx-container[data-fit="9"]{font-size:.9em !important}
+[data-widget="binomial-coefficient"] mjx-container[data-fit="8"]{font-size:.85em !important}
+[data-widget="binomial-coefficient"] mjx-container[data-fit="7"]{font-size:.8em !important}
+[data-widget="binomial-coefficient"] mjx-container[data-fit="6"]{font-size:.75em !important}
+[data-widget="binomial-coefficient"] mjx-container[data-fit="5"]{font-size:.68em !important}
+[data-widget="binomial-coefficient"] mjx-container[data-fit="4"]{font-size:.6em !important}
+[data-widget="binomial-coefficient"] .ms-bc-qs{min-width:0;max-width:100%}
+[data-widget="binomial-coefficient"] .ms-q-sum{cursor:pointer;min-height:44px;padding:10px 4px;font-weight:650}
+[data-widget="binomial-coefficient"].ms-present-live:fullscreen,[data-widget="binomial-coefficient"].ms-present-fallback,[data-widget="binomial-coefficient"].ms-present{display:flex;flex-direction:column;align-items:stretch;padding-top:64px}
+[data-widget="binomial-coefficient"].ms-present-live > *,[data-widget="binomial-coefficient"].ms-present-fallback > *,[data-widget="binomial-coefficient"].ms-present > *{flex-shrink:0;height:auto;overflow:visible;max-width:100%}
+[data-widget="binomial-coefficient"].ms-present-live .ms-present-head,[data-widget="binomial-coefficient"].ms-present-fallback .ms-present-head{padding-left:88px;min-height:52px;height:auto;overflow:visible;align-items:flex-start}
+[data-widget="binomial-coefficient"].ms-present-live .ms-bc-stage:not([hidden]),[data-widget="binomial-coefficient"].ms-present-fallback .ms-bc-stage:not([hidden]){flex-shrink:0;padding:24px;min-height:220px}
+[data-widget="binomial-coefficient"].ms-present-live.ms-ch6 .ms-bc-stage .ms-bc-tri .ms-bc-trow button.ms-bc-cell:not(.gw),[data-widget="binomial-coefficient"].ms-present-fallback.ms-ch6 .ms-bc-stage .ms-bc-tri .ms-bc-trow button.ms-bc-cell:not(.gw),[data-widget="binomial-coefficient"].ms-present.ms-ch6 .ms-bc-stage .ms-bc-tri .ms-bc-trow button.ms-bc-cell:not(.gw){width:52px;min-width:52px;max-width:52px;min-height:40px;height:40px;font:600 15px/40px inherit;padding:0 4px}
+[data-widget="binomial-coefficient"].ms-present-live.ms-ch6 .ms-bc-stage .ms-bc-tri.ms-bc-list .ms-bc-trow.wrap button.ms-bc-cell:not(.gw),[data-widget="binomial-coefficient"].ms-present-fallback.ms-ch6 .ms-bc-stage .ms-bc-tri.ms-bc-list .ms-bc-trow.wrap button.ms-bc-cell:not(.gw),[data-widget="binomial-coefficient"].ms-present.ms-ch6 .ms-bc-stage .ms-bc-tri.ms-bc-list .ms-bc-trow.wrap button.ms-bc-cell:not(.gw){width:auto;min-width:3em;max-width:none;height:auto;min-height:52px;padding:8px 12px;font:600 16px/1.2 inherit;overflow:visible}
+[data-widget="binomial-coefficient"].ms-present-live .ms-bc-rowlab,[data-widget="binomial-coefficient"].ms-present-fallback .ms-bc-rowlab{font-size:1.15rem}
+[data-widget="binomial-coefficient"].ms-present-live .ms-bc-strip,[data-widget="binomial-coefficient"].ms-present-fallback .ms-bc-strip{font-size:1.55rem;line-height:1.6;gap:4px}
+[data-widget="binomial-coefficient"].ms-present-live .ms-bc-term,[data-widget="binomial-coefficient"].ms-present-fallback .ms-bc-term{font-size:1.55rem;padding:4px 6px}
+[data-widget="binomial-coefficient"].ms-present-live .ms-bc-note,[data-widget="binomial-coefficient"].ms-present-fallback .ms-bc-note{font-size:1.15rem}
+[data-widget="binomial-coefficient"].ms-present-live .ms-bc-method,[data-widget="binomial-coefficient"].ms-present-fallback .ms-bc-method,[data-widget="binomial-coefficient"].ms-present-live .ms-bc-quote,[data-widget="binomial-coefficient"].ms-present-fallback .ms-bc-quote{font-size:1.45rem}
+@media (max-width:520px){
+  [data-widget="binomial-coefficient"] .ms-bc-pre,[data-widget="binomial-coefficient"] .ms-bc-chip{flex:1 1 100%}
+  [data-widget="binomial-coefficient"] .ms-bc-field{flex:1 1 100%}
+  [data-widget="binomial-coefficient"].ms-present-live .ms-present-head,[data-widget="binomial-coefficient"].ms-present-fallback .ms-present-head{flex-wrap:wrap;padding-left:0;height:auto}
+  [data-widget="binomial-coefficient"].ms-present-live .ms-present-head .ms-present-btn,[data-widget="binomial-coefficient"].ms-present-fallback .ms-present-head .ms-present-btn{order:0;margin-left:auto}
+  [data-widget="binomial-coefficient"].ms-present-live .ms-present-head>.ms-ch6-h,[data-widget="binomial-coefficient"].ms-present-fallback .ms-present-head>.ms-ch6-h{order:1;flex:1 0 100%}
+  [data-widget="binomial-coefficient"].ms-present-live .ms-bc-method,[data-widget="binomial-coefficient"].ms-present-fallback .ms-bc-method{font-size:1rem}
 }
 
 

@@ -524,6 +524,18 @@
         document.head.appendChild(s);
       });
       return null;
+    },
+    "binomial-coefficient": function () {
+      if (typeof document === "undefined" || kinds.__bincoef || kinds.__bincoefLoad) return null;
+      kinds.__bincoefLoad = true;
+      ["widget-graph-core.js", "widget-exact.js", "widget-qblock.js", "widget-kinds-bincoef.js"].forEach(function (name) {
+        if (document.querySelector('script[src*="' + name + '"]')) return;
+        var s = document.createElement("script");
+        s.src = "assets/" + name;
+        s.async = false;
+        document.head.appendChild(s);
+      });
+      return null;
     }
   };
 
