@@ -1120,4 +1120,76 @@ button.ms-present-exit[hidden]{display:none}
   .ms-sm-method{font-size:1rem}
 }
 
+[data-widget="ap-gp-problems"]{overflow-x:hidden;max-width:100%;box-sizing:border-box}
+[data-widget="ap-gp-problems"].ms-ch6{display:flex;flex-direction:column;align-items:stretch;gap:8px;min-width:0;max-width:100%;width:100%;overflow-x:hidden;box-sizing:border-box}
+[data-widget="ap-gp-problems"].ms-ch6 > *{max-width:100%;min-width:0;box-sizing:border-box}
+[data-widget="ap-gp-problems"].ms-ch6>.ms-ch6-h,[data-widget="ap-gp-problems"].ms-ch6>.ms-agp-ctl,[data-widget="ap-gp-problems"].ms-ch6>.ms-agp-stage,[data-widget="ap-gp-problems"].ms-ch6>.ms-agp-method,[data-widget="ap-gp-problems"].ms-ch6>.ms-agp-qs{grid-column:1/-1;width:100%;max-width:100%;min-width:0}
+[data-widget="ap-gp-problems"] [hidden]{display:none !important}
+[data-widget="ap-gp-problems"] .ms-ch6-h{margin:0;white-space:normal;overflow:visible;overflow-wrap:break-word;height:auto}
+[data-widget="ap-gp-problems"] .ms-ch6-seg{margin:0 0 6px;flex-wrap:wrap;overflow:visible;flex-shrink:0}
+[data-widget="ap-gp-problems"] .ms-ch6-seg button{font-size:.82rem;white-space:normal;line-height:1.15;padding:6px 4px;min-height:44px}
+[data-widget="ap-gp-problems"].ms-ch6 button.ms-agp-chip[aria-pressed=true],[data-widget="ap-gp-problems"].ms-ch6 .ms-ch6-seg button[aria-pressed=true],[data-widget="ap-gp-problems"].ms-ch6 button.ms-agp-pre[aria-pressed=true]{background:var(--accs);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--acc)}
+[data-widget="ap-gp-problems"] .ms-agp-ctl{display:flex;flex-direction:column;gap:8px;min-width:0;max-width:100%}
+[data-widget="ap-gp-problems"] .ms-agp-pres,[data-widget="ap-gp-problems"] .ms-agp-chips,[data-widget="ap-gp-problems"] .ms-agp-fields{display:flex;flex-wrap:wrap;gap:6px;min-width:0;max-width:100%;flex-shrink:0}
+[data-widget="ap-gp-problems"] .ms-agp-pre{flex:1 1 calc(50% - 4px);min-width:0;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;white-space:normal;line-height:1.1;text-align:center;padding:4px 6px;background:#fff}
+[data-widget="ap-gp-problems"] .ms-agp-pname{font-weight:650}
+[data-widget="ap-gp-problems"] .ms-agp-psrc{display:block;max-width:100%;color:var(--mute);font-size:.62rem;font-weight:500}
+[data-widget="ap-gp-problems"] button.ms-agp-pre[aria-pressed=true] .ms-agp-psrc{color:#334155}
+[data-widget="ap-gp-problems"] .ms-agp-chip{flex:1 1 calc(50% - 4px);min-width:0;min-height:44px;white-space:normal;line-height:1.15;padding:6px 8px;background:#fff}
+[data-widget="ap-gp-problems"] .ms-agp-edited{align-self:flex-start;min-height:44px;display:flex;align-items:center;font-weight:650;color:var(--mute);padding:0 8px}
+[data-widget="ap-gp-problems"] .ms-agp-reset{align-self:flex-start;background:none;border:none;padding:0 8px;min-height:44px;min-width:44px;color:var(--acc);font-weight:650;text-decoration:underline}
+[data-widget="ap-gp-problems"] .ms-agp-src,[data-widget="ap-gp-problems"] .ms-agp-quote,[data-widget="ap-gp-problems"] .ms-agp-note{margin:0;font-size:.82rem;color:var(--mute);max-width:100%;overflow-wrap:anywhere}
+[data-widget="ap-gp-problems"] .ms-agp-quote{color:var(--ink)}
+[data-widget="ap-gp-problems"] .ms-agp-field{display:flex;flex-direction:column;flex:1 1 6rem;min-width:0;font-size:.78rem;color:var(--mute);gap:2px}
+[data-widget="ap-gp-problems"] .ms-agp-field input{width:100%;min-height:44px;box-sizing:border-box;font:inherit;font-size:16px}
+[data-widget="ap-gp-problems"] .ms-agp-step{display:flex;gap:6px;align-items:center;min-width:0}
+[data-widget="ap-gp-problems"] .ms-agp-step input{flex:1 1 auto;min-width:0;text-align:center}
+[data-widget="ap-gp-problems"] .ms-agp-step button{flex:0 0 auto;min-width:44px;min-height:44px;background:#fff}
+[data-widget="ap-gp-problems"] .ms-agp-nrow{display:flex;gap:8px;align-items:center;min-width:0}
+[data-widget="ap-gp-problems"] .ms-agp-nrow input[type=range]{flex:1 1 auto;min-width:0;min-height:44px}
+[data-widget="ap-gp-problems"] .ms-agp-nval{flex:0 0 auto;min-width:2rem;font-weight:650;color:var(--ink)}
+[data-widget="ap-gp-problems"] .ms-agp-same,[data-widget="ap-gp-problems"] .ms-agp-link{display:flex;flex-direction:column;gap:8px;min-width:0}
+[data-widget="ap-gp-problems"] .ms-agp-cols{display:flex;flex-wrap:wrap;gap:8px;min-width:0;max-width:100%}
+[data-widget="ap-gp-problems"] .ms-agp-col{flex:1 1 12rem;min-width:0;border:1px solid var(--line);border-radius:10px;padding:8px;background:#fff}
+[data-widget="ap-gp-problems"] .ms-agp-colh{margin:0 0 4px;font-weight:700}
+[data-widget="ap-gp-problems"] .ms-agp-stage{flex-shrink:0;display:flex;flex-direction:column;gap:8px;min-width:0;width:100%;max-width:100%;box-sizing:border-box;padding:8px;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:visible}
+[data-widget="ap-gp-problems"] .ms-agp-modes{flex-shrink:0}
+[data-widget="ap-gp-problems"] .ms-agp-field input:disabled{opacity:.75;background:#f8fafc}
+[data-widget="ap-gp-problems"] .ms-agp-colb{display:flex;flex-direction:column;gap:6px;min-width:0;max-width:100%}
+[data-widget="ap-gp-problems"] .ms-agp-citem{display:block;margin:0;font-size:.85rem;overflow-wrap:anywhere;max-width:100%;position:relative}
+[data-widget="ap-gp-problems"] .ms-agp-svg{display:block;width:100%;height:230px;max-width:100%;flex-shrink:0;overflow:hidden}
+[data-widget="ap-gp-problems"] .ms-agp-tabwrap{max-width:100%;min-width:0;width:100%;overflow-x:auto;overflow-y:hidden}
+[data-widget="ap-gp-problems"] .ms-agp-tab{border-collapse:collapse;font-size:.75rem;line-height:1.25}
+[data-widget="ap-gp-problems"] .ms-agp-tab th,[data-widget="ap-gp-problems"] .ms-agp-tab td{padding:2px 5px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+[data-widget="ap-gp-problems"] .ms-agp-tab th{text-align:left;font-weight:650;padding-right:8px;color:var(--mute)}
+[data-widget="ap-gp-problems"] .ms-ch6-formula,[data-widget="ap-gp-problems"] .ms-agp-method{flex-direction:column;align-items:stretch;overflow:visible;height:auto;flex-shrink:0;max-width:100%;width:100%;min-width:0;font-size:1rem;gap:2px}
+[data-widget="ap-gp-problems"] .ms-agp-line{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start;width:100%;max-width:100%;min-width:0;height:auto;overflow:visible;overflow-wrap:anywhere;word-break:break-word}
+[data-widget="ap-gp-problems"] .ms-agp-plain{flex:1 1 10rem;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:break-word;line-height:1.35}
+[data-widget="ap-gp-problems"] .ms-agp-tag{flex:0 0 auto;font-size:.72rem;font-weight:700;color:var(--acc);min-width:1.6rem}
+[data-widget="ap-gp-problems"] .ms-agp-tex{flex:1 1 auto;min-width:0;max-width:100%;overflow-wrap:anywhere}
+[data-widget="ap-gp-problems"] mjx-container{display:inline-block;max-width:100%;box-sizing:border-box;vertical-align:baseline}
+[data-widget="ap-gp-problems"] mjx-container[data-fit="9"]{font-size:.9em !important}
+[data-widget="ap-gp-problems"] mjx-container[data-fit="8"]{font-size:.85em !important}
+[data-widget="ap-gp-problems"] mjx-container[data-fit="7"]{font-size:.8em !important}
+[data-widget="ap-gp-problems"] mjx-container[data-fit="6"]{font-size:.75em !important}
+[data-widget="ap-gp-problems"] mjx-container[data-fit="5"]{font-size:.68em !important}
+[data-widget="ap-gp-problems"] mjx-container[data-fit="4"]{font-size:.6em !important}
+[data-widget="ap-gp-problems"] .ms-agp-qs{min-width:0;max-width:100%}
+[data-widget="ap-gp-problems"] .ms-q-sum{cursor:pointer;min-height:44px;padding:10px 4px;font-weight:650}
+[data-widget="ap-gp-problems"].ms-present-live:fullscreen,[data-widget="ap-gp-problems"].ms-present-fallback,[data-widget="ap-gp-problems"].ms-present{display:flex;flex-direction:column;align-items:stretch;padding-top:64px}
+[data-widget="ap-gp-problems"].ms-present-live > *,[data-widget="ap-gp-problems"].ms-present-fallback > *,[data-widget="ap-gp-problems"].ms-present > *{flex-shrink:0;height:auto;overflow:visible;max-width:100%}
+[data-widget="ap-gp-problems"].ms-present-live .ms-present-head,[data-widget="ap-gp-problems"].ms-present-fallback .ms-present-head{padding-left:88px;min-height:52px;height:auto;overflow:visible;align-items:flex-start}
+[data-widget="ap-gp-problems"] .ms-agp-stage.ms-agp-chart-present:not([hidden]),[data-widget="ap-gp-problems"].ms-present-live .ms-agp-stage:not([hidden]),[data-widget="ap-gp-problems"].ms-present-fallback .ms-agp-stage:not([hidden]),[data-widget="ap-gp-problems"].ms-present .ms-agp-stage:not([hidden]){flex-shrink:0;padding:0;height:min(48vh,640px);min-height:320px;box-sizing:border-box}
+[data-widget="ap-gp-problems"] .ms-agp-stage.ms-agp-chart-present .ms-agp-svg,[data-widget="ap-gp-problems"].ms-present-live .ms-agp-svg,[data-widget="ap-gp-problems"].ms-present-fallback .ms-agp-svg,[data-widget="ap-gp-problems"].ms-present .ms-agp-svg{height:100%;min-height:0;width:100%;flex-shrink:0}
+[data-widget="ap-gp-problems"].ms-present-live .ms-agp-note,[data-widget="ap-gp-problems"].ms-present-fallback .ms-agp-note{font-size:1.15rem}
+[data-widget="ap-gp-problems"].ms-present-live .ms-agp-method,[data-widget="ap-gp-problems"].ms-present-fallback .ms-agp-method,[data-widget="ap-gp-problems"].ms-present-live .ms-agp-quote,[data-widget="ap-gp-problems"].ms-present-fallback .ms-agp-quote{font-size:1.45rem}
+@media (max-width:520px){
+  [data-widget="ap-gp-problems"] .ms-agp-pre,[data-widget="ap-gp-problems"] .ms-agp-chip,[data-widget="ap-gp-problems"] .ms-agp-col{flex:1 1 100%}
+  [data-widget="ap-gp-problems"] .ms-agp-field{flex:1 1 100%}
+  [data-widget="ap-gp-problems"].ms-present-live .ms-present-head,[data-widget="ap-gp-problems"].ms-present-fallback .ms-present-head{flex-wrap:wrap;padding-left:0;height:auto}
+  [data-widget="ap-gp-problems"].ms-present-live .ms-present-head .ms-present-btn,[data-widget="ap-gp-problems"].ms-present-fallback .ms-present-head .ms-present-btn{order:0;margin-left:auto}
+  [data-widget="ap-gp-problems"].ms-present-live .ms-present-head>.ms-ch6-h,[data-widget="ap-gp-problems"].ms-present-fallback .ms-present-head>.ms-ch6-h{order:1;flex:1 0 100%}
+  [data-widget="ap-gp-problems"].ms-present-live .ms-agp-method,[data-widget="ap-gp-problems"].ms-present-fallback .ms-agp-method{font-size:1rem}
+}
+
 
