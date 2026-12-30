@@ -243,8 +243,11 @@
     t = t.replace(/\{\+/g, "{");
     t = t.replace(/=\+/g, "=");
     t = t.replace(new RegExp("(^|[^0-9A-Za-z.\\\\])1(\\\\(?:" + fn + ")(?![A-Za-z]))", "g"), "$1$2");
-    t = t.replace(/(^|[^0-9A-Za-z.\\])1([A-Za-z])(?![0-9A-Za-z])/g, function (_, pre, v) {
+    t = t.replace(/(^|[^0-9A-Za-z.\\])1([A-Za-z])(?![0-9A-Za-z])/g, function (m, pre, v, off, str) {
       if (v === "e" || v === "E") return pre + "1" + v;
+      var before = str.slice(0, off + pre.length);
+      var after = str.slice(off + m.length);
+      if (/[A-Z]/.test(v) && (/\d[A-Za-z][\s,]*$/.test(before) || /^\s*,?\s*\d[A-Za-z]/.test(after))) return pre + "1" + v;
       return pre + v;
     });
     if (!/dividend|division|placeholder/i.test(t)) {

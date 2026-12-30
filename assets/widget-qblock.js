@@ -83,6 +83,11 @@ function paintQ(box, task, P, showFn) {
   }
   var tools = el("div", "pc-tools");
   var auto = P.canAutoCorrect(inst.task, inst.parts);
+  if (!inst.parts.length && !auto) {
+    var empty = el("label", "pc-ans");
+    empty.appendChild(el("span", "pc-self", "Not machine-checked"));
+    tools.appendChild(empty);
+  }
   inst.parts.forEach(function (pa, i) {
     var wrap = el("label", "pc-ans");
     wrap.appendChild(el("span", "", pa.part ? String(pa.part) : "Answer"));

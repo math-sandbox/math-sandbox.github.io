@@ -512,6 +512,18 @@
         document.head.appendChild(s);
       });
       return null;
+    },
+    "counting-probability": function () {
+      if (typeof document === "undefined" || kinds.__countprob || kinds.__countprobLoad) return null;
+      kinds.__countprobLoad = true;
+      ["widget-graph-core.js", "widget-exact.js", "widget-qblock.js", "widget-kinds-countprob.js"].forEach(function (name) {
+        if (document.querySelector('script[src*="' + name + '"]')) return;
+        var s = document.createElement("script");
+        s.src = "assets/" + name;
+        s.async = false;
+        document.head.appendChild(s);
+      });
+      return null;
     }
   };
 
