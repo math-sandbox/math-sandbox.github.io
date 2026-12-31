@@ -1289,24 +1289,26 @@ button.ms-present-exit[hidden]{display:none}
 [data-widget="integration-methods"] .ms-im-reset{align-self:flex-start;background:none;border:none;padding:0 8px;min-height:44px;min-width:44px;color:var(--acc);font-weight:650;text-decoration:underline}
 [data-widget="integration-methods"] .ms-im-src,[data-widget="integration-methods"] .ms-im-quote,[data-widget="integration-methods"] .ms-im-note{margin:0;font-size:.82rem;color:var(--mute);max-width:100%;overflow-wrap:anywhere}
 [data-widget="integration-methods"] .ms-im-quote{color:var(--ink)}
+[data-widget="integration-methods"] .ms-im-quote mjx-container,[data-widget="integration-methods"] .ms-im-why mjx-container,[data-widget="integration-methods"] .ms-im-note mjx-container{max-width:100% !important}
 [data-widget="integration-methods"] .ms-im-field{display:flex;flex-direction:column;flex:1 1 6rem;min-width:0;font-size:.78rem;color:var(--mute);gap:2px}
 [data-widget="integration-methods"] .ms-im-field input{width:100%;min-height:44px;box-sizing:border-box;font:inherit;font-size:16px}
 [data-widget="integration-methods"] .ms-im-field input:disabled{opacity:.75;background:#f8fafc}
-[data-widget="integration-methods"] .ms-im-diff,[data-widget="integration-methods"] .ms-im-rec{display:flex;flex-wrap:wrap;gap:8px;min-width:0;max-width:100%}
+[data-widget="integration-methods"] .ms-im-diff,[data-widget="integration-methods"] .ms-im-rec,[data-widget="integration-methods"] .ms-im-sub,[data-widget="integration-methods"] .ms-im-pf,[data-widget="integration-methods"] .ms-im-parts{display:flex;flex-wrap:wrap;gap:8px;min-width:0;max-width:100%}
+[data-widget="integration-methods"] .ms-im-why{margin:0;font-size:.82rem;color:var(--ink);max-width:100%;overflow-wrap:anywhere}
 [data-widget="integration-methods"] .ms-im-stage{flex-shrink:0;display:flex;flex-direction:column;gap:8px;min-width:0;width:100%;max-width:100%;box-sizing:border-box}
-[data-widget="integration-methods"] .ms-im-stage .ms-ch6-cv{flex-shrink:0;min-height:150px;height:180px;width:100%;max-width:100%;box-sizing:border-box}
+[data-widget="integration-methods"] .ms-ch6-cv,[data-widget="integration-methods"] .ms-im-stage .ms-ch6-cv{flex-shrink:0;min-height:150px;height:180px;width:100%;max-width:100%;box-sizing:border-box;overflow:visible}
 [data-widget="integration-methods"] .ms-ch6-formula,[data-widget="integration-methods"] .ms-im-method,[data-widget="integration-methods"] .ms-im-sum{flex-direction:column;align-items:stretch;overflow:visible;height:auto;flex-shrink:0;max-width:100%;width:100%;min-width:0;font-size:1rem;gap:2px}
 [data-widget="integration-methods"] .ms-im-line,[data-widget="integration-methods"] .ms-im-sline{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start;width:100%;max-width:100%;min-width:0;height:auto;overflow:visible;overflow-wrap:anywhere;word-break:break-word}
-[data-widget="integration-methods"] .ms-im-line .ms-im-math{display:inline;max-width:100%}
+[data-widget="integration-methods"] .ms-im-line .ms-im-math{display:block;max-width:100%;min-width:0}
 [data-widget="integration-methods"] mjx-container,
-.sec-body [role=tabpanel] [data-widget="integration-methods"] mjx-container:not([display="true"]){display:inline-block;max-width:none !important;overflow:visible !important;box-sizing:border-box;vertical-align:baseline;padding-inline-end:1em}
+.sec-body [role=tabpanel] [data-widget="integration-methods"] mjx-container:not([display="true"]){display:inline-block;width:max-content;max-width:none !important;overflow:visible !important;box-sizing:border-box;vertical-align:baseline}
 [data-widget="integration-methods"] mjx-container[data-fit="9"]{font-size:.9em !important}
 [data-widget="integration-methods"] mjx-container[data-fit="8"]{font-size:.85em !important}
 [data-widget="integration-methods"] mjx-container[data-fit="7"]{font-size:.8em !important}
 [data-widget="integration-methods"] mjx-container[data-fit="6"]{font-size:.75em !important}
 [data-widget="integration-methods"] mjx-container[data-fit="5"]{font-size:.68em !important}
 [data-widget="integration-methods"] mjx-container[data-fit="4"]{font-size:.6em !important}
-[data-widget="integration-methods"] .ms-im-qs{min-width:0;max-width:100%}
+[data-widget="integration-methods"] .ms-im-qs,[data-widget="integration-methods"] .practice-card,[data-widget="integration-methods"] .pc-sol{min-width:0;max-width:100%;overflow:visible}
 [data-widget="integration-methods"] .ms-q-sum{cursor:pointer;min-height:44px;padding:10px 4px;font-weight:650}
 [data-widget="integration-methods"].ms-present-live:fullscreen,[data-widget="integration-methods"].ms-present-fallback,[data-widget="integration-methods"].ms-present{display:flex;flex-direction:column;align-items:stretch;padding-top:64px}
 [data-widget="integration-methods"].ms-present-live > *,[data-widget="integration-methods"].ms-present-fallback > *,[data-widget="integration-methods"].ms-present > *{flex-shrink:0;height:auto;overflow:visible;max-width:100%}
@@ -1320,7 +1322,7 @@ button.ms-present-exit[hidden]{display:none}
   [data-widget="integration-methods"].ms-present-live .ms-present-head,[data-widget="integration-methods"].ms-present-fallback .ms-present-head{flex-wrap:wrap;padding-left:0;height:auto}
   [data-widget="integration-methods"].ms-present-live .ms-present-head .ms-present-btn,[data-widget="integration-methods"].ms-present-fallback .ms-present-head .ms-present-btn{order:0;margin-left:auto}
   [data-widget="integration-methods"].ms-present-live .ms-present-head>.ms-ch6-h,[data-widget="integration-methods"].ms-present-fallback .ms-present-head>.ms-ch6-h{order:1;flex:1 0 100%}
-  [data-widget="integration-methods"].ms-present-live .ms-im-method,[data-widget="integration-methods"].ms-present-fallback .ms-im-method{font-size:1rem}
+  [data-widget="integration-methods"].ms-present-live .ms-im-method,[data-widget="integration-methods"].ms-present-fallback .ms-im-method,[data-widget="integration-methods"].ms-present-live .ms-im-quote,[data-widget="integration-methods"].ms-present-fallback .ms-im-quote,[data-widget="integration-methods"].ms-present-live .ms-im-sum,[data-widget="integration-methods"].ms-present-fallback .ms-im-sum,[data-widget="integration-methods"].ms-present-live .ms-im-why,[data-widget="integration-methods"].ms-present-fallback .ms-im-why,[data-widget="integration-methods"].ms-present-live .ms-im-note,[data-widget="integration-methods"].ms-present-fallback .ms-im-note{font-size:1rem}
 }
 
 
