@@ -548,6 +548,18 @@
         document.head.appendChild(s);
       });
       return null;
+    },
+    "discrete-distribution": function () {
+      if (typeof document === "undefined" || kinds.__discretedist || kinds.__discretedistLoad) return null;
+      kinds.__discretedistLoad = true;
+      ["widget-graph-core.js", "widget-exact.js", "widget-qblock.js", "widget-kinds-discretedist.js"].forEach(function (name) {
+        if (document.querySelector('script[src*="' + name + '"]')) return;
+        var s = document.createElement("script");
+        s.src = "assets/" + name;
+        s.async = false;
+        document.head.appendChild(s);
+      });
+      return null;
     }
   };
 
