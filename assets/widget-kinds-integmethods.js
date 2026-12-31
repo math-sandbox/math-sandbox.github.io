@@ -4,6 +4,8 @@ var E = root.msExact;
 if (!E && typeof require === "function") E = require("./widget-exact.js");
 var PF = root.msPF;
 if (!PF && typeof require === "function") PF = require("./widget-kinds-pf.js");
+var ML = root.msMathLayout;
+if (!ML && typeof require === "function") ML = require("./ms-mathlayout.js");
 function pfApi() {
   if (root.msPF && root.msPF.decompose) return root.msPF;
   if (PF && PF.decompose) return PF;
@@ -126,51 +128,8 @@ function intFull(lo, hi, integrand) {
 function revNote(p, q, integrand) {
   return limN(q) < limN(p) ? "\\text{upper limit < lower limit, so the integral is negative of }" + intFull(limTex(q), limTex(p), integrand) : "";
 }
-function splitTop(tex, seps) {
-  var rows = [], buf = "", depth = 0, i, ch, prev, cmd;
-  for (i = 0; i < tex.length; i++) {
-    ch = tex.charAt(i);
-    if (ch === "\\") {
-      cmd = tex.slice(i).match(/^\\(?:left|right|lvert|rvert|bigl|bigr|Bigl|Bigr|vert)\b|^\\[|\\]/);
-      if (cmd) {
-        if (/^\\(?:left|lvert|bigl|Bigl|vert|\[)$/.test(cmd[0]) || cmd[0] === "\\lvert") depth++;
-        else if (/^\\(?:right|rvert|bigr|Bigr|vert|\\])$/.test(cmd[0])) depth = Math.max(0, depth - 1);
-        buf += cmd[0];
-        i += cmd[0].length - 1;
-        continue;
-      }
-    }
-    if (ch === "{" || ch === "(" || ch === "[") depth++;
-    else if (ch === "}" || ch === ")" || ch === "]") depth = Math.max(0, depth - 1);
-    prev = buf.replace(/\s+$/g, "").slice(-1);
-    if (depth === 0 && seps.indexOf(ch) >= 0 && buf && !(ch === "-" && (!prev || "+-=(,\\".indexOf(prev) >= 0))) {
-      rows.push(buf);
-      buf = ch;
-    } else buf += ch;
-  }
-  if (buf) rows.push(buf);
-  return rows.length ? rows : [tex];
-}
-function splitRows(tex, level) {
-  var parts = [String(tex || "")], out = [], i, bits, j;
-  if (level >= 1) {
-    for (i = 0; i < parts.length; i++) {
-      bits = splitTop(parts[i], "=");
-      for (j = 0; j < bits.length; j++) out.push(bits[j]);
-    }
-    parts = out;
-    out = [];
-  }
-  if (level >= 2) {
-    for (i = 0; i < parts.length; i++) {
-      bits = splitTop(parts[i], "+-");
-      for (j = 0; j < bits.length; j++) out.push(bits[j]);
-    }
-    parts = out;
-    out = [];
-  }
-  return parts;
-}
+function splitTop(tex, seps) { return ML.splitTop(tex, seps, { extra: "display" }); }
+function splitRows(tex, level) { return ML.splitRows(tex, level, { extra: "display", seps2: "+-" }); }
 function xoaSimp(a) {
   var n = a[0], d = a[1];
   var num = n * d, denC = n * n, denX = d * d;
@@ -1563,30 +1522,6 @@ function jax(node) {
   go();
   return Promise.resolve();
 }
-function mjxNatural(mjx) {
-  var fit = mjx.getAttribute("data-fit");
-  mjx.removeAttribute("data-fit");
-  var w = Math.max(mjx.scrollWidth, Math.ceil(mjx.getBoundingClientRect().width));
-  if (fit) mjx.setAttribute("data-fit", fit);
-  return w;
-}
-function lineOverflows(line, box) {
-  var cs = box && root.getComputedStyle ? root.getComputedStyle(box) : null;
-  var pad = cs ? (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0) : 0;
-  var room = Math.max(0, (box.clientWidth || 0) - pad);
-  if (!room && line) {
-    var ls = root.getComputedStyle ? root.getComputedStyle(line) : null;
-    var lpad = ls ? (parseFloat(ls.paddingLeft) || 0) + (parseFloat(ls.paddingRight) || 0) : 0;
-    room = Math.max(0, (line.clientWidth || 0) - lpad);
-  }
-  var nodes = line.querySelectorAll("mjx-container");
-  var i;
-  if (!nodes.length) return line.scrollWidth > room + 1;
-  for (i = 0; i < nodes.length; i++) {
-    if (mjxNatural(nodes[i]) > room + 1) return true;
-  }
-  return false;
-}
 function revParts(tx) {
   var mark = "\\text{upper limit < lower limit, so the integral is negative of }";
   if (String(tx).indexOf(mark) !== 0) return null;
@@ -1610,68 +1545,36 @@ function fillMixed(line, tex) {
     line.appendChild(span);
   }
 }
-function fillMethod(formula, meth, levels, mixed) {
-  formula.textContent = "";
-  meth.forEach(function (tx, idx) {
-    splitRows(tx, levels[idx] || 0).forEach(function (row) {
-      var d = el("div", "ms-im-line");
-      var rev = revParts(row);
-      d.setAttribute("data-src", String(idx));
-      d.setAttribute("data-row", row);
-      if (rev) {
-        d.appendChild(root.document.createTextNode(rev.text));
-        var s = el("span", "ms-im-math");
-        s.textContent = "\\(" + rev.math + "\\)";
-        d.appendChild(s);
-      } else if (mixed && mixed[idx]) fillMixed(d, row);
-      else d.textContent = "\\(" + row + "\\)";
-      formula.appendChild(d);
-    });
-  });
+function imRender(d, row, ctx) {
+  var rev = revParts(row), s;
+  if (rev) {
+    d.appendChild(root.document.createTextNode(rev.text));
+    s = el("span", "ms-im-math");
+    s.textContent = "\\(" + rev.math + "\\)";
+    d.appendChild(s);
+  } else if (ctx.mixed && ctx.mixed[ctx.idx]) fillMixed(d, row);
+  else d.textContent = "\\(" + row + "\\)";
+}
+function imOpts() {
+  return {
+    lineClass: "ms-im-line",
+    genKey: "_layGen",
+    trackLaying: false,
+    markLaid: false,
+    allowMixed: true,
+    mixedSkip: function (tx) { return !!revParts(tx); },
+    overflow: "box",
+    split: { extra: "display", seps2: "+-" },
+    renderRow: imRender,
+    typeset: jax,
+    fit: { steps: ["9"] }
+  };
 }
 function layoutMethod(formula, meth) {
-  var gen = (formula._layGen = (formula._layGen || 0) + 1);
-  var levels = meth.map(function () { return 0; });
-  var mixed = meth.map(function () { return false; });
-  function pass() {
-    if (formula._layGen !== gen) return Promise.resolve();
-    fillMethod(formula, meth, levels, mixed);
-    return jax(formula).then(function () {
-      if (formula._layGen !== gen) return;
-      var lines = formula.querySelectorAll(".ms-im-line");
-      var changed = false, i, idx;
-      for (i = 0; i < lines.length; i++) {
-        if (!lineOverflows(lines[i], formula)) continue;
-        idx = Number(lines[i].getAttribute("data-src"));
-        if (levels[idx] < 2) {
-          levels[idx] += 1;
-          changed = true;
-        } else if (!mixed[idx] && !revParts(meth[idx])) {
-          mixed[idx] = true;
-          changed = true;
-        }
-      }
-      if (changed) return pass();
-      if (formula._layGen !== gen) return;
-      fitMath(formula.closest("[data-widget]") || formula);
-      formula.setAttribute("data-laid", "1");
-    });
-  }
-  return pass();
+  return ML.layout(formula, meth, imOpts());
 }
 function fitMath(node) {
-  if (!node || !node.querySelectorAll) return;
-  var steps = ["9"];
-  node.querySelectorAll("mjx-container").forEach(function (mjx) {
-    var room = mjx.parentElement;
-    if (!room) return;
-    mjx.removeAttribute("data-fit");
-    var i, limit = room.clientWidth || room.getBoundingClientRect().width;
-    for (i = 0; i < steps.length; i++) {
-      if (mjx.scrollWidth <= limit + 1) return;
-      mjx.setAttribute("data-fit", steps[i]);
-    }
-  });
+  ML.fitMath(node, { steps: ["9"] });
 }
 function sectionId(node) {
   var n = node.closest("[data-section]") || node.closest("[data-sec]");
@@ -2303,8 +2206,7 @@ function mount(host) {
       else refit();
     } });
   }
-  if (root.addEventListener) root.addEventListener("resize", refit);
-  if (root.ResizeObserver) new root.ResizeObserver(function () { refit(); }).observe(host);
+  ML.watch(host, refit);
   if (root.msQBlock && root.msQBlock.mount && QUESTIONS[sec]) {
     root.msQBlock.mount(qs, sec, QUESTIONS[sec], function (id) {
       var spec = SHOW[id];

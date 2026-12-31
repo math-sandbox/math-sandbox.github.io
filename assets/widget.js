@@ -552,7 +552,7 @@
     "discrete-distribution": function () {
       if (typeof document === "undefined" || kinds.__discretedist || kinds.__discretedistLoad) return null;
       kinds.__discretedistLoad = true;
-      ["widget-graph-core.js", "widget-exact.js", "widget-qblock.js", "widget-kinds-discretedist.js"].forEach(function (name) {
+      ["widget-graph-core.js", "widget-exact.js", "widget-qblock.js", "ms-mathlayout.js", "widget-kinds-discretedist.js"].forEach(function (name) {
         if (document.querySelector('script[src*="' + name + '"]')) return;
         var s = document.createElement("script");
         s.src = "assets/" + name;
@@ -564,7 +564,7 @@
     "integration-methods": function () {
       if (typeof document === "undefined" || kinds.__integmethods || kinds.__integmethodsLoad) return null;
       kinds.__integmethodsLoad = true;
-      ["widget-graph-core.js", "widget-exact.js", "widget-qblock.js", "widget-kinds-pf.js", "widget-kinds-integmethods.js"].forEach(function (name) {
+      ["widget-graph-core.js", "widget-exact.js", "widget-qblock.js", "widget-kinds-pf.js", "ms-mathlayout.js", "widget-kinds-integmethods.js"].forEach(function (name) {
         if (name === "widget-kinds-pf.js") {
           if (root.msPF && root.msPF.decompose) return;
         } else if (document.querySelector('script[src*="' + name + '"]')) return;

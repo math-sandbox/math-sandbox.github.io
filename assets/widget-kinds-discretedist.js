@@ -2,6 +2,8 @@
 "use strict";
 var E = root.msExact;
 if (!E && typeof require === "function") E = require("./widget-exact.js");
+var ML = root.msMathLayout;
+if (!ML && typeof require === "function") ML = require("./ms-mathlayout.js");
 var Q = E.Q, Z = Q.make(0), ONE = Q.make(1);
 function comb(n, r) {
   n = n | 0; r = r | 0;
@@ -719,133 +721,34 @@ function jax(node) {
   if (p && p.then) p.then(go, go);
   else go();
 }
-function splitTop(tex, seps) {
-  var rows = [], buf = "", depth = 0, i, ch, prev, cmd;
-  tex = String(tex || "");
-  for (i = 0; i < tex.length; i++) {
-    ch = tex.charAt(i);
-    if (ch === "\\") {
-      cmd = tex.slice(i).match(/^\\(?:left|right|lvert|rvert|bigl|bigr|Bigl|Bigr|vert)\b|^\\[{}|]/);
-      if (cmd) {
-        if (/^\\(?:left|lvert|bigl|Bigl|vert|\{)$/.test(cmd[0])) depth++;
-        else if (/^\\(?:right|rvert|bigr|Bigr|vert|\||\})$/.test(cmd[0])) depth = Math.max(0, depth - 1);
-        buf += cmd[0];
-        i += cmd[0].length - 1;
-        continue;
-      }
-    }
-    if (ch === "{" || ch === "(" || ch === "[") depth++;
-    else if (ch === "}" || ch === ")" || ch === "]") depth = Math.max(0, depth - 1);
-    prev = buf.replace(/\s+$/g, "").slice(-1);
-    if (depth === 0 && seps.indexOf(ch) >= 0 && buf && !(ch === "-" && (!prev || "+-=(,\\".indexOf(prev) >= 0))) {
-      rows.push(buf);
-      buf = ch;
-    } else buf += ch;
-  }
-  if (buf) rows.push(buf);
-  return rows.length ? rows : [tex];
-}
-function splitRows(tex, level) {
-  var parts = [String(tex || "")], out = [], i, bits, j;
-  if (level >= 1) {
-    for (i = 0; i < parts.length; i++) {
-      bits = splitTop(parts[i], "=");
-      for (j = 0; j < bits.length; j++) out.push(bits[j]);
-    }
-    parts = out;
-    out = [];
-  }
-  if (level >= 2) {
-    for (i = 0; i < parts.length; i++) {
-      bits = splitTop(parts[i], "+-\u2212");
-      for (j = 0; j < bits.length; j++) out.push(bits[j]);
-    }
-    parts = out;
-  }
-  return parts;
-}
-function mjxNatural(mjx) {
-  var fit = mjx.getAttribute("data-fit");
-  if (fit) mjx.removeAttribute("data-fit");
-  var w = Math.max(mjx.scrollWidth || 0, mjx.offsetWidth || 0, Math.ceil(mjx.getBoundingClientRect().width) || 0);
-  if (fit) mjx.setAttribute("data-fit", fit);
-  return w;
-}
-function contentWidth(el) {
-  if (!el) return 0;
-  var cs = root.getComputedStyle ? root.getComputedStyle(el) : null;
-  var pad = cs ? (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0) : 0;
-  return Math.max(0, (el.clientWidth || Math.round(el.getBoundingClientRect().width)) - pad);
-}
-function lineOverflows(line, box) {
-  var room = line.clientWidth || contentWidth(box);
-  var nodes = line.querySelectorAll("mjx-container"), i;
-  if (!nodes.length) return line.scrollWidth > room + 1;
-  for (i = 0; i < nodes.length; i++) {
-    if (mjxNatural(nodes[i]) > room + 1) return true;
-  }
-  return false;
-}
-function fillLines(box, sources, levels) {
-  box.textContent = "";
-  sources.forEach(function (tx, idx) {
-    splitRows(tx, levels[idx] || 0).forEach(function (row) {
-      var d = el("div", "ms-dd-line");
-      d.setAttribute("data-src", String(idx));
-      d.setAttribute("data-row", row);
-      d.textContent = isMathLine(row) || /^[+\-\u2212=]/.test(row) ? "\\(" + row + "\\)" : row;
-      box.appendChild(d);
-    });
-  });
-}
 function typesetNode(node) {
   var p = root.msTypeset ? root.msTypeset([node]) : (root.MathJax && root.MathJax.typesetPromise ? root.MathJax.typesetPromise([node]) : null);
   if (p && p.then) return p;
   return Promise.resolve();
 }
+function ddRender(d, row) {
+  d.textContent = isMathLine(row) || /^[+\-\u2212=]/.test(row) ? "\\(" + row + "\\)" : row;
+}
+function ddOpts() {
+  return {
+    lineClass: "ms-dd-line",
+    genKey: "_gen",
+    trackLaying: true,
+    trackSrc: true,
+    markLaid: true,
+    overflow: "line",
+    includeOffset: true,
+    split: { extra: "set", seps2: "+-\u2212" },
+    renderRow: ddRender,
+    typeset: typesetNode,
+    fit: { steps: ["9", "8", "7", "6", "5", "4"], measure: "natural", contentRoom: true, includeOffset: true }
+  };
+}
 function layoutBox(box, sources) {
-  var levels = sources.map(function () { return 0; });
-  var gen = (box._gen || 0) + 1;
-  box._gen = gen;
-  box._src = sources;
-  box._laying = true;
-  box.setAttribute("data-laid", "0");
-  function pass() {
-    if (box._gen !== gen) return Promise.resolve();
-    fillLines(box, sources, levels);
-    return typesetNode(box).then(function () {
-      var lines, changed = false, i, idx;
-      if (box._gen !== gen) return;
-      lines = box.querySelectorAll(".ms-dd-line");
-      for (i = 0; i < lines.length; i++) {
-        if (!lineOverflows(lines[i], box)) continue;
-        idx = Number(lines[i].getAttribute("data-src"));
-        if (levels[idx] < 2) {
-          levels[idx] += 1;
-          changed = true;
-        }
-      }
-      if (changed) return pass();
-      box._laying = false;
-      box.setAttribute("data-laid", "1");
-      fitMath(box.closest("[data-widget]") || box);
-    }, function () { if (box._gen === gen) box._laying = false; });
-  }
-  return pass();
+  return ML.layout(box, sources, ddOpts());
 }
 function fitMath(node) {
-  if (!node || !node.querySelectorAll) return;
-  var steps = ["9", "8", "7", "6", "5", "4"];
-  node.querySelectorAll("mjx-container").forEach(function (mjx) {
-    var room = mjx.parentElement;
-    if (!room) return;
-    mjx.removeAttribute("data-fit");
-    var i, limit = contentWidth(room) || room.clientWidth || room.getBoundingClientRect().width;
-    for (i = 0; i < steps.length; i++) {
-      if (mjxNatural(mjx) <= limit + 1) return;
-      mjx.setAttribute("data-fit", steps[i]);
-    }
-  });
+  ML.fitMath(node, { steps: ["9", "8", "7", "6", "5", "4"], measure: "natural", contentRoom: true, includeOffset: true });
 }
 function sectionId(node) {
   var n = node.closest("[data-section]") || node.closest("[data-sec]");
@@ -1355,8 +1258,7 @@ function mount(host) {
       else refit();
     } });
   }
-  if (root.addEventListener) root.addEventListener("resize", refit);
-  if (root.ResizeObserver) new root.ResizeObserver(function () { refit(); }).observe(host);
+  ML.watch(host, refit);
   if (root.msQBlock && root.msQBlock.mount && QUESTIONS[sec]) {
     root.msQBlock.mount(qs, sec, QUESTIONS[sec], function (id) {
       var spec = SHOW[id];

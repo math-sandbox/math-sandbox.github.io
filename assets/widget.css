@@ -1325,4 +1325,9 @@ button.ms-present-exit[hidden]{display:none}
   [data-widget="integration-methods"].ms-present-live .ms-im-method,[data-widget="integration-methods"].ms-present-fallback .ms-im-method,[data-widget="integration-methods"].ms-present-live .ms-im-quote,[data-widget="integration-methods"].ms-present-fallback .ms-im-quote,[data-widget="integration-methods"].ms-present-live .ms-im-sum,[data-widget="integration-methods"].ms-present-fallback .ms-im-sum,[data-widget="integration-methods"].ms-present-live .ms-im-why,[data-widget="integration-methods"].ms-present-fallback .ms-im-why,[data-widget="integration-methods"].ms-present-live .ms-im-note,[data-widget="integration-methods"].ms-present-fallback .ms-im-note{font-size:1rem}
 }
 
+.ms-ml,.ms-ml-line{overflow:visible;max-width:100%;width:100%;min-width:0;box-sizing:border-box}
+.ms-ml-line{display:block;height:auto;overflow-wrap:anywhere;word-break:break-word}
+.ms-ml mjx-container,
+.sec-body [role=tabpanel] .ms-ml mjx-container:not([display="true"]){display:inline-block;max-width:none !important;overflow:visible !important;box-sizing:border-box;vertical-align:baseline}
+
 
