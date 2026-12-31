@@ -560,6 +560,18 @@
         document.head.appendChild(s);
       });
       return null;
+    },
+    "integration-methods": function () {
+      if (typeof document === "undefined" || kinds.__integmethods || kinds.__integmethodsLoad) return null;
+      kinds.__integmethodsLoad = true;
+      ["widget-graph-core.js", "widget-exact.js", "widget-qblock.js", "widget-kinds-integmethods.js"].forEach(function (name) {
+        if (document.querySelector('script[src*="' + name + '"]')) return;
+        var s = document.createElement("script");
+        s.src = "assets/" + name;
+        s.async = false;
+        document.head.appendChild(s);
+      });
+      return null;
     }
   };
 
