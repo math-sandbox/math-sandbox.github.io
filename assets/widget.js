@@ -634,6 +634,18 @@
         document.head.appendChild(s);
       });
       return null;
+    },
+    "vectors-3d": function () {
+      if (typeof document === "undefined" || kinds.__vectors3d || kinds.__vectors3dLoad) return null;
+      kinds.__vectors3dLoad = true;
+      ["widget-graph-core.js", "widget-exact.js", "widget-qblock.js", "ms-mathlayout.js", "widget-kinds-vectors3d.js"].forEach(function (name) {
+        if (document.querySelector('script[src*="' + name + '"]')) return;
+        var s = document.createElement("script");
+        s.src = "assets/" + name;
+        s.async = false;
+        document.head.appendChild(s);
+      });
+      return null;
     }
   };
 

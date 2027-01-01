@@ -1654,5 +1654,54 @@ button.ms-present-exit[hidden]{display:none}
   [data-widget="differentiation-methods"].ms-present-live .ms-present-head>.ms-ch6-h,[data-widget="differentiation-methods"].ms-present-fallback .ms-present-head>.ms-ch6-h{order:1;flex:1 0 100%}
   [data-widget="differentiation-methods"].ms-present-live .ms-im-method,[data-widget="differentiation-methods"].ms-present-fallback .ms-im-method,[data-widget="differentiation-methods"].ms-present-live .ms-im-quote,[data-widget="differentiation-methods"].ms-present-fallback .ms-im-quote,[data-widget="differentiation-methods"].ms-present-live .ms-im-sum,[data-widget="differentiation-methods"].ms-present-fallback .ms-im-sum,[data-widget="differentiation-methods"].ms-present-live .ms-im-note,[data-widget="differentiation-methods"].ms-present-fallback .ms-im-note{font-size:1rem}
 }
+[data-widget="vectors-3d"]{max-width:100%;box-sizing:border-box}
+[data-widget="vectors-3d"].ms-ch6{display:flex;flex-direction:column;align-items:stretch;gap:8px;min-width:0;max-width:100%;width:100%;box-sizing:border-box}
+[data-widget="vectors-3d"].ms-ch6 > *{max-width:100%;min-width:0;box-sizing:border-box}
+[data-widget="vectors-3d"] [hidden]{display:none !important}
+[data-widget="vectors-3d"] .ms-ch6-h{margin:0;white-space:normal;overflow:visible;overflow-wrap:break-word;height:auto}
+[data-widget="vectors-3d"] .ms-ch6-seg{margin:0 0 6px;flex-wrap:wrap;overflow:visible;flex-shrink:0}
+[data-widget="vectors-3d"] .ms-ch6-seg button{font-size:.82rem;white-space:nowrap;overflow-wrap:normal;word-break:normal;hyphens:none;line-height:1.15;padding:6px 8px;min-height:44px;background:#fff;flex:1 1 auto}
+[data-widget="vectors-3d"].ms-ch6 button.ms-v3-pre[aria-pressed=true],[data-widget="vectors-3d"].ms-ch6 .ms-ch6-seg button[aria-pressed=true]{background:var(--accs);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--acc)}
+[data-widget="vectors-3d"] .ms-v3-ctl{display:flex;flex-direction:column;gap:8px;min-width:0;max-width:100%}
+[data-widget="vectors-3d"] .ms-v3-pres{display:flex;flex-wrap:wrap;gap:6px;min-width:0;max-width:100%;flex-shrink:0}
+[data-widget="vectors-3d"] .ms-v3-pre{flex:1 1 calc(50% - 4px);min-width:0;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;white-space:normal;line-height:1.1;text-align:center;padding:4px 6px;background:#fff}
+[data-widget="vectors-3d"] .ms-v3-pname{font-weight:650}
+[data-widget="vectors-3d"] .ms-v3-psrc{display:block;max-width:100%;color:var(--mute);font-size:.62rem;font-weight:500}
+[data-widget="vectors-3d"] button.ms-v3-pre[aria-pressed=true] .ms-v3-psrc{color:#334155}
+[data-widget="vectors-3d"] .ms-v3-edited{align-self:flex-start;min-height:44px;display:flex;align-items:center;font-weight:650;color:var(--mute);padding:0 8px}
+[data-widget="vectors-3d"] .ms-v3-reset{align-self:flex-start;background:none;border:none;padding:0 8px;min-height:44px;min-width:44px;color:var(--acc);font-weight:650;text-decoration:underline}
+[data-widget="vectors-3d"] .ms-v3-src,[data-widget="vectors-3d"] .ms-v3-quote,[data-widget="vectors-3d"] .ms-v3-note{margin:0;font-size:.82rem;color:var(--mute);max-width:100%;overflow-wrap:anywhere}
+[data-widget="vectors-3d"] .ms-v3-quote{color:var(--ink)}
+[data-widget="vectors-3d"] .ms-v3-field{display:flex;flex-direction:column;flex:1 1 5rem;min-width:0;font-size:.78rem;color:var(--mute);gap:2px}
+[data-widget="vectors-3d"] .ms-v3-field input{width:100%;min-height:44px;box-sizing:border-box;font:inherit;font-size:16px}
+[data-widget="vectors-3d"] .ms-v3-field input:disabled{opacity:.75;background:#f8fafc}
+[data-widget="vectors-3d"] .ms-v3-vec{display:flex;flex-wrap:wrap;gap:8px;min-width:0;max-width:100%;align-items:flex-end}
+[data-widget="vectors-3d"] .ms-v3-vlab{flex:1 1 100%;font-size:.78rem;font-weight:650;color:var(--ink)}
+[data-widget="vectors-3d"] .ms-v3-stage{flex-shrink:0;display:flex;flex-direction:column;gap:8px;min-width:0;width:100%;max-width:100%;box-sizing:border-box;padding:8px;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:visible}
+[data-widget="vectors-3d"] .ms-v3-stage svg,[data-widget="vectors-3d"] .ms-v3-svg{display:block;width:100%;height:auto;max-width:100%;min-height:180px;flex-shrink:0;overflow:visible}
+[data-widget="vectors-3d"] .ms-v3-lab{pointer-events:none}
+[data-widget="vectors-3d"] .ms-v3-method,[data-widget="vectors-3d"] .ms-v3-sum,[data-widget="vectors-3d"] .ms-v3-quote{flex-direction:column;align-items:stretch;overflow:visible;height:auto;flex-shrink:0;max-width:100%;width:100%;min-width:0;font-size:1rem;box-sizing:border-box}
+[data-widget="vectors-3d"] .ms-v3-quote .ms-ml-line{display:block;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:normal}
+[data-widget="vectors-3d"] .ms-v3-quote .ms-v3-math{display:inline-block;max-width:100%;vertical-align:baseline}
+[data-widget="vectors-3d"] mjx-container,
+.sec-body [role=tabpanel] [data-widget="vectors-3d"] mjx-container:not([display="true"]){display:inline-block;width:max-content;max-width:none !important;overflow:visible !important;box-sizing:border-box;vertical-align:baseline}
+[data-widget="vectors-3d"] mjx-container[data-fit="9"]{font-size:.9em !important}
+[data-widget="vectors-3d"] .ms-v3-qs{min-width:0;max-width:100%}
+[data-widget="vectors-3d"] .ms-q-sum{cursor:pointer;min-height:44px;padding:10px 4px;font-weight:650}
+[data-widget="vectors-3d"].ms-present-live:fullscreen,[data-widget="vectors-3d"].ms-present-fallback,[data-widget="vectors-3d"].ms-present{display:flex;flex-direction:column;align-items:stretch;padding-top:64px}
+[data-widget="vectors-3d"].ms-present-live > *,[data-widget="vectors-3d"].ms-present-fallback > *,[data-widget="vectors-3d"].ms-present > *{flex-shrink:0;height:auto;overflow:visible;max-width:100%}
+[data-widget="vectors-3d"].ms-present-live .ms-present-head,[data-widget="vectors-3d"].ms-present-fallback .ms-present-head{padding-left:88px;min-height:52px;height:auto;overflow:visible;align-items:flex-start}
+[data-widget="vectors-3d"].ms-present-live .ms-v3-stage,[data-widget="vectors-3d"].ms-present-fallback .ms-v3-stage,[data-widget="vectors-3d"].ms-present .ms-v3-stage{flex-shrink:0;min-height:320px;box-sizing:border-box;padding:16px}
+[data-widget="vectors-3d"].ms-present-live .ms-v3-svg,[data-widget="vectors-3d"].ms-present-fallback .ms-v3-svg,[data-widget="vectors-3d"].ms-present .ms-v3-svg{flex-shrink:0;height:auto;min-height:min(48vh,640px);width:100%}
+[data-widget="vectors-3d"].ms-present-live .ms-v3-method,[data-widget="vectors-3d"].ms-present-fallback .ms-v3-method,[data-widget="vectors-3d"].ms-present-live .ms-v3-quote,[data-widget="vectors-3d"].ms-present-fallback .ms-v3-quote,[data-widget="vectors-3d"].ms-present-live .ms-v3-sum,[data-widget="vectors-3d"].ms-present-fallback .ms-v3-sum{font-size:1.45rem}
+[data-widget="vectors-3d"].ms-present-live .ms-v3-note,[data-widget="vectors-3d"].ms-present-fallback .ms-v3-note{font-size:1.15rem}
+@media (max-width:520px){
+  [data-widget="vectors-3d"] .ms-ch6-seg button{flex:1 1 100%;white-space:nowrap}
+  [data-widget="vectors-3d"] .ms-v3-pre,[data-widget="vectors-3d"] .ms-v3-field{flex:1 1 100%}
+  [data-widget="vectors-3d"].ms-present-live .ms-present-head,[data-widget="vectors-3d"].ms-present-fallback .ms-present-head{flex-wrap:wrap;padding-left:0;height:auto}
+  [data-widget="vectors-3d"].ms-present-live .ms-present-head .ms-present-btn,[data-widget="vectors-3d"].ms-present-fallback .ms-present-head .ms-present-btn{order:0;margin-left:auto}
+  [data-widget="vectors-3d"].ms-present-live .ms-present-head>.ms-ch6-h,[data-widget="vectors-3d"].ms-present-fallback .ms-present-head>.ms-ch6-h{order:1;flex:1 0 100%}
+  [data-widget="vectors-3d"].ms-present-live .ms-v3-method,[data-widget="vectors-3d"].ms-present-fallback .ms-v3-method,[data-widget="vectors-3d"].ms-present-live .ms-v3-quote,[data-widget="vectors-3d"].ms-present-fallback .ms-v3-quote,[data-widget="vectors-3d"].ms-present-live .ms-v3-sum,[data-widget="vectors-3d"].ms-present-fallback .ms-v3-sum,[data-widget="vectors-3d"].ms-present-live .ms-v3-note,[data-widget="vectors-3d"].ms-present-fallback .ms-v3-note{font-size:1rem}
+}
 
 
