@@ -1325,6 +1325,86 @@ button.ms-present-exit[hidden]{display:none}
   [data-widget="integration-methods"].ms-present-live .ms-im-method,[data-widget="integration-methods"].ms-present-fallback .ms-im-method,[data-widget="integration-methods"].ms-present-live .ms-im-quote,[data-widget="integration-methods"].ms-present-fallback .ms-im-quote,[data-widget="integration-methods"].ms-present-live .ms-im-sum,[data-widget="integration-methods"].ms-present-fallback .ms-im-sum,[data-widget="integration-methods"].ms-present-live .ms-im-why,[data-widget="integration-methods"].ms-present-fallback .ms-im-why,[data-widget="integration-methods"].ms-present-live .ms-im-note,[data-widget="integration-methods"].ms-present-fallback .ms-im-note{font-size:1rem}
 }
 
+[data-widget="estimation-inference"]{overflow:visible;max-width:100%;box-sizing:border-box;container-type:inline-size;container-name:ei}
+[data-widget="estimation-inference"].ms-ch6{display:flex;flex-direction:column;align-items:stretch;gap:8px;min-width:0;max-width:100%;width:100%;overflow:visible;box-sizing:border-box}
+[data-widget="estimation-inference"].ms-ch6 > *{max-width:100%;min-width:0;box-sizing:border-box}
+[data-widget="estimation-inference"].ms-ch6>.ms-ch6-h,[data-widget="estimation-inference"].ms-ch6>.ms-ei-ctl,[data-widget="estimation-inference"].ms-ch6>.ms-ei-stage,[data-widget="estimation-inference"].ms-ch6>.ms-ei-method,[data-widget="estimation-inference"].ms-ch6>.ms-ei-qs,[data-widget="estimation-inference"].ms-ch6>.ms-ei-sum{grid-column:1/-1;width:100%;max-width:100%;min-width:0}
+[data-widget="estimation-inference"] [hidden]{display:none !important}
+[data-widget="estimation-inference"] .ms-ch6-h{margin:0;white-space:normal;overflow:visible;overflow-wrap:break-word;height:auto}
+[data-widget="estimation-inference"] .ms-ch6-seg{margin:0 0 6px;flex-wrap:wrap;overflow:visible;flex-shrink:0}
+[data-widget="estimation-inference"] .ms-ch6-seg button{font-size:.82rem;white-space:normal;line-height:1.15;padding:6px 4px;min-height:44px}
+[data-widget="estimation-inference"].ms-ch6 button.ms-ei-chip[aria-pressed=true],[data-widget="estimation-inference"].ms-ch6 .ms-ch6-seg button[aria-pressed=true],[data-widget="estimation-inference"].ms-ch6 button.ms-ei-pre[aria-pressed=true]{background:var(--accs);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--acc)}
+[data-widget="estimation-inference"] .ms-ei-ctl{display:flex;flex-direction:column;gap:8px;min-width:0;max-width:100%;width:100%;overflow:visible;box-sizing:border-box}
+[data-widget="estimation-inference"] .ms-ei-pres,[data-widget="estimation-inference"] .ms-ei-chips{display:flex;flex-wrap:wrap;gap:6px;min-width:0;max-width:100%;flex-shrink:0;width:100%;box-sizing:border-box}
+[data-widget="estimation-inference"] .ms-ei-pre{flex:1 1 calc(50% - 4px);min-width:0;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;white-space:normal;line-height:1.1;text-align:center;padding:4px 6px;background:#fff}
+[data-widget="estimation-inference"] .ms-ei-pname{font-weight:650}
+[data-widget="estimation-inference"] .ms-ei-psrc{display:block;max-width:100%;color:var(--mute);font-size:.62rem;font-weight:500}
+[data-widget="estimation-inference"] button.ms-ei-pre[aria-pressed=true] .ms-ei-psrc{color:#334155}
+[data-widget="estimation-inference"] .ms-ei-chip{flex:1 1 calc(33% - 4px);min-width:0;min-height:44px;white-space:nowrap;line-height:1.15;padding:6px 8px;background:#fff}
+[data-widget="estimation-inference"] .ms-ei-edited{align-self:flex-start;min-height:44px;display:flex;align-items:center;font-weight:650;color:var(--mute);padding:0 8px}
+[data-widget="estimation-inference"] .ms-ei-reset{align-self:flex-start;background:none;border:none;padding:0 8px;min-height:44px;min-width:44px;color:var(--acc);font-weight:650;text-decoration:underline}
+[data-widget="estimation-inference"] .ms-ei-src,[data-widget="estimation-inference"] .ms-ei-quote,[data-widget="estimation-inference"] .ms-ei-cap,[data-widget="estimation-inference"] .ms-ei-leg,[data-widget="estimation-inference"] .ms-ei-sum{margin:0;font-size:.82rem;color:var(--mute);max-width:100%;min-width:0;overflow-wrap:anywhere;overflow:visible;box-sizing:border-box}
+[data-widget="estimation-inference"] .ms-ei-quote,[data-widget="estimation-inference"] .ms-ei-sum{color:var(--ink)}
+[data-widget="estimation-inference"] .ms-ei-fields{display:flex;flex-direction:row;flex-wrap:wrap;gap:6px;min-width:0;max-width:100%;width:100%;box-sizing:border-box}
+[data-widget="estimation-inference"] .ms-ei-field{display:flex;flex-direction:column;flex:1 1 calc(50% - 4px);width:auto;max-width:100%;min-width:0;font-size:.78rem;color:var(--mute);gap:2px;box-sizing:border-box}
+[data-widget="estimation-inference"] .ms-ei-field input{width:100%;max-width:100%;min-width:0;min-height:44px;box-sizing:border-box;font:inherit;font-size:16px}
+[data-widget="estimation-inference"] .ms-ei-field input:disabled{opacity:.75;background:#f8fafc}
+[data-widget="estimation-inference"] .ms-ei-flab{font-size:.78rem;color:var(--mute)}
+[data-widget="estimation-inference"] .ms-ei-pane{display:flex;flex-direction:column;gap:8px;min-width:0}
+[data-widget="estimation-inference"] .ms-ei-stage{flex-shrink:0;display:flex;flex-direction:column;gap:8px;min-width:0;width:100%;max-width:100%;box-sizing:border-box;padding:8px;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:visible}
+[data-widget="estimation-inference"] .ms-ei-stage .ms-ch6-plotcard{padding:0;border:none;background:transparent}
+[data-widget="estimation-inference"] .ms-ei-stage .ms-ch6-cv{flex-shrink:0;min-height:180px;height:210px;display:flex;flex-direction:column;min-width:0;max-width:100%;width:100%;box-sizing:border-box;padding:2px 2px 0;overflow:visible}
+[data-widget="estimation-inference"] .ms-ei-ylab{align-self:flex-start;font-size:.72rem;color:var(--mute);line-height:1.1;padding:0 0 2px 2px}
+[data-widget="estimation-inference"] .ms-ei-plot{position:relative;width:100%;min-width:0;flex:1;min-height:160px;overflow:visible}
+[data-widget="estimation-inference"] .ms-ei-plot canvas{display:block;width:100%;height:100%}
+[data-widget="estimation-inference"] .ms-ei-xticks{position:absolute;left:0;right:0;bottom:0;height:1.4em;width:100%;overflow:visible;pointer-events:none;font-size:.65rem}
+[data-widget="estimation-inference"] .ms-ei-xticks[data-rows="2"]{height:3.2em}
+[data-widget="estimation-inference"] .ms-ei-xtick{font-size:inherit;fill:var(--mute);color:var(--mute);white-space:nowrap}
+[data-widget="estimation-inference"] .ms-ei-xtick.ms-ei-zobs{fill:#b45309}
+[data-widget="estimation-inference"] .ms-ei-xlab{text-align:center;font-size:.72rem;color:var(--mute);padding:2px 0 0;line-height:1.2}
+[data-widget="estimation-inference"] .ms-ei-formstage{flex-shrink:0;min-height:136px;width:100%;max-width:100%;min-width:0;overflow:visible;font-size:1rem;box-sizing:border-box}
+[data-widget="estimation-inference"] .ms-ch6-formula,[data-widget="estimation-inference"] .ms-ei-method,[data-widget="estimation-inference"] .ms-ei-sum{flex-direction:column;align-items:stretch;overflow:visible;height:auto;flex-shrink:0;max-width:100%;width:100%;min-width:0;font-size:1rem;box-sizing:border-box}
+[data-widget="estimation-inference"] .ms-ml-line{display:block;width:100%;max-width:100%;min-width:0;height:auto;overflow:visible;overflow-wrap:anywhere;word-break:break-word}
+[data-widget="estimation-inference"] mjx-container,
+.sec-body [role=tabpanel] [data-widget="estimation-inference"] mjx-container:not([display="true"]){display:inline-block;max-width:none !important;overflow:visible !important;box-sizing:border-box;vertical-align:baseline;padding-inline-end:0.2em}
+[data-widget="estimation-inference"] mjx-container mjx-math{display:inline-block}
+[data-widget="estimation-inference"] mjx-container[data-fit="9"]{font-size:.9em !important}
+[data-widget="estimation-inference"] mjx-container[data-fit="8"]{font-size:.85em !important}
+[data-widget="estimation-inference"] mjx-container[data-fit="7"]{font-size:.8em !important}
+[data-widget="estimation-inference"] mjx-container[data-fit="6"]{font-size:.75em !important}
+[data-widget="estimation-inference"] mjx-container[data-fit="5"]{font-size:.68em !important}
+[data-widget="estimation-inference"] mjx-container[data-fit="4"]{font-size:.6em !important}
+[data-widget="estimation-inference"] .ms-ei-qs{min-width:0;max-width:100%}
+[data-widget="estimation-inference"] .ms-q-sum{cursor:pointer;min-height:44px;padding:10px 4px;font-weight:650}
+[data-widget="estimation-inference"].ms-present-live:fullscreen,[data-widget="estimation-inference"].ms-present-fallback,[data-widget="estimation-inference"].ms-present{display:flex;flex-direction:column;align-items:stretch;padding-top:64px}
+[data-widget="estimation-inference"].ms-present-live > *,[data-widget="estimation-inference"].ms-present-fallback > *,[data-widget="estimation-inference"].ms-present > *{flex-shrink:0;height:auto;overflow:visible;max-width:100%;min-width:0;box-sizing:border-box}
+[data-widget="estimation-inference"].ms-present-live .ms-present-head,[data-widget="estimation-inference"].ms-present-fallback .ms-present-head{padding-left:88px;min-height:52px;height:auto;overflow:visible;align-items:flex-start}
+[data-widget="estimation-inference"].ms-present-live .ms-present-btn,[data-widget="estimation-inference"].ms-present-fallback .ms-present-btn,[data-widget="estimation-inference"].ms-present .ms-present-btn{opacity:.45;pointer-events:none}
+[data-widget="estimation-inference"].ms-present-live .ms-ei-stage,[data-widget="estimation-inference"].ms-present-fallback .ms-ei-stage{flex-shrink:0;padding:16px;min-height:min(48vh,560px)}
+[data-widget="estimation-inference"].ms-present-live .ms-ch6-cv,[data-widget="estimation-inference"].ms-present-fallback .ms-ch6-cv,[data-widget="estimation-inference"].ms-present .ms-ch6-cv{flex-shrink:0;height:min(42vh,520px);min-height:280px}
+[data-widget="estimation-inference"].ms-present-live .ms-ei-formstage,[data-widget="estimation-inference"].ms-present-fallback .ms-ei-formstage{flex-shrink:0;min-height:min(32vh,360px);font-size:1.45rem}
+[data-widget="estimation-inference"].ms-present-live .ms-ei-xticks,[data-widget="estimation-inference"].ms-present-fallback .ms-ei-xticks,[data-widget="estimation-inference"].ms-present .ms-ei-xticks,[data-widget="estimation-inference"].ms-present-live .ms-ei-xtick,[data-widget="estimation-inference"].ms-present-fallback .ms-ei-xtick,[data-widget="estimation-inference"].ms-present .ms-ei-xtick{font-size:14px}
+[data-widget="estimation-inference"].ms-present-live .ms-ei-method,[data-widget="estimation-inference"].ms-present-fallback .ms-ei-method,[data-widget="estimation-inference"].ms-present-live .ms-ei-quote,[data-widget="estimation-inference"].ms-present-fallback .ms-ei-quote,[data-widget="estimation-inference"].ms-present-live .ms-ei-sum,[data-widget="estimation-inference"].ms-present-fallback .ms-ei-sum{font-size:1.45rem}
+[data-widget="estimation-inference"].ms-present-live .ms-ei-cap,[data-widget="estimation-inference"].ms-present-fallback .ms-ei-cap,[data-widget="estimation-inference"].ms-present-live .ms-ei-leg,[data-widget="estimation-inference"].ms-present-fallback .ms-ei-leg{font-size:1.15rem}
+@media (max-width:520px){
+  [data-widget="estimation-inference"] .ms-ei-pre,[data-widget="estimation-inference"] .ms-ei-chip,[data-widget="estimation-inference"] .ms-ei-field{flex:1 1 100%;width:100%;max-width:100%}
+  [data-widget="estimation-inference"] .ms-ei-fields{flex-direction:column;flex-wrap:nowrap}
+  [data-widget="estimation-inference"].ms-present-live .ms-present-head,[data-widget="estimation-inference"].ms-present-fallback .ms-present-head{flex-wrap:wrap;padding-left:0;height:auto}
+  [data-widget="estimation-inference"].ms-present-live .ms-present-head .ms-present-btn,[data-widget="estimation-inference"].ms-present-fallback .ms-present-head .ms-present-btn{order:0;margin-left:auto}
+  [data-widget="estimation-inference"].ms-present-live .ms-present-head>.ms-ch6-h,[data-widget="estimation-inference"].ms-present-fallback .ms-present-head>.ms-ch6-h{order:1;flex:1 0 100%}
+  [data-widget="estimation-inference"].ms-present-live .ms-ei-method,[data-widget="estimation-inference"].ms-present-fallback .ms-ei-method,[data-widget="estimation-inference"].ms-present-live .ms-ei-sum,[data-widget="estimation-inference"].ms-present-fallback .ms-ei-sum,[data-widget="estimation-inference"].ms-present-live .ms-ei-quote,[data-widget="estimation-inference"].ms-present-fallback .ms-ei-quote,[data-widget="estimation-inference"].ms-present-live .ms-ei-formstage,[data-widget="estimation-inference"].ms-present-fallback .ms-ei-formstage{font-size:1rem}
+  [data-widget="estimation-inference"].ms-present-live .ms-ei-formstage,[data-widget="estimation-inference"].ms-present-fallback .ms-ei-formstage{min-height:0}
+  [data-widget="estimation-inference"].ms-present-live .ms-ei-xticks,[data-widget="estimation-inference"].ms-present-fallback .ms-ei-xticks,[data-widget="estimation-inference"].ms-present-live .ms-ei-xtick,[data-widget="estimation-inference"].ms-present-fallback .ms-ei-xtick{font-size:.7rem}
+}
+@container ei (max-width:520px){
+  .ms-ei-pre,.ms-ei-chip,.ms-ei-field{flex:1 1 100%;width:100%;max-width:100%}
+  .ms-ei-fields{flex-direction:column;flex-wrap:nowrap}
+  .ms-present-head{flex-wrap:wrap;padding-left:0;height:auto}
+  .ms-present-head .ms-present-btn{order:0;margin-left:auto}
+  .ms-present-head>.ms-ch6-h{order:1;flex:1 0 100%}
+  .ms-ei-method,.ms-ei-sum,.ms-ei-quote,.ms-ei-formstage{font-size:1rem}
+}
+
 [data-widget="proportion"]{overflow-x:visible;max-width:100%;box-sizing:border-box;container-type:inline-size;container-name:pr}
 [data-widget="proportion"].ms-ch6{display:flex;flex-direction:column;align-items:stretch;gap:8px;min-width:0;max-width:100%;width:100%;overflow-x:visible;box-sizing:border-box}
 [data-widget="proportion"].ms-ch6 > *{max-width:100%;min-width:0;box-sizing:border-box}
