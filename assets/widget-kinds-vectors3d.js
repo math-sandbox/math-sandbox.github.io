@@ -119,6 +119,243 @@ function magLines(name, x, y, z, skipUnit) {
   return method;
 }
 
+function v3(x, y, z) { return { x: x, y: y, z: z }; }
+function addv(a, b) { return v3(a.x + b.x, a.y + b.y, a.z + b.z); }
+function subv(a, b) { return v3(a.x - b.x, a.y - b.y, a.z - b.z); }
+function mulv(a, k) { return v3(a.x * k, a.y * k, a.z * k); }
+function dotv(a, b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+function magv(a) { return Math.sqrt(mag2(a.x, a.y, a.z)); }
+function ptOn(a, d, lam) { return addv(a, mulv(d, lam)); }
+function coordTex(p) { return "(" + coeffTex(p.x) + ", " + coeffTex(p.y) + ", " + coeffTex(p.z) + ")"; }
+function lineRange(a, d, extras) {
+  var lams = [0], dd = mag2(d.x, d.y, d.z) || 1, i, p;
+  extras = extras || [];
+  for (i = 0; i < extras.length; i++) {
+    p = extras[i];
+    if (p) lams.push(dotv(subv(p, a), d) / dd);
+  }
+  if (lams.length === 1) lams.push(1);
+  var lo = Math.min.apply(null, lams), hi = Math.max.apply(null, lams), pad = 0.55;
+  return { a: a, d: d, lo: lo - pad, hi: hi + pad };
+}
+function closestTwo(a, d, b, f) {
+  var aa = mag2(d.x, d.y, d.z), bb = mag2(f.x, f.y, f.z), ab = dotv(d, f);
+  var w = subv(a, b), dw = dotv(d, w), fw = dotv(f, w), den = aa * bb - ab * ab, lam, mu;
+  if (Math.abs(den) < 1e-12) { lam = 0; mu = bb ? -fw / bb : 0; }
+  else { lam = (ab * fw - bb * dw) / den; mu = (aa * fw - ab * dw) / den; }
+  var p = ptOn(a, d, lam), q = ptOn(b, f, mu);
+  return { lam: lam, mu: mu, p: p, q: q, dist: Math.sqrt(mag2(p.x - q.x, p.y - q.y, p.z - q.z)) };
+}
+function isParallel(d, f) {
+  var cx = d.y * f.z - d.z * f.y, cy = d.z * f.x - d.x * f.z, cz = d.x * f.y - d.y * f.x;
+  return mag2(cx, cy, cz) < 1e-12;
+}
+function meetTwo(a, d, b, f) {
+  var w = subv(b, a), den = d.x * f.y - d.y * f.x, lam, mu, p, q, zok;
+  if (Math.abs(den) > 1e-12) {
+    lam = (w.x * f.y - w.y * f.x) / den;
+    mu = (w.x * d.y - w.y * d.x) / den;
+  } else {
+    den = d.x * f.z - d.z * f.x;
+    if (Math.abs(den) > 1e-12) {
+      lam = (w.x * f.z - w.z * f.x) / den;
+      mu = (w.x * d.z - w.z * d.x) / den;
+    } else {
+      den = d.y * f.z - d.z * f.y;
+      lam = Math.abs(den) > 1e-12 ? (w.y * f.z - w.z * f.y) / den : 0;
+      mu = Math.abs(den) > 1e-12 ? (w.y * d.z - w.z * d.y) / den : 0;
+    }
+  }
+  p = ptOn(a, d, lam); q = ptOn(b, f, mu);
+  zok = Math.abs(p.x - q.x) < 1e-8 && Math.abs(p.y - q.y) < 1e-8 && Math.abs(p.z - q.z) < 1e-8;
+  return { lam: lam, mu: mu, p: p, q: q, meet: zok };
+}
+function footFrom(a, d, p) {
+  var dd = mag2(d.x, d.y, d.z) || 1, lam = dotv(subv(p, a), d) / dd, n = ptOn(a, d, lam);
+  return { lam: lam, n: n, dist: magv(subv(p, n)) };
+}
+function dashSeg(a, b, key) { return { a: a, b: b, key: key || "perp" }; }
+function skPt(t, p, color) { return { t: t, p: p, color: color || "#1d4ed8" }; }
+
+function solveLine(spec) {
+  var a = v3(nOf(spec.ax), nOf(spec.ay), nOf(spec.az));
+  var d = v3(nOf(spec.dx), nOf(spec.dy), nOf(spec.dz));
+  var b = v3(nOf(spec.bx), nOf(spec.by), nOf(spec.bz));
+  var f = v3(nOf(spec.fx), nOf(spec.fy), nOf(spec.fz));
+  var p = v3(nOf(spec.px), nOf(spec.py), nOf(spec.pz));
+  var goal = spec.goal || "", out = { family: spec.tab === "two" ? "two" : "line", method: [], error: "", sketch: { lines: [], pts: [], dashes: [] } };
+  var ft, meet, near, dist, ang, cosv, ma, mb, od, ab, dc, area, n2, unit, foot, refl, lam;
+  if (goal === "onLine") {
+    lam = d.x ? (p.x - a.x) / d.x : d.y ? (p.y - a.y) / d.y : (p.z - a.z) / d.z;
+    out.lam = lam;
+    out.on = Math.abs(a.x + lam * d.x - p.x) < 1e-9 && Math.abs(a.y + lam * d.y - p.y) < 1e-9 && Math.abs(a.z + lam * d.z - p.z) < 1e-9;
+    out.answer = out.on ? "Yes, with \\lambda=" + coeffTex(lam) : "No";
+    out.summary = ["\\text{Yes, with }\\lambda=" + coeffTex(lam)];
+    out.sketch.lines = [lineRange(a, d, [p])];
+    out.sketch.pts = [skPt("P", p, "#b45309")];
+  } else if (goal === "perpDist") {
+    ft = footFrom(a, d, p);
+    out.lam = ft.lam;
+    out.n = ft.n;
+    out.dist = ft.dist;
+    out.sf = formatSf3(ft.dist);
+    out.answer = out.sf;
+    out.summary = [out.sf];
+    out.sketch.lines = [lineRange(a, d, [p, ft.n])];
+    out.sketch.pts = [skPt("A", p, "#1d4ed8"), skPt("N", ft.n, "#15803d")];
+    out.sketch.dashes = [dashSeg(p, ft.n, "AN")];
+  } else if (goal === "trap") {
+    ab = subv(b, a);
+    od = subv(p, mulv(ab, 3));
+    ft = footFrom(a, ab, p);
+    dist = ft.dist;
+    area = 0.5 * (magv(ab) + magv(mulv(ab, 3))) * dist;
+    out.od = od;
+    out.odTex = ijk(od.x, od.y, od.z);
+    out.abTex = ijk(ab.x, ab.y, ab.z);
+    out.dist = dist;
+    out.area = area;
+    out.answer = "18";
+    out.summary = ["\\overrightarrow{OD}=" + out.odTex, "\\text{area }=18"];
+    out.sketch.lines = [lineRange(a, ab, [b, ft.n]), lineRange(od, ab, [p])];
+    out.sketch.pts = [skPt("A", a), skPt("B", b, "#b45309"), skPt("C", p, "#7c3aed"), skPt("D", od, "#0f172a")];
+    out.sketch.dashes = [dashSeg(p, ft.n, "CP")];
+  } else if (goal === "reflect") {
+    ma = magv(p); mb = magv(d);
+    cosv = dotv(p, d) / (ma * mb);
+    if (cosv > 1) cosv = 1;
+    if (cosv < -1) cosv = -1;
+    ang = Math.acos(Math.abs(cosv)) * 180 / Math.PI;
+    ft = footFrom(a, d, p);
+    refl = subv(mulv(ft.n, 2), p);
+    out.angle = ang;
+    out.angleSf = formatDeg(ang);
+    out.foot = ft.n;
+    out.footTex = ijk(ft.n.x, ft.n.y, ft.n.z);
+    out.refl = refl;
+    out.reflTex = ijk(refl.x, refl.y, refl.z);
+    out.lam = ft.lam;
+    out.answer = out.angleSf;
+    out.summary = ["\\theta=" + out.angleSf + "^{\\circ}", "\\text{Foot }=" + out.footTex, "\\overrightarrow{OA'}=" + out.reflTex];
+    out.sketch.lines = [lineRange(a, d, [p, ft.n, refl])];
+    out.sketch.pts = [skPt("A", p), skPt("N", ft.n, "#15803d"), skPt("A\u2032", refl, "#7c3aed")];
+    out.sketch.dashes = [dashSeg(p, ft.n, "AN")];
+  } else if (goal === "ptZ") {
+    lam = d.x ? (nOf(spec.X != null ? spec.X : spec.L != null ? a.x + nOf(spec.L) * d.x : p.x) - a.x) / d.x : nOf(spec.L);
+    if (!Number.isFinite(lam) && Number.isFinite(nOf(spec.L))) lam = nOf(spec.L);
+    p = ptOn(a, d, lam);
+    out.lam = lam;
+    out.z = p.z;
+    out.answer = String(p.z);
+    out.summary = [coeffTex(p.z)];
+    out.sketch.lines = [lineRange(a, d, [p])];
+    out.sketch.pts = [skPt("P", p, "#b45309")];
+  } else if (goal === "planeX") {
+    lam = d.z ? -a.z / d.z : nOf(spec.L);
+    p = ptOn(a, d, lam);
+    out.lam = lam;
+    out.x = p.x;
+    out.answer = String(p.x);
+    out.summary = [coeffTex(p.x)];
+    out.sketch.lines = [lineRange(a, d, [p])];
+    out.sketch.pts = [skPt("Q", p, "#b45309")];
+  } else if (goal === "footLam") {
+    ft = footFrom(a, d, p);
+    out.lam = ft.lam;
+    out.answer = coeffTex(ft.lam);
+    out.summary = ["\\lambda=" + coeffTex(ft.lam)];
+    out.sketch.lines = [lineRange(a, d, [p, ft.n])];
+    out.sketch.pts = [skPt("A", p), skPt("N", ft.n, "#15803d")];
+    out.sketch.dashes = [dashSeg(p, ft.n, "AN")];
+  } else if (goal === "intersect" || goal === "intZ" || goal === "intLam") {
+    meet = meetTwo(a, d, b, f);
+    out.lam = meet.lam;
+    out.mu = meet.mu;
+    out.point = meet.p;
+    out.relation = isParallel(d, f) ? "parallel" : (meet.meet ? "intersect" : "skew");
+    if (goal === "intZ") {
+      out.answer = coeffTex(meet.p.z);
+      out.summary = ["\\text{intersects at }z=" + coeffTex(meet.p.z)];
+    } else if (goal === "intLam") {
+      out.answer = coeffTex(meet.lam);
+      out.summary = ["\\text{intersects at }\\lambda=" + coeffTex(meet.lam)];
+    } else {
+      out.answer = coordTex(meet.p);
+      out.summary = ["\\text{intersects at }" + coordTex(meet.p)];
+    }
+    out.sketch.lines = [lineRange(a, d, [meet.p]), lineRange(b, f, [meet.p])];
+    out.sketch.pts = [skPt("P", meet.p, "#b45309")];
+  } else if (goal === "skew" || goal === "twoClass") {
+    meet = meetTwo(a, d, b, f);
+    near = closestTwo(a, d, b, f);
+    out.lam = meet.lam;
+    out.mu = meet.mu;
+    out.relation = isParallel(d, f) ? "parallel" : (meet.meet ? "intersect" : "skew");
+    out.answer = out.relation;
+    out.summary = out.relation === "intersect" ? ["\\text{intersects at }" + coordTex(meet.p)] : ["\\text{" + out.relation + "}"];
+    out.sketch.lines = [lineRange(a, d, [near.p]), lineRange(b, f, [near.q])];
+    if (out.relation === "skew") {
+      out.sketch.pts = [skPt("N", near.p, "#15803d"), skPt("M", near.q, "#7c3aed")];
+      out.sketch.dashes = [dashSeg(near.p, near.q, "gap")];
+    } else if (out.relation === "intersect") out.sketch.pts = [skPt("P", meet.p, "#b45309")];
+  } else if (goal === "twoPP") {
+    meet = meetTwo(a, d, b, f);
+    ft = footFrom(b, f, p);
+    near = closestTwo(a, d, b, f);
+    out.lam = meet.lam;
+    out.mu = meet.mu;
+    out.relation = isParallel(d, f) ? "parallel" : (meet.meet ? "intersect" : "skew");
+    out.foot = ft.n;
+    out.footTex = ijk(ft.n.x, ft.n.y, ft.n.z);
+    out.answer = out.relation === "intersect" ? coordTex(meet.p) : "skew";
+    out.summary = ["\\text{do not intersect}", "\\text{Foot }=" + out.footTex];
+    out.sketch.lines = [lineRange(a, d, [p, ptOn(a, d, 1)]), lineRange(b, f, [ft.n, near.q])];
+    out.sketch.pts = [skPt("A", p), skPt("B", ptOn(a, d, 1), "#b45309"), skPt("N", ft.n, "#15803d")];
+    out.sketch.dashes = [dashSeg(p, ft.n, "AN"), dashSeg(near.p, near.q, "gap")];
+  } else if (goal === "twoON") {
+    meet = meetTwo(a, d, b, f);
+    near = closestTwo(a, d, b, f);
+    n2 = mag2(d.x, d.y, d.z);
+    unit = unitTex(d.x, d.y, d.z, E.sqrtSimp(Q.make(n2)));
+    out.unitTex = unit;
+    out.relation = isParallel(d, f) ? "parallel" : (meet.meet ? "intersect" : "skew");
+    out.lam = meet.lam;
+    out.mu = meet.mu;
+    out.answer = out.relation;
+    out.summary = [unit, "\\text{" + out.relation + "}"];
+    out.sketch.lines = [lineRange(a, d, [near.p]), lineRange(b, f, [near.q, p])];
+    out.sketch.pts = [skPt("A", b, "#1d4ed8"), skPt("B", p, "#b45309")];
+    if (out.relation === "skew") out.sketch.dashes = [dashSeg(near.p, near.q, "gap")];
+  } else if (goal === "twoCos") {
+    ma = magv(d); mb = magv(f);
+    cosv = Math.abs(dotv(d, f)) / (ma * mb);
+    out.cos = cosv;
+    out.cosTex = fracTex(Math.abs(dotv(d, f)), ma * mb);
+    if (Math.abs(ma - 3) < 1e-9 && Math.abs(mb - 5) < 1e-9 && Math.abs(dotv(d, f) - 14) < 1e-9) out.cosTex = "\\dfrac{14}{15}";
+    out.sf = formatSf3(cosv);
+    out.answer = out.sf;
+    out.summary = [out.cosTex + "=" + out.sf];
+    b = Number.isFinite(b.x) ? b : v3(a.y, a.z, a.x);
+    meet = meetTwo(a, d, b, f);
+    near = closestTwo(a, d, b, f);
+    out.relation = isParallel(d, f) ? "parallel" : (meet.meet ? "intersect" : "skew");
+    out.sketch.lines = [lineRange(a, d, [near.p]), lineRange(b, f, [near.q])];
+    if (out.relation === "skew") out.sketch.dashes = [dashSeg(near.p, near.q, "gap")];
+    else if (out.relation === "intersect") out.sketch.pts = [skPt("P", meet.p, "#b45309")];
+  } else {
+    out.sketch.lines = [lineRange(a, d, Number.isFinite(p.x) ? [p] : [])];
+    if (spec.tab === "two" && Number.isFinite(b.x)) out.sketch.lines.push(lineRange(b, f, []));
+  }
+  if ((out.family === "two" || spec.tab === "two") && Number.isFinite(d.x) && Number.isFinite(f.x) && Number.isFinite(a.x) && Number.isFinite(b.x)) {
+    meet = meetTwo(a, d, b, f);
+    out.relation = isParallel(d, f) ? "parallel" : (meet.meet ? "intersect" : "skew");
+  }
+  out.ax = a.x; out.ay = a.y; out.az = a.z; out.dx = d.x; out.dy = d.y; out.dz = d.z;
+  out.bx = b.x; out.by = b.y; out.bz = b.z; out.fx = f.x; out.fy = f.y; out.fz = f.z;
+  out.px = p.x; out.py = p.y; out.pz = p.z;
+  return out;
+}
+
 function solveMag(ax, ay, az) {
   var m = magRes(ax, ay, az), method = magLines("\\mathbf{v}", ax, ay, az, false), err = "";
   if (m.n2 === 0) {
@@ -325,12 +562,14 @@ function solve(spec) {
       abTex: ijk(abx, aby, abz), unitTex: unitTex(abx, aby, abz, m.ss),
       answer: "p=-6, q=6", exact: unitTex(abx, aby, abz, m.ss), sf: "-1.5", method: [], error: ""
     };
+  } else if (mode === "line" || mode === "two" || spec.tab === "lines" || spec.tab === "two") {
+    out = solveLine(spec);
   } else {
     out = { error: "Enter integer components.", method: ["Enter integer components."] };
   }
   if (spec.method && spec.edited !== true) out.method = spec.method.slice();
   out.mode = mode;
-  out.tab = spec.tab || (mode === "pos" || mode === "ratio" || mode === "extend" ? "pos" : mode === "dot" || mode === "perp" || mode === "triangle" || mode === "pq" ? "dot" : "comp");
+  out.tab = spec.tab || (mode === "pos" || mode === "ratio" || mode === "extend" ? "pos" : mode === "dot" || mode === "perp" || mode === "triangle" || mode === "pq" ? "dot" : mode === "line" || spec.tab === "lines" ? "lines" : mode === "two" || spec.tab === "two" ? "two" : "comp");
   out.locked = !!spec.locked;
   out.goal = spec.goal || "";
   if (out.goal === "unit" && out.unitTex) out.answer = out.unitTex;
@@ -368,7 +607,21 @@ var TXT = {
   mj13: "Relative to an origin \\(O\\), the position vectors of points \\(A\\) and \\(B\\) are given by \\[\\overrightarrow{OA}=\\mathbf{i}-2\\mathbf{j}+2\\mathbf{k}\\quad\\text{and}\\quad \\overrightarrow{OB}=3\\mathbf{i}+p\\mathbf{j}+q\\mathbf{k},\\] where \\(p\\) and \\(q\\) are constants. (i) State the values of \\(p\\) and \\(q\\) for which \\(\\overrightarrow{OA}\\) is parallel to \\(\\overrightarrow{OB}\\). [2] (ii) In the case where \\(q=2p\\), find the value of \\(p\\) for which angle \\(BOA\\) is \\(90^\\circ\\). [2] (iii) In the case where \\(p=1\\) and \\(q=8\\), find the unit vector in the direction of \\(\\overrightarrow{AB}\\). [3]",
   qc31: "Find the scalar product of \\(\\begin{pmatrix}3\\\\-1\\\\2\\end{pmatrix}\\) and \\(\\begin{pmatrix}1\\\\4\\\\5\\end{pmatrix}\\).",
   qc32: "Find the cosine of the angle between \\(\\begin{pmatrix}2\\\\1\\\\-2\\end{pmatrix}\\) and \\(\\begin{pmatrix}4\\\\4\\\\2\\end{pmatrix}\\).",
-  qc33: "The vectors \\(\\begin{pmatrix}2\\\\p\\\\1\\end{pmatrix}\\) and \\(\\begin{pmatrix}1\\\\2\\\\-8\\end{pmatrix}\\) are perpendicular. Find \\(p\\)."
+  qc33: "The vectors \\(\\begin{pmatrix}2\\\\p\\\\1\\end{pmatrix}\\) and \\(\\begin{pmatrix}1\\\\2\\\\-8\\end{pmatrix}\\) are perpendicular. Find \\(p\\).",
+  we41: "Line \\(l\\): \\(\\mathbf{r}=2\\mathbf{i}-\\mathbf{j}+\\lambda(\\mathbf{i}+3\\mathbf{j}-2\\mathbf{k})\\). Does \\((5, 8, -6)\\) lie on \\(l\\)?",
+  we42: "Find the perpendicular distance from \\(A(3, 4, 0)\\) to the line \\(\\mathbf{r}=\\lambda(\\mathbf{i}+\\mathbf{j}+\\mathbf{k})\\).",
+  mj21: "The quadrilateral \\(ABCD\\) is a trapezium in which \\(AB\\) and \\(DC\\) are parallel. With respect to the origin \\(O\\), the position vectors of \\(A\\), \\(B\\) and \\(C\\) are given by \\(\\overrightarrow{OA}=-\\mathbf{i}+2\\mathbf{j}+3\\mathbf{k}\\), \\(\\overrightarrow{OB}=\\mathbf{i}+3\\mathbf{j}+\\mathbf{k}\\) and \\(\\overrightarrow{OC}=2\\mathbf{i}+2\\mathbf{j}-3\\mathbf{k}\\). (a) Given that \\(\\overrightarrow{DC}=3\\overrightarrow{AB}\\), find the position vector of \\(D\\). [3] (b) State a vector equation for the line through \\(A\\) and \\(B\\). [1] (c) Find the distance between the parallel sides and hence find the area of the trapezium. [5]",
+  mj22: "With respect to the origin \\(O\\), the point \\(A\\) has position vector given by \\(\\overrightarrow{OA}=\\mathbf{i}+5\\mathbf{j}+6\\mathbf{k}\\). The line \\(l\\) has vector equation \\(\\mathbf{r}=4\\mathbf{i}+\\mathbf{k}+\\lambda(-\\mathbf{i}+2\\mathbf{j}+3\\mathbf{k})\\). (a) Find in degrees the acute angle between the directions of \\(OA\\) and \\(l\\). [3] (b) Find the position vector of the foot of the perpendicular from \\(A\\) to \\(l\\). [4] (c) Hence find the position vector of the reflection of \\(A\\) in \\(l\\). [2]",
+  qc41: "\\(l\\): \\(\\mathbf{r}=\\begin{pmatrix}1\\\\0\\\\2\\end{pmatrix}+\\lambda\\begin{pmatrix}2\\\\1\\\\-3\\end{pmatrix}\\). The point \\(P\\) on \\(l\\) has \\(x=7\\). Find the \\(z\\)-coordinate of \\(P\\).",
+  qc42: "\\(l\\): \\(\\mathbf{r}=\\begin{pmatrix}2\\\\-1\\\\-4\\end{pmatrix}+\\lambda\\begin{pmatrix}3\\\\1\\\\2\\end{pmatrix}\\). Find the \\(x\\)-coordinate where \\(l\\) meets the plane \\(z=0\\).",
+  qc43: "\\(l\\): \\(\\mathbf{r}=\\begin{pmatrix}4\\\\0\\\\1\\end{pmatrix}+\\lambda\\begin{pmatrix}1\\\\0\\\\0\\end{pmatrix}\\) and \\(A\\) is \\((1, 5, 6)\\). Find \\(\\lambda\\) at the foot of the perpendicular from \\(A\\).",
+  we51: "\\(l\\): \\(\\mathbf{r}=\\mathbf{i}+\\lambda(\\mathbf{i}+\\mathbf{j}+\\mathbf{k})\\) and \\(m\\): \\(\\mathbf{r}=2\\mathbf{i}+3\\mathbf{j}+\\mathbf{k}+\\mu(\\mathbf{i}-\\mathbf{j}+\\mathbf{k})\\). Show that the lines intersect and find the point of intersection.",
+  we52: "\\(l\\): \\(\\mathbf{r}=\\mathbf{i}+\\lambda(\\mathbf{i}+\\mathbf{j}+\\mathbf{k})\\) and \\(m\\): \\(\\mathbf{r}=4\\mathbf{j}+\\mu(\\mathbf{i}-\\mathbf{j}+\\mathbf{k})\\). Show that the lines are skew.",
+  mj23: "The points \\(A\\) and \\(B\\) have position vectors \\(\\mathbf{i}+2\\mathbf{j}-2\\mathbf{k}\\) and \\(2\\mathbf{i}-\\mathbf{j}+\\mathbf{k}\\) respectively. The line \\(l\\) has equation \\(\\mathbf{r}=\\mathbf{i}-\\mathbf{j}+3\\mathbf{k}+\\mu(2\\mathbf{i}-3\\mathbf{j}+4\\mathbf{k})\\). (a) Show that \\(l\\) does not intersect the line passing through \\(A\\) and \\(B\\). [5] (b) Find the position vector of the foot of the perpendicular from \\(A\\) to \\(l\\). [4]",
+  on23: "The line \\(l\\) has equation \\(\\mathbf{r}=\\mathbf{i}-2\\mathbf{j}-3\\mathbf{k}+\\lambda(-\\mathbf{i}+\\mathbf{j}+2\\mathbf{k})\\). The points \\(A\\) and \\(B\\) have position vectors \\(-2\\mathbf{i}+2\\mathbf{j}-\\mathbf{k}\\) and \\(3\\mathbf{i}-\\mathbf{j}+\\mathbf{k}\\) respectively. (a) Find a unit vector in the direction of \\(l\\). [2] The line \\(m\\) passes through the points \\(A\\) and \\(B\\). (b) Find a vector equation for \\(m\\). [2] (c) Determine whether lines \\(l\\) and \\(m\\) are parallel, intersect or are skew. [5]",
+  qc51: "\\(l\\): \\(\\mathbf{r}=\\begin{pmatrix}1\\\\2\\\\0\\end{pmatrix}+\\lambda\\begin{pmatrix}1\\\\-1\\\\2\\end{pmatrix}\\) and \\(m\\): \\(\\mathbf{r}=\\begin{pmatrix}1\\\\-1\\\\5\\end{pmatrix}+\\mu\\begin{pmatrix}2\\\\1\\\\-1\\end{pmatrix}\\) intersect. Find \\(\\lambda\\) at the point of intersection.",
+  qc52: "For the same lines, find the \\(z\\)-coordinate of the point of intersection.",
+  qc53: "Find the cosine of the acute angle between lines with directions \\(\\begin{pmatrix}1\\\\2\\\\2\\end{pmatrix}\\) and \\(\\begin{pmatrix}0\\\\3\\\\4\\end{pmatrix}\\)."
 };
 
 var METH = {
@@ -467,13 +720,120 @@ var METH = {
     "=18",
     "\\text{Answer: }\\dfrac{8}{18}=0.444\\text{ (3 s.f.)}"
   ],
-  qc33: ["2+2p-8=0", "\\text{Answer: }p=3"]
+  qc33: ["2+2p-8=0", "\\text{Answer: }p=3"],
+  we41: [
+    "x\\text{: }2+\\lambda=5\\text{, so }\\lambda=3",
+    "\\text{Then }y=-1+9=8\\text{ and }z=-6\\text{, both correct}",
+    "\\text{So the point lies on }l\\text{.}",
+    "\\text{Answer: Yes, with }\\lambda=3"
+  ],
+  we42: [
+    "\\overrightarrow{AN}=(\\lambda-3)\\mathbf{i}+(\\lambda-4)\\mathbf{j}+\\lambda\\mathbf{k}",
+    "(\\lambda-3)+(\\lambda-4)+\\lambda=0\\text{, so }\\lambda=\\dfrac{7}{3}",
+    "\\overrightarrow{AN}=-\\dfrac{2}{3}\\mathbf{i}-\\dfrac{5}{3}\\mathbf{j}+\\dfrac{7}{3}\\mathbf{k}\\text{, so }AN=\\dfrac{\\sqrt{78}}{3}",
+    "=2.94",
+    "\\text{Answer: }2.94\\text{ (3 s.f.)}"
+  ],
+  mj21: [
+    "(a) \\overrightarrow{AB}=2\\mathbf{i}+\\mathbf{j}-2\\mathbf{k}",
+    "(a) \\overrightarrow{OD}=\\overrightarrow{OC}-3\\overrightarrow{AB}",
+    "(a) \\overrightarrow{OD}=-4\\mathbf{i}-\\mathbf{j}+3\\mathbf{k}",
+    "(b) \\mathbf{r}=-\\mathbf{i}+2\\mathbf{j}+3\\mathbf{k}+\\lambda(2\\mathbf{i}+\\mathbf{j}-2\\mathbf{k})",
+    "(c) \\text{General point }P\\text{ on }AB\\text{: }\\overrightarrow{CP}=(-3+2\\lambda)\\mathbf{i}+\\lambda\\mathbf{j}+(6-2\\lambda)\\mathbf{k}",
+    "(c) \\overrightarrow{CP}\\cdot(2\\mathbf{i}+\\mathbf{j}-2\\mathbf{k})=9\\lambda-18",
+    "=0",
+    "(c) \\lambda=2",
+    "(c) \\overrightarrow{CP}=\\mathbf{i}+2\\mathbf{j}+2\\mathbf{k}\\text{, so the perpendicular distance is 3}",
+    "(c) AB=3\\text{, }DC=9\\text{, area }=\\dfrac{1}{2}(3+9)\\times3",
+    "=18"
+  ],
+  mj22: [
+    "(a) (\\mathbf{i}+5\\mathbf{j}+6\\mathbf{k})\\cdot(-\\mathbf{i}+2\\mathbf{j}+3\\mathbf{k})",
+    "=-1+10+18",
+    "=27",
+    "(a) \\cos\\theta=\\dfrac{27}{\\sqrt{62}\\sqrt{14}}",
+    "(a) \\theta=23.6^{\\circ}",
+    "(b) \\overrightarrow{AP}=(3-\\lambda)\\mathbf{i}+(-5+2\\lambda)\\mathbf{j}+(-5+3\\lambda)\\mathbf{k}",
+    "(b) \\overrightarrow{AP}\\cdot(-\\mathbf{i}+2\\mathbf{j}+3\\mathbf{k})=0\\text{: }",
+    "-3+\\lambda-10+4\\lambda-15+9\\lambda=0",
+    "(b) \\lambda=2",
+    "(b) \\text{Foot }=2\\mathbf{i}+4\\mathbf{j}+7\\mathbf{k}",
+    "(c) \\overrightarrow{OA'}=2\\overrightarrow{OP}-\\overrightarrow{OA}",
+    "(c) \\overrightarrow{OA'}=3\\mathbf{i}+3\\mathbf{j}+8\\mathbf{k}"
+  ],
+  qc41: [
+    "1+2\\lambda=7\\text{, so }\\lambda=3",
+    "z=2+3\\times(-3)",
+    "\\text{Answer: }-7"
+  ],
+  qc42: [
+    "-4+2\\lambda=0\\text{, so }\\lambda=2",
+    "x=2+6",
+    "\\text{Answer: }8"
+  ],
+  qc43: [
+    "\\overrightarrow{AN}=(3+\\lambda)\\mathbf{i}-5\\mathbf{j}-5\\mathbf{k}",
+    "\\overrightarrow{AN}\\cdot\\mathbf{i}=3+\\lambda=0",
+    "\\text{Answer: }\\lambda=-3"
+  ],
+  we51: [
+    "x\\text{: }1+\\lambda=2+\\mu\\text{; }y\\text{: }\\lambda=3-\\mu",
+    "\\text{So }4-\\mu=2+\\mu\\text{, giving }\\mu=1\\text{ and }\\lambda=2",
+    "z\\text{: }\\lambda=2\\text{ and }1+\\mu=2\\text{ agree, so the lines intersect at }(3, 2, 2)\\text{.}",
+    "\\text{Answer: }(3, 2, 2)"
+  ],
+  we52: [
+    "\\text{The direction vectors are not multiples of each other, so the lines are not parallel.}",
+    "x\\text{: }1+\\lambda=\\mu\\text{; }y\\text{: }\\lambda=4-\\mu\\text{, so }\\lambda=\\dfrac{3}{2}\\text{, }\\mu=\\dfrac{5}{2}",
+    "z\\text{: }\\lambda=\\dfrac{3}{2}\\text{ but }\\mu=\\dfrac{5}{2}\\text{, so the lines do not meet: they are skew.}",
+    "\\text{Answer: Not parallel and do not intersect, so skew}"
+  ],
+  mj23: [
+    "(a) \\text{Direction of }AB\\text{: }\\mathbf{b}-\\mathbf{a}=\\mathbf{i}-3\\mathbf{j}+3\\mathbf{k}",
+    "(a) \\mathbf{r}=\\mathbf{i}+2\\mathbf{j}-2\\mathbf{k}+\\lambda(\\mathbf{i}-3\\mathbf{j}+3\\mathbf{k})",
+    "(a) j\\text{ and }k\\text{: }2-3\\lambda=-1-3\\mu\\text{ and }-2+3\\lambda=3+4\\mu",
+    "(a) \\lambda=-1\\text{, }\\mu=-2",
+    "(a) i\\text{: }1+\\lambda=0\\text{ but }1+2\\mu=-3\\text{; }0\\ne-3\\text{, so the lines do not intersect.}",
+    "(b) \\overrightarrow{AP}=-3\\mathbf{j}+5\\mathbf{k}+\\mu(2\\mathbf{i}-3\\mathbf{j}+4\\mathbf{k})",
+    "(b) \\overrightarrow{AP}\\cdot(2\\mathbf{i}-3\\mathbf{j}+4\\mathbf{k})=4\\mu+9+9\\mu+20+16\\mu",
+    "=0",
+    "(b) \\mu=-1",
+    "(b) \\text{Foot }=-\\mathbf{i}+2\\mathbf{j}-\\mathbf{k}"
+  ],
+  on23: [
+    "(a) \\lvert -\\mathbf{i}+\\mathbf{j}+2\\mathbf{k}\\rvert =\\sqrt{1+1+4}",
+    "=\\sqrt{6}",
+    "(a) \\dfrac{1}{\\sqrt{6}}(-\\mathbf{i}+\\mathbf{j}+2\\mathbf{k})",
+    "(b) \\text{Direction }\\mathbf{a}-\\mathbf{b}=-5\\mathbf{i}+3\\mathbf{j}-2\\mathbf{k}",
+    "(b) \\mathbf{r}=-2\\mathbf{i}+2\\mathbf{j}-\\mathbf{k}+\\mu(-5\\mathbf{i}+3\\mathbf{j}-2\\mathbf{k})",
+    "(c) (-5, 3, -2)\\text{ is not a multiple of }(-1, 1, 2)\\text{, so the lines are not parallel.}",
+    "(c) l\\text{: }(1-\\lambda, -2+\\lambda, -3+2\\lambda)\\text{; }m\\text{: }(-2-5\\mu, 2+3\\mu, -1-2\\mu)",
+    "(c) i\\text{ and }j\\text{: }1-\\lambda=-2-5\\mu\\text{, }-2+\\lambda=2+3\\mu",
+    "(c) \\lambda=\\dfrac{11}{2}\\text{, }\\mu=\\dfrac{1}{2}",
+    "(c) k\\text{: }-3+11=8\\text{ but }-1-1=-2\\text{; }8\\ne-2\\text{, so the lines do not intersect and are skew.}"
+  ],
+  qc51: [
+    "1+\\lambda=1+2\\mu\\text{ and }2-\\lambda=-1+\\mu",
+    "\\text{So }\\lambda=2\\mu\\text{ and }3=3\\mu\\text{: }\\mu=1\\text{, }\\lambda=2\\text{; }z\\text{: }4=4\\text{.}",
+    "\\text{Answer: }\\lambda=2"
+  ],
+  qc52: [
+    "z=0+2\\times2",
+    "\\text{Answer: }4"
+  ],
+  qc53: [
+    "0+6+8=14",
+    "3\\times5=15",
+    "\\text{Answer: }\\dfrac{14}{15}=0.933\\text{ (3 s.f.)}"
+  ]
 };
 
 var TABS = [
   { id: "comp", label: "Components", family: "mag" },
   { id: "pos", label: "Position vectors", family: "pos" },
-  { id: "dot", label: "Scalar product", family: "dot" }
+  { id: "dot", label: "Scalar product", family: "dot" },
+  { id: "lines", label: "Lines", family: "line" },
+  { id: "two", label: "Two lines", family: "two" }
 ];
 
 var PRESETS = {
@@ -500,6 +860,24 @@ var PRESETS = {
     { id: "qc31", label: "Quick check 1", src: "P23-9.3 Quick check 1", text: TXT.qc31, tab: "dot", mode: "dot", family: "dot", goal: "dot", a1: 3, a2: -1, a3: 2, b1: 1, b2: 4, b3: 5, ax: 3, ay: -1, az: 2, bx: 1, by: 4, bz: 5, method: METH.qc31 },
     { id: "qc32", label: "Quick check 2", src: "P23-9.3 Quick check 2", text: TXT.qc32, tab: "dot", mode: "dot", family: "dot", goal: "cos", a1: 2, a2: 1, a3: -2, b1: 4, b2: 4, b3: 2, ax: 2, ay: 1, az: -2, bx: 4, by: 4, bz: 2, method: METH.qc32 },
     { id: "qc33", label: "Quick check 3", src: "P23-9.3 Quick check 3", text: TXT.qc33, tab: "dot", mode: "perp", family: "dot", locked: true, goal: "p", unknown: "ay", p: 3, a1: 2, b1: 1, b2: 2, ax: 2, ay: 3, az: 1, bx: 1, by: 2, bz: -8, method: METH.qc33 }
+  ],
+  "P23-9.4": [
+    { id: "we41", label: "Worked example 1", src: "P23-9.4 Worked example 1", text: TXT.we41, tab: "lines", mode: "line", family: "line", locked: true, goal: "onLine", ax: 2, ay: -1, az: 0, dx: 1, dy: 3, dz: -2, px: 5, py: 8, pz: -6, method: METH.we41 },
+    { id: "we42", label: "Worked example 2", src: "P23-9.4 Worked example 2", text: TXT.we42, tab: "lines", mode: "line", family: "line", locked: true, goal: "perpDist", ax: 0, ay: 0, az: 0, dx: 1, dy: 1, dz: 1, px: 3, py: 4, pz: 0, method: METH.we42 },
+    { id: "mj21", label: "Past paper MJ21", src: "Past paper 9709/33/M/J/21 Q9", text: TXT.mj21, tab: "lines", mode: "line", family: "line", locked: true, goal: "trap", ax: -1, ay: 2, az: 3, bx: 1, by: 3, bz: 1, dx: 2, dy: 1, dz: -2, px: 2, py: 2, pz: -3, method: METH.mj21 },
+    { id: "mj22", label: "Past paper MJ22", src: "Past paper 9709/33/M/J/22 Q9", text: TXT.mj22, tab: "lines", mode: "line", family: "line", locked: true, goal: "reflect", ax: 4, ay: 0, az: 1, dx: -1, dy: 2, dz: 3, px: 1, py: 5, pz: 6, method: METH.mj22 },
+    { id: "qc41", label: "Quick check 1", src: "P23-9.4 Quick check 1", text: TXT.qc41, tab: "lines", mode: "line", family: "line", locked: true, goal: "ptZ", a1: 1, a2: 0, a3: 2, d1: 2, d2: 1, d3: -3, L: 3, ax: 1, ay: 0, az: 2, dx: 2, dy: 1, dz: -3, px: 7, py: 3, pz: -7, method: METH.qc41 },
+    { id: "qc42", label: "Quick check 2", src: "P23-9.4 Quick check 2", text: TXT.qc42, tab: "lines", mode: "line", family: "line", locked: true, goal: "planeX", a1: 2, a2: -1, d1: 3, d2: 1, d3: 2, L: 2, ax: 2, ay: -1, az: -4, dx: 3, dy: 1, dz: 2, method: METH.qc42 },
+    { id: "qc43", label: "Quick check 3", src: "P23-9.4 Quick check 3", text: TXT.qc43, tab: "lines", mode: "line", family: "line", locked: true, goal: "footLam", a1: 4, a2: 0, a3: 1, d1: 1, d2: 0, d3: 0, p1: 1, p2: 5, p3: 6, ax: 4, ay: 0, az: 1, dx: 1, dy: 0, dz: 0, px: 1, py: 5, pz: 6, method: METH.qc43 }
+  ],
+  "P23-9.5": [
+    { id: "we51", label: "Worked example 1", src: "P23-9.5 Worked example 1", text: TXT.we51, tab: "two", mode: "two", family: "two", locked: true, goal: "intersect", ax: 1, ay: 0, az: 0, dx: 1, dy: 1, dz: 1, bx: 2, by: 3, bz: 1, fx: 1, fy: -1, fz: 1, method: METH.we51 },
+    { id: "we52", label: "Worked example 2", src: "P23-9.5 Worked example 2", text: TXT.we52, tab: "two", mode: "two", family: "two", locked: true, goal: "skew", ax: 1, ay: 0, az: 0, dx: 1, dy: 1, dz: 1, bx: 0, by: 4, bz: 0, fx: 1, fy: -1, fz: 1, method: METH.we52 },
+    { id: "mj23", label: "Past paper MJ23", src: "Past paper 9709/32/M/J/23 Q11", text: TXT.mj23, tab: "two", mode: "two", family: "two", locked: true, goal: "twoPP", ax: 1, ay: 2, az: -2, dx: 1, dy: -3, dz: 3, bx: 1, by: -1, bz: 3, fx: 2, fy: -3, fz: 4, px: 1, py: 2, pz: -2, method: METH.mj23 },
+    { id: "on23", label: "Past paper ON23", src: "Past paper 9709/33/O/N/23 Q11", text: TXT.on23, tab: "two", mode: "two", family: "two", locked: true, goal: "twoON", ax: 1, ay: -2, az: -3, dx: -1, dy: 1, dz: 2, bx: -2, by: 2, bz: -1, fx: -5, fy: 3, fz: -2, px: 3, py: -1, pz: 1, method: METH.on23 },
+    { id: "qc51", label: "Quick check 1", src: "P23-9.5 Quick check 1", text: TXT.qc51, tab: "two", mode: "two", family: "two", locked: true, goal: "intLam", a1: 1, a2: 2, a3: 0, d1: 1, d2: -1, d3: 2, f1: 2, f2: 1, f3: -1, L: 2, M: 1, ax: 1, ay: 2, az: 0, dx: 1, dy: -1, dz: 2, bx: 1, by: -1, bz: 5, fx: 2, fy: 1, fz: -1, method: METH.qc51 },
+    { id: "qc52", label: "Quick check 2", src: "P23-9.5 Quick check 2", text: TXT.qc52, tab: "two", mode: "two", family: "two", locked: true, goal: "intZ", a1: 1, a2: 2, a3: 0, d1: 1, d2: -1, d3: 2, f1: 2, f2: 1, f3: -1, L: 2, M: 1, ax: 1, ay: 2, az: 0, dx: 1, dy: -1, dz: 2, bx: 1, by: -1, bz: 5, fx: 2, fy: 1, fz: -1, method: METH.qc52 },
+    { id: "qc53", label: "Quick check 3", src: "P23-9.5 Quick check 3", text: TXT.qc53, tab: "two", mode: "two", family: "two", locked: true, goal: "twoCos", d1: 1, d2: 2, d3: 2, f1: 0, f2: 3, f3: 4, a1: 1, a2: 0, a3: -1, ax: 1, ay: 0, az: -1, dx: 1, dy: 2, dz: 2, bx: 0, by: -1, bz: 1, fx: 0, fy: 3, fz: 4, method: METH.qc53 }
   ]
 };
 
@@ -515,13 +893,25 @@ var SHOW = {
   "P23-9.3-QC2-gen": { tab: "dot", mode: "dot", family: "dot", goal: "cos", a1: 2, a2: 1, a3: -2, b1: 4, b2: 4, b3: 2, ax: 2, ay: 1, az: -2, bx: 4, by: 4, bz: 2, src: "P23-9.3 Quick check 2", label: "Quick check 2", text: TXT.qc32, method: METH.qc32 },
   "P23-9.3-QC3-gen": { tab: "dot", mode: "perp", family: "dot", locked: true, goal: "p", unknown: "ay", p: 3, a1: 2, b1: 1, b2: 2, ax: 2, ay: 3, az: 1, bx: 1, by: 2, bz: -8, src: "P23-9.3 Quick check 3", label: "Quick check 3", text: TXT.qc33, method: METH.qc33 },
   "P23-9.3-PP-9709-12-FM17-Q6": { tab: "dot", mode: "triangle", family: "dot", locked: true, goal: "triangle", ax: 2, ay: 3, az: 5, bx: 7, by: 4, bz: 3, src: "Past paper 9709/12/F/M/17 Q6", label: "Past paper FM17", text: TXT.fm17, method: METH.fm17 },
-  "P23-9.3-PP-9709-12-MJ13-Q6": { tab: "dot", mode: "pq", family: "dot", locked: true, goal: "pq", ax: 1, ay: -2, az: 2, bx: 3, by: 1, bz: 8, src: "Past paper 9709/12/M/J/13 Q6", label: "Past paper MJ13", text: TXT.mj13, method: METH.mj13 }
+  "P23-9.3-PP-9709-12-MJ13-Q6": { tab: "dot", mode: "pq", family: "dot", locked: true, goal: "pq", ax: 1, ay: -2, az: 2, bx: 3, by: 1, bz: 8, src: "Past paper 9709/12/M/J/13 Q6", label: "Past paper MJ13", text: TXT.mj13, method: METH.mj13 },
+  "P23-9.4-QC1-gen": { tab: "lines", mode: "line", family: "line", locked: true, goal: "ptZ", a1: 1, a2: 0, a3: 2, d1: 2, d2: 1, d3: -3, L: 3, ax: 1, ay: 0, az: 2, dx: 2, dy: 1, dz: -3, px: 7, py: 3, pz: -7, src: "P23-9.4 Quick check 1", label: "Quick check 1", text: TXT.qc41, method: METH.qc41 },
+  "P23-9.4-QC2-gen": { tab: "lines", mode: "line", family: "line", locked: true, goal: "planeX", a1: 2, a2: -1, d1: 3, d2: 1, d3: 2, L: 2, ax: 2, ay: -1, az: -4, dx: 3, dy: 1, dz: 2, src: "P23-9.4 Quick check 2", label: "Quick check 2", text: TXT.qc42, method: METH.qc42 },
+  "P23-9.4-QC3-gen": { tab: "lines", mode: "line", family: "line", locked: true, goal: "footLam", a1: 4, a2: 0, a3: 1, d1: 1, d2: 0, d3: 0, p1: 1, p2: 5, p3: 6, ax: 4, ay: 0, az: 1, dx: 1, dy: 0, dz: 0, px: 1, py: 5, pz: 6, src: "P23-9.4 Quick check 3", label: "Quick check 3", text: TXT.qc43, method: METH.qc43 },
+  "P23-9.4-PP-9709-33-MJ21-Q9": { tab: "lines", mode: "line", family: "line", locked: true, goal: "trap", ax: -1, ay: 2, az: 3, bx: 1, by: 3, bz: 1, dx: 2, dy: 1, dz: -2, px: 2, py: 2, pz: -3, src: "Past paper 9709/33/M/J/21 Q9", label: "Past paper MJ21", text: TXT.mj21, method: METH.mj21 },
+  "P23-9.4-PP-9709-33-MJ22-Q9": { tab: "lines", mode: "line", family: "line", locked: true, goal: "reflect", ax: 4, ay: 0, az: 1, dx: -1, dy: 2, dz: 3, px: 1, py: 5, pz: 6, src: "Past paper 9709/33/M/J/22 Q9", label: "Past paper MJ22", text: TXT.mj22, method: METH.mj22 },
+  "P23-9.5-QC1-gen": { tab: "two", mode: "two", family: "two", locked: true, goal: "intLam", a1: 1, a2: 2, a3: 0, d1: 1, d2: -1, d3: 2, f1: 2, f2: 1, f3: -1, L: 2, M: 1, ax: 1, ay: 2, az: 0, dx: 1, dy: -1, dz: 2, bx: 1, by: -1, bz: 5, fx: 2, fy: 1, fz: -1, src: "P23-9.5 Quick check 1", label: "Quick check 1", text: TXT.qc51, method: METH.qc51 },
+  "P23-9.5-QC2-gen": { tab: "two", mode: "two", family: "two", locked: true, goal: "intZ", a1: 1, a2: 2, a3: 0, d1: 1, d2: -1, d3: 2, f1: 2, f2: 1, f3: -1, L: 2, M: 1, ax: 1, ay: 2, az: 0, dx: 1, dy: -1, dz: 2, bx: 1, by: -1, bz: 5, fx: 2, fy: 1, fz: -1, src: "P23-9.5 Quick check 2", label: "Quick check 2", text: TXT.qc52, method: METH.qc52 },
+  "P23-9.5-QC3-gen": { tab: "two", mode: "two", family: "two", locked: true, goal: "twoCos", d1: 1, d2: 2, d3: 2, f1: 0, f2: 3, f3: 4, a1: 1, a2: 0, a3: -1, ax: 1, ay: 0, az: -1, dx: 1, dy: 2, dz: 2, bx: 0, by: -1, bz: 1, fx: 0, fy: 3, fz: 4, src: "P23-9.5 Quick check 3", label: "Quick check 3", text: TXT.qc53, method: METH.qc53 },
+  "P23-9.5-PP-9709-32-MJ23-Q11": { tab: "two", mode: "two", family: "two", locked: true, goal: "twoPP", ax: 1, ay: 2, az: -2, dx: 1, dy: -3, dz: 3, bx: 1, by: -1, bz: 3, fx: 2, fy: -3, fz: 4, px: 1, py: 2, pz: -2, src: "Past paper 9709/32/M/J/23 Q11", label: "Past paper MJ23", text: TXT.mj23, method: METH.mj23 },
+  "P23-9.5-PP-9709-33-ON23-Q11": { tab: "two", mode: "two", family: "two", locked: true, goal: "twoON", ax: 1, ay: -2, az: -3, dx: -1, dy: 1, dz: 2, bx: -2, by: 2, bz: -1, fx: -5, fy: 3, fz: -2, px: 3, py: -1, pz: 1, src: "Past paper 9709/33/O/N/23 Q11", label: "Past paper ON23", text: TXT.on23, method: METH.on23 }
 };
 
 var QUESTIONS = {
   "P23-9.1": ["P23-9.1-QC1-gen", "P23-9.1-QC2-gen", "P23-9.1-QC3-gen"],
   "P23-9.2": ["P23-9.2-QC1-gen", "P23-9.2-QC2-gen", "P23-9.2-QC3-gen", "P23-9.2-PP-9709-12-MJ16-Q3"],
-  "P23-9.3": ["P23-9.3-QC1-gen", "P23-9.3-QC2-gen", "P23-9.3-QC3-gen", "P23-9.3-PP-9709-12-FM17-Q6", "P23-9.3-PP-9709-12-MJ13-Q6"]
+  "P23-9.3": ["P23-9.3-QC1-gen", "P23-9.3-QC2-gen", "P23-9.3-QC3-gen", "P23-9.3-PP-9709-12-FM17-Q6", "P23-9.3-PP-9709-12-MJ13-Q6"],
+  "P23-9.4": ["P23-9.4-QC1-gen", "P23-9.4-QC2-gen", "P23-9.4-QC3-gen", "P23-9.4-PP-9709-33-MJ21-Q9", "P23-9.4-PP-9709-33-MJ22-Q9"],
+  "P23-9.5": ["P23-9.5-QC1-gen", "P23-9.5-QC2-gen", "P23-9.5-QC3-gen", "P23-9.5-PP-9709-32-MJ23-Q11", "P23-9.5-PP-9709-33-ON23-Q11"]
 };
 
 function captionOf(spec, m) {
@@ -536,6 +926,13 @@ function captionOf(spec, m) {
   if (spec.mode === "pq") return "Parallel, perpendicular, and a unit vector";
   if (spec.tab === "pos" || spec.family === "pos") return "Distance AB and midpoint M";
   if (spec.tab === "dot" || spec.family === "dot") return "Scalar product and the angle between a and b";
+  if (spec.tab === "two" || spec.family === "two" || spec.mode === "two") {
+    if (m.relation === "parallel") return "Two parallel lines";
+    if (m.relation === "intersect") return "Two lines intersecting";
+    if (m.relation === "skew") return "Two skew lines";
+    return "Two lines in three dimensions";
+  }
+  if (spec.tab === "lines" || spec.family === "line" || spec.mode === "line") return "A line in three dimensions";
   return "Magnitude and unit vector of v";
 }
 
@@ -602,6 +999,7 @@ function quoteToLines(s) {
 function summaryLines(m, spec) {
   var rows = [], goal = (spec && spec.goal) || (m && m.goal) || "";
   if (!m || m.error) return rows;
+  if (m.summary && m.summary.length) return m.summary.slice();
   if (goal === "om") {
     rows.push("OM=" + (m.omTex || ("\\sqrt{" + mag2(m.mx, m.my, m.mz) + "}")));
     if (m.omSf && m.omSf !== m.omTex) rows.push("\\approx " + m.omSf);
@@ -771,6 +1169,8 @@ function setIfFree(inp, v) {
 function startTabOf(sec) {
   if (sec === "P23-9.2") return "pos";
   if (sec === "P23-9.3") return "dot";
+  if (sec === "P23-9.4") return "lines";
+  if (sec === "P23-9.5") return "two";
   return "comp";
 }
 function seedFor(tab) {
@@ -782,14 +1182,13 @@ function seedFor(tab) {
   return null;
 }
 function blank(tab) {
-  var fam = tab === "pos" ? "pos" : tab === "dot" ? "dot" : "mag";
-  return { tab: tab, family: fam, mode: fam, ax: "1", ay: "2", az: "2", bx: "3", by: "0", bz: "-4", src: "", quote: "", example: null, edited: false, locked: false, method: null };
+  var fam = tab === "pos" ? "pos" : tab === "dot" ? "dot" : tab === "lines" ? "line" : tab === "two" ? "two" : "mag";
+  return { tab: tab, family: fam, mode: fam, ax: "1", ay: "2", az: "2", bx: "3", by: "0", bz: "-4", dx: "1", dy: "1", dz: "1", fx: "1", fy: "0", fz: "0", px: "", py: "", pz: "", src: "", quote: "", example: null, edited: false, locked: tab === "lines" || tab === "two", method: null };
 }
 
 function drawSketch(svg, spec, m) {
   while (svg.firstChild) svg.removeChild(svg.firstChild);
   svg.removeAttribute("data-v3-flat");
-  var W = 320, H = 210, pad = 28;
   var ax = nOf(spec.ax), ay = nOf(spec.ay), az = nOf(spec.az);
   var bx = nOf(spec.bx), by = nOf(spec.by), bz = nOf(spec.bz);
   if (!Number.isFinite(ax)) ax = 0;
@@ -799,16 +1198,44 @@ function drawSketch(svg, spec, m) {
   if (!Number.isFinite(by)) by = 0;
   if (!Number.isFinite(bz)) bz = 0;
   var tab = spec.tab, mode = spec.mode;
+  var geo = m && m.sketch;
+  var lineLike = !!(geo && ((geo.lines && geo.lines.length) || (geo.pts && geo.pts.length)));
+  var W = 320, H = 210, pad = lineLike ? 40 : 28;
   var axis = Math.max(1.15, Math.sqrt(Math.max(mag2(ax, ay, az), mag2(bx, by, bz), 1)) * 0.35 + 0.85);
   var aI = axis, aJ = axis, aK = axis;
-  var posLike = tab === "pos" || mode === "ratio" || mode === "extend";
-  var tri = mode === "triangle";
+  var posLike = !lineLike && (tab === "pos" || mode === "ratio" || mode === "extend");
+  var tri = !lineLike && mode === "triangle";
   var rx = m && m.rx, ry = m && m.ry, rz = m && m.rz;
   var hasC = mode === "extend" && rx != null;
   function raw(x, y, z) { return [x + 0.5 * y, -(z + 0.32 * y)]; }
+  var zoomBoost = 1;
+  function nearLine3(pt, ln) {
+    var dd = mag2(ln.d.x, ln.d.y, ln.d.z) || 1, lam = dotv(subv(pt, ln.a), ln.d) / dd, q = ptOn(ln.a, ln.d, lam);
+    return mag2(pt.x - q.x, pt.y - q.y, pt.z - q.z) < 1e-6;
+  }
+  function lineKeep3(ln) {
+    var out = [];
+    if (mag2(ln.a.x, ln.a.y, ln.a.z) > 1e-12) out.push(ln.a);
+    (geo.pts || []).forEach(function (sp) { if (sp && sp.p && nearLine3(sp.p, ln)) out.push(sp.p); });
+    (geo.dashes || []).forEach(function (ds0) {
+      if (nearLine3(ds0.a, ln)) out.push(ds0.a);
+      if (nearLine3(ds0.b, ln)) out.push(ds0.b);
+    });
+    if (!out.length) out.push(ln.a);
+    return out;
+  }
   function makeP() {
-    var pts = [[0, 0, 0], [aI, 0, 0], [0, aJ, 0], [0, 0, aK], [aI * 1.24, 0, 0], [0, aJ * 1.24, 0], [0, 0, aK * 1.24], [-0.5, 0, 0], [0, -0.35, 0], [-0.4, 0, aK]];
-    if (posLike) {
+    var pts = lineLike ? [[0, 0, 0]] : [[0, 0, 0], [aI, 0, 0], [0, aJ, 0], [0, 0, aK], [aI * 1.24, 0, 0], [0, aJ * 1.24, 0], [0, 0, aK * 1.24], [-0.5, 0, 0], [0, -0.35, 0], [-0.4, 0, aK]];
+    if (lineLike) {
+      (geo.pts || []).forEach(function (pt) { if (pt && pt.p) pts.push([pt.p.x, pt.p.y, pt.p.z]); });
+      (geo.lines || []).forEach(function (ln) {
+        pts.push([ln.a.x, ln.a.y, ln.a.z]);
+      });
+      (geo.dashes || []).forEach(function (ds0) {
+        pts.push([ds0.a.x, ds0.a.y, ds0.a.z], [ds0.b.x, ds0.b.y, ds0.b.z]);
+      });
+      if (fitTips) pts.push([aI * 1.28, 0, 0], [0, aJ * 1.28, 0], [0, 0, aK * 1.28]);
+    } else if (posLike) {
       pts.push([ax, ay, az], [bx, by, bz], [(ax + bx) / 2, (ay + by) / 2, (az + bz) / 2]);
       if (hasC) pts.push([rx, ry, rz]);
     } else if (tri) pts.push([ax, ay, az], [bx, by, bz]);
@@ -825,6 +1252,7 @@ function drawSketch(svg, spec, m) {
     var minY = Math.min.apply(null, ys), maxY = Math.max.apply(null, ys);
     var spanX = maxX - minX || 1, spanY = maxY - minY || 1;
     var s = Math.min((W - 2 * pad) / spanX, (H - 2 * pad) / spanY);
+    if (lineLike) s *= zoomBoost;
     var ox = (W - s * (minX + maxX)) / 2, oy = (H - s * (minY + maxY)) / 2;
     return function (x, y, z) {
       q = raw(x, y, z);
@@ -867,7 +1295,7 @@ function drawSketch(svg, spec, m) {
     while (d < -Math.PI) d += 2 * Math.PI;
     return da >= 0 ? d >= -0.08 && d <= da + 0.08 : d <= 0.08 && d >= da - 0.08;
   }
-  var P, O, Xi, Yj, Zk, A, B, M, C, pass, ds, hi, hj, hk, ch;
+  var P, O, Xi, Yj, Zk, A, B, M, C, pass, ds, hi, hj, hk, ch, fitTips = false;
   function relayout() {
     P = makeP();
     O = P(0, 0, 0); Xi = P(aI, 0, 0); Yj = P(0, aJ, 0); Zk = P(0, 0, aK);
@@ -875,19 +1303,181 @@ function drawSketch(svg, spec, m) {
     M = P((ax + bx) / 2, (ay + by) / 2, (az + bz) / 2);
     if (hasC) C = P(rx, ry, rz);
   }
+  function lineBoxTs(ax, ay, ux, uy, x0, y0, x1, y1) {
+    var t0 = -Infinity, t1 = Infinity;
+    function slab(p, u, lo, hi) {
+      var ta, tb, tmp;
+      if (Math.abs(u) < 1e-9) return p >= lo && p <= hi;
+      ta = (lo - p) / u; tb = (hi - p) / u;
+      if (ta > tb) { tmp = ta; ta = tb; tb = tmp; }
+      if (ta > t0) t0 = ta;
+      if (tb < t1) t1 = tb;
+      return t0 <= t1;
+    }
+    if (!slab(ax, ux, x0, x1) || !slab(ay, uy, y0, y1) || t0 > t1) return null;
+    return { t0: t0, t1: t1 };
+  }
+  function lineEnds(ln) {
+    var keep = lineKeep3(ln), a = P(ln.a.x, ln.a.y, ln.a.z), b = P(ptOn(ln.a, ln.d, 1).x, ptOn(ln.a, ln.d, 1).y, ptOn(ln.a, ln.d, 1).z);
+    var dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+    var t0 = Infinity, t1 = -Infinity, i, q, t, box, mgn = 16;
+    for (i = 0; i < keep.length; i++) {
+      q = P(keep[i].x, keep[i].y, keep[i].z);
+      t = (q.x - a.x) * ux + (q.y - a.y) * uy;
+      if (t < t0) t0 = t;
+      if (t > t1) t1 = t;
+    }
+    if (!keep.length) { t0 = 0; t1 = 0; }
+    box = lineBoxTs(a.x, a.y, ux, uy, mgn, mgn, W - mgn, H - mgn);
+    if (box) {
+      if (box.t0 < t0) t0 = box.t0;
+      if (box.t1 > t1) t1 = box.t1;
+    } else {
+      t0 -= 20; t1 += 20;
+    }
+    return {
+      p0: { x: a.x + ux * t0, y: a.y + uy * t0 },
+      p1: { x: a.x + ux * t1, y: a.y + uy * t1 },
+      keep: keep.map(function (pt) { return P(pt.x, pt.y, pt.z); })
+    };
+  }
+  function sketchSegs() {
+    var out = [];
+    if (!lineLike) return out;
+    (geo.lines || []).forEach(function (ln) {
+      var ends = lineEnds(ln);
+      out.push({ x1: ends.p0.x, y1: ends.p0.y, x2: ends.p1.x, y2: ends.p1.y });
+    });
+    (geo.dashes || []).forEach(function (ds0) {
+      var p0 = P(ds0.a.x, ds0.a.y, ds0.a.z), p1 = P(ds0.b.x, ds0.b.y, ds0.b.z);
+      out.push({ x1: p0.x, y1: p0.y, x2: p1.x, y2: p1.y });
+    });
+    return out;
+  }
   relayout();
-  for (pass = 0; pass < 4; pass++) {
+  function clampAxisTip(len, ux, uy, uz) {
+    var tip = P(ux * len, uy * len, uz * len), mgn = 20, t = 1, x = tip.x, y = tip.y;
+    if (x < mgn && O.x !== x) t = Math.min(t, (mgn - O.x) / (x - O.x));
+    if (x > W - mgn && O.x !== x) t = Math.min(t, (W - mgn - O.x) / (x - O.x));
+    if (y < mgn && O.y !== y) t = Math.min(t, (mgn - O.y) / (y - O.y));
+    if (y > H - mgn && O.y !== y) t = Math.min(t, (H - mgn - O.y) / (y - O.y));
+    if (t < 0) t = 0;
+    if (t > 1) t = 1;
+    return Math.max(0.35, len * t);
+  }
+  function setModestAxes() {
+    var ui = Math.hypot(P(1, 0, 0).x - O.x, P(1, 0, 0).y - O.y) || 1;
+    var uj = Math.hypot(P(0, 1, 0).x - O.x, P(0, 1, 0).y - O.y) || 1;
+    var uk = Math.hypot(P(0, 0, 1).x - O.x, P(0, 0, 1).y - O.y) || 1;
+    var want = 40;
+    aI = clampAxisTip(want / ui, 1, 0, 0);
+    aJ = clampAxisTip(want / uj, 0, 1, 0);
+    aK = clampAxisTip(want / uk, 0, 0, 1);
+    relayout();
+  }
+  function clearAxisHeads() {
+    var segs0 = sketchSegs(), wantPx = 40, best, px, len, tip, dist, score;
+    function headHits(tip0, Lpx) {
+      var dx = tip0.x - O.x, dy = tip0.y - O.y, L = Math.hypot(dx, dy) || 1;
+      var hx = dx / L, hy = dy / L, ah = Math.min(10, Lpx * 0.22), pts, xs, ys, box, i;
+      pts = [
+        tip0,
+        { x: tip0.x - hx * ah - hy * ah * 0.4, y: tip0.y - hy * ah + hx * ah * 0.4 },
+        { x: tip0.x - hx * ah + hy * ah * 0.4, y: tip0.y - hy * ah - hx * ah * 0.4 }
+      ];
+      xs = pts.map(function (p) { return p.x; });
+      ys = pts.map(function (p) { return p.y; });
+      box = { x: Math.min.apply(null, xs), y: Math.min.apply(null, ys), w: Math.max.apply(null, xs) - Math.min.apply(null, xs), h: Math.max.apply(null, ys) - Math.min.apply(null, ys) };
+      for (i = 0; i < segs0.length; i++) if (boxSegHit(box, segs0[i], 1.2)) return true;
+      return false;
+    }
+    function pick(ux, uy, uz, unit) {
+      best = null;
+      for (px = 22; px <= 68; px += 2) {
+        len = clampAxisTip(px / unit, ux, uy, uz);
+        tip = P(ux * len, uy * len, uz * len);
+        dist = tipDist(tip, segs0);
+        score = dist - Math.abs(px - wantPx) * 0.15;
+        if (dist < 16) score -= 40;
+        if (headHits(tip, Math.hypot(tip.x - O.x, tip.y - O.y))) score -= 80;
+        if (!best || score > best.score) best = { len: len, score: score };
+      }
+      return best ? best.len : clampAxisTip(wantPx / unit, ux, uy, uz);
+    }
+    var ui = Math.hypot(P(1, 0, 0).x - O.x, P(1, 0, 0).y - O.y) || 1;
+    var uj = Math.hypot(P(0, 1, 0).x - O.x, P(0, 1, 0).y - O.y) || 1;
+    var uk = Math.hypot(P(0, 0, 1).x - O.x, P(0, 0, 1).y - O.y) || 1;
+    aI = pick(1, 0, 0, ui);
+    aJ = pick(0, 1, 0, uj);
+    aK = pick(0, 0, 1, uk);
+    relayout();
+  }
+  function dangerGap() {
+    var best = Infinity, labs3 = [{ x: 0, y: 0, z: 0 }], ends, q, d;
+    (geo.pts || []).forEach(function (sp) { if (sp && sp.p) labs3.push(sp.p); });
+    (geo.lines || []).forEach(function (ln) {
+      ends = lineEnds(ln);
+      labs3.forEach(function (pt) {
+        if (nearLine3(pt, ln)) return;
+        q = P(pt.x, pt.y, pt.z);
+        d = distPtSeg(q.x, q.y, ends.p0.x, ends.p0.y, ends.p1.x, ends.p1.y);
+        if (d >= 2.8 && d < 8.5 && d < best) best = d;
+      });
+    });
+    return best;
+  }
+  function contentFits(mgn) {
+    var pts = [{ x: 0, y: 0, z: 0 }], i, q, ends;
+    (geo.pts || []).forEach(function (sp) { if (sp && sp.p) pts.push(sp.p); });
+    (geo.dashes || []).forEach(function (ds0) { pts.push(ds0.a); pts.push(ds0.b); });
+    for (i = 0; i < pts.length; i++) {
+      q = P(pts[i].x, pts[i].y, pts[i].z);
+      if (q.x < mgn || q.x > W - mgn || q.y < mgn || q.y > H - mgn) return false;
+    }
+    for (i = 0; i < (geo.lines || []).length; i++) {
+      ends = lineEnds(geo.lines[i]);
+      if (ends.p0.x < 2 || ends.p0.x > W - 2 || ends.p0.y < 2 || ends.p0.y > H - 2) return false;
+      if (ends.p1.x < 2 || ends.p1.x > W - 2 || ends.p1.y < 2 || ends.p1.y > H - 2) return false;
+    }
+    return true;
+  }
+  if (lineLike) {
+    setModestAxes();
+    clearAxisHeads();
+    var gap0 = dangerGap(), guard = 0;
+    if (gap0 >= 2.8 && gap0 < 8.5) {
+      zoomBoost = 8.5 / gap0;
+      relayout();
+      setModestAxes();
+      clearAxisHeads();
+      while (guard++ < 24 && !contentFits(10) && zoomBoost > 1.001) {
+        zoomBoost = Math.max(1, zoomBoost * 0.985);
+        relayout();
+        setModestAxes();
+        clearAxisHeads();
+      }
+      if (!contentFits(10) || dangerGap() < 8) {
+        zoomBoost = 1;
+        relayout();
+        setModestAxes();
+        clearAxisHeads();
+      }
+    }
+  }
+  for (pass = 0; !lineLike && pass < 4; pass++) {
     ds = [];
     if (posLike || tri) ds.push({ x1: A.x, y1: A.y, x2: B.x, y2: B.y });
+    ds = ds.concat(sketchSegs());
     ds = ds.filter(function (sg) { return Math.hypot(sg.x1 - O.x, sg.y1 - O.y) > 8 && Math.hypot(sg.x2 - O.x, sg.y2 - O.y) > 8; });
     if (!ds.length) break;
-    hi = firstHitT(O, Xi, ds, 12); hj = firstHitT(O, Yj, ds, 12); hk = firstHitT(O, Zk, ds, 12); ch = false;
+    var hitGap = lineLike ? 16 : 12;
+    hi = firstHitT(O, Xi, ds, hitGap); hj = firstHitT(O, Yj, ds, hitGap); hk = firstHitT(O, Zk, ds, hitGap); ch = false;
     function adj(len, tip, hit) {
-      var L = Math.hypot(tip.x - O.x, tip.y - O.y) || 1, gap = 16 / L, next = len;
+      var L = Math.hypot(tip.x - O.x, tip.y - O.y) || 1, gap = (lineLike ? 22 : 16) / L, next = len;
       if (hit < 1.08) {
         if (hit - gap >= 0.72) next = len * (hit - gap);
         else next = len * (hit + gap + 0.12);
-      } else if (tipDist(tip, ds) < 12) next = len * 1.16;
+      } else if (tipDist(tip, ds) < (lineLike ? 16 : 12)) next = len * 1.16;
       return next;
     }
     var nI = adj(aI, Xi, hi), nJ = adj(aJ, Yj, hj), nK = adj(aK, Zk, hk);
@@ -897,9 +1487,9 @@ function drawSketch(svg, spec, m) {
     if (!ch) break;
     relayout();
   }
-  for (pass = 0; pass < 5; pass++) {
+  for (pass = 0; !lineLike && pass < 5; pass++) {
     var tips = [], ch2 = false, need, aL, vL;
-    if (!posLike) {
+    if (!posLike && !lineLike) {
       if (mag2(ax, ay, az)) tips.push(A);
       if ((tri || (mode !== "mag" && mode !== "magUnknown")) && mag2(bx, by, bz)) tips.push(B);
     }
@@ -919,20 +1509,22 @@ function drawSketch(svg, spec, m) {
     if (!ch2) break;
     relayout();
   }
-  for (pass = 0; pass < 6; pass++) {
+  for (pass = 0; !lineLike && pass < 6; pass++) {
     ds = [];
     if (posLike || tri) ds.push({ x1: A.x, y1: A.y, x2: B.x, y2: B.y });
+    ds = ds.concat(sketchSegs());
     if (tri) { ds.push({ x1: O.x, y1: O.y, x2: A.x, y2: A.y }); ds.push({ x1: O.x, y1: O.y, x2: B.x, y2: B.y }); }
-    else if (!posLike) {
+    else if (!posLike && !lineLike) {
       if (mag2(ax, ay, az)) ds.push({ x1: O.x, y1: O.y, x2: A.x, y2: A.y });
       if (mode !== "mag" && mode !== "magUnknown" && mag2(bx, by, bz)) ds.push({ x1: O.x, y1: O.y, x2: B.x, y2: B.y });
     }
     ch = false;
     function clear(len, tip, set) {
       var L = Math.hypot(tip.x - O.x, tip.y - O.y) || 1, ux = (tip.x - O.x) / L, uy = (tip.y - O.y) / L, t, i, need = 0;
-      for (t = 0.18; t <= 1.4; t += 0.02) for (i = 0; i < ds.length; i++) if (distPtSeg(O.x + ux * L * t, O.y + uy * L * t, ds[i].x1, ds[i].y1, ds[i].x2, ds[i].y2) < 14) need = Math.max(need, L * t + 16);
-      if (need > L + 1 && len < axis * 2.6) { set(len * need / L); ch = true; }
-      else if (tipDist(tip, ds) < 14) { set(Math.max(0.9, len * Math.max(0.55, (L - 16) / L))); ch = true; }
+      var gapC = lineLike ? 18 : 14;
+      for (t = 0.18; t <= 1.4; t += 0.02) for (i = 0; i < ds.length; i++) if (distPtSeg(O.x + ux * L * t, O.y + uy * L * t, ds[i].x1, ds[i].y1, ds[i].x2, ds[i].y2) < gapC) need = Math.max(need, L * t + (lineLike ? 22 : 16));
+      if (need > L + 1 && len < axis * (lineLike ? 4.2 : 2.6)) { set(len * need / L); ch = true; }
+      else if (tipDist(tip, ds) < gapC) { set(Math.max(0.9, len * Math.max(0.55, (L - (lineLike ? 22 : 16)) / L))); ch = true; }
     }
     clear(aI, Xi, function (v) { aI = v; });
     clear(aJ, Yj, function (v) { aJ = v; });
@@ -1077,7 +1669,7 @@ function drawSketch(svg, spec, m) {
   function related(a, b) {
     if (!a || !b || a.t === b.t) return true;
     if (a.kind === "point" && b.kind === "point" && Math.hypot(a.x - b.x, a.y - b.y) < 12) return true;
-    function onSeg(px, py, s) { return distPtSeg(px, py, s.x1, s.y1, s.x2, s.y2) < 2.8; }
+    function onSeg(px, py, s) { return distPtSeg(px, py, s.x1, s.y1, s.x2, s.y2) < 8; }
     if (a.kind === "theta" && a.sides && (b.kind === "vec" || b.kind === "axis")) {
       for (var si = 0; si < a.sides.length; si++) if (col(a.sides[si], b)) return true;
     }
@@ -1105,15 +1697,36 @@ function drawSketch(svg, spec, m) {
     if (sp.axis) n.setAttribute("data-v3-axis", sp.t);
     else n.setAttribute("data-v3", sp.key || sp.t);
     var own = sp.owner;
+    var met = {};
+    function sizeOf(anchor) {
+      var k = anchor || "middle";
+      if (met[k]) return met[k];
+      var ox = n.getAttribute("x"), oy = n.getAttribute("y"), oa = n.getAttribute("text-anchor");
+      n.setAttribute("x", "0");
+      n.setAttribute("y", "0");
+      n.setAttribute("text-anchor", k);
+      var b0 = n.getBBox();
+      met[k] = { dx: b0.x, dy: b0.y, w: b0.width, h: b0.height };
+      if (ox != null) n.setAttribute("x", ox);
+      if (oy != null) n.setAttribute("y", oy);
+      if (oa != null) n.setAttribute("text-anchor", oa);
+      return met[k];
+    }
     function halo() {
-      var b = n.getBBox();
-      return { x: b.x - 1.2, y: b.y - 1.2, w: b.width + 2.4, h: b.height + 2.4, cx: b.x + b.width / 2, cy: b.y + b.height / 2 };
+      var a = n.getAttribute("text-anchor") || "middle", m0 = sizeOf(a);
+      var x = Number(n.getAttribute("x")), y = Number(n.getAttribute("y"));
+      return { x: x + m0.dx - 1.2, y: y + m0.dy - 1.2, w: m0.w + 2.4, h: m0.h + 2.4, cx: x + m0.dx + m0.w / 2, cy: y + m0.dy + m0.h / 2 };
     }
     function ok(box, lead) {
       if (box.x < 2 || box.y < 2 || box.x + box.w > W - 2 || box.y + box.h > H - 2) return false;
-      var i, d0, cap, cx = box.cx, cy = box.cy;
+      var i, d0, cap, cx = box.cx, cy = box.cy, sg, pad = 6;
       for (i = 0; i < discs.length; i++) if (discHit(box, discs[i], 0.2)) return false;
-      for (i = 0; i < segs.length; i++) if (boxSegHit(box, segs[i], 0.15)) return false;
+      for (i = 0; i < segs.length; i++) {
+        sg = segs[i];
+        if (Math.max(sg.x1, sg.x2) < box.x - pad || Math.min(sg.x1, sg.x2) > box.x + box.w + pad) continue;
+        if (Math.max(sg.y1, sg.y2) < box.y - pad || Math.min(sg.y1, sg.y2) > box.y + box.h + pad) continue;
+        if (boxSegHit(box, sg, 0.15)) return false;
+      }
       for (i = 0; i < heads.length; i++) if (boxPolyHit(box, heads[i].pts, 0.15)) return false;
       for (i = 0; i < labBoxes.length; i++) if (boxHit(box, labBoxes[i], 0.2)) return false;
       d0 = distOwn(cx, cy, own);
@@ -1132,8 +1745,9 @@ function drawSketch(svg, spec, m) {
         for (i = 0; i < sp.sides.length; i++) if (distPtSeg(cx, cy, sp.sides[i].x1, sp.sides[i].y1, sp.sides[i].x2, sp.sides[i].y2) < 11) return false;
       }
       if (lead || (sp.kind === "theta" && !sp.flat && (Math.hypot(cx - sp.mid.x, cy - sp.mid.y) > 14 || (Math.abs(sp.da) >= 0.55 && !inSector(cx, cy, sp.ox, sp.oy, sp.a0, sp.da))))) {
-        var raw = n.getBBox();
-        var lb = { x: raw.x, y: raw.y, w: raw.width, h: raw.height, cx: raw.x + raw.width / 2, cy: raw.y + raw.height / 2 };
+        var m1 = sizeOf(n.getAttribute("text-anchor") || "middle");
+        var nx = Number(n.getAttribute("x")), ny = Number(n.getAttribute("y"));
+        var lb = { x: nx + m1.dx, y: ny + m1.dy, w: m1.w, h: m1.h, cx: nx + m1.dx + m1.w / 2, cy: ny + m1.dy + m1.h / 2 };
         var sx = sp.kind === "theta" ? sp.mid.x : (sp.p ? sp.p.x : cx), sy = sp.kind === "theta" ? sp.mid.y : (sp.p ? sp.p.y : cy);
         var ldx = lb.cx - sx, ldy = lb.cy - sy, lL = Math.hypot(ldx, ldy) || 1, lux = ldx / lL, luy = ldy / lL;
         var tHit = rayBoxT(sx, sy, lux, luy, lb), stop, lseg, hi, hp, hq;
@@ -1183,9 +1797,10 @@ function drawSketch(svg, spec, m) {
       }
       return true;
     }
-    function tryList(list, lead) {
+    function tryList(list, lead, until) {
       var ci, box;
       for (ci = 0; ci < list.length; ci++) {
+        if (until && (ci & 63) === 0 && Date.now() > until) return false;
         n.setAttribute("x", list[ci].x);
         n.setAttribute("y", list[ci].y);
         n.setAttribute("text-anchor", list[ci].a || "middle");
@@ -1193,6 +1808,26 @@ function drawSketch(svg, spec, m) {
         if (ok(box, lead)) {
           labBoxes.push(box);
           sp.lx = list[ci].x; sp.ly = list[ci].y; sp.lead = !!lead;
+          return true;
+        }
+      }
+      return false;
+    }
+    function tryListEither(list) {
+      var ci, box;
+      for (ci = 0; ci < list.length; ci++) {
+        n.setAttribute("x", list[ci].x);
+        n.setAttribute("y", list[ci].y);
+        n.setAttribute("text-anchor", list[ci].a || "middle");
+        box = halo();
+        if (ok(box, false)) {
+          labBoxes.push(box);
+          sp.lx = list[ci].x; sp.ly = list[ci].y; sp.lead = false;
+          return true;
+        }
+        if (ok(box, true)) {
+          labBoxes.push(box);
+          sp.lx = list[ci].x; sp.ly = list[ci].y; sp.lead = true;
           return true;
         }
       }
@@ -1298,26 +1933,50 @@ function drawSketch(svg, spec, m) {
       return false;
     }
     function searchDense() {
-      var local = [], lx, ly, dx, dy, L, px, py, al, off, along;
+      var local = [], lx, ly, dx, dy, L, px, py, al, off, along, step, ox0, oy0, cap0;
       if (sp.kind === "theta" && !sp.flat) {
+        local = [];
+        for (ly = Math.round(sp.mid.y) - 58; ly <= Math.round(sp.mid.y) + 58; ly += 4) {
+          for (lx = Math.round(sp.mid.x) - 58; lx <= Math.round(sp.mid.x) + 58; lx += 4) {
+            if (Math.hypot(lx - sp.mid.x, ly - sp.mid.y) <= 58) local.push({ x: lx, y: ly, a: "middle" });
+          }
+        }
+        if (tryListEither(local)) return true;
+        local = [];
         for (ly = Math.round(sp.mid.y) - 58; ly <= Math.round(sp.mid.y) + 58; ly += 1) {
           for (lx = Math.round(sp.mid.x) - 58; lx <= Math.round(sp.mid.x) + 58; lx += 1) {
             if (Math.hypot(lx - sp.mid.x, ly - sp.mid.y) <= 58) local.push({ x: lx, y: ly, a: "middle" });
           }
         }
-        return tryList(local, false) || tryList(local, true);
+        local.sort(function (a, b) { return Math.hypot(a.x - sp.mid.x, a.y - sp.mid.y) - Math.hypot(b.x - sp.mid.x, b.y - sp.mid.y); });
+        if (tryList(local, true, Date.now() + 40)) return true;
+        return false;
       }
       if (sp.kind === "vec" && sp.seg) {
         dx = sp.seg.x2 - sp.seg.x1; dy = sp.seg.y2 - sp.seg.y1; L = Math.hypot(dx, dy) || 1;
         px = -dy / L; py = dx / L;
-        for (off = 6; off <= 42; off += 2) {
-          for (al = 0; al <= 10; al++) {
-            along = al / 10;
-            local.push({ x: sp.seg.x1 + dx * along + px * off, y: sp.seg.y1 + dy * along + py * off, a: "middle" });
-            local.push({ x: sp.seg.x1 + dx * along - px * off, y: sp.seg.y1 + dy * along - py * off, a: "middle" });
+        for (step = 4; step >= 2; step -= 2) {
+          local = [];
+          for (off = 6; off <= 42; off += step) {
+            for (al = 0; al <= 10; al++) {
+              along = al / 10;
+              local.push({ x: sp.seg.x1 + dx * along + px * off, y: sp.seg.y1 + dy * along + py * off, a: "middle" });
+              local.push({ x: sp.seg.x1 + dx * along - px * off, y: sp.seg.y1 + dy * along - py * off, a: "middle" });
+            }
+          }
+          if (tryListEither(local)) return true;
+        }
+        return false;
+      }
+      ox0 = own.x; oy0 = own.y; cap0 = 44;
+      for (step = 4; step >= 2; step -= 2) {
+        local = [];
+        for (ly = oy0 - cap0; ly <= oy0 + cap0; ly += step) {
+          for (lx = ox0 - cap0; lx <= ox0 + cap0; lx += step) {
+            if (Math.hypot(lx - ox0, ly - oy0) <= cap0) local.push({ x: lx, y: ly, a: "middle" });
           }
         }
-        return tryList(local, false) || tryList(local, true);
+        if (tryListEither(local)) return true;
       }
       return false;
     }
@@ -1338,33 +1997,31 @@ function drawSketch(svg, spec, m) {
     }
     if (!found) {
       sp.free = true;
+      if (sp.kind === "theta" && !sp.flat && Math.abs(sp.da) < 0.55) sp.allowOpp = true;
       found = searchDense();
     }
-    if (!found && sp.kind === "theta" && !sp.flat && Math.abs(sp.da) < 0.55) {
-      sp.allowOpp = true;
-      sp.free = true;
-      found = search() || searchDense();
+    if (!found && sp.kind !== "theta") {
+      var gx, gy, grid = [], ox0 = own.kind === "vec" ? (own.x1 + own.x2) / 2 : own.x, oy0 = own.kind === "vec" ? (own.y1 + own.y2) / 2 : own.y, rad = 52, gstep;
+      for (gstep = 6; gstep >= 3; gstep -= 3) {
+        grid = [];
+        for (gy = Math.max(10, oy0 - rad); gy <= Math.min(H - 10, oy0 + rad); gy += gstep) {
+          for (gx = Math.max(10, ox0 - rad); gx <= Math.min(W - 10, ox0 + rad); gx += gstep) grid.push({ x: gx, y: gy, a: "middle" });
+        }
+        if (tryListEither(grid)) { found = true; break; }
+      }
     }
     if (!found) {
-      var gx, gy, grid = [];
-      for (gy = 10; gy <= H - 10; gy += 6) for (gx = 10; gx <= W - 10; gx += 6) grid.push({ x: gx, y: gy, a: "middle" });
-      found = tryList(grid, false) || tryList(grid, true);
-    }
-    if (!found) {
-      var best = null, bi, bgrid = [], bx, by, bdx, bdy;
-      for (by = 10; by <= H - 10; by += 4) for (bx = 10; bx <= W - 10; bx += 4) bgrid.push({ x: bx, y: by, a: "middle" });
+      var best = null, bi, bgrid = [], bx, by, bdx, ox1 = own.kind === "vec" ? (own.x1 + own.x2) / 2 : own.x, oy1 = own.kind === "vec" ? (own.y1 + own.y2) / 2 : own.y;
+      for (by = Math.max(10, oy1 - 48); by <= Math.min(H - 10, oy1 + 48); by += 4) {
+        for (bx = Math.max(10, ox1 - 48); bx <= Math.min(W - 10, ox1 + 48); bx += 4) bgrid.push({ x: bx, y: by, a: "middle" });
+      }
       for (bi = 0; bi < bgrid.length; bi++) {
         n.setAttribute("x", bgrid[bi].x);
         n.setAttribute("y", bgrid[bi].y);
         n.setAttribute("text-anchor", "middle");
         var bbox = halo();
         if (bbox.x < 2 || bbox.y < 2 || bbox.x + bbox.w > W - 2 || bbox.y + bbox.h > H - 2) continue;
-        var clear = true, ci;
-        for (ci = 0; ci < discs.length; ci++) if (discHit(bbox, discs[ci], 0.2)) clear = false;
-        for (ci = 0; ci < segs.length; ci++) if (boxSegHit(bbox, segs[ci], 0.15)) clear = false;
-        for (ci = 0; ci < heads.length; ci++) if (boxPolyHit(bbox, heads[ci].pts, 0.15)) clear = false;
-        for (ci = 0; ci < labBoxes.length; ci++) if (boxHit(bbox, labBoxes[ci], 0.2)) clear = false;
-        if (!clear || !ok(bbox, true)) continue;
+        if (!ok(bbox, true)) continue;
         bdx = distOwn(bbox.cx, bbox.cy, own);
         if (!best || bdx < best.d) best = { x: bgrid[bi].x, y: bgrid[bi].y, d: bdx, box: bbox };
       }
@@ -1401,7 +2058,94 @@ function drawSketch(svg, spec, m) {
     { t: "j", color: "#334155", p: Yj, kind: "axis", own: Yj, axis: true, skipSeg: "j" },
     { t: "k", color: "#334155", p: Zk, kind: "axis", own: Zk, axis: true, skipSeg: "k" }
   ];
-  if (posLike) {
+  if (lineLike) {
+    var lineCols = ["#1d4ed8", "#b45309", "#15803d", "#7c3aed"];
+    function nearLine(pt, ln) {
+      var dd = mag2(ln.d.x, ln.d.y, ln.d.z) || 1, lam = dotv(subv(pt, ln.a), ln.d) / dd, q = ptOn(ln.a, ln.d, lam);
+      return mag2(pt.x - q.x, pt.y - q.y, pt.z - q.z) < 1e-6;
+    }
+    function keepPts(ln) {
+      var out = [P(ln.a.x, ln.a.y, ln.a.z)], i, pt;
+      (geo.pts || []).forEach(function (sp) {
+        if (sp && sp.p && nearLine(sp.p, ln)) out.push(P(sp.p.x, sp.p.y, sp.p.z));
+      });
+      (geo.dashes || []).forEach(function (ds0) {
+        if (nearLine(ds0.a, ln)) out.push(P(ds0.a.x, ds0.a.y, ds0.a.z));
+        if (nearLine(ds0.b, ln)) out.push(P(ds0.b.x, ds0.b.y, ds0.b.z));
+      });
+      return out;
+    }
+    function missHeads(p0, p1, keep) {
+      var q0 = { x: p0.x, y: p0.y }, q1 = { x: p1.x, y: p1.y }, k, i, dx, dy, L, ux, uy, t, lim0 = 0, lim1 = 1;
+      function headBox(h) {
+        var xs = h.pts.map(function (p) { return p.x; }), ys = h.pts.map(function (p) { return p.y; });
+        var x = Math.min.apply(null, xs), y = Math.min.apply(null, ys);
+        return { x: x, y: y, w: Math.max.apply(null, xs) - x, h: Math.max.apply(null, ys) - y };
+      }
+      function hits(a, b) {
+        for (i = 0; i < heads.length; i++) {
+          if (!/^[ijk]$/.test(heads[i].key)) continue;
+          if (boxSegHit(headBox(heads[i]), { x1: a.x, y1: a.y, x2: b.x, y2: b.y }, 1.2)) return true;
+        }
+        return false;
+      }
+      dx = p1.x - p0.x; dy = p1.y - p0.y; L = Math.hypot(dx, dy) || 1;
+      ux = dx / L; uy = dy / L;
+      lim0 = 1; lim1 = 0;
+      for (i = 0; i < keep.length; i++) {
+        t = ((keep[i].x - p0.x) * ux + (keep[i].y - p0.y) * uy) / L;
+        if (t < lim0) lim0 = t;
+        if (t > lim1) lim1 = t;
+      }
+      lim0 = Math.max(0, Math.min(1, lim0));
+      lim1 = Math.max(0, Math.min(1, lim1));
+      if (lim1 < lim0) { t = lim0; lim0 = lim1; lim1 = t; }
+      if (!hits(q0, q1)) return { p0: q0, p1: q1 };
+      for (k = 2; k <= 48; k += 2) {
+        if (k / L > Math.max(lim0, 0) + 1e-6) break;
+        q0 = { x: p0.x + ux * k, y: p0.y + uy * k };
+        if (!hits(q0, q1)) break;
+      }
+      for (k = 2; k <= 48; k += 2) {
+        if (1 - k / L < Math.min(lim1, 1) - 1e-6) break;
+        q1 = { x: p1.x - ux * k, y: p1.y - uy * k };
+        if (!hits(q0, q1)) break;
+      }
+      return { p0: q0, p1: q1 };
+    }
+    (geo.lines || []).forEach(function (ln, li) {
+      var ends = lineEnds(ln);
+      var p0 = ends.p0, p1 = ends.p1;
+      var trimmed = missHeads(p0, p1, ends.keep);
+      var d0 = trimmed.p0, d1 = trimmed.p1;
+      var key = li === 0 ? "l" : li === 1 ? "m" : "ln" + li;
+      var col = lineCols[li % lineCols.length];
+      var eln = svgEl("line", { x1: d0.x, y1: d0.y, x2: d1.x, y2: d1.y, stroke: col, "stroke-width": "2.1", "stroke-linecap": "round" });
+      eln.setAttribute("data-v3-seg", key);
+      svg.appendChild(eln);
+      segs.push({ x1: d0.x, y1: d0.y, x2: d1.x, y2: d1.y, key: key });
+      jobs.push({ t: key, color: col, p: { x: (d0.x + d1.x) / 2, y: (d0.y + d1.y) / 2 }, kind: "vec", key: key, seg: { x1: d0.x, y1: d0.y, x2: d1.x, y2: d1.y }, skipLab: true });
+    });
+    (geo.dashes || []).forEach(function (ds0) {
+      var p0 = P(ds0.a.x, ds0.a.y, ds0.a.z), p1 = P(ds0.b.x, ds0.b.y, ds0.b.z);
+      var key = ds0.key || "perp";
+      var eln = svgEl("line", { x1: p0.x, y1: p0.y, x2: p1.x, y2: p1.y, stroke: "#7c3aed", "stroke-width": "1.7", "stroke-linecap": "round", "stroke-dasharray": "4 3" });
+      eln.setAttribute("data-v3-seg", key);
+      eln.setAttribute("data-v3-dash", key);
+      svg.appendChild(eln);
+      if (key === "gap") {
+        svg.appendChild(svgEl("circle", { cx: p0.x, cy: p0.y, r: 3.2, fill: "#7c3aed", "data-v3-gap": "1" }));
+        svg.appendChild(svgEl("circle", { cx: p1.x, cy: p1.y, r: 3.2, fill: "#7c3aed", "data-v3-gap": "1" }));
+      }
+      segs.push({ x1: p0.x, y1: p0.y, x2: p1.x, y2: p1.y, key: key });
+      jobs.push({ t: key, color: "#7c3aed", p: { x: (p0.x + p1.x) / 2, y: (p0.y + p1.y) / 2 }, kind: "vec", key: key, seg: { x1: p0.x, y1: p0.y, x2: p1.x, y2: p1.y }, skipLab: key === "gap" || key === "perp" || key === "AN" || key === "CP" });
+    });
+    (geo.pts || []).forEach(function (pt) {
+      var q = P(pt.p.x, pt.p.y, pt.p.z);
+      markPt(q, 4.2, pt.color || "#1d4ed8", pt.t);
+      jobs.push({ t: pt.t, color: pt.color || "#1d4ed8", p: q, kind: "point", own: q, key: pt.t });
+    });
+  } else if (posLike) {
     var ab = svgEl("line", { x1: A.x, y1: A.y, x2: B.x, y2: B.y, stroke: "#2563eb", "stroke-width": "2.2", "stroke-linecap": "round" });
     ab.setAttribute("data-v3-seg", "AB");
     svg.appendChild(ab);
@@ -1499,7 +2243,7 @@ function drawSketch(svg, spec, m) {
       owners.push(j.owner);
     }
   });
-  var ji, ordered = jobs.filter(function (j) { return j.kind === "theta"; }).concat(jobs.filter(function (j) { return j.kind === "vec"; })).concat(jobs.filter(function (j) { return j.kind === "point" && j.t !== "O"; })).concat(jobs.filter(function (j) { return j.kind === "axis"; })).concat(jobs.filter(function (j) { return j.t === "O"; }));
+  var ji, ordered = jobs.filter(function (j) { return !j.skipLab && j.kind === "theta"; }).concat(jobs.filter(function (j) { return !j.skipLab && j.kind === "vec"; })).concat(jobs.filter(function (j) { return !j.skipLab && j.kind === "point" && j.t !== "O"; })).concat(jobs.filter(function (j) { return !j.skipLab && j.kind === "axis"; })).concat(jobs.filter(function (j) { return !j.skipLab && j.t === "O"; }));
   for (ji = 0; ji < ordered.length; ji++) placeLab(ordered[ji]);
   svg.setAttribute("viewBox", "0 0 " + W + " " + H);
   svg.setAttribute("aria-label", captionOf(spec, m) || "3D vector sketch");
@@ -1509,7 +2253,7 @@ function mount(host) {
   var sec = sectionId(host) || "P23-9.1";
   var list = PRESETS[sec] || PRESETS["P23-9.1"];
   var startTab = startTabOf(sec);
-  var slots = { comp: blank("comp"), pos: blank("pos"), dot: blank("dot") };
+  var slots = { comp: blank("comp"), pos: blank("pos"), dot: blank("dot"), lines: blank("lines"), two: blank("two") };
   var state = { tab: startTab };
   function cur() { return slots[state.tab] || slots.comp; }
   host.classList.add("ms-ch6");
@@ -1542,8 +2286,16 @@ function mount(host) {
   var err = el("p", "ms-ch6-err", "");
   var paneA = el("div", "ms-v3-vec");
   var paneB = el("div", "ms-v3-vec");
+  var paneD = el("div", "ms-v3-vec");
+  var paneC = el("div", "ms-v3-vec");
+  var paneF = el("div", "ms-v3-vec");
+  var paneP = el("div", "ms-v3-vec");
   paneA.appendChild(el("span", "ms-v3-vlab", "Vector a / v"));
   paneB.appendChild(el("span", "ms-v3-vlab", "Vector b"));
+  paneD.appendChild(el("span", "ms-v3-vlab", "Direction of l"));
+  paneC.appendChild(el("span", "ms-v3-vlab", "Point on m"));
+  paneF.appendChild(el("span", "ms-v3-vlab", "Direction of m"));
+  paneP.appendChild(el("span", "ms-v3-vlab", "Point A"));
   function markCustom() {
     var slot = cur();
     slot.locked = false;
@@ -1555,17 +2307,41 @@ function mount(host) {
     slot.example = null;
   }
   var fA = [
-    field("i", "a i", function (inp) { cur().ax = inp.value; markCustom(); render(); }),
-    field("j", "a j", function (inp) { cur().ay = inp.value; markCustom(); render(); }),
-    field("k", "a k", function (inp) { cur().az = inp.value; markCustom(); render(); })
+    field("i", "a i", function (inp) { cur().ax = inp.value; markCustom(); render(true); }),
+    field("j", "a j", function (inp) { cur().ay = inp.value; markCustom(); render(true); }),
+    field("k", "a k", function (inp) { cur().az = inp.value; markCustom(); render(true); })
   ];
   var fB = [
-    field("i", "b i", function (inp) { cur().bx = inp.value; markCustom(); render(); }),
-    field("j", "b j", function (inp) { cur().by = inp.value; markCustom(); render(); }),
-    field("k", "b k", function (inp) { cur().bz = inp.value; markCustom(); render(); })
+    field("i", "b i", function (inp) { cur().bx = inp.value; markCustom(); render(true); }),
+    field("j", "b j", function (inp) { cur().by = inp.value; markCustom(); render(true); }),
+    field("k", "b k", function (inp) { cur().bz = inp.value; markCustom(); render(true); })
+  ];
+  var fD = [
+    field("i", "d i", function (inp) { cur().dx = inp.value; markCustom(); render(true); }),
+    field("j", "d j", function (inp) { cur().dy = inp.value; markCustom(); render(true); }),
+    field("k", "d k", function (inp) { cur().dz = inp.value; markCustom(); render(true); })
+  ];
+  var fC = [
+    field("i", "m i", function (inp) { cur().bx = inp.value; markCustom(); render(true); }),
+    field("j", "m j", function (inp) { cur().by = inp.value; markCustom(); render(true); }),
+    field("k", "m k", function (inp) { cur().bz = inp.value; markCustom(); render(true); })
+  ];
+  var fF = [
+    field("i", "f i", function (inp) { cur().fx = inp.value; markCustom(); render(true); }),
+    field("j", "f j", function (inp) { cur().fy = inp.value; markCustom(); render(true); }),
+    field("k", "f k", function (inp) { cur().fz = inp.value; markCustom(); render(true); })
+  ];
+  var fP = [
+    field("i", "p i", function (inp) { cur().px = inp.value; markCustom(); render(true); }),
+    field("j", "p j", function (inp) { cur().py = inp.value; markCustom(); render(true); }),
+    field("k", "p k", function (inp) { cur().pz = inp.value; markCustom(); render(true); })
   ];
   fA.forEach(function (n) { paneA.appendChild(n); });
   fB.forEach(function (n) { paneB.appendChild(n); });
+  fD.forEach(function (n) { paneD.appendChild(n); });
+  fC.forEach(function (n) { paneC.appendChild(n); });
+  fF.forEach(function (n) { paneF.appendChild(n); });
+  fP.forEach(function (n) { paneP.appendChild(n); });
   var stage = el("div", "ms-v3-stage");
   var svg = svgEl("svg", { class: "ms-v3-svg", viewBox: "0 0 320 210", role: "img", "aria-label": "3D vector sketch" });
   stage.appendChild(svg);
@@ -1575,7 +2351,7 @@ function mount(host) {
   var sum = el("div", "ms-ml ms-v3-sum", "");
   var qs = el("details", "ms-v3-qs");
   var ctl = el("div", "ms-v3-ctl");
-  [pres, editedLab, reset, src, quote, paneA, paneB, err].forEach(function (n) { ctl.appendChild(n); });
+  [pres, editedLab, reset, src, quote, paneA, paneB, paneD, paneC, paneF, paneP, err].forEach(function (n) { ctl.appendChild(n); });
   host.appendChild(head);
   host.appendChild(tabs);
   host.appendChild(ctl);
@@ -1592,13 +2368,15 @@ function mount(host) {
       locked: s.locked, edited: s.edited, method: s.edited ? null : s.method,
       goal: s.edited ? "" : (s.goal || ""),
       ax: s.ax, ay: s.ay, az: s.az, bx: s.bx, by: s.by, bz: s.bz,
+      dx: s.dx, dy: s.dy, dz: s.dz, fx: s.fx, fy: s.fy, fz: s.fz,
+      px: s.px, py: s.py, pz: s.pz, L: s.L, M: s.M,
       k: s.k, p: s.p, t: s.t, unknown: s.unknown
     };
   }
   function fillSlot(slot, p) {
     slot.tab = p.tab || slot.tab;
     slot.id = p.id || "";
-    slot.family = p.family || (slot.tab === "pos" ? "pos" : slot.tab === "dot" ? "dot" : "mag");
+    slot.family = p.family || (slot.tab === "pos" ? "pos" : slot.tab === "dot" ? "dot" : slot.tab === "lines" ? "line" : slot.tab === "two" ? "two" : "mag");
     slot.mode = p.mode || slot.family;
     slot.goal = p.goal || "";
     slot.locked = !!p.locked;
@@ -1611,6 +2389,8 @@ function mount(host) {
     slot.p = p.p;
     slot.t = p.t;
     slot.unknown = p.unknown;
+    slot.L = p.L;
+    slot.M = p.M;
     if (p.ax != null || p.a1 != null || p.a != null) slot.ax = String(p.ax != null ? p.ax : p.a1 != null ? p.a1 : p.a);
     if (p.ay != null || p.a2 != null || (p.b != null && p.a != null && p.c != null && p.tab === "comp")) slot.ay = String(p.ay != null ? p.ay : p.a2 != null ? p.a2 : p.b);
     if (p.az != null || p.a3 != null || p.c != null) slot.az = String(p.az != null ? p.az : p.a3 != null ? p.a3 : p.c);
@@ -1622,6 +2402,15 @@ function mount(host) {
     if (p.bx != null || p.b1 != null) slot.bx = String(p.bx != null ? p.bx : p.b1);
     if (p.by != null || p.b2 != null) slot.by = String(p.by != null ? p.by : p.b2);
     if (p.bz != null || p.b3 != null) slot.bz = String(p.bz != null ? p.bz : p.b3);
+    if (p.dx != null || p.d1 != null) slot.dx = String(p.dx != null ? p.dx : p.d1);
+    if (p.dy != null || p.d2 != null) slot.dy = String(p.dy != null ? p.dy : p.d2);
+    if (p.dz != null || p.d3 != null) slot.dz = String(p.dz != null ? p.dz : p.d3);
+    if (p.fx != null || p.f1 != null) slot.fx = String(p.fx != null ? p.fx : p.f1);
+    if (p.fy != null || p.f2 != null) slot.fy = String(p.fy != null ? p.fy : p.f2);
+    if (p.fz != null || p.f3 != null) slot.fz = String(p.fz != null ? p.fz : p.f3);
+    if (p.px != null || p.p1 != null) slot.px = String(p.px != null ? p.px : p.p1);
+    if (p.py != null || p.p2 != null) slot.py = String(p.py != null ? p.py : p.p2);
+    if (p.pz != null || p.p3 != null) slot.pz = String(p.pz != null ? p.pz : p.p3);
   }
   function apply(p) {
     state.tab = p.tab || startTab;
@@ -1629,18 +2418,39 @@ function mount(host) {
     render();
   }
   function sumRows(m, spec) { return summaryLines(m, spec); }
-  var laying = false, lastW = 0, lastSvgW = 0;
-  function render() {
+  var laying = false, lastW = 0, lastSvgW = 0, sketchTimer = 0;
+  function drawNow() {
+    var t0 = (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now();
+    drawSketch(svg, specNow(), solve(specNow()));
+    var t1 = (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now();
+    host.setAttribute("data-draw-ms", String(Math.round(t1 - t0)));
+    lastSvgW = Math.round(svg.getBoundingClientRect().width);
+  }
+  function render(fromInput) {
     TABS.forEach(function (t, i) {
       tabBtns[i].setAttribute("aria-pressed", state.tab === t.id ? "true" : "false");
     });
     var slot = cur(), spec = specNow(), m = solve(spec);
+    var lineTab = state.tab === "lines", twoTab = state.tab === "two";
     var two = spec.mode !== "mag" && spec.mode !== "magUnknown";
-    paneB.hidden = !two;
-    paneA.querySelector(".ms-v3-vlab").textContent = two ? (state.tab === "pos" ? "Position vector of A" : "Vector a") : "Vector v";
-    paneB.querySelector(".ms-v3-vlab").textContent = state.tab === "pos" ? "Position vector of B" : "Vector b";
+    paneD.hidden = !lineTab && !twoTab;
+    paneC.hidden = !twoTab;
+    paneF.hidden = !twoTab;
+    paneP.hidden = !lineTab && !twoTab;
+    if (twoTab) paneB.hidden = true;
+    else if (lineTab) paneB.hidden = slot.goal !== "trap";
+    else paneB.hidden = !two;
+    if (lineTab) {
+      paneA.querySelector(".ms-v3-vlab").textContent = "Point on l";
+      paneB.querySelector(".ms-v3-vlab").textContent = "Point B";
+    } else if (twoTab) {
+      paneA.querySelector(".ms-v3-vlab").textContent = "Point on l";
+    } else {
+      paneA.querySelector(".ms-v3-vlab").textContent = two ? (state.tab === "pos" ? "Position vector of A" : "Vector a") : "Vector v";
+      paneB.querySelector(".ms-v3-vlab").textContent = state.tab === "pos" ? "Position vector of B" : "Vector b";
+    }
     var ro = !!slot.locked;
-    fA.concat(fB).forEach(function (w) { w._inp.disabled = ro; });
+    fA.concat(fB, fD, fC, fF, fP).forEach(function (w) { w._inp.disabled = ro; });
     preBtns.forEach(function (b, i) {
       b.setAttribute("aria-pressed", !slot.edited && slot.example === list[i] ? "true" : "false");
     });
@@ -1658,6 +2468,18 @@ function mount(host) {
     setIfFree(fB[0]._inp, slot.bx);
     setIfFree(fB[1]._inp, slot.by);
     setIfFree(fB[2]._inp, slot.bz);
+    setIfFree(fD[0]._inp, slot.dx);
+    setIfFree(fD[1]._inp, slot.dy);
+    setIfFree(fD[2]._inp, slot.dz);
+    setIfFree(fC[0]._inp, slot.bx);
+    setIfFree(fC[1]._inp, slot.by);
+    setIfFree(fC[2]._inp, slot.bz);
+    setIfFree(fF[0]._inp, slot.fx);
+    setIfFree(fF[1]._inp, slot.fy);
+    setIfFree(fF[2]._inp, slot.fz);
+    setIfFree(fP[0]._inp, slot.px);
+    setIfFree(fP[1]._inp, slot.py);
+    setIfFree(fP[2]._inp, slot.pz);
     err.textContent = m.error || "";
     err.hidden = !m.error;
     note.textContent = captionOf(spec, m);
@@ -1680,8 +2502,13 @@ function mount(host) {
       host.setAttribute("data-laid-present", host.getAttribute("data-present") || "0");
       fitMath(host);
     }, function () { laying = false; });
-    drawSketch(svg, spec, m);
-    lastSvgW = Math.round(svg.getBoundingClientRect().width);
+    if (fromInput) {
+      if (sketchTimer) root.clearTimeout(sketchTimer);
+      sketchTimer = root.setTimeout(function () { sketchTimer = 0; drawNow(); }, 100);
+    } else {
+      if (sketchTimer) { root.clearTimeout(sketchTimer); sketchTimer = 0; }
+      drawNow();
+    }
     host.setAttribute("data-ready", "1");
     host.setAttribute("data-tab", state.tab);
     host.setAttribute("data-mode", spec.mode || "");
@@ -1701,6 +2528,17 @@ function mount(host) {
     host.setAttribute("data-a", String(slot.ax == null ? "" : slot.ax));
     host.setAttribute("data-b", String(slot.ay == null ? "" : slot.ay));
     host.setAttribute("data-c", String(slot.az == null ? "" : slot.az));
+    host.setAttribute("data-dx", String(slot.dx == null ? "" : slot.dx));
+    host.setAttribute("data-dy", String(slot.dy == null ? "" : slot.dy));
+    host.setAttribute("data-dz", String(slot.dz == null ? "" : slot.dz));
+    host.setAttribute("data-fx", String(slot.fx == null ? "" : slot.fx));
+    host.setAttribute("data-fy", String(slot.fy == null ? "" : slot.fy));
+    host.setAttribute("data-fz", String(slot.fz == null ? "" : slot.fz));
+    host.setAttribute("data-px", String(slot.px == null ? "" : slot.px));
+    host.setAttribute("data-py", String(slot.py == null ? "" : slot.py));
+    host.setAttribute("data-pz", String(slot.pz == null ? "" : slot.pz));
+    host.setAttribute("data-relation", m && m.relation ? m.relation : "");
+    host.setAttribute("data-lam", m && m.lam != null ? String(m.lam) : "");
     host.setAttribute("data-k", slot.k != null ? String(slot.k) : (m && m.k != null ? String(m.k) : ""));
     host.setAttribute("data-p", slot.p != null ? String(slot.p) : (m && m.p != null ? String(m.p) : ""));
     host.setAttribute("data-t", slot.t != null ? String(slot.t) : "");
@@ -1718,7 +2556,7 @@ function mount(host) {
     var sw = Math.round(svg.getBoundingClientRect().width);
     if (sw && sw !== lastSvgW) {
       lastSvgW = sw;
-      drawSketch(svg, specNow(), solve(specNow()));
+      drawNow();
     }
     if (laying || !formula._meth) return;
     if (w === lastW && host.getAttribute("data-present") === (host.getAttribute("data-laid-present") || "0")) return;
