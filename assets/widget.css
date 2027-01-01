@@ -1330,4 +1330,54 @@ button.ms-present-exit[hidden]{display:none}
 .ms-ml mjx-container,
 .sec-body [role=tabpanel] .ms-ml mjx-container:not([display="true"]){display:inline-block;max-width:none !important;overflow:visible !important;box-sizing:border-box;vertical-align:baseline}
 
+[data-widget="differentiation-methods"]{max-width:100%;box-sizing:border-box}
+[data-widget="differentiation-methods"].ms-ch6{display:flex;flex-direction:column;align-items:stretch;gap:8px;min-width:0;max-width:100%;width:100%;box-sizing:border-box}
+[data-widget="differentiation-methods"].ms-ch6 > *{max-width:100%;min-width:0;box-sizing:border-box}
+[data-widget="differentiation-methods"] [hidden]{display:none !important}
+[data-widget="differentiation-methods"] .ms-ch6-h{margin:0;white-space:normal;overflow:visible;overflow-wrap:break-word;height:auto}
+[data-widget="differentiation-methods"] .ms-ch6-seg{margin:0 0 6px;flex-wrap:wrap;overflow:visible;flex-shrink:0}
+[data-widget="differentiation-methods"] .ms-ch6-seg button{font-size:.82rem;white-space:nowrap;overflow-wrap:normal;word-break:normal;hyphens:none;line-height:1.15;padding:6px 8px;min-height:44px;background:#fff;flex:1 1 auto}
+[data-widget="differentiation-methods"].ms-ch6 button.ms-dm-chip[aria-pressed=true],[data-widget="differentiation-methods"].ms-ch6 .ms-ch6-seg button[aria-pressed=true],[data-widget="differentiation-methods"].ms-ch6 button.ms-dm-pre[aria-pressed=true]{background:var(--accs);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--acc)}
+[data-widget="differentiation-methods"] .ms-dm-ctl{display:flex;flex-direction:column;gap:8px;min-width:0;max-width:100%}
+[data-widget="differentiation-methods"] .ms-dm-pres,[data-widget="differentiation-methods"] .ms-dm-chips{display:flex;flex-wrap:wrap;gap:6px;min-width:0;max-width:100%;flex-shrink:0}
+[data-widget="differentiation-methods"] .ms-dm-pre{flex:1 1 calc(50% - 4px);min-width:0;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;white-space:normal;line-height:1.1;text-align:center;padding:4px 6px;background:#fff}
+[data-widget="differentiation-methods"] .ms-dm-pname{font-weight:650}
+[data-widget="differentiation-methods"] .ms-dm-psrc{display:block;max-width:100%;color:var(--mute);font-size:.62rem;font-weight:500}
+[data-widget="differentiation-methods"] button.ms-dm-pre[aria-pressed=true] .ms-dm-psrc{color:#334155}
+[data-widget="differentiation-methods"] .ms-dm-chip{flex:1 1 calc(50% - 4px);min-width:0;min-height:44px;white-space:normal;line-height:1.15;padding:6px 8px;background:#fff}
+[data-widget="differentiation-methods"] .ms-dm-edited{align-self:flex-start;min-height:44px;display:flex;align-items:center;font-weight:650;color:var(--mute);padding:0 8px}
+[data-widget="differentiation-methods"] .ms-dm-reset{align-self:flex-start;background:none;border:none;padding:0 8px;min-height:44px;min-width:44px;color:var(--acc);font-weight:650;text-decoration:underline}
+[data-widget="differentiation-methods"] .ms-dm-src,[data-widget="differentiation-methods"] .ms-dm-quote,[data-widget="differentiation-methods"] .ms-dm-note,[data-widget="differentiation-methods"] .ms-im-quote,[data-widget="differentiation-methods"] .ms-im-note{margin:0;font-size:.82rem;color:var(--mute);max-width:100%;overflow-wrap:anywhere}
+[data-widget="differentiation-methods"] .ms-dm-quote,[data-widget="differentiation-methods"] .ms-im-quote{color:var(--ink)}
+[data-widget="differentiation-methods"] .ms-dm-quote mjx-container,[data-widget="differentiation-methods"] .ms-im-quote mjx-container,[data-widget="differentiation-methods"] .ms-dm-note mjx-container,[data-widget="differentiation-methods"] .ms-im-note mjx-container{max-width:100% !important}
+[data-widget="differentiation-methods"] .ms-dm-field{display:flex;flex-direction:column;flex:1 1 6rem;min-width:0;font-size:.78rem;color:var(--mute);gap:2px}
+[data-widget="differentiation-methods"] .ms-dm-field input{width:100%;min-height:44px;box-sizing:border-box;font:inherit;font-size:16px}
+[data-widget="differentiation-methods"] .ms-dm-field input:disabled{opacity:.75;background:#f8fafc}
+[data-widget="differentiation-methods"] .ms-dm-chain,[data-widget="differentiation-methods"] .ms-dm-tan,[data-widget="differentiation-methods"] .ms-dm-second{display:flex;flex-wrap:wrap;gap:8px;min-width:0;max-width:100%}
+[data-widget="differentiation-methods"] .ms-dm-stage{flex-shrink:0;display:flex;flex-direction:column;gap:8px;min-width:0;width:100%;max-width:100%;box-sizing:border-box}
+[data-widget="differentiation-methods"] .ms-ch6-cv,[data-widget="differentiation-methods"] .ms-dm-stage .ms-ch6-cv{flex-shrink:0;min-height:150px;height:180px;width:100%;max-width:100%;box-sizing:border-box;overflow:visible}
+[data-widget="differentiation-methods"] .ms-ch6-formula,[data-widget="differentiation-methods"] .ms-im-method,[data-widget="differentiation-methods"] .ms-im-sum{flex-direction:column;align-items:stretch;overflow:visible;height:auto;flex-shrink:0;max-width:100%;width:100%;min-width:0;font-size:1rem;gap:2px}
+[data-widget="differentiation-methods"] .ms-ml-line{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start;width:100%;max-width:100%;min-width:0;height:auto;overflow:visible;overflow-wrap:anywhere;word-break:break-word}
+[data-widget="differentiation-methods"] .ms-ml-line .ms-dm-math{display:block;max-width:100%;min-width:0}
+[data-widget="differentiation-methods"] mjx-container,
+.sec-body [role=tabpanel] [data-widget="differentiation-methods"] mjx-container:not([display="true"]){display:inline-block;width:max-content;max-width:none !important;overflow:visible !important;box-sizing:border-box;vertical-align:baseline}
+[data-widget="differentiation-methods"] mjx-container[data-fit="9"]{font-size:.9em !important}
+[data-widget="differentiation-methods"] .ms-dm-qs,[data-widget="differentiation-methods"] .practice-card,[data-widget="differentiation-methods"] .pc-sol{min-width:0;max-width:100%;overflow:visible}
+[data-widget="differentiation-methods"] .ms-q-sum{cursor:pointer;min-height:44px;padding:10px 4px;font-weight:650}
+[data-widget="differentiation-methods"].ms-present-live:fullscreen,[data-widget="differentiation-methods"].ms-present-fallback,[data-widget="differentiation-methods"].ms-present{display:flex;flex-direction:column;align-items:stretch;padding-top:64px}
+[data-widget="differentiation-methods"].ms-present-live > *,[data-widget="differentiation-methods"].ms-present-fallback > *,[data-widget="differentiation-methods"].ms-present > *{flex-shrink:0;height:auto;overflow:visible;max-width:100%}
+[data-widget="differentiation-methods"].ms-present-live .ms-present-head,[data-widget="differentiation-methods"].ms-present-fallback .ms-present-head{padding-left:88px;min-height:52px;height:auto;overflow:visible;align-items:flex-start}
+[data-widget="differentiation-methods"].ms-present-live .ms-dm-stage:not([hidden]),[data-widget="differentiation-methods"].ms-present-fallback .ms-dm-stage:not([hidden]),[data-widget="differentiation-methods"].ms-present .ms-dm-stage:not([hidden]){flex-shrink:0;min-height:320px;box-sizing:border-box}
+[data-widget="differentiation-methods"].ms-present-live .ms-ch6-cv,[data-widget="differentiation-methods"].ms-present-fallback .ms-ch6-cv,[data-widget="differentiation-methods"].ms-present .ms-ch6-cv{flex-shrink:0;height:min(48vh,640px);min-height:300px}
+[data-widget="differentiation-methods"].ms-present-live .ms-dm-note,[data-widget="differentiation-methods"].ms-present-fallback .ms-dm-note,[data-widget="differentiation-methods"].ms-present-live .ms-im-note,[data-widget="differentiation-methods"].ms-present-fallback .ms-im-note{font-size:1.15rem}
+[data-widget="differentiation-methods"].ms-present-live .ms-im-method,[data-widget="differentiation-methods"].ms-present-fallback .ms-im-method,[data-widget="differentiation-methods"].ms-present-live .ms-im-quote,[data-widget="differentiation-methods"].ms-present-fallback .ms-im-quote,[data-widget="differentiation-methods"].ms-present-live .ms-im-sum,[data-widget="differentiation-methods"].ms-present-fallback .ms-im-sum{font-size:1.45rem}
+@media (max-width:520px){
+  [data-widget="differentiation-methods"] .ms-ch6-seg button{flex:1 1 100%;white-space:nowrap}
+  [data-widget="differentiation-methods"] .ms-dm-pre,[data-widget="differentiation-methods"] .ms-dm-chip,[data-widget="differentiation-methods"] .ms-dm-field{flex:1 1 100%}
+  [data-widget="differentiation-methods"].ms-present-live .ms-present-head,[data-widget="differentiation-methods"].ms-present-fallback .ms-present-head{flex-wrap:wrap;padding-left:0;height:auto}
+  [data-widget="differentiation-methods"].ms-present-live .ms-present-head .ms-present-btn,[data-widget="differentiation-methods"].ms-present-fallback .ms-present-head .ms-present-btn{order:0;margin-left:auto}
+  [data-widget="differentiation-methods"].ms-present-live .ms-present-head>.ms-ch6-h,[data-widget="differentiation-methods"].ms-present-fallback .ms-present-head>.ms-ch6-h{order:1;flex:1 0 100%}
+  [data-widget="differentiation-methods"].ms-present-live .ms-im-method,[data-widget="differentiation-methods"].ms-present-fallback .ms-im-method,[data-widget="differentiation-methods"].ms-present-live .ms-im-quote,[data-widget="differentiation-methods"].ms-present-fallback .ms-im-quote,[data-widget="differentiation-methods"].ms-present-live .ms-im-sum,[data-widget="differentiation-methods"].ms-present-fallback .ms-im-sum,[data-widget="differentiation-methods"].ms-present-live .ms-im-note,[data-widget="differentiation-methods"].ms-present-fallback .ms-im-note{font-size:1rem}
+}
+
 
