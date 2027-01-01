@@ -1455,6 +1455,71 @@ button.ms-present-exit[hidden]{display:none}
   .ms-bd-method{font-size:1rem}
 }
 
+[data-widget="equations-functions"]{max-width:100%;box-sizing:border-box}
+[data-widget="equations-functions"].ms-ch6{display:flex;flex-direction:column;align-items:stretch;gap:8px;min-width:0;max-width:100%;width:100%;box-sizing:border-box}
+[data-widget="equations-functions"].ms-ch6 > *{max-width:100%;min-width:0;box-sizing:border-box}
+[data-widget="equations-functions"] [hidden]{display:none !important}
+[data-widget="equations-functions"] .ms-ch6-h{margin:0;white-space:normal;overflow:visible;overflow-wrap:break-word;height:auto}
+[data-widget="equations-functions"] .ms-ch6-seg{margin:0 0 6px;flex-wrap:nowrap;overflow:visible;flex-shrink:0;max-width:100%;min-width:0;box-sizing:border-box}
+[data-widget="equations-functions"] .ms-ch6-seg button{font-size:.82rem;white-space:nowrap;overflow-wrap:normal;word-break:normal;hyphens:none;line-height:1.15;padding:6px 8px;min-height:44px;max-width:100%;min-width:0;box-sizing:border-box;background:#fff}
+[data-widget="equations-functions"].ms-ch6 button.ms-ef-chip[aria-pressed=true],[data-widget="equations-functions"].ms-ch6 .ms-ch6-seg button[aria-pressed=true],[data-widget="equations-functions"].ms-ch6 button.ms-ef-pre[aria-pressed=true]{background:var(--accs);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--acc)}
+[data-widget="equations-functions"] .ms-ef-ctl{display:flex;flex-direction:column;gap:8px;min-width:0;max-width:100%;width:100%;overflow-x:visible;box-sizing:border-box}
+[data-widget="equations-functions"] .ms-ef-pres,[data-widget="equations-functions"] .ms-ef-chips{display:flex;flex-wrap:wrap;gap:6px;min-width:0;max-width:100%;flex-shrink:0;width:100%;box-sizing:border-box}
+[data-widget="equations-functions"] .ms-ef-pre{flex:1 1 calc(50% - 4px);min-width:0;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;white-space:normal;line-height:1.1;text-align:center;padding:4px 6px;background:#fff}
+[data-widget="equations-functions"] .ms-ef-pname{font-weight:650}
+[data-widget="equations-functions"] .ms-ef-psrc{display:block;max-width:100%;color:var(--mute);font-size:.62rem;font-weight:500}
+[data-widget="equations-functions"] button.ms-ef-pre[aria-pressed=true] .ms-ef-psrc{color:#334155}
+[data-widget="equations-functions"] .ms-ef-chip{flex:1 1 calc(50% - 4px);min-width:0;min-height:44px;white-space:nowrap;line-height:1.15;padding:6px 8px;background:#fff}
+[data-widget="equations-functions"] .ms-ef-edited{align-self:flex-start;min-height:44px;display:flex;align-items:center;font-weight:650;color:var(--mute);padding:0 8px}
+[data-widget="equations-functions"] .ms-ef-reset{align-self:flex-start;background:none;border:none;padding:0 8px;min-height:44px;min-width:44px;color:var(--acc);font-weight:650;text-decoration:underline}
+[data-widget="equations-functions"] .ms-ef-src,[data-widget="equations-functions"] .ms-ef-quote,[data-widget="equations-functions"] .ms-ef-cap,[data-widget="equations-functions"] .ms-ef-sum{margin:0;font-size:.82rem;color:var(--mute);max-width:100%;min-width:0;overflow-wrap:anywhere;overflow:visible;box-sizing:border-box}
+[data-widget="equations-functions"] .ms-ef-quote,[data-widget="equations-functions"] .ms-ef-sum{color:var(--ink)}
+[data-widget="equations-functions"] .ms-ef-fields{display:flex;flex-wrap:wrap;gap:8px;min-width:0;max-width:100%}
+[data-widget="equations-functions"] .ms-ef-field{display:flex;flex-direction:column;flex:1 1 calc(50% - 4px);width:auto;max-width:100%;min-width:0;font-size:.78rem;color:var(--mute);gap:2px;box-sizing:border-box}
+[data-widget="equations-functions"] .ms-ef-field input{width:100%;max-width:100%;min-width:0;min-height:44px;box-sizing:border-box;font:inherit;font-size:16px}
+[data-widget="equations-functions"] .ms-ef-field input:disabled{opacity:.75;background:#f8fafc}
+[data-widget="equations-functions"] .ms-ef-flab{font-size:.78rem;color:var(--mute)}
+[data-widget="equations-functions"] .ms-ef-stage{flex-shrink:0;display:flex;flex-direction:column;gap:8px;min-width:0;width:100%;max-width:100%;box-sizing:border-box;padding:8px;border:1px solid var(--line);border-radius:12px;background:#fff;overflow-x:visible;overflow-y:visible}
+[data-widget="equations-functions"] .ms-ef-machine{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;min-width:0;max-width:100%;flex-shrink:0}
+[data-widget="equations-functions"] .ms-ef-box{flex:0 0 auto;min-width:4.4rem;max-width:100%;padding:8px 10px;border:1.5px solid var(--ink);border-radius:10px;background:#fff;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+[data-widget="equations-functions"] .ms-ef-bt{font-weight:800;font-size:.85rem}
+[data-widget="equations-functions"] .ms-ef-bb{font-size:.78rem;overflow-wrap:anywhere}
+[data-widget="equations-functions"] .ms-ef-arrow{flex:0 0 auto;font-size:1.2rem;font-weight:800;line-height:1}
+[data-widget="equations-functions"] .ms-ch6-formula,[data-widget="equations-functions"] .ms-ef-method,[data-widget="equations-functions"] .ms-ef-sum{flex-direction:column;align-items:stretch;overflow:visible;height:auto;flex-shrink:0;max-width:100%;width:100%;min-width:0;font-size:1rem;box-sizing:border-box}
+[data-widget="equations-functions"] .ms-ml-line{display:block;width:100%;max-width:100%;min-width:0;height:auto;overflow:visible;overflow-wrap:anywhere;word-break:break-word}
+[data-widget="equations-functions"] mjx-container,
+.sec-body [role=tabpanel] [data-widget="equations-functions"] mjx-container:not([display="true"]){display:inline-block;width:max-content;max-width:none !important;overflow:visible !important;box-sizing:border-box;vertical-align:baseline}
+[data-widget="equations-functions"] mjx-container[data-fit="9"]{font-size:.9em !important}
+[data-widget="equations-functions"] mjx-container[data-fit="8"]{font-size:.85em !important}
+[data-widget="equations-functions"] mjx-container[data-fit="7"]{font-size:.8em !important}
+[data-widget="equations-functions"] mjx-container[data-fit="6"]{font-size:.75em !important}
+[data-widget="equations-functions"] mjx-container[data-fit="5"]{font-size:.68em !important}
+[data-widget="equations-functions"] mjx-container[data-fit="4"]{font-size:.6em !important}
+[data-widget="equations-functions"] .ms-ef-qs{min-width:0;max-width:100%}
+[data-widget="equations-functions"] .ms-q-sum{cursor:pointer;min-height:44px;padding:10px 4px;font-weight:650}
+[data-widget="equations-functions"].ms-present-live:fullscreen,[data-widget="equations-functions"].ms-present-fallback,[data-widget="equations-functions"].ms-present{display:flex;flex-direction:column;align-items:stretch;padding-top:64px}
+[data-widget="equations-functions"].ms-present-live > *,[data-widget="equations-functions"].ms-present-fallback > *,[data-widget="equations-functions"].ms-present > *{flex-shrink:0;height:auto;overflow-x:visible;overflow-y:visible;max-width:100%;min-width:0;box-sizing:border-box}
+[data-widget="equations-functions"].ms-present-live .ms-present-head,[data-widget="equations-functions"].ms-present-fallback .ms-present-head{padding-left:88px;min-height:52px;height:auto;overflow:visible;align-items:flex-start}
+[data-widget="equations-functions"].ms-present-live .ms-ef-stage,[data-widget="equations-functions"].ms-present-fallback .ms-ef-stage{flex-shrink:0;padding:16px;min-height:min(64vh,720px)}
+[data-widget="equations-functions"].ms-present-live .ms-ef-machine,[data-widget="equations-functions"].ms-present-fallback .ms-ef-machine{min-height:min(40vh,480px)}
+[data-widget="equations-functions"].ms-present-live .ms-ef-box,[data-widget="equations-functions"].ms-present-fallback .ms-ef-box{padding:16px 18px;min-width:6.5rem}
+[data-widget="equations-functions"].ms-present-live .ms-ef-bt,[data-widget="equations-functions"].ms-present-fallback .ms-ef-bt{font-size:1.35rem}
+[data-widget="equations-functions"].ms-present-live .ms-ef-bb,[data-widget="equations-functions"].ms-present-fallback .ms-ef-bb,[data-widget="equations-functions"].ms-present-live .ms-ef-arrow,[data-widget="equations-functions"].ms-present-fallback .ms-ef-arrow{font-size:1.2rem}
+[data-widget="equations-functions"].ms-present-live .ms-ef-method,[data-widget="equations-functions"].ms-present-fallback .ms-ef-method,[data-widget="equations-functions"].ms-present-live .ms-ef-quote,[data-widget="equations-functions"].ms-present-fallback .ms-ef-quote,[data-widget="equations-functions"].ms-present-live .ms-ef-sum,[data-widget="equations-functions"].ms-present-fallback .ms-ef-sum{font-size:1.45rem}
+[data-widget="equations-functions"].ms-present-live .ms-ef-cap,[data-widget="equations-functions"].ms-present-fallback .ms-ef-cap{font-size:1.15rem}
+@media (max-width:520px){
+  [data-widget="equations-functions"] .ms-ch6-seg{flex-direction:column;flex-wrap:nowrap;align-items:stretch}
+  [data-widget="equations-functions"] .ms-ch6-seg button{flex:0 0 auto;width:100%;max-width:100%;white-space:nowrap;overflow-wrap:normal;word-break:normal;hyphens:none;border-right:none;border-bottom:1px solid var(--line)}
+  [data-widget="equations-functions"] .ms-ch6-seg button:last-child{border-bottom:none}
+  [data-widget="equations-functions"] .ms-ef-pre,[data-widget="equations-functions"] .ms-ef-chip,[data-widget="equations-functions"] .ms-ef-field{flex:1 1 100%;width:100%;max-width:100%}
+  [data-widget="equations-functions"] .ms-ef-machine{flex-direction:column}
+  [data-widget="equations-functions"] .ms-ef-arrow{transform:rotate(90deg)}
+  [data-widget="equations-functions"].ms-present-live .ms-present-head,[data-widget="equations-functions"].ms-present-fallback .ms-present-head{flex-wrap:wrap;padding-left:0;height:auto}
+  [data-widget="equations-functions"].ms-present-live .ms-present-head .ms-present-btn,[data-widget="equations-functions"].ms-present-fallback .ms-present-head .ms-present-btn{order:0;margin-left:auto}
+  [data-widget="equations-functions"].ms-present-live .ms-present-head>.ms-ch6-h,[data-widget="equations-functions"].ms-present-fallback .ms-present-head>.ms-ch6-h{order:1;flex:1 0 100%}
+  [data-widget="equations-functions"].ms-present-live .ms-ef-method,[data-widget="equations-functions"].ms-present-fallback .ms-ef-method,[data-widget="equations-functions"].ms-present-live .ms-ef-sum,[data-widget="equations-functions"].ms-present-fallback .ms-ef-sum,[data-widget="equations-functions"].ms-present-live .ms-ef-quote,[data-widget="equations-functions"].ms-present-fallback .ms-ef-quote{font-size:1rem}
+}
+
 .ms-ml,.ms-ml-line{overflow:visible;max-width:100%;width:100%;min-width:0;box-sizing:border-box}
 .ms-ml-line{display:block;height:auto;overflow-wrap:anywhere;word-break:break-word}
 .ms-ml mjx-container,
